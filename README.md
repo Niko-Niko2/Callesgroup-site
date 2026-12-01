@@ -48,6 +48,7 @@ The sample phone has six color sets (Daylight, Ember, Evergreen, Barn red, Harbo
    - `faqs`, `policies`, `founding`, `brandingNote` and `photosNote` in `offers.json`, and their Spanish twins (`es` inside packages, FAQs and `founding`, plus `brandingNote_es`)
    - page titles and descriptions at the top of each `src/*.html` file, and the town copy in `tools/towns.py`
    - `tools/og-image.html` ("Websites from $1,500")
+   - the intro video shows every package price and the lowest care plan price. It reads them from `offers.json`, but the video file is only made again when you run it: see "The intro video"
    - the founding rate is also the number `founding.price` (it feeds the deposit table), so change both it and the sentence
    Quick check: `grep -rn '\$2,500' src partials tools data`
 3. Run `python3 tools/build.py`, look at the page, then commit and publish.
@@ -79,6 +80,22 @@ All three run in the visitor's browser (`assets/tools.js`). Nothing they type is
   ```
 
   `b` business name, `t` trade (roofing hvac plumbing remodeling electrical landscaping painting concrete detailing washing other), `c` town, `p` sample colors (0 to 5, in the order of the buttons). Add `#worth` to land on the calculator.
+
+## The intro video
+
+The home page has a 40-second video under the hero (`#watch` in `src/index.html`): the problem, the sample phone, the three steps, the prices and the call to action. The files are `assets/video/intro.mp4` and `assets/video/intro-poster.jpg` (the still shown before it plays). The video loads only when a visitor presses play (`preload="none"`), so it doesn't slow the page. `assets/site.js` adds the play button over the poster; without JavaScript the video's own controls show. It is English only, so it is not on `es.html`.
+
+The video is filmed from a web page, the same way the site is built, so it can be made again in about two minutes:
+
+```
+python3 tools/video/gen.py && python3 tools/video/audio.py && python3 tools/video/film.py
+```
+
+- `tools/video/gen.py` writes the page it is filmed from. Prices, page counts, timelines, the lowest care plan price, the phone number and the reply time come from `data/offers.json`. The phone sample's styles come from `assets/styles.css`. The words and the timing (`seek()`, scene times in `T`) are in this file.
+- `tools/video/audio.py` writes the music. The timed sounds match the scene times in `gen.py`.
+- `tools/video/film.py` films each scene, joins them, adds the sound and saves the poster. It needs Python Playwright, Google Chrome and ffmpeg. `film.py preview 3.6,27.5` saves still frames to look at first; `film.py 3 5` films only those scenes again.
+
+**After a price change, run the three commands again and publish the new `intro.mp4`**, or the video will show the old price. The video never shows the founding offer, reviews or any number that isn't in `offers.json`. "Garcia Roofing" is a sample name, the same one used in the pitch link example.
 
 ## The Spanish page
 
