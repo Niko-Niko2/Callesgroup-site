@@ -53,18 +53,18 @@
       "timeline": "1 to 2 weeks",
       "rounds": 2,
       "includes": [
-        "Template-based mobile design",
-        "Contact form",
-        "Basic SEO"
+        "A ready-made design that looks great on phones",
+        "A contact form so customers can reach you",
+        "The basics so Google can find you"
       ],
       "es": {
         "pitch": "Entre a internet con un sitio limpio y profesional.",
         "pages": "Hasta 3",
         "timeline": "De 1 a 2 semanas",
         "includes": [
-          "Diseño móvil basado en plantilla",
-          "Formulario de contacto",
-          "SEO básico"
+          "Un diseño ya hecho que se ve muy bien en el celular",
+          "Un formulario para que sus clientes le escriban",
+          "Lo básico para que Google lo encuentre"
         ]
       }
     },
@@ -73,28 +73,28 @@
       "name": "Growth",
       "price": 2000,
       "popular": true,
-      "pitch": "A custom site built to bring in leads.",
+      "pitch": "A custom site built to bring in calls.",
       "pages": "Up to 5",
       "timeline": "2 to 3 weeks",
       "rounds": 3,
       "buildsOn": "Launch",
       "includes": [
-        "Custom layout",
-        "Google Business Profile setup",
-        "Quote request form",
-        "Copy polish",
-        "SEO setup"
+        "A design made just for your business",
+        "Your Google Maps listing, set up right",
+        "A form customers use to ask for a quote",
+        "I clean up your wording",
+        "Extra setup to show up in nearby searches"
       ],
       "es": {
         "pitch": "Un sitio a la medida, hecho para traer clientes.",
         "pages": "Hasta 5",
         "timeline": "De 2 a 3 semanas",
         "includes": [
-          "Diseño a la medida",
-          "Configuración de su Perfil de Negocio en Google",
-          "Formulario para pedir presupuesto",
-          "Pulido de textos",
-          "Configuración de SEO"
+          "Un diseño hecho solo para su negocio",
+          "Su ficha de Google Maps, bien configurada",
+          "Un formulario para que le pidan presupuesto",
+          "Le mejoro la redacción de sus textos",
+          "Configuración extra para salir en búsquedas cercanas"
         ]
       }
     },
@@ -102,28 +102,28 @@
       "key": "premium",
       "name": "Premium",
       "price": 3500,
-      "pitch": "A complete site with copywriting and extra support, priced to fit your project.",
+      "pitch": "I write the words, take the photos and build it all. Priced to fit your project.",
       "pages": "Up to 8 (bigger sites quoted on your call)",
       "timeline": "3 to 4 weeks",
       "rounds": 3,
       "buildsOn": "Growth",
       "includes": [
-        "Full copywriting",
-        "On-site photo shoot (25 edited photos)",
-        "Blog or project gallery",
-        "30 days of free edits after launch",
-        "1-hour training call"
+        "I write all the words for you",
+        "I come take photos of your work (25 edited photos)",
+        "A project gallery or a blog",
+        "30 days of free changes after launch",
+        "A 1-hour call to show you how it all works"
       ],
       "es": {
-        "pitch": "Un sitio completo con textos y apoyo extra, con precio según su proyecto.",
+        "pitch": "Yo escribo los textos, tomo las fotos y hago todo el sitio. El precio depende de su proyecto.",
         "pages": "Hasta 8 (sitios más grandes se cotizan en la llamada)",
         "timeline": "De 3 a 4 semanas",
         "includes": [
-          "Redacción completa de los textos",
-          "Sesión de fotos en su negocio (25 fotos editadas)",
-          "Blog o galería de proyectos",
+          "Yo escribo todos los textos por usted",
+          "Voy a su negocio a tomar fotos de su trabajo (25 fotos editadas)",
+          "Una galería de proyectos o un blog",
           "30 días de cambios gratis después del lanzamiento",
-          "Llamada de capacitación de 1 hora"
+          "Una llamada de 1 hora para enseñarle cómo funciona todo"
         ]
       },
       "priceFrom": true
@@ -132,12 +132,12 @@
   "founding": {
     "key": "founding",
     "title": "Founding client offer",
-    "text": "Launch for $1,200 (normally $1,500). First 3 clients only, in return for a Google review and a case study.",
+    "text": "Launch for $1,200 (normally $1,500). First 3 clients only, in return for a Google review and letting me show your site as an example.",
     "spotsLeft": 3,
     "spotsTotal": 3,
     "es": {
       "title": "Oferta para clientes fundadores",
-      "text": "Launch por $1,200 (normalmente $1,500). Solo los primeros 3 clientes, a cambio de una reseña en Google y un caso de estudio."
+      "text": "Launch por $1,200 (normalmente $1,500). Solo los primeros 3 clientes, a cambio de una reseña en Google y de dejarme mostrar su sitio como ejemplo."
     },
     "price": 1200
   },
@@ -147,9 +147,9 @@
       "name": "Logo",
       "price": 500,
       "features": [
-        "3 concepts",
+        "3 designs to choose from",
         "2 rounds of changes",
-        "Full file pack"
+        "All the logo files, ready to use anywhere"
       ]
     },
     {
@@ -159,10 +159,10 @@
       "features": [
         "Logo",
         "Business card design",
-        "Color palette",
-        "Fonts",
-        "One-page brand guide",
-        "Social profile and cover images",
+        "Your colors",
+        "Your fonts",
+        "A one-page guide to using them",
+        "Profile and cover images for social media",
         "Email signature"
       ],
       "withWebsite": 900,
@@ -173,9 +173,9 @@
         "features": [
           "Logo",
           "Diseño de tarjeta de presentación",
-          "Paleta de colores",
-          "Tipografías",
-          "Guía de marca de una página",
+          "Sus colores",
+          "Sus tipografías",
+          "Una guía de una página para usarlos",
           "Imágenes de perfil y portada para redes",
           "Firma de correo"
         ]
@@ -190,7 +190,7 @@
     "features": [
       "Up to 1 hour on-site",
       "25 edited photos",
-      "Uploaded to your Google Business Profile and website",
+      "Added to your website and your Google Maps listing",
       "Within 25 miles of Elgin"
     ],
     "includedIn": [
@@ -198,7 +198,7 @@
     ]
   },
   "photosNote": "Outside 25 miles, including Chicago, there's a $75 travel fee.",
-  "customBand": "Need something that's not here? Tell us on your quote call and we'll send you a clear, flat quote.",
+  "customBand": "Need something that's not here? Tell me on your call and I'll give you a clear, flat price.",
   "carePlans": [
     {
       "key": "care-essentials",
@@ -206,14 +206,14 @@
       "monthly": 79,
       "features": [
         {
-          "t": "Hosting included",
+          "t": "Your site stays online (hosting included)",
           "bold": true
         },
         {
           "t": "1 hour of changes a month"
         },
         {
-          "t": "We check your site every month"
+          "t": "I check your site every month and fix anything broken"
         }
       ]
     },
@@ -224,22 +224,22 @@
       "popular": true,
       "features": [
         {
-          "t": "Hosting included"
+          "t": "Your site stays online (hosting included)"
         },
         {
           "t": "2.5 hours of changes a month"
         },
         {
-          "t": "2 Google posts a month"
+          "t": "2 posts a month on your Google listing"
         },
         {
-          "t": "Monthly report: visits, calls, leads"
+          "t": "A monthly report: visits, calls and quote requests"
         }
       ]
     },
     {
       "key": "care-growth",
-      "name": "Growth",
+      "name": "Pro",
       "monthly": 479,
       "features": [
         {
@@ -248,16 +248,16 @@
           "spotlight": true
         },
         {
-          "t": "Hosting included"
+          "t": "Your site stays online (hosting included)"
         },
         {
           "t": "4 hours of changes a month"
         },
         {
-          "t": "4 Google posts and 4 social graphics a month"
+          "t": "4 Google posts and 4 social media graphics a month"
         },
         {
-          "t": "Monthly 20-minute call"
+          "t": "A 20-minute call with me every month"
         }
       ]
     }
@@ -265,13 +265,13 @@
   "policies": {
     "payment": {
       "deposit": "50% deposit to start, the rest before launch.",
-      "over2500": "Over $2,500: 50% to start, 25% at design approval, 25% before launch.",
+      "over2500": "Over $2,500: 50% to start, 25% when you approve the design, 25% before launch.",
       "methods": [
         "Zelle",
         "Cash"
       ],
       "invoiceDue": "Invoices are due in 7 days.",
-      "refund": "The deposit is non-refundable once work starts (the kickoff call or first design, whichever comes first).",
+      "refund": "The deposit is non-refundable once work starts (our first planning call or the first design, whichever comes first).",
       "soon": "Card payments are coming soon.",
       "es": {
         "deposit": "50% de depósito para empezar, el resto antes del lanzamiento.",
@@ -280,12 +280,12 @@
     },
     "ownership": [
       "Your domain is in your name, and your words, photos and logo are yours.",
-      "Hosting is included in your care plan. If you leave, we give you your website files."
+      "Your care plan keeps your site online. If you leave, I give you your website files."
     ],
     "rounds": "A round of changes is one list of all your feedback, sent within 5 business days. Extra rounds are $100 per hour.",
     "pause": "If a project goes quiet for 30 days, it pauses and the next payment comes due. Restarting costs $150.",
-    "portfolio": "Finished work may be shown in our portfolio unless you opt out.",
-    "timeline": "1 to 4 weeks depending on the package. The clock starts once we have your text, photos and logo."
+    "portfolio": "I may show your finished site as an example of my work, unless you ask me not to.",
+    "timeline": "1 to 4 weeks depending on the package. The clock starts once I have your text, photos and logo."
   },
   "serviceArea": {
     "note": "In person or over video.",
@@ -345,54 +345,64 @@
       "id": "pay-how",
       "group": "Payment",
       "q": "How does payment work?",
-      "a": "A 50% deposit starts the project and the rest is due before launch. Projects over $2,500 split into 50% to start, 25% at design approval and 25% before launch. Pay by Zelle or cash. Card payments are coming soon. Invoices are due in 7 days.",
+      "a": "A 50% deposit starts the project and the rest is due before launch. Projects over $2,500 split into 50% to start, 25% when you approve the design and 25% before launch. Pay by Zelle or cash. Card payments are coming soon. Invoices are due in 7 days.",
       "es": {
         "q": "¿Cómo se paga?",
         "a": "Un depósito del 50% inicia el proyecto y el resto se paga antes del lanzamiento. Los proyectos de más de $2,500 se dividen en 50% al inicio, 25% al aprobar el diseño y 25% antes del lanzamiento. Puede pagar por Zelle o en efectivo. Pronto aceptaremos tarjeta. Las facturas vencen en 7 días."
       }
     },
     {
+      "id": "pay-monthly",
+      "group": "Payment",
+      "q": "What do I pay each month?",
+      "a": "Every website comes with a care plan. It starts at $79 a month and keeps your site online, covers small changes and includes a monthly check. That is your only monthly bill. Cancel anytime, and you keep your website files.",
+      "es": {
+        "q": "¿Cuánto pago cada mes?",
+        "a": "Todo sitio incluye un plan de mantenimiento. Empieza en $79 al mes: mantiene su sitio en línea, cubre cambios pequeños e incluye una revisión mensual. Esa es su única mensualidad. Cancele cuando quiera y se queda con los archivos de su sitio."
+      }
+    },
+    {
       "id": "pay-refund",
       "group": "Payment",
       "q": "Is the deposit refundable?",
-      "a": "The deposit is non-refundable once work starts. Work starts at the kickoff call or the first design, whichever comes first."
+      "a": "The deposit is non-refundable once work starts. Work starts at our first planning call or the first design, whichever comes first."
     },
     {
       "id": "pay-extra",
       "group": "Payment",
       "q": "What if I need work outside my package?",
-      "a": "Need something that's not here? Tell us on your quote call and we'll send you a clear, flat quote."
+      "a": "Need something that's not here? Tell me on your call and I'll give you a clear, flat price."
     },
     {
       "id": "own-site",
       "group": "Ownership",
       "q": "Who owns the website?",
-      "a": "You do. Your domain is in your name, and your words, photos and logo are yours. We host your site as part of your care plan, so there's no extra website bill. If you ever leave, we give you your website files. Your logo files and website files are handed over once your final payment is made.",
+      "a": "You do. Your domain (your web address) is in your name, and your words, photos and logo are yours. Every website comes with a care plan that keeps it online, and that is your only monthly bill. If you ever leave, I give you your website files. Your logo files and website files are handed over once your final payment is made.",
       "es": {
         "q": "¿De quién es el sitio web?",
-        "a": "Es suyo. Su dominio está a su nombre, y sus textos, fotos y logo son suyos. Nosotros alojamos su sitio como parte de su plan de mantenimiento, así que no hay otra factura por el sitio. Si algún día se va, le damos los archivos de su sitio. Los archivos de su logo y de su sitio se entregan después del pago final."
+        "a": "Es suyo. Su dominio (su dirección web) está a su nombre, y sus textos, fotos y logo son suyos. Todo sitio incluye un plan de mantenimiento que lo mantiene en línea, y esa es su única mensualidad. Si algún día se va, le doy los archivos de su sitio. Los archivos de su logo y de su sitio se entregan después del pago final."
       }
     },
     {
       "id": "own-wix",
       "group": "Ownership",
       "q": "Do I need Wix?",
-      "a": "Most businesses don't. We host your site for you, and it's included in your care plan. If you need online booking or a store, we build it on Wix, and Wix charges $24 to $46 a month, paid to them, on top of your plan."
+      "a": "Most businesses don't. Your care plan keeps your site online with no extra bill. If you need online booking or a store, I build it on Wix, and Wix charges $24 to $46 a month, paid to them, on top of your plan."
     },
     {
       "id": "own-portfolio",
       "group": "Ownership",
       "q": "Will you show my site as an example of your work?",
-      "a": "Finished work may be shown in our portfolio unless you tell us you'd rather opt out."
+      "a": "I may show your finished site as an example of my work, unless you ask me not to."
     },
     {
       "id": "time-how",
       "group": "Timeline",
       "q": "How long does a website take?",
-      "a": "1 to 4 weeks depending on the package: 1 to 2 weeks for Launch, 2 to 3 weeks for Growth and 3 to 4 weeks for Premium. The clock starts once we have your text, photos and logo.",
+      "a": "1 to 4 weeks depending on the package: 1 to 2 weeks for Launch, 2 to 3 weeks for Growth and 3 to 4 weeks for Premium. The clock starts once I have your text, photos and logo.",
       "es": {
         "q": "¿Cuánto tarda un sitio web?",
-        "a": "De 1 a 4 semanas según el paquete: de 1 a 2 semanas para Launch, de 2 a 3 para Growth y de 3 a 4 para Premium. El tiempo empieza a contar cuando tenemos sus textos, fotos y logo."
+        "a": "De 1 a 4 semanas según el paquete: de 1 a 2 semanas para Launch, de 2 a 3 para Growth y de 3 a 4 para Premium. El tiempo empieza a contar cuando tengo sus textos, fotos y logo."
       }
     },
     {
@@ -411,21 +421,23 @@
       "id": "care-cancel",
       "group": "Care plans",
       "q": "Can I cancel a care plan?",
-      "a": "Yes, anytime. Plans are billed monthly by autopay, and your plan runs to the end of that month. If you leave, we give you your website files."
+      "a": "Yes, anytime. Plans are billed automatically each month, and your plan runs to the end of that month. If you leave, I give you your website files."
     },
     {
       "id": "care-hours",
       "group": "Care plans",
       "q": "Do unused hours roll over?",
-      "a": "No. Each month's edit hours are for that month."
+      "a": "No. Each month's hours of changes are for that month."
     }
   ],
   "brandingNote_es": "¿También quiere sitio web? Agregue el Brand Kit por $900 en lugar de $1,100.",
   "careHead": {
-    "title": "Care Plans",
-    "sub": "We keep your website fast, safe, and up to date. You run your business.",
-    "bold": "Hosting is included in every plan. No extra website bill."
+    "title": "One plan keeps it running.",
+    "sub": "Every website I build comes with a care plan. It keeps your site online, working and up to date.",
+    "bold": "Cancel anytime, and you keep your website files."
   },
-  "careWixBox": "Need online booking or a store? We build those on Wix. Wix charges $24 to $46 a month, paid to them, on top of your plan. Not sure what you need? We'll tell you on your free call.",
-  "careFine": "Billed monthly. Cancel anytime. If you leave, we give you your website files."
+  "careFine": "Billed monthly. Cancel anytime. If you leave, I give you your website files.",
+  "careMore": "Need more done each month?",
+  "careNote": "Every website comes with a care plan that keeps it online and up to date. Cancel anytime.",
+  "careNote_es": "Todo sitio incluye un plan de mantenimiento que lo mantiene en línea y al día. Cancele cuando quiera."
 }

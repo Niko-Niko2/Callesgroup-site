@@ -39,7 +39,7 @@
 <main id="main">
 <section class="ct" aria-label="Book a free call or get a quote"><div class="wrap ct-grid">
   <div class="ct-intro">
-    <p class="eyebrow">Free quote</p>
+    <p class="eyebrow">Free call</p>
     <h1>Let's talk about your business.</h1>
     <p class="need-line" id="needLine" hidden></p>
     <ol class="trust">
@@ -63,7 +63,7 @@
       <!-- BOOKING: pick a day and a time of day, then text it or ask for a call back.
            Add a scheduler link to business.booking.url in data/offers.json to show "See open times" on top. -->
       <h2 class="sr">Book a free call</h2>
-      <div class="bk" data-bk data-weekday="18,19,20" data-weekend="15,16,17,18,19,20"><fieldset class="bk-group"><legend>Which day?</legend><div class="bk-picks" data-bk-days></div></fieldset><fieldset class="bk-group"><legend>What time?</legend><div class="bk-picks" data-bk-times></div><p class="small muted">Weekdays after 6pm. Saturday and Sunday after 3pm.</p></fieldset><div><label class="bk-l" for="bkBiz">Your business name</label><input class="bk-in" id="bkBiz" type="text" maxlength="40" autocomplete="organization"></div><p class="bk-sum" aria-live="polite">You're asking for: <span data-bk-sum></span></p><div class="btns"><a class="btn btn-primary" data-bk-text href="sms:+13126000590">Text Andrew this time</a><a class="btn btn-ghost" data-bk-form href="/contact.html#details">Have Andrew call me</a></div><p class="small muted">Free 20-minute quote call, in person or video. Andrew confirms the time by text. On a computer, text 312-600-0590.</p></div>
+      <div class="bk" data-bk data-weekday="18,19,20" data-weekend="15,16,17,18,19,20"><fieldset class="bk-group"><legend>Which day?</legend><div class="bk-picks" data-bk-days></div></fieldset><fieldset class="bk-group"><legend>What time?</legend><div class="bk-picks" data-bk-times></div><p class="small muted">Weekdays after 6pm. Saturday and Sunday after 3pm.</p></fieldset><div><label class="bk-l" for="bkBiz">Your business name</label><input class="bk-in" id="bkBiz" type="text" maxlength="40" autocomplete="organization"></div><p class="bk-sum" aria-live="polite">You're asking for: <span data-bk-sum></span></p><div class="btns"><a class="btn btn-primary" data-bk-text href="sms:+13126000590">Text Andrew this time</a><a class="btn btn-ghost" data-bk-form href="/contact.html#details">Have Andrew call me</a></div><p class="small muted">Free 20-minute call, in person or video. Andrew confirms the time by text. On a computer, text 312-600-0590.</p></div>
     </div>
 
     <div class="mode" data-mode-show="details" data-pre-hide>
@@ -74,7 +74,7 @@
         <div id="quote"></div>
         <noscript><p>The quote form needs JavaScript. Call or text <a href="tel:+13126000590">312-600-0590</a>, or email <a href="mailto:andrew@callesgroup.com">andrew@callesgroup.com</a>, and Andrew will reply within 24 hours.</p></noscript>
       </div>
-      <p class="small muted ct-fine">See our <a href="/privacy-policy.html">privacy policy</a>.</p>
+      <p class="small muted ct-fine">See the <a href="/privacy-policy.html">privacy policy</a>.</p>
     </div>
 
     <div class="other-ways">
@@ -87,7 +87,7 @@
 <script>
 // ?need=<key> from package, branding and care plan buttons. Built from data/offers.json.
 (function () {
-  var NEEDS = {"unsure": {"checks": ["Not sure yet"], "label": "", "note": ""}, "care": {"checks": ["Care plan"], "label": "a care plan", "note": ""}, "founding": {"checks": ["Website"], "label": "the founding client offer (Launch for $1,200)", "note": "I'm interested in the founding client offer (Launch for $1,200)."}, "launch": {"checks": ["Website"], "label": "the Launch website ($1,500)", "note": "I'm interested in the Launch website ($1,500)."}, "growth": {"checks": ["Website"], "label": "the Growth website ($2,000)", "note": "I'm interested in the Growth website ($2,000)."}, "premium": {"checks": ["Website"], "label": "the Premium website (from $3,500)", "note": "I'm interested in the Premium website (from $3,500)."}, "logo": {"checks": ["Logo or branding"], "label": "the Logo ($500)", "note": "I'm interested in the Logo ($500)."}, "brand-kit": {"checks": ["Logo or branding"], "label": "the Brand Kit ($1,100)", "note": "I'm interested in the Brand Kit ($1,100)."}, "photo-shoot": {"checks": [], "label": "the on-site photo shoot ($400)", "note": "I'm interested in the on-site photo shoot ($400)."}, "care-essentials": {"checks": ["Care plan"], "label": "the Essentials care plan ($79/mo)", "note": "I'm interested in the Essentials care plan ($79/mo)."}, "care-plus": {"checks": ["Care plan"], "label": "the Plus care plan ($159/mo)", "note": "I'm interested in the Plus care plan ($159/mo)."}, "care-growth": {"checks": ["Care plan"], "label": "the Growth care plan ($479/mo)", "note": "I'm interested in the Growth care plan ($479/mo)."}};
+  var NEEDS = {"unsure": {"checks": ["Not sure yet"], "label": "", "note": ""}, "care": {"checks": ["Care plan"], "label": "a care plan", "note": ""}, "founding": {"checks": ["Website"], "label": "the founding client offer (Launch for $1,200)", "note": "I'm interested in the founding client offer (Launch for $1,200)."}, "launch": {"checks": ["Website"], "label": "the Launch website ($1,500)", "note": "I'm interested in the Launch website ($1,500)."}, "growth": {"checks": ["Website"], "label": "the Growth website ($2,000)", "note": "I'm interested in the Growth website ($2,000)."}, "premium": {"checks": ["Website"], "label": "the Premium website (from $3,500)", "note": "I'm interested in the Premium website (from $3,500)."}, "logo": {"checks": ["Logo or branding"], "label": "the Logo ($500)", "note": "I'm interested in the Logo ($500)."}, "brand-kit": {"checks": ["Logo or branding"], "label": "the Brand Kit ($1,100)", "note": "I'm interested in the Brand Kit ($1,100)."}, "photo-shoot": {"checks": [], "label": "the on-site photo shoot ($400)", "note": "I'm interested in the on-site photo shoot ($400)."}, "care-essentials": {"checks": ["Care plan"], "label": "the Essentials care plan ($79/mo)", "note": "I'm interested in the Essentials care plan ($79/mo)."}, "care-plus": {"checks": ["Care plan"], "label": "the Plus care plan ($159/mo)", "note": "I'm interested in the Plus care plan ($159/mo)."}, "care-growth": {"checks": ["Care plan"], "label": "the Pro care plan ($479/mo)", "note": "I'm interested in the Pro care plan ($479/mo)."}};
   var need = window.CG_NEED = NEEDS[new URLSearchParams(location.search).get("need")];
   if (need && need.label) { var l = document.getElementById("needLine"); l.textContent = "You're asking about " + need.label + ". You can change it in the form."; l.hidden = false; }
   // A package or plan button opens the form side. Everything else opens on Book a call.

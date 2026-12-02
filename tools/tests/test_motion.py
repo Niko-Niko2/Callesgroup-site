@@ -63,23 +63,10 @@ with sync_playwright() as p:
     pg.evaluate("scrollTo(0,0)"); pg.wait_for_timeout(200); pg.evaluate("document.querySelector('#price').scrollIntoView()"); pg.wait_for_timeout(400)
     check("rolls only once", pg.evaluate("document.querySelectorAll('#price .reel-c').length") == 0)
 
-    # ---------- sample page: calculator total and the estimate ----------
+    # ---------- sample page: the estimate ----------
     pg.goto(B + "/sample.html", wait_until="load"); pg.wait_for_timeout(400)
     check("add-ons and care sit in grouped boxes", pg.locator("#price .box.group").count() == 2 and pg.locator("#price .box.group .item").count() == 4)
-    pg.evaluate("document.querySelector('#worth .total').scrollIntoView({block:'center'})"); pg.wait_for_timeout(450)
-    check("calculator total rolls", pg.evaluate("document.querySelectorAll('#cYear .reel-c').length") == 6)
-    pg.wait_for_timeout(2600)
-    check("calculator total is right after the roll", pg.inner_text("#cYear") == "$172,800", pg.inner_text("#cYear"))
-    check("monthly figure is right after the roll", pg.inner_text("#cMonth") == "$14,400", pg.inner_text("#cMonth"))
-    pg.fill("#cJob", "5000"); pg.wait_for_timeout(700)
-    check("calculator still updates after the roll", pg.inner_text("#cYear") == "$72,000", pg.inner_text("#cYear"))
-    # change a number in the middle of a roll: the new number wins and nothing is left behind
-    pg.goto(B + "/sample.html", wait_until="load"); pg.wait_for_timeout(400)
-    pg.evaluate("document.querySelector('#worth .total').scrollIntoView({block:'center'})"); pg.wait_for_timeout(350)
-    pg.fill("#cJob", "2000"); pg.wait_for_timeout(2600)
-    check("changing a number mid-roll gives the new total", pg.inner_text("#cYear") == "$28,800", pg.inner_text("#cYear"))
-    check("no roll parts left in the calculator", pg.evaluate("document.querySelectorAll('#worth .reel-c,#worth .sr').length") == 0)
-    check("calculator box has the strong outline", pg.evaluate("getComputedStyle(document.querySelector('#worth .total')).borderTopWidth") == "1.5px")
+    check("the three-slider calculator is gone", pg.locator("#worth,#calc").count() == 0)
 
     # ---------- care plans: monthly prices only ----------
     pg.goto(B + "/care-plans.html", wait_until="load"); pg.wait_for_timeout(400)
@@ -93,21 +80,27 @@ with sync_playwright() as p:
     check("no roll parts left on care plans", pg.evaluate("document.querySelectorAll('.reel-c').length") == 0)
     check("plan cards have the strong outline", pg.evaluate("getComputedStyle(document.querySelector('.card.plan')).borderTopWidth") == "1.5px")
 
-    # ---------- packages page: cards roll, also the ones you swipe to ----------
+    # ---------- packages page: cards are stacked on a phone, each price rolls as it comes into view ----------
     pg.goto(B + "/pricing.html", wait_until="load"); pg.wait_for_timeout(400)
+    check("all three package cards are in one column", pg.evaluate("new Set([...document.querySelectorAll('.pkgs .pkg')].map(e=>Math.round(e.getBoundingClientRect().left))).size") == 1 and pg.locator(".row.swipe").count() == 0)
     pg.evaluate("document.querySelector('#p-launch .price').scrollIntoView({block:'center'})"); pg.wait_for_timeout(450)
     check("first package card rolls", pg.evaluate("document.querySelectorAll('#p-launch .reel-c').length") == 4)
-    check("the card you have not swiped to waits", pg.evaluate("document.querySelectorAll('#p-premium .reel-c').length") == 0)
+    check("a card further down waits", pg.evaluate("document.querySelectorAll('#p-premium .reel-c').length") == 0)
     pg.wait_for_timeout(2400)
-    pg.evaluate("document.querySelector('.row.swipe').scrollToCard(2)"); pg.wait_for_timeout(500)
-    check("swiping to a card rolls its price", pg.evaluate("document.querySelectorAll('#p-premium .reel-c').length") == 4)
+    pg.evaluate("document.querySelector('#p-premium .price').scrollIntoView({block:'center'})"); pg.wait_for_timeout(500)
+    check("scrolling to a card rolls its price", pg.evaluate("document.querySelectorAll('#p-premium .reel-c').length") == 4)
     pg.wait_for_timeout(2400)
+    check("when you pay: stops wait off screen", pg.evaluate("getComputedStyle(document.querySelector('.payline li')).opacity") == "0")
+    pg.evaluate("document.querySelector('.payline').scrollIntoView({block:'center'})"); pg.wait_for_timeout(2200)
+    check("when you pay: all four stops arrive", pg.evaluate("[...document.querySelectorAll('.payline li')].every(e=>getComputedStyle(e).opacity==='1')"))
+    pg.evaluate("document.querySelector('.more-plans').open = true"); pg.wait_for_timeout(1200)
+    check("opening Need more shows the two bigger plans", pg.evaluate("['care-plus','care-growth'].every(i=>getComputedStyle(document.getElementById(i)).opacity==='1')"))
     check("package prices right after rolling", pg.evaluate(TXT, ".pkg .price")[:3] == PK, str(pg.evaluate(TXT, ".pkg .price")[:3]))
     check("package cards have the strong outline", pg.evaluate("getComputedStyle(document.querySelector('#p-launch')).borderTopWidth") == "1.5px")
     check("popular card uses the orange outline", pg.evaluate("getComputedStyle(document.querySelector('#p-growth')).borderTopColor") == "rgb(255, 138, 31)")
 
     # ---------- every page: scroll through, nothing left behind, no errors, text unchanged ----------
-    pages = ["index.html", "sample.html", "es.html", "pricing.html", "care-plans.html", "contact.html", "faq.html", "pay-deposit.html", "thank-you.html",
+    pages = ["index.html", "sample.html", "es.html", "muestra.html", "pricing.html", "care-plans.html", "contact.html", "faq.html", "pay-deposit.html", "thank-you.html",
              "privacy-policy.html", "web-design-elgin.html", "web-design-bartlett.html", "web-design-st-charles.html"]
     for page in pages:
         pg.goto(B + "/" + page, wait_until="load"); pg.wait_for_timeout(2700)  # let anything on the first screen finish rolling
@@ -121,10 +114,12 @@ with sync_playwright() as p:
         t1 = pg.evaluate(TXT, PRICES)
         check("prices unchanged after scrolling " + page, t0 == t1 and all(re.search(r"\d", t) for t in t1), str([(a, b) for a, b in zip(t0, t1) if a != b][:3]))
         check("nothing left rolling on " + page, cells() == 0, str(cells()))
-        check("nothing hidden on " + page, pg.evaluate("[...document.querySelectorAll('.rv')].filter(e=>e.offsetParent&&e.getBoundingClientRect().left<innerWidth-8&&getComputedStyle(e).opacity!=='1').length") == 0)  # cards still off to the side wait for the swipe
+        check("nothing hidden on " + page, pg.evaluate("[...document.querySelectorAll('.rv')].filter(e=>e.offsetParent&&!e.closest('details:not([open])')&&e.getBoundingClientRect().left<innerWidth-8&&getComputedStyle(e).opacity!=='1').length") == 0)  # plans inside a closed "Need more?" wait for the tap
         check("no sideways scroll on " + page, pg.evaluate("document.documentElement.scrollWidth-document.documentElement.clientWidth") == 0)
     es = pg.goto(B + "/es.html", wait_until="load"); pg.wait_for_timeout(300)
-    check("Spanish care price intact", "desde $79/mes" in " ".join(pg.evaluate(TXT, "#price .item-p")))
+    check("Spanish prices intact", pg.evaluate(TXT, "#price .item-p")[:2] == PK[:2] and "Desde $79 al mes." in pg.inner_text("#price .care-note"))
+    pg.goto(B + "/muestra.html", wait_until="load"); pg.wait_for_timeout(300)
+    check("Spanish sample: care price intact", "desde $79/mes" in " ".join(pg.evaluate(TXT, "#price .item-p")))
     check("town page rows sit in a box", (pg.goto(B + "/web-design-elgin.html"), pg.evaluate("getComputedStyle(document.querySelector('.prows')).borderTopWidth"))[1] == "1.5px")
     check("no page errors", not errs, str(errs[:4]))
     c.close()
@@ -186,7 +181,7 @@ with sync_playwright() as p:
     for w in (320, 344, 360, 390, 430, 900, 1280):
         c = br.new_context(viewport={"width": w, "height": 844}, device_scale_factor=2, has_touch=True, reduced_motion="reduce")
         pg = c.new_page(); over = []
-        for page in ("index.html", "sample.html", "es.html", "pricing.html", "care-plans.html", "contact.html", "pay-deposit.html", "faq.html", "web-design-elgin.html", "thank-you.html", "privacy-policy.html"):
+        for page in ("index.html", "sample.html", "es.html", "muestra.html", "pricing.html", "care-plans.html", "contact.html", "pay-deposit.html", "faq.html", "web-design-elgin.html", "thank-you.html", "privacy-policy.html"):
             pg.goto(B + "/" + page, wait_until="load"); pg.wait_for_timeout(100)
             o = pg.evaluate("document.documentElement.scrollWidth-document.documentElement.clientWidth")
             if o: over.append("%s:%d" % (page, o))

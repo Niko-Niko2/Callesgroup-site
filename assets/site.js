@@ -210,8 +210,9 @@
       b.textContent = "$" + v.toLocaleString("en-US") + (i === all.length - 1 ? "+" : "");
       b.addEventListener("click", function () {
         [].forEach.call(jobs.children, function (c) { c.setAttribute("aria-pressed", c === b); });
-        var n = Math.ceil(cost / v);
-        ans.innerHTML = "A " + pay.dataset.price + " website pays for itself in <b>" + n + (n === 1 ? " job" : " jobs") + "</b>.";
+        var n = Math.ceil(cost / v), words = pay.dataset.tpl.split("%n"), b2 = d.createElement("b");
+        b2.textContent = n + " " + (n === 1 ? pay.dataset.one : pay.dataset.many);
+        ans.textContent = words[0].replace("%p", pay.dataset.price); ans.appendChild(b2); ans.appendChild(d.createTextNode(words[1] || ""));
       });
       jobs.appendChild(b);
     });

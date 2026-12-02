@@ -2,84 +2,28 @@
  "description": "Sitios web para contratistas y negocios locales en Elgin y Chicagoland. Vea una muestra con el nombre de su negocio. Precios fijos desde $1,500.",
  "nav": "home", "lang": "es", "scripts": "<script src=\"/assets/tools.js\" defer></script>\n"} -->
 
-<section class="hero hero-home" id="top"><div class="wrap">
+<!-- Los enlaces con datos (?b=Nombre+del+Negocio&t=oficio&c=Ciudad) antes abrían aquí. Ahora abren la página de muestra. -->
+<script>if(/[?&]b=/.test(location.search))location.replace("/muestra.html"+location.search+location.hash)</script>
+
+<section class="hero hero-short" id="top"><div class="wrap">
   <div class="hero-copy">
-    <p class="hello" id="hello" hidden></p>
     <h1>Su sitio web tiene que trabajar para usted.</h1>
     <p class="lede">Ahora mismo está perdiendo trabajos de los que ni se entera. La gente busca, no lo encuentra y le llama al siguiente. Soy Andrew y hago sitios web que arreglan eso.</p>
-    <form class="try" id="demoForm" action="/es.html" autocomplete="off">
-      <label class="try-l" for="dBiz">Véalo con el nombre de su negocio</label>
-      <input class="try-in" id="dBiz" name="biz" type="text" maxlength="40" placeholder="Nombre de su negocio" enterkeyhint="done" autocapitalize="words" spellcheck="false">
-      <span class="try-l" id="dTradeL">Su oficio</span>
-      <div class="chips-row" id="dTrades" role="group" aria-labelledby="dTradeL"><noscript>Active JavaScript para probar la muestra.</noscript></div>
-    </form>
-    <div class="btns"><a class="btn btn-primary" href="#llamada">Agende su llamada gratis</a><a class="btn btn-ghost" id="demoText" href="{{sms}}">Escríbale a Andrew</a></div>
-    <p class="small muted">Llamada gratis de 20 minutos. Respondemos en menos de 24 horas. Le atiende Andrew, en español.</p>
-  </div>
-  <div class="demo" id="demo">
-    <div class="phone rv"><div class="ps" id="ps" data-pal="0" aria-label="Sitio web de muestra">
-      <div class="ps-bar"><b class="ps-name" id="psName">El nombre de su negocio</b><span class="ps-menu" aria-hidden="true"></span></div>
-      <div class="ps-hero">
-        <p class="ps-kicker" id="psKick">Techos en Elgin, IL</p>
-        <p class="ps-h" id="psHead">Reparación y cambio de techos, bien hechos a la primera.</p>
-        <div class="ps-cta"><span class="ps-call" id="psCall">Llamar ahora</span><span class="ps-quote" id="psQuote">Presupuesto gratis</span></div>
-      </div>
-      <div class="ps-photo" id="psPhoto">Aquí van las fotos de sus trabajos</div>
-      <ul class="ps-svc"><li id="psS1">Cambio de techo</li><li id="psS2">Daños por tormenta</li><li id="psS3">Canaletas y siding</li></ul>
-      <p class="ps-rev"><span class="ps-stars" aria-hidden="true">&#9734;&#9734;&#9734;&#9734;&#9734;</span><span id="psRev">Aquí se ven sus reseñas de Google</span></p>
-      <p class="ps-foot" id="psFoot">Servicio en Elgin y alrededores</p>
-    </div></div>
-    <div class="tune">
-      {{swatches}}
-      <label class="town"><span>Ciudad</span><input id="dTown" name="town" type="text" maxlength="28" value="Elgin" autocapitalize="words" spellcheck="false" form="demoForm"></label>
-    </div>
-    <p class="small muted demo-note">Esto es una muestra. Su sitio real se diseña con sus fotos, sus servicios y sus colores.</p>
+    <div class="btns"><a class="btn btn-primary" href="#llamada">Agende su llamada gratis</a></div>
+    <p class="small muted">Llamada gratis de 20 minutos. Le respondo en menos de 24 horas, en español.</p>
   </div>
 </div></section>
 
-<section class="sec band" id="worth" aria-labelledby="worth-h"><div class="wrap">
-  <div class="sec-head"><h2 id="worth-h">¿Cuánto le cuestan las llamadas que no le llegan?</h2><p class="muted">El que no lo encuentra no le deja mensaje. Simplemente le llama a otro. Con tres números ve cuánto le cuesta.</p></div>
-  <div class="calc" id="calc" data-pkgs="{{pkgdata}}">
-    <ol class="lines">
-      <li class="line">
-        <div class="line-top"><label for="cJob"><i class="n" aria-hidden="true">1</i>Un trabajo vale</label><span class="money">$<input id="cJob" type="number" inputmode="numeric" min="50" max="1000000" step="50" value="12000"></span></div>
-        <input id="cJobR" type="range" min="100" max="40000" step="100" value="12000" aria-label="Lo que vale un trabajo, control deslizante">
-        <p class="hint" id="cJobHint">Un número inicial para techos. Ponga su número real.</p>
-      </li>
-      <li class="line">
-        <div class="line-top"><label for="cCalls"><i class="n" aria-hidden="true">2</i>Llamadas que pierde al mes</label><output id="cCallsV" for="cCalls">4</output></div>
-        <input id="cCalls" type="range" min="1" max="30" step="1" value="4">
-        <p class="hint" id="cCallsHint">4 al mes es como una por semana.</p>
-      </li>
-      <li class="line">
-        <div class="line-top"><span class="lab" id="cWinL"><i class="n" aria-hidden="true">3</i>De cada 10 llamadas, ¿cuántas se vuelven trabajo?</span>
-          <span class="step" role="group" aria-labelledby="cWinL"><button type="button" id="cWinDn" aria-label="Uno menos">&minus;</button><output class="val" id="cWin">3</output><button type="button" id="cWinUp" aria-label="Uno más">+</button></span></div>
-      </li>
-    </ol>
-    <div class="total loss rv">
-      <p class="total-l"><span class="tag tag-loss">Podría estar perdiendo unos</span></p>
-      <p class="total-n" id="cYear">$172,800</p>
-      <p class="total-l">al año</p>
-      <div class="total-s"><div><b id="cMonth">$14,400</b><span>al mes</span></div><div><b id="cJobs">1.2</b><span>trabajos al mes</span></div></div>
-      <div class="viz">
-        <p class="viz-h">Ahora póngalo junto al precio de un sitio web</p>
-        <div class="chips-row" id="cPkgs" role="group" aria-label="Paquete de sitio web"></div>
-        <div class="bars" aria-hidden="true">
-          <div class="bar-row"><span class="bar-l">Lo que pierde en un año</span><b class="bar-v loss" id="cBarLossV">$172,800</b><span class="bar"><i class="bar-f loss" id="cBarLoss"></i></span></div>
-          <div class="bar-row"><span class="bar-l" id="cBarSiteL">Un sitio Launch, un solo pago</span><b class="bar-v" id="cBarSiteV">$1,500</b><span class="bar"><i class="bar-f" id="cBarSite"></i></span></div>
-        </div>
-        <p class="pay" id="cPay"></p>
-      </div>
-      <div class="btns"><a class="btn btn-primary" href="#llamada">Agende su llamada gratis</a><a class="btn btn-ghost btn-wrap" id="cText" href="{{sms}}">Mandarle estos números a Andrew</a></div>
-      <p class="fine">Es un supuesto con sus propios números, no una promesa. Ningún sitio web puede garantizar llamadas. Un sitio que aparece, carga rápido y hace fácil llamarle le da una oportunidad justa de recibirlas.</p>
-    </div>
-  </div>
-</div></section>
+{{story}}
 
 <section class="sec" id="price" aria-labelledby="price-h"><div class="wrap">
   <div class="sec-head"><h2 id="price-h">Lo que cuesta.</h2><p class="muted">Precios fijos. Usted recibe su número exacto por escrito en la llamada gratis.</p></div>
-  {{lineitems}}
-  <div class="stamp-row">{{stamp}}</div>
+  {{pricecards}}
+  {{carenote}}
+  <div class="price-more">
+    {{payback}}
+    {{stamp}}
+  </div>
 </div></section>
 
 <section class="sec band" aria-labelledby="how-h"><div class="wrap">
@@ -89,6 +33,7 @@
     <li><span class="num">2</span><h3>Usted lo ve primero</h3><p class="muted">Diseño y construyo su sitio. Nada se publica hasta que usted lo apruebe.</p></li>
     <li><span class="num">3</span><h3>Lanzamiento</h3><p class="muted">Su sitio se publica en un dominio a su nombre. Es suyo.</p></li>
   </ol>
+  <p class="sec-end"><a href="/muestra.html">Vea una muestra con el nombre de su negocio</a></p>
 </div></section>
 
 <section class="sec" aria-labelledby="me-h"><div class="wrap me">
@@ -106,7 +51,7 @@
 
 <section class="sec band" aria-labelledby="faq-h"><div class="wrap narrow">
   <div class="sec-head"><h2 id="faq-h">Respuestas rápidas.</h2></div>
-  {{faqes own-site time-how pay-how}}
+  {{faqes pay-monthly own-site time-how pay-how}}
   <p class="sec-end"><a href="/faq.html">Más respuestas (en inglés)</a></p>
 </div></section>
 

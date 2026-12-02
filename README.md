@@ -10,8 +10,8 @@ The redesign was built on the `v2-estimate` branch and went live on 2026-11-13. 
 
 Hero (headline, one Book a free call button, the intro video), the three-step story (found, trusted, called), the three prices, the three steps of working together, who Andrew is, and the closing call band. Nothing on it needs explaining: no forms, sliders or things to tick. The one optional tap is the payback line under the prices.
 
-- **The story** (`#story` in `src/index.html`): a small phone plays three scenes once when it comes into view: a search with "Your business" in the results, the website opening, and the call. `assets/site.js` sets `data-step` (0 waiting, then 1, 2, 3, three seconds each) and the stylesheet does the rest. Tapping a step shows its scene again. It never loops. With less motion asked for it stands still on the first scene; with scripts off the phone shows the website scene and the three steps read as plain text. The scenes are shapes only: no reviews, ratings or numbers.
-- **The payback line** (`#payback`): "What's one job worth to you?" with six amounts to tap. It answers with how many jobs pay for the lowest-priced website (`{{from websites}}`, so the price comes from `offers.json`). Nothing is picked to start with, so the number is always the visitor's own. It keeps its "Just the math, not a promise" line. The interactive selling tools (sample site, missed-calls calculator, estimate builder) live on `sample.html`, which the home page links to once and which pitch links open. Before adding a section to the home page, take one away.
+- **The story** (`{{story}}`, words in `t_story()` in `tools/build.py`): a small phone plays three scenes once when it comes into view: a search with "Your business" in the results, the website opening, and the call. `assets/site.js` sets `data-step` (0 waiting, then 1, 2, 3, three seconds each) and the stylesheet does the rest. Tapping a step shows its scene again. It never loops. With less motion asked for it stands still on the first scene; with scripts off the phone shows the website scene and the three steps read as plain text. The scenes are shapes only: no reviews, ratings or numbers.
+- **The payback line** (`{{payback}}`): "What's one job worth to you?" with six amounts to tap. It answers with how many jobs pay for the lowest-priced website (the price comes from `offers.json`; the words are in `t_payback()`). Nothing is picked to start with, so the number is always the visitor's own. It keeps its "Just the math, not a promise" line. The interactive selling tools (sample site, missed-calls calculator, estimate builder) live on `sample.html`, which the home page links to once and which pitch links open (the Spanish twin is `muestra.html`). Before adding a section to the home page, take one away.
 
 ## The one rule: prices live in one file
 
@@ -19,14 +19,14 @@ Every price, package, feature, care plan, extra, policy and FAQ answer lives in 
 
 ```
 data/offers.json     prices, packages, care plans, extras, policies, FAQs, service area, on/off flags
-src/*.html           the words on each page, with {{tokens}} that pull from offers.json (src/es.html is the Spanish page)
+src/*.html           the words on each page, with {{tokens}} that pull from offers.json (src/es.html and src/muestra.html are the Spanish pages)
 partials/*.html      header, footer, page head, closing call-to-action band, before/after slider
 tools/build.py       builds all pages + sitemap.xml + site-pages.xml
 tools/towns.py       the local copy for each town page
 tools/og-image.html  source for og-image.png (the link preview image)
 assets/styles.css    all styles; colors are tokens at the top of the file
 assets/site.js       menu, switches, accordions, swipe dots
-assets/tools.js      the sample site in the phone, the what-if calculator, pitch links and the call request
+assets/tools.js      the sample site in the phone, the estimate, pitch links and the call request
 assets/fonts/        the typeface (Montserrat, SIL Open Font License), hosted here
 ```
 
@@ -36,15 +36,26 @@ Build (needs Python 3, nothing to install):
 python3 tools/build.py
 ```
 
-## How the packages are organized
+## How the offer is organized
 
-Every website package in `offers.json` carries the same facts in the same order: `pages`, `timeline`, `rounds` (of changes), then `includes` (what it adds) and `buildsOn` (the package below it). The package cards on `pricing.html` show those three rows identically on every card, then "What's included", so the three compare at a glance. The home page shows each website package as a plain outlined box (`{{pricecards}}`: name, price, one line, pages, timeline) that links to its card on `pricing.html`. The sample page and the Spanish page show the same three boxes as an estimate builder, then Add-ons and Monthly care in two grouped boxes, then the "Due today $0" line.
+One rule a visitor has to understand: **one price to build the website, one small monthly price to keep it running.** Every website comes with a care plan (the lowest-priced plan), so the site never talks about a website without its monthly cost.
 
-## The estimate on the sample page
+- **Websites** (`packages` in `offers.json`): every package carries the same facts in the same order: `pages`, `timeline`, `rounds` (of changes), then `includes` (what it adds, in plain words) and `buildsOn` (the package below it). The cards on `pricing.html` are stacked on a phone and three across on a desktop, with the list always open. Under each price is what starts it ("$750 to start": half the price, from the payment policy).
+- **Care plan** (`carePlans`): one plan is shown up front, the lowest-priced one. The bigger plans sit behind "Need more done each month?" (`careMore`). Each price also shows as a daily price (12 months over 365 days). The $479 plan is named Pro; its key is still `care-growth`, so old `?need=` links keep working. `careNote` / `careNote_es` is the one-sentence version shown under the prices on the home pages.
+- **Extras** (logo, Brand Kit, photo shoot): one short list on `pricing.html` (`{{extras}}`), no cards and no buttons. They are added on the call.
+- **When you pay** (`#pay` on `pricing.html`): four stops on a line that draws itself once (free call, half to start, the rest before launch, the care plan monthly).
 
-The price section on the sample page (and the Spanish page) is an estimate builder. A visitor taps a website box to pick it, ticks add-ons and monthly care, and the last box adds it up: one-time total, 50% to start, and "Due today $0". Nothing leaves the page. `tools/build.py` (`t_lineitems`) writes the boxes and passes every price and rule to `assets/tools.js` in `data-est`, so the script holds no prices. The rules live in `offers.json`: the Brand Kit's `withWebsite` price and `includesKeys` (it covers the logo), and the photo shoot's `includedIn` (Premium already has it). The build stops if `withWebsite` and the two Brand Kit notes disagree. Growth is picked to start with.
+**One button name.** The main button everywhere is "Book a free call" (`/contact.html#book`). Package and plan buttons carry what was picked: `/contact.html?need=growth#book`. "Text Andrew" is the only second button. Don't bring back "Get a free quote".
 
-The section above it is the missed-calls calculator: what one job is worth, calls missed a month, wins out of 10. Red is used only there, for money a visitor could be missing. Orange is used only for the popular tag.
+**Plain words.** No trade words in anything a visitor reads: say "Your Google Maps listing", not "Google Business Profile setup"; "I write the words", not "copywriting"; "your web address", not "domain" on its own. The copy says "I", not "we" (the privacy policy is the one exception). The tag on the middle package is "Recommended".
+
+**Price framing, honest only.** Three packages with the middle one recommended, what it takes to start, the monthly price as a daily one, and how many jobs pay for a site. No crossed-out prices, countdowns or made-up scarcity; the founding offer is the only discount.
+
+The home pages show each website package as a plain outlined box (`{{pricecards}}`: name, price, what starts it, one line, pages, timeline). The sample pages show the same three boxes as an estimate builder.
+
+## The estimate on the sample pages
+
+The price section on `sample.html` (and `muestra.html`, the Spanish one) is an estimate builder. A visitor taps a website box to pick it and ticks add-ons, and the last box adds it up: one-time total, 50% to start, the care plan as a monthly line (always there, not a tick box), and "Due today $0". Nothing leaves the page. `tools/build.py` (`t_lineitems`) writes the boxes and passes every price and rule to `assets/tools.js` in `data-est`, so the script holds no prices. The rules live in `offers.json`: the Brand Kit's `withWebsite` price and `includesKeys` (it covers the logo), and the photo shoot's `includedIn` (Premium already has it). The build stops if `withWebsite` and the two Brand Kit notes disagree. Growth is picked to start with.
 
 The sample phone has six color sets (Daylight, Ember, Evergreen, Barn red, Harbor, Glacier). Colors are in `assets/styles.css` (`.ps` and `.sw` share them), names in `PALETTES` in `tools/build.py`, and a pitch link picks one with `p=0` to `p=5`. The scoreboard in `_tools/sprint.html` keeps its own copy of the list.
 
@@ -52,7 +63,7 @@ The sample phone has six color sets (Daylight, Ember, Evergreen, Barn red, Harbo
 
 1. Open `data/offers.json` and change the number. For example, Growth: find `"key": "growth"` and change `"price": 2000`. A package with `"priceFrom": true` (Premium) shows as "from $3,500" everywhere.
 2. If the number is also written out in sentences, search for it and update it too. These are the only places it appears in plain text:
-   - `faqs`, `policies`, `founding`, `brandingNote` and `photosNote` in `offers.json`, and their Spanish twins (`es` inside packages, FAQs and `founding`, plus `brandingNote_es`)
+   - `faqs`, `policies`, `founding`, `brandingNote` and `photosNote` in `offers.json`, and their Spanish twins (`es` inside packages, FAQs and `founding`, plus `brandingNote_es`). The "What do I pay each month?" answer has the lowest care plan price written out, in both languages
    - page titles and descriptions at the top of each `src/*.html` file, and the town copy in `tools/towns.py`
    - `tools/og-image.html` ("Websites from $1,500")
    - the intro video shows every package price and the lowest care plan price. It reads them from `offers.json`, but the video file is only made again when you run it: see "The intro video"
@@ -64,7 +75,7 @@ The cards, care plan cards, "from" prices, quote form pre-fill and structured da
 
 ## Care plans
 
-Care plans show monthly prices only (no yearly prices, no switch). Each plan's `features` in `offers.json` is a list of `{"t": text, "bold": true, "spotlight": true}`; the spotlight line is highlighted. The words above and below the cards are `careHead`, `careWixBox` and `careFine`. Hosting is included in every plan; never name the hosting company on the site. Wix is mentioned only in the booking/store box and the "Do I need Wix?" answer.
+Care plans show monthly prices only (no yearly prices, no switch). Each plan's `features` in `offers.json` is a list of `{"t": text, "bold": true, "spotlight": true}`; the spotlight line is highlighted. The words above and below the card are `careHead` and `careFine`. Every website comes with a plan, and the plan keeps the site online (hosting): say it that way, and never name the hosting company on the site. Wix is mentioned only in the "Do I need Wix?" answer.
 
 ## Booking and payments
 
@@ -73,20 +84,22 @@ Care plans show monthly prices only (no yearly prices, no switch). Each plan's `
   To add a real calendar, paste a booking link (a Google Calendar appointment schedule or a Wix Bookings page) into `business.booking.url` in `data/offers.json` and rebuild. A "See open times" button then shows above the request.
 - **Payments**: `policies.payment.methods` lists what Andrew takes today (Zelle, cash) and `policies.payment.soon` is the card-payments line. The same facts are written out in the `pay-how` FAQ answer, in English and Spanish. Online payment is switched off (`"flags": { "paymentsLive": false }`). Once there's a pay button or payment link, set it to `true` and rebuild. `pay-deposit.html` then shows `<div id="wix-payment-mount">` in place of the card / Zelle / check instructions. Put the button or link inside it (edit `t_payment()` in `tools/build.py` if it's a plain link).
 
-## The selling tools on the sample page
+## The selling tools on the sample pages
 
-They live on `sample.html` (and on the Spanish page, `es.html`). All three run in the visitor's browser (`assets/tools.js`). Nothing they type is sent anywhere unless they tap a text or call button.
+They live on `sample.html` and `muestra.html` (Spanish). Both run in the visitor's browser (`assets/tools.js`). Nothing they type is sent anywhere unless they tap a text or call button.
 
-- **The sample site.** The visitor types their business name on the estimate, picks a trade and a town, and the phone shows a sample home page with their name on it. The sample never shows invented reviews, photos or credentials: those spots say "Your job photos go here" and "Your Google reviews show here".
-- **The missed-calls calculator.** What one job is worth, calls missed a month and wins out of 10 give a yearly figure in red, two bars that set it next to a website's price, and how fast each package would be paid back.
-- **Pitch links.** Add the owner's details to the sample page address and it opens already filled in, with a hello by name. Old links to the home page (`/?b=...`) still work: the home page forwards them to the sample page.
+- **The sample site.** The visitor types their business name, picks a trade and a town, and the phone shows a sample home page with their name on it. The sample never shows invented reviews, photos or credentials: those spots say "Your job photos go here" and "Your Google reviews show here".
+- **The estimate** (see above).
+- **Pitch links.** Add the owner's details to the sample page address and it opens already filled in, with a hello by name. Old links to the home pages (`/?b=...`, `/es.html?b=...`) still work: they forward to the sample pages. The business name follows the owner to the booking page.
 
   ```
   https://www.callesgroup.com/sample.html?b=Garcia+Roofing&t=roofing&c=Elgin
-  https://www.callesgroup.com/es.html?b=Techos+Garc%C3%ADa&t=roofing&c=Elgin
+  https://www.callesgroup.com/muestra.html?b=Techos+Garc%C3%ADa&t=roofing&c=Elgin
   ```
 
-  `b` business name, `t` trade (roofing hvac plumbing remodeling electrical landscaping painting concrete detailing washing other), `c` town, `p` sample colors (0 to 5, in the order of the buttons). Add `#worth` to land on the calculator.
+  `b` business name, `t` trade (roofing hvac plumbing remodeling electrical landscaping painting concrete detailing washing other), `c` town, `p` sample colors (0 to 5, in the order of the buttons).
+
+The three-slider missed-calls calculator was retired on 2026-12-02: Andrew found the loss framing too aggressive. The calm version is the payback line on the home pages.
 
 ## The intro video
 
@@ -104,9 +117,9 @@ python3 tools/video/gen.py && python3 tools/video/audio.py && python3 tools/vide
 
 **After a price change, run the three commands again and publish the new `intro.mp4`**, or the video will show the old price. The video never shows the founding offer, reviews or any number that isn't in `offers.json`. "Garcia Roofing" is a sample name, the same one used in the pitch link example.
 
-## The Spanish page
+## The Spanish pages
 
-`src/es.html` builds `es.html`, one complete page in Spanish: the sample, the calculator, prices, the call request and three FAQs. Its Spanish prices and policy sentences live in `offers.json` next to the English ones (`es` inside each package, `founding.es`, `brandingNote_es`, and `es` inside the three FAQs it shows), so a price change is still made in one file. The English home page and the Spanish page point at each other with `hreflang` tags. Interface words (menu, buttons) for both languages are in `STR` at the top of `tools/build.py`.
+`src/es.html` builds `es.html`, the Spanish home page: the same story, prices and payback line as the English one, plus the call request (`#llamada`) and four FAQs, because there are no Spanish contact or FAQ pages. `src/muestra.html` builds `muestra.html`, the Spanish sample page. Spanish prices and policy sentences live in `offers.json` next to the English ones (`es` inside each package, `founding.es`, `brandingNote_es`, `careNote_es`, and `es` inside the FAQs it shows), so a price change is still made in one file. The two home pages point at each other with `hreflang` tags, and so do the two sample pages. Interface words (menu, buttons) for both languages are in `STR` at the top of `tools/build.py`; the story and payback words are in `t_story()` and `t_payback()`.
 
 ## The quote form
 
@@ -124,7 +137,7 @@ After sending, the visitor goes to `/thank-you.html`.
 
 ## The look: Graphite & Bone
 
-Andrew's graphite background, off-white text, and no brand color: buttons and the things you can tap are bone white (`--accent`). The color on the page comes from the sample site in the phone, plus two signal colors (red for missed money, orange for the popular tag). Everything else stays neutral, with hairlines for lists, one clear outline for every box that holds a price, and plenty of room between sections. If a page starts to feel busy, take something away before adding a color.
+Andrew's graphite background, off-white text, and no brand color: buttons and the things you can tap are bone white (`--accent`). The color on the page comes from the sample site in the phone, plus one signal color (orange for the Recommended tag; the red that marked missed money went away with the old calculator). Everything else stays neutral, with hairlines for lists, one clear outline for every box that holds a price, and plenty of room between sections. If a page starts to feel busy, take something away before adding a color.
 
 All colors are the tokens at the top of `assets/styles.css`: `--bg` (#151515), `--band`, `--surface`, `--field`, `--line`, `--line-2`, `--ink`, `--muted`, `--accent` (#EDEAE6), `--accent-hover`, `--on-accent`. Keep body text at 4.5:1 contrast or better. If the graphite or the accent changes, also update `theme-color` in `partials/head.html`, `favicon.svg` and `tools/og-image.html`.
 
@@ -136,7 +149,7 @@ To redraw the link preview image, open `tools/og-image.html` at 1200 by 630 in a
 
 ### Pricing boxes
 
-Every box that holds a price shares one outline, set in one place near the end of `assets/styles.css` ("Pricing boxes"): the home page package boxes (`.box`), the package and care plan cards (`.card.pkg`, `.card.plan`), the calculator result (`.total`) and the package rows on town pages (`.prows`). The outline is 1.5px in a strong neutral (text color mixed into the page color), 2px on ordinary 1x desktop screens, which would otherwise round it down to 1px. The popular package gets the accent color and a second ring. `.lit` is the short moment the outline turns to the accent color after a price finishes rolling (see Animation rules).
+Every box that holds a price shares one outline, set in one place near the end of `assets/styles.css` ("Pricing boxes"): the home page package boxes (`.box`), the package and care plan cards (`.card.pkg`, `.card.plan`) and the package rows on town pages (`.prows`). The outline is 1.5px in a strong neutral (text color mixed into the page color), 2px on ordinary 1x desktop screens, which would otherwise round it down to 1px. The popular package gets the accent color and a second ring. `.lit` is the short moment the outline turns to the accent color after a price finishes rolling (see Animation rules).
 
 ### Color options (temporary)
 

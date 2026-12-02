@@ -2,19 +2,10 @@
 
 ## Backlog
 
-### Audit 2026-12-01: how easy the site is to understand (waiting for Andrew to pick)
-Measured: every English page reads at grade 2 to 6, so sentence length is fine. What loses people is ideas and choices.
-- care-plans.html, faq.html, pricing.html: the site never says what a client pays each month WITHOUT a care plan. "Hosting is included in every plan" and "no extra website bill" leave it open. Needs Andrew's answer, then one plain sentence on pricing and care plans.
-- all pages: one action has six names (Book a free call, Get a free quote x9 on pricing, Text Andrew, Have Andrew call me, Send your details, Text Andrew this time). Use one main button everywhere.
-- pricing.html: trade words in the package lists (Template-based mobile design, Basic SEO, SEO setup, Copy polish, Full copywriting, 3 concepts, Full file pack, One-page brand guide, Rounds of changes). Rewrite in the Get Found page's plain voice.
-- care-plans.html + pricing.html: a care plan ($479/mo) and a website package ($2,000) are both called Growth.
-- pricing.html, care-plans.html: on a phone two of three cards hide behind a swipe; the home page stacks all three. Founding offer shows before the normal prices.
-- care-plans.html: the Wix line ($24 to $46 a month on top) sits right under "No extra website bill". Move it to the FAQ only.
-- contact.html: "Book a call" picks a day and time but only opens a text message. A real booking link (business.booking.url, e.g. a Google Calendar appointment schedule) would make it one tap.
-- site-wide: "I" on the home page, "we" on pricing, care plans and town pages.
-- es.html, sample.html: both still carry the old three-slider loss calculator.
-
-- 2026-12-01, es.html: still the long version (sample, calculator, estimate, booking). The English home page went live simplified on 2026-12-01; give this the same cut when Andrew asks.
+- 2026-12-02, all pages: STAGED on branch `plain-pricing`, waiting for Andrew's OK. Fixes for every point of the 2026-12-01 audit (see Done when published).
+- 2026-12-02, contact.html: "Book a call" still only opens a text message. A real booking link in `business.booking.url` (a Google Calendar appointment page) would make it one tap. Needs Andrew to create the page.
+- 2026-12-02, privacy-policy.html: still says "we" (left alone on purpose, it is a legal page).
+- 2026-12-02, assets/styles.css: the old swipe row, calculator and wix-box styles are no longer used and can be pruned.
 
 - 2026-11-15, pricing.html: add the 50% deposit links under Launch ($750) and Growth ($1,000) once the payment links exist.
 - 2026-11-15, es.html: the care plans page has no Spanish version; the Spanish page only shows "desde $79/mes".

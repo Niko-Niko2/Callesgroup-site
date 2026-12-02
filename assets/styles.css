@@ -632,6 +632,54 @@ a.box:hover{border-color:var(--accent)}
 .payback-a b{display:inline-block;font-weight:800;color:var(--accent);animation:pop .45s var(--ease) both}
 @media (min-width:560px){.payback-a{min-height:1.65em}}
 
+/* Pricing and care plan pages. Step 1 is the website (three cards, stacked on a phone), step 2 is the care plan (one plan up front,
+   the bigger ones behind a tap), then when you pay, then the extras as one short list. One button name everywhere: Book a free call. */
+.step-k{font:700 .78rem/1.4 var(--font);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.pkgs{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;padding-top:14px}
+@media (min-width:900px){.pkgs{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+.pkg-start,.item-st{font-weight:700;font-size:.95rem}
+.pkg-start{margin-top:-4px}
+.item-st{grid-column:1/-1}
+.pkg .item-s{margin-top:0}
+.pkg-list{border-top:1px solid var(--line);padding-top:16px;margin-bottom:6px}
+.pkg .ticks,.plan .ticks{font-size:.97rem}
+#packages .founding{margin:28px 0 0}
+.care1{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.plan-main{max-width:560px}
+.plan-main .price{font-size:2.8rem}
+.more-plans{border-block:1px solid var(--line-2)}
+.more-plans summary{list-style:none;cursor:pointer;min-height:58px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:700;color:var(--accent)}
+.more-plans summary::-webkit-details-marker{display:none}
+.more-plans summary::after{content:"";flex:none;width:10px;height:10px;margin-right:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s var(--ease)}
+.more-plans[open] summary::after{transform:rotate(-135deg) translate(-2px,-2px)}
+.more-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;padding:6px 0 22px}
+@media (min-width:760px){.more-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.extras .item-d{grid-column:1/-1;max-width:none}
+/* When you pay: four stops on a line. The line draws itself and the stops arrive one after another, once, when it comes into view. */
+.payline{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr)}
+.payline li{--i:0;position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:baseline;padding:0 0 28px 34px}
+.payline li:nth-child(2){--i:1}.payline li:nth-child(3){--i:2}.payline li:nth-child(4){--i:3}
+.payline li:last-child{padding-bottom:0}
+.payline li::before{content:"";position:absolute;left:0;top:5px;width:16px;height:16px;border-radius:50%;border:2px solid var(--accent);background:var(--bg)}
+.payline li::after{content:"";position:absolute;left:7px;top:25px;bottom:-1px;width:2px;background:var(--line-2);transform-origin:top}
+.payline li:last-child::after{display:none}
+.payline h3{grid-column:1;grid-row:1}
+.payline .pl-amt{grid-column:2;grid-row:1;font-weight:800;font-size:1.2rem;font-variant-numeric:tabular-nums}
+.payline .pl-amt small{font-weight:500;font-size:.8rem;color:var(--muted)}
+.payline p{grid-column:1/-1}
+@media (min-width:860px){
+  .payline{grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+  .payline li{grid-template-columns:minmax(0,1fr);padding:34px 0 0}
+  .payline li::before{top:0}
+  .payline li::after{left:22px;top:7px;bottom:auto;right:-22px;width:auto;height:2px;transform-origin:left}
+  .payline .pl-amt{grid-column:1;grid-row:auto;font-size:1.5rem;order:-1}
+  .payline h3{grid-row:auto}
+}
+.js .payline.rv:not(.in) li{opacity:0;transform:translateY(10px)}
+.js .payline.rv:not(.in) li::after{transform:scale(0)}
+.js .payline.rv.in li{transition:opacity .5s var(--ease) calc(var(--i)*.3s),transform .5s var(--ease) calc(var(--i)*.3s)}
+.js .payline.rv.in li::after{transition:transform .45s var(--ease) calc(var(--i)*.3s + .25s)}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
 }

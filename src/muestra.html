@@ -1,0 +1,47 @@
+<!--meta {"title": "Vea una Muestra con el Nombre de su Negocio | Calles Group",
+ "description": "Escriba el nombre de su negocio y vea una muestra de sitio web para su oficio. Después sume un estimado con precios fijos. Llamada gratis.",
+ "nav": "", "lang": "es", "scripts": "<script src=\"/assets/tools.js\" defer></script>\n"} -->
+
+<section class="hero hero-home" id="top"><div class="wrap">
+  <div class="hero-copy">
+    <p class="hello" id="hello" hidden></p>
+    <nav class="crumbs" aria-label="Regresar"><a href="/es.html">Inicio</a> / <span>Muestra</span></nav>
+    <h1>Vea una muestra con el nombre de su negocio.</h1>
+    <p class="lede">Escriba el nombre de su negocio y escoja su oficio. El teléfono le enseña una página de muestra. Después sume lo que cuesta un sitio web.</p>
+    <form class="try" id="demoForm" action="/muestra.html" autocomplete="off">
+      <label class="try-l" for="dBiz">El nombre de su negocio</label>
+      <input class="try-in" id="dBiz" name="biz" type="text" maxlength="40" placeholder="Nombre de su negocio" enterkeyhint="done" autocapitalize="words" spellcheck="false">
+      <span class="try-l" id="dTradeL">Su oficio</span>
+      <div class="chips-row" id="dTrades" role="group" aria-labelledby="dTradeL"><noscript>Active JavaScript para probar la muestra.</noscript></div>
+    </form>
+    <div class="btns"><a class="btn btn-primary" href="/es.html#llamada">Agende su llamada gratis</a><a class="btn btn-ghost" id="demoText" href="{{sms}}">Escríbale a Andrew</a></div>
+    <p class="small muted">Llamada gratis de 20 minutos. Respondemos en menos de 24 horas. Le atiende Andrew, en español.</p>
+  </div>
+  <div class="demo" id="demo">
+    <div class="phone rv"><div class="ps" id="ps" data-pal="0" aria-label="Sitio web de muestra">
+      <div class="ps-bar"><b class="ps-name" id="psName">El nombre de su negocio</b><span class="ps-menu" aria-hidden="true"></span></div>
+      <div class="ps-hero">
+        <p class="ps-kicker" id="psKick">Techos en Elgin, IL</p>
+        <p class="ps-h" id="psHead">Reparación y cambio de techos, bien hechos a la primera.</p>
+        <div class="ps-cta"><span class="ps-call" id="psCall">Llamar ahora</span><span class="ps-quote" id="psQuote">Presupuesto gratis</span></div>
+      </div>
+      <div class="ps-photo" id="psPhoto">Aquí van las fotos de sus trabajos</div>
+      <ul class="ps-svc"><li id="psS1">Cambio de techo</li><li id="psS2">Daños por tormenta</li><li id="psS3">Canaletas y siding</li></ul>
+      <p class="ps-rev"><span class="ps-stars" aria-hidden="true">&#9734;&#9734;&#9734;&#9734;&#9734;</span><span id="psRev">Aquí se ven sus reseñas de Google</span></p>
+      <p class="ps-foot" id="psFoot">Servicio en Elgin y alrededores</p>
+    </div></div>
+    <div class="tune">
+      {{swatches}}
+      <label class="town"><span>Ciudad</span><input id="dTown" name="town" type="text" maxlength="28" value="Elgin" autocapitalize="words" spellcheck="false" form="demoForm"></label>
+    </div>
+    <p class="small muted demo-note">Esto es una muestra. Su sitio real se diseña con sus fotos, sus servicios y sus colores.</p>
+  </div>
+</div></section>
+
+<section class="sec band" id="price" aria-labelledby="price-h"><div class="wrap">
+  <div class="sec-head"><h2 id="price-h">Lo que cuesta.</h2><p class="muted">Precios fijos. Usted recibe su número exacto por escrito en la llamada gratis.</p></div>
+  {{lineitems}}
+  <div class="stamp-row">{{stamp}}</div>
+</div></section>
+
+{{cta ¿Le gusta lo que ve? Hagamos el de verdad. | Cuénteme de su negocio y le respondo en menos de 24 horas con un plan y un precio fijo.}}
