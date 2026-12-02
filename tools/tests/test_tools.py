@@ -13,7 +13,7 @@ with sync_playwright() as p:
         c = br.new_context(viewport={"width": w, "height": h}, reduced_motion="reduce"); pg = c.new_page(); errs = []
         pg.on("pageerror", lambda e: errs.append(str(e))); pg.errs = errs; return pg
     # 1. sample site follows the form
-    pg = page(); pg.goto(B + "/index.html"); pg.wait_for_timeout(300)
+    pg = page(); pg.goto(B + "/sample.html"); pg.wait_for_timeout(300)
     ok("default sample name", pg.inner_text("#psName") == "Your Business Name", pg.inner_text("#psName"))
     pg.fill("#dBiz", "Garcia Roofing"); pg.fill("#dTown", "South Elgin")
     ok("name lands in the phone", pg.inner_text("#psName") == "Garcia Roofing")
@@ -52,10 +52,10 @@ with sync_playwright() as p:
     pg.uncheck("input[value='brand-kit']", force=True); pg.check("input[value=care]", force=True)
     ok("unticking the kit brings the logo back, care is its own monthly line", t() == "$4,000" and not pg.is_disabled("input[value=logo]") and pg.inner_text("label[data-k=logo] .item-p") == "$500" and pg.is_visible("#estCare") and "$79" in pg.inner_text("#estCare"), t())
     ok("estimate text message", body(pg.get_attribute("#estText", "href")) == "Hi Andrew, it's Garcia Roofing. My estimate from your site: Premium website $3,500, Logo $500. One-time total $4,000, plus a monthly care plan. I'd like a free quote call.", body(pg.get_attribute("#estText", "href")))
-    ok("picking a package does not leave the page", pg.url.endswith("/index.html"))
+    ok("picking a package does not leave the page", pg.url.endswith("/sample.html"))
     ok("brand kit says what is in it", "business card design" in pg.inner_text("label[data-k='brand-kit']") and "$1,100 on its own" in pg.inner_text("label[data-k='brand-kit']"))
     ok("six sample colors, named", pg.locator(".sw").count() == 6 and pg.inner_text("#swName") == "Barn red", pg.inner_text("#swName"))
-    ok("no script errors on home", not pg.errs, pg.errs)
+    ok("no script errors on the sample page", not pg.errs, pg.errs)
     # 3. booking: Andrew's hours (weekdays from 6pm, weekends from 3pm), name carried over from the home page
     pg.clock.install(time="2026-11-13T15:00:00")   # a Friday, 3pm
     pg.goto(B + "/contact.html"); pg.wait_for_timeout(400)
@@ -78,7 +78,7 @@ with sync_playwright() as p:
     late = page(); late.clock.install(time="2026-11-13T19:30:00"); late.goto(B + "/contact.html"); late.wait_for_timeout(300)
     ok("tonight drops off once it is too late", late.locator("[data-bk-days] button").first.inner_text() == "Sat, Nov 14" and late.inner_text("[data-bk-sum]") == "Sat, Nov 14 at 3:00 PM", late.inner_text("[data-bk-sum]"))
     # 4. pitch links, in both languages, and hostile input
-    pg = page(1280, 900); pg.goto(B + "/index.html?b=Aguilera%27s+Painters&t=painting&c=Bartlett&p=5"); pg.wait_for_timeout(300)
+    pg = page(1280, 900); pg.goto(B + "/sample.html?b=Aguilera%27s+Painters&t=painting&c=Bartlett&p=5"); pg.wait_for_timeout(300)
     ok("pitch link fills everything", pg.inner_text("#hello") == "Aguilera's Painters, this sample is for you." and pg.input_value("#dBiz") == "Aguilera's Painters" and pg.inner_text("#psFoot") == "Serving Bartlett and nearby towns" and pg.get_attribute("#ps", "data-pal") == "5" and pg.input_value("#cJob") == "3500", pg.inner_text("#hello"))
     pg = page(); pg.goto(B + "/es.html?b=Techos+Garc%C3%ADa&t=roofing&c=Elgin"); pg.wait_for_timeout(300)
     ok("Spanish pitch link", pg.inner_text("#hello") == "Hola, Techos García. Esta muestra es para usted." and pg.inner_text("#psCall") == "Llamar ahora" and "Techos en Elgin" in pg.inner_text("#psKick"), pg.inner_text("#hello"))
@@ -87,14 +87,22 @@ with sync_playwright() as p:
     ok("Spanish hours note", "Entre semana después de las 6 pm" in pg.inner_text("[data-bk]"))
     ok("Spanish page lang and alternates", pg.get_attribute("html", "lang") == "es" and pg.locator('link[hreflang="en"]').count() == 1)
     ok("no script errors on es", not pg.errs, pg.errs)
-    pg = page(); pg.goto(B + "/index.html?b=%3Cimg+src%3Dx+onerror%3Dwindow.__x%3D1%3E&t=nope&c=%3Cb%3E&p=9"); pg.wait_for_timeout(400)
+    # an old pitch link to the home page lands on the sample page with everything carried over
+    pg = page(1280, 900); pg.goto(B + "/?b=Aguilera%27s+Painters&t=painting&c=Bartlett&p=5#worth"); pg.wait_for_timeout(500)
+    ok("old home pitch link forwards to the sample", "/sample.html?b=Aguilera" in pg.url and pg.url.endswith("#worth") and pg.inner_text("#hello") == "Aguilera's Painters, this sample is for you.", pg.url)
+    pg = page(); pg.goto(B + "/index.html"); pg.wait_for_timeout(300)
+    ok("home page stays put without a pitch link", pg.url.endswith("/index.html") and pg.locator(".hero .btn").count() == 1 and pg.inner_text(".hero .btn") == "Book a free call" and not pg.errs, pg.url)
+    ok("home page is five sections", pg.locator("main > section:not([hidden])").count() == 5, pg.locator("main > section:not([hidden])").count())
+    pg = page(); pg.goto(B + "/sample.html?b=%3Cimg+src%3Dx+onerror%3Dwindow.__x%3D1%3E&t=nope&c=%3Cb%3E&p=9"); pg.wait_for_timeout(400)
     ok("hostile link is inert", pg.evaluate("window.__x") is None and pg.locator("#psName img").count() == 0 and pg.locator("#hello img").count() == 0 and "<" not in pg.input_value("#dBiz"), pg.input_value("#dBiz"))
     ok("bad trade and color fall back", pg.get_attribute("#ps", "data-pal") == "0" and pg.inner_text("#psKick").startswith("Roofing in"), pg.inner_text("#psKick"))
     # 5. keyboard and no-script
     pg = page(1280, 900); pg.goto(B + "/index.html"); pg.keyboard.press("Tab")
     ok("skip link is first", pg.evaluate("document.activeElement.className") == "skip")
     c = br.new_context(java_script_enabled=False, viewport={"width": 390, "height": 844}); pg = c.new_page(); pg.goto(B + "/index.html")
-    ok("reads with scripts off", pg.is_visible("h1") and pg.is_visible(".items") and pg.is_visible("#psName") and pg.is_visible(".acc-in"))
+    ok("home reads with scripts off", pg.is_visible("h1") and pg.is_visible(".boxes .item-p") and pg.is_visible(".steps"))
+    pg.goto(B + "/sample.html")
+    ok("reads with scripts off", pg.is_visible("h1") and pg.is_visible(".items") and pg.is_visible("#psName"))
     ok("scripts off: estimate still shows the popular total", pg.inner_text("#estTotal") == "$2,000" and not pg.is_visible("#estBar"))
     pg.goto(B + "/pricing.html"); ok("inner pages have a way back", pg.locator(".crumbs a[href='/']").count() == 1); ok("package cards share the same three rows", pg.locator(".pkg .specs").count() == 3 and pg.locator("#p-growth .specs dd").all_inner_texts() == ["Up to 5", "2 to 3 weeks", "3"] and "Everything in Launch, plus:" in pg.inner_text("#p-growth"), pg.locator("#p-growth .specs dd").all_inner_texts())
     pg.goto(B + "/contact.html"); ok("contact shows both sides with scripts off", pg.is_visible("[data-bk]") and pg.is_visible("#formCard"))

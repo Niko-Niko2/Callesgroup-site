@@ -275,6 +275,21 @@ def t_lineitems():
                head(addons, E["optional"]), subs, head(care, E["optional"]), carerow, summary))
 
 
+def t_pricecards():
+    """Home page prices: the three website packages as plain boxes. Each box links to its card on the pricing page.
+    The estimate builder (t_lineitems) lives on the sample page and the Spanish page."""
+    L = STR[LANG]
+    out = []
+    for p in D["packages"]:
+        pages = re.sub(r"\s*\(.*?\)", "", p["pages"])  # the long note stays on the pricing page
+        tag = '<span class="tag">%s</span>' % L["popular"] if p.get("popular") else ""
+        out.append('<a class="box pk rv%s" href="/pricing.html#p-%s"><span class="item"><span class="item-n">%s%s</span>'
+                   '<span class="item-p">%s</span><span class="item-d">%s</span><span class="item-s"><i>%s</i><i>%s</i></span></span></a>'
+                   % (" pop" if p.get("popular") else "", p["key"], esc(p["name"]), tag, pmoney(p), esc(p["pitch"]),
+                      esc(L["pages"] % pages), esc(p["timeline"].capitalize())))
+    return '<div class="items boxed"><div class="boxes">%s</div></div>' % "".join(out)
+
+
 # The sample site's color sets. The colors themselves are in assets/styles.css (.ps and .sw share them);
 # these are only the names, in the same order. tools.js accepts p=0..5 on a pitch link.
 PALETTES = [("Daylight", "Luz de día"), ("Ember", "Brasa"), ("Evergreen", "Siempre verde"), ("Barn red", "Rojo granero"), ("Harbor", "Puerto"), ("Glacier", "Glaciar")]
@@ -518,7 +533,8 @@ TOKENS = {
     "payment": t_payment,    # payment mount, or the placeholder while flags.paymentsLive is false
     "ways": contact_ways,    # call / text / email buttons
     "policy": t_policy,      # {{policy payment deposit}}
-    "lineitems": t_lineitems,  # home: packages and extras as estimate line items
+    "pricecards": t_pricecards,  # home: the three website prices as plain boxes
+    "lineitems": t_lineitems,  # sample page and Spanish page: packages and extras as estimate line items
     "stamp": t_stamp,          # the founding offer as a rubber stamp
     "pkgdata": t_pkgdata,      # package prices for the calculator
     "faqes": t_faqes,          # {{faqes own-site time-how}} in Spanish
@@ -580,7 +596,7 @@ def render(slug, meta, body, schemas=()):
     navlinks = "".join('<a href="%s"%s>%s</a>' % (h, ' aria-current="page"' if meta.get("nav") == k else "", n) for k, h, n in nav)
     foot = "".join('<a href="%s">%s</a>' % (h, n) for k, h, n in nav)
     foot += ('<a href="/es.html#llamada">%s</a><a href="/" lang="en">English</a>' % L["book"]) if lang == "es" else \
-        '<a href="/contact.html#book">Book a free call</a><a href="/pay-deposit.html">Pay your deposit</a><a href="/es.html" lang="es">Español</a>'
+        '<a href="/sample.html">See a sample site</a><a href="/contact.html#book">Book a free call</a><a href="/pay-deposit.html">Pay your deposit</a><a href="/es.html" lang="es">Español</a>'
     towns = "".join('<a href="/%s">Web design %s</a>' % (t["page"], esc(t["name"])) for t in D["serviceArea"]["towns"] if t.get("page"))
     # The English home page and the Spanish page point at each other for search engines.
     alt = ('<link rel="alternate" hreflang="en" href="%s/">\n<link rel="alternate" hreflang="es" href="%s/es.html">\n'

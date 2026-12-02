@@ -39,7 +39,8 @@ with sync_playwright() as p:
     check("nothing rolls before the prices are on screen", pg.evaluate("document.querySelectorAll('#price .reel-c').length") == 0)
     check("three package boxes", pg.locator("#price .boxes .box").count() == 3)
     check("popular box is marked", pg.locator("#price .boxes .box.pop").count() == 1 and "Growth" in pg.inner_text("#price .boxes .box.pop"))
-    check("add-ons and care sit in grouped boxes", pg.locator("#price .box.group").count() == 2 and pg.locator("#price .box.group .item").count() == 4)
+    check("home keeps it simple: no estimate, calculator or sample phone", pg.locator("#est,#calc,#ps,#price .box.group,#price input").count() == 0)
+    check("each price box opens its card on the pricing page", pg.evaluate("[...document.querySelectorAll('#price .boxes .box')].map(a=>a.getAttribute('href'))") == ["/pricing.html#p-launch", "/pricing.html#p-growth", "/pricing.html#p-premium"])
     bw = pg.evaluate("getComputedStyle(document.querySelector('#price .box')).borderTopWidth")
     check("box outline is 1.5px", bw == "1.5px", bw)
     pg.evaluate("document.querySelector('#price').scrollIntoView()"); pg.wait_for_timeout(560)
@@ -62,8 +63,9 @@ with sync_playwright() as p:
     pg.evaluate("scrollTo(0,0)"); pg.wait_for_timeout(200); pg.evaluate("document.querySelector('#price').scrollIntoView()"); pg.wait_for_timeout(400)
     check("rolls only once", pg.evaluate("document.querySelectorAll('#price .reel-c').length") == 0)
 
-    # ---------- calculator total ----------
-    pg.goto(B + "/index.html", wait_until="load"); pg.wait_for_timeout(400)
+    # ---------- sample page: calculator total and the estimate ----------
+    pg.goto(B + "/sample.html", wait_until="load"); pg.wait_for_timeout(400)
+    check("add-ons and care sit in grouped boxes", pg.locator("#price .box.group").count() == 2 and pg.locator("#price .box.group .item").count() == 4)
     pg.evaluate("document.querySelector('#worth .total').scrollIntoView({block:'center'})"); pg.wait_for_timeout(450)
     check("calculator total rolls", pg.evaluate("document.querySelectorAll('#cYear .reel-c').length") == 6)
     pg.wait_for_timeout(2600)
@@ -72,7 +74,7 @@ with sync_playwright() as p:
     pg.fill("#cJob", "5000"); pg.wait_for_timeout(700)
     check("calculator still updates after the roll", pg.inner_text("#cYear") == "$72,000", pg.inner_text("#cYear"))
     # change a number in the middle of a roll: the new number wins and nothing is left behind
-    pg.goto(B + "/index.html", wait_until="load"); pg.wait_for_timeout(400)
+    pg.goto(B + "/sample.html", wait_until="load"); pg.wait_for_timeout(400)
     pg.evaluate("document.querySelector('#worth .total').scrollIntoView({block:'center'})"); pg.wait_for_timeout(350)
     pg.fill("#cJob", "2000"); pg.wait_for_timeout(2600)
     check("changing a number mid-roll gives the new total", pg.inner_text("#cYear") == "$28,800", pg.inner_text("#cYear"))
@@ -105,7 +107,7 @@ with sync_playwright() as p:
     check("popular card uses the orange outline", pg.evaluate("getComputedStyle(document.querySelector('#p-growth')).borderTopColor") == "rgb(255, 138, 31)")
 
     # ---------- every page: scroll through, nothing left behind, no errors, text unchanged ----------
-    pages = ["index.html", "es.html", "pricing.html", "care-plans.html", "contact.html", "faq.html", "pay-deposit.html", "thank-you.html",
+    pages = ["index.html", "sample.html", "es.html", "pricing.html", "care-plans.html", "contact.html", "faq.html", "pay-deposit.html", "thank-you.html",
              "privacy-policy.html", "web-design-elgin.html", "web-design-bartlett.html", "web-design-st-charles.html"]
     for page in pages:
         pg.goto(B + "/" + page, wait_until="load"); pg.wait_for_timeout(2700)  # let anything on the first screen finish rolling
@@ -129,9 +131,12 @@ with sync_playwright() as p:
 
     # ---------- desktop ----------
     c = br1.new_context(viewport={"width": 1280, "height": 800})
-    pg = c.new_page(); pg.goto(B + "/index.html", wait_until="load"); pg.wait_for_timeout(1300)
+    pg = c.new_page(); pg.goto(B + "/sample.html", wait_until="load"); pg.wait_for_timeout(1300)
     check("sample phone is marked in", pg.evaluate("document.querySelector('.phone').classList.contains('in')"))
     check("sample content fully visible after build-in", pg.evaluate("[...document.querySelectorAll('.ps>*')].every(e=>getComputedStyle(e).opacity==='1')"))
+    pg.goto(B + "/index.html", wait_until="load"); pg.wait_for_timeout(1300)
+    hero = pg.evaluate("[document.querySelector('.hero h1').getBoundingClientRect(), document.querySelector('.hero .vid').getBoundingClientRect()].map(r=>[Math.round(r.left),Math.round(r.top),Math.round(r.right)])")
+    check("desktop: hero words on the left, video on the right", hero[0][2] <= hero[1][0], str(hero))
     tops = pg.evaluate("[...document.querySelectorAll('#price .boxes .item-p')].map(e=>Math.round(e.getBoundingClientRect().top))")
     check("desktop: three prices on one line", len(set(tops)) == 1, str(tops))
     chips = pg.evaluate("[...document.querySelectorAll('#price .boxes .item-s')].map(e=>Math.round(e.getBoundingClientRect().top))")
@@ -144,16 +149,19 @@ with sync_playwright() as p:
     c = br.new_context(viewport={"width": 390, "height": 844}, reduced_motion="reduce")
     pg = c.new_page(); pg.goto(B + "/index.html", wait_until="load"); pg.wait_for_timeout(300)
     check("reduced motion: boxes visible at once", pg.evaluate("[...document.querySelectorAll('.box.rv')].every(b=>getComputedStyle(b).opacity==='1')"))
-    check("reduced motion: sample visible at once", pg.evaluate("[...document.querySelectorAll('.ps>*')].every(e=>getComputedStyle(e).opacity==='1')"))
     pg.evaluate("document.querySelector('#price').scrollIntoView()"); pg.wait_for_timeout(450)
     check("reduced motion: prices do not roll", pg.evaluate("document.querySelectorAll('.reel-c').length") == 0)
     check("reduced motion: prices shown", pg.evaluate(TXT, "#price .item-p")[:3] == PK)
+    pg.goto(B + "/sample.html", wait_until="load"); pg.wait_for_timeout(300)
+    check("reduced motion: sample visible at once", pg.locator(".ps>*").count() > 3 and pg.evaluate("[...document.querySelectorAll('.ps>*')].every(e=>getComputedStyle(e).opacity==='1')"))
     c.close()
 
     # ---------- scripts off ----------
     c = br.new_context(viewport={"width": 390, "height": 844}, java_script_enabled=False)
     pg = c.new_page(); pg.goto(B + "/index.html", wait_until="load")
     check("scripts off: boxes and prices visible", pg.is_visible("#price .box") and pg.inner_text("#price .box >> nth=0 >> .item-p") == PK[0])
+    check("scripts off: the call button and the video show", pg.is_visible(".hero .btn-primary") and pg.is_visible("#introVid"))
+    pg.goto(B + "/sample.html", wait_until="load")
     check("scripts off: sample visible", pg.is_visible("#psName"))
     pg.goto(B + "/pricing.html", wait_until="load")
     check("scripts off: package cards visible", pg.is_visible("#p-launch .price"))
@@ -170,7 +178,7 @@ with sync_playwright() as p:
     for w in (320, 344, 360, 390, 430, 900, 1280):
         c = br.new_context(viewport={"width": w, "height": 844}, device_scale_factor=2, has_touch=True, reduced_motion="reduce")
         pg = c.new_page(); over = []
-        for page in ("index.html", "es.html", "pricing.html", "care-plans.html", "contact.html", "pay-deposit.html", "faq.html", "web-design-elgin.html", "thank-you.html", "privacy-policy.html"):
+        for page in ("index.html", "sample.html", "es.html", "pricing.html", "care-plans.html", "contact.html", "pay-deposit.html", "faq.html", "web-design-elgin.html", "thank-you.html", "privacy-policy.html"):
             pg.goto(B + "/" + page, wait_until="load"); pg.wait_for_timeout(100)
             o = pg.evaluate("document.documentElement.scrollWidth-document.documentElement.clientWidth")
             if o: over.append("%s:%d" % (page, o))

@@ -41,89 +41,23 @@
   <div class="hdr-m"><a class="btn btn-primary btn-sm" href="/contact.html#book">Book a call</a><a id="menuBtn" class="btn btn-ghost btn-sm" href="#footer" role="button" aria-controls="nav" aria-expanded="false">Menu</a></div>
 </div></header>
 <main id="main">
-<section class="hero hero-home" id="top"><div class="wrap">
+<!-- Pitch links (?b=Business+Name&t=trade&c=Town) used to open here. They now open the sample page. -->
+<script>if(/[?&]b=/.test(location.search))location.replace("/sample.html"+location.search+location.hash)</script>
+
+<section class="hero hero-split" id="top"><div class="wrap">
   <div class="hero-copy">
-    <p class="hello" id="hello" hidden></p>
     <h1>Your website should pull its weight.</h1>
     <p class="lede">Right now you’re losing jobs you never hear about. People search, can’t find you, and call the next guy. I’m Andrew, and I build websites that fix that.</p>
-    <form class="try" id="demoForm" action="/contact.html" autocomplete="off">
-      <label class="try-l" for="dBiz">See it with your business name</label>
-      <input class="try-in" id="dBiz" name="biz" type="text" maxlength="40" placeholder="Type your business name" enterkeyhint="done" autocapitalize="words" spellcheck="false">
-      <span class="try-l" id="dTradeL">Your trade</span>
-      <div class="chips-row" id="dTrades" role="group" aria-labelledby="dTradeL"><noscript>Turn on JavaScript to try the sample.</noscript></div>
-    </form>
-    <div class="btns"><a class="btn btn-primary" href="/contact.html#book">Book a free call</a><a class="btn btn-ghost" id="demoText" href="sms:+13126000590">Text Andrew</a></div>
+    <div class="btns"><a class="btn btn-primary" href="/contact.html#book">Book a free call</a></div>
     <p class="small muted">Free 20-minute quote call. Replies within 24 hours, from Andrew, not a bot.</p>
   </div>
-  <div class="demo" id="demo">
-    <div class="phone rv"><div class="ps" id="ps" data-pal="0" aria-label="Sample website">
-      <div class="ps-bar"><b class="ps-name" id="psName">Your Business Name</b><span class="ps-menu" aria-hidden="true"></span></div>
-      <div class="ps-hero">
-        <p class="ps-kicker" id="psKick">Roofing in Elgin, IL</p>
-        <p class="ps-h" id="psHead">Roof repair and replacement, done right the first time.</p>
-        <div class="ps-cta"><span class="ps-call" id="psCall">Call now</span><span class="ps-quote" id="psQuote">Free estimate</span></div>
-      </div>
-      <div class="ps-photo" id="psPhoto">Your job photos go here</div>
-      <ul class="ps-svc"><li id="psS1">Roof replacement</li><li id="psS2">Storm damage repair</li><li id="psS3">Gutters and siding</li></ul>
-      <p class="ps-rev"><span class="ps-stars" aria-hidden="true">&#9734;&#9734;&#9734;&#9734;&#9734;</span><span id="psRev">Your Google reviews show here</span></p>
-      <p class="ps-foot" id="psFoot">Serving Elgin and nearby towns</p>
-    </div></div>
-    <div class="tune">
-      <div class="swatches" role="group" aria-label="Sample colors"><span class="sw-l">Colors: <b id="swName">Daylight</b></span><div class="sw-row"><button type="button" class="sw" data-pal="0" aria-pressed="true" aria-label="Daylight" data-name="Daylight"></button><button type="button" class="sw" data-pal="1" aria-pressed="false" aria-label="Ember" data-name="Ember"></button><button type="button" class="sw" data-pal="2" aria-pressed="false" aria-label="Evergreen" data-name="Evergreen"></button><button type="button" class="sw" data-pal="3" aria-pressed="false" aria-label="Barn red" data-name="Barn red"></button><button type="button" class="sw" data-pal="4" aria-pressed="false" aria-label="Harbor" data-name="Harbor"></button><button type="button" class="sw" data-pal="5" aria-pressed="false" aria-label="Glacier" data-name="Glacier"></button></div></div>
-      <label class="town"><span>Town</span><input id="dTown" name="town" type="text" maxlength="28" value="Elgin" autocapitalize="words" spellcheck="false" form="demoForm"></label>
-    </div>
-    <p class="small muted demo-note">This is a sample. Your real site is designed around your own photos, services and colors.</p>
-  </div>
-</div></section>
-
-<section class="sec" id="watch" aria-labelledby="watch-h"><div class="wrap">
-  <div class="sec-head"><h2 id="watch-h">The 40-second version.</h2><p class="muted">What I do, how it goes and what it costs.</p></div>
-  <div class="vid"><video id="introVid" controls playsinline preload="none" poster="/assets/video/intro-poster.jpg" width="1920" height="1080" aria-label="Calles Group in 40 seconds: the problem, a sample site, the three steps and the prices"><source src="/assets/video/intro.mp4" type="video/mp4"></video></div>
-</div></section>
-
-<section class="sec band" id="worth" aria-labelledby="worth-h"><div class="wrap">
-  <div class="sec-head"><h2 id="worth-h">How much are missed calls costing you?</h2><p class="muted">People who can’t find you don’t leave a voicemail. They just call someone else. Three numbers show what that costs.</p></div>
-  <div class="calc" id="calc" data-pkgs="[{&quot;k&quot;: &quot;launch&quot;, &quot;n&quot;: &quot;Launch&quot;, &quot;p&quot;: 1500}, {&quot;k&quot;: &quot;growth&quot;, &quot;n&quot;: &quot;Growth&quot;, &quot;p&quot;: 2000}, {&quot;k&quot;: &quot;premium&quot;, &quot;n&quot;: &quot;Premium&quot;, &quot;p&quot;: 3500}]">
-    <ol class="lines">
-      <li class="line">
-        <div class="line-top"><label for="cJob"><i class="n" aria-hidden="true">1</i>One job is worth</label><span class="money">$<input id="cJob" type="number" inputmode="numeric" min="50" max="1000000" step="50" value="12000"></span></div>
-        <input id="cJobR" type="range" min="100" max="40000" step="100" value="12000" aria-label="What one job is worth, slider">
-        <p class="hint" id="cJobHint">A starting guess for roofing. Put in your real number.</p>
-      </li>
-      <li class="line">
-        <div class="line-top"><label for="cCalls"><i class="n" aria-hidden="true">2</i>Calls you miss each month</label><output id="cCallsV" for="cCalls">4</output></div>
-        <input id="cCalls" type="range" min="1" max="30" step="1" value="4">
-        <p class="hint" id="cCallsHint">4 a month is about one a week.</p>
-      </li>
-      <li class="line">
-        <div class="line-top"><span class="lab" id="cWinL"><i class="n" aria-hidden="true">3</i>Out of 10 calls, how many become jobs?</span>
-          <span class="step" role="group" aria-labelledby="cWinL"><button type="button" id="cWinDn" aria-label="One fewer">&minus;</button><output class="val" id="cWin">3</output><button type="button" id="cWinUp" aria-label="One more">+</button></span></div>
-      </li>
-    </ol>
-    <div class="total loss rv">
-      <p class="total-l"><span class="tag tag-loss">You could be missing about</span></p>
-      <p class="total-n" id="cYear">$172,800</p>
-      <p class="total-l">a year</p>
-      <div class="total-s"><div><b id="cMonth">$14,400</b><span>a month</span></div><div><b id="cJobs">1.2</b><span>jobs a month</span></div></div>
-      <div class="viz">
-        <p class="viz-h">Now put that next to the price of a website</p>
-        <div class="chips-row" id="cPkgs" role="group" aria-label="Website package"></div>
-        <div class="bars" aria-hidden="true">
-          <div class="bar-row"><span class="bar-l">What you miss in a year</span><b class="bar-v loss" id="cBarLossV">$172,800</b><span class="bar"><i class="bar-f loss" id="cBarLoss"></i></span></div>
-          <div class="bar-row"><span class="bar-l" id="cBarSiteL">A Launch website, paid once</span><b class="bar-v" id="cBarSiteV">$1,500</b><span class="bar"><i class="bar-f" id="cBarSite"></i></span></div>
-        </div>
-        <p class="pay" id="cPay"></p>
-      </div>
-      <div class="btns"><a class="btn btn-primary" href="/contact.html#book">Book a free call</a><a class="btn btn-ghost btn-wrap" id="cText" href="sms:+13126000590">Text Andrew these numbers</a></div>
-      <p class="fine">A what-if with your own numbers, not a promise. No website can guarantee calls. A site that shows up, loads fast and makes calling easy gives you a fair shot at them.</p>
-    </div>
-  </div>
+  <div class="vid" id="watch"><video id="introVid" controls playsinline preload="none" poster="/assets/video/intro-poster.jpg" width="1920" height="1080" aria-label="Calles Group in 40 seconds: the problem, a sample site, the three steps and the prices"><source src="/assets/video/intro.mp4" type="video/mp4"></video></div>
 </div></section>
 
 <section class="sec" id="price" aria-labelledby="price-h"><div class="wrap">
   <div class="sec-head"><h2 id="price-h">What it costs.</h2><p class="muted">Flat prices. You get your exact number in writing on the free quote call.</p></div>
-  <div class="items boxed est" id="est" data-est="{&quot;sites&quot;: [{&quot;k&quot;: &quot;launch&quot;, &quot;n&quot;: &quot;Launch&quot;, &quot;p&quot;: 1500}, {&quot;k&quot;: &quot;growth&quot;, &quot;n&quot;: &quot;Growth&quot;, &quot;p&quot;: 2000}, {&quot;k&quot;: &quot;premium&quot;, &quot;n&quot;: &quot;Premium&quot;, &quot;p&quot;: 3500}], &quot;adds&quot;: [{&quot;k&quot;: &quot;logo&quot;, &quot;n&quot;: &quot;Logo&quot;, &quot;p&quot;: 500}, {&quot;k&quot;: &quot;brand-kit&quot;, &quot;n&quot;: &quot;Brand Kit&quot;, &quot;p&quot;: 900, &quot;covers&quot;: [&quot;logo&quot;]}, {&quot;k&quot;: &quot;photo-shoot&quot;, &quot;n&quot;: &quot;On-site photo shoot&quot;, &quot;p&quot;: 400, &quot;inside&quot;: [&quot;premium&quot;]}], &quot;care&quot;: {&quot;from&quot;: 79}, &quot;founding&quot;: {&quot;k&quot;: &quot;launch&quot;, &quot;p&quot;: 1200, &quot;left&quot;: 3}, &quot;pay&quot;: [&quot;50% deposit to start, the rest before launch.&quot;, &quot;Over $2,500: 50% to start, 25% at design approval, 25% before launch.&quot;], &quot;t&quot;: {&quot;site&quot;: &quot;%s website&quot;, &quot;inKit&quot;: &quot;In the Brand Kit&quot;, &quot;inPremium&quot;: &quot;In Premium&quot;, &quot;founding&quot;: &quot;Founding client rate: %s for %s.&quot;, &quot;sms&quot;: &quot;Hi Andrew%s. My estimate from your site: %s. One-time total %s%s. I&#x27;d like a free quote call.&quot;, &quot;smsMe&quot;: &quot;, it&#x27;s %s&quot;, &quot;smsCare&quot;: &quot;, plus a monthly care plan&quot;}, &quot;from&quot;: &quot;from&quot;, &quot;mo&quot;: &quot;/mo&quot;, &quot;careName&quot;: &quot;Care plans&quot;, &quot;spots&quot;: &quot;3 of 3 spots left&quot;}"><p class="est-hint">Tap a website and any extras. Your total adds up as you go.</p><h3 class="items-h">Websites <span>Pick one</span></h3><div class="boxes"><div class="box pk rv" data-k="launch"><label class="item"><input class="pk-in" type="radio" name="est-site" value="launch"><span class="item-n"><i class="mark" aria-hidden="true"></i>Launch</span><span class="item-p">$1,500</span><span class="item-d">Get online with a clean, professional site.</span><span class="item-s"><i>Up to 3 pages</i><i>1 to 2 weeks</i></span></label><details class="more"><summary>What&#x27;s included</summary><ul class="ticks"><li>Template-based mobile design</li><li>Contact form</li><li>Basic SEO</li></ul></details></div><div class="box pk rv pop on" data-k="growth"><label class="item"><input class="pk-in" type="radio" name="est-site" value="growth" checked><span class="item-n"><i class="mark" aria-hidden="true"></i>Growth<span class="tag">Most popular</span></span><span class="item-p">$2,000</span><span class="item-d">A custom site built to bring in leads.</span><span class="item-s"><i>Up to 5 pages</i><i>2 to 3 weeks</i></span></label><details class="more"><summary>What&#x27;s included</summary><p class="plus">Everything in Launch, plus:</p><ul class="ticks"><li>Custom layout</li><li>Google Business Profile setup</li><li>Quote request form</li><li>Copy polish</li><li>SEO setup</li></ul></details></div><div class="box pk rv" data-k="premium"><label class="item"><input class="pk-in" type="radio" name="est-site" value="premium"><span class="item-n"><i class="mark" aria-hidden="true"></i>Premium</span><span class="item-p">from $3,500</span><span class="item-d">A complete site with copywriting and extra support, priced to fit your project.</span><span class="item-s"><i>Up to 8 (bigger sites quoted on your call) pages</i><i>3 to 4 weeks</i></span></label><details class="more"><summary>What&#x27;s included</summary><p class="plus">Everything in Growth, plus:</p><ul class="ticks"><li>Full copywriting</li><li>On-site photo shoot (25 edited photos)</li><li>Blog or project gallery</li><li>30 days of free edits after launch</li><li>1-hour training call</li></ul></details></div></div><div class="pair"><div class="pair-c"><h3 class="items-h">Add-ons <span>Optional</span></h3><div class="box group rv"><label class="item sub" data-k="logo"><input class="pk-in" type="checkbox" value="logo"><span class="item-n"><i class="mark sq" aria-hidden="true"></i>Logo</span><span class="item-p">$500</span><span class="item-d">3 concepts, 2 rounds of changes and the full file pack.</span></label><label class="item sub" data-k="brand-kit"><input class="pk-in" type="checkbox" value="brand-kit"><span class="item-n"><i class="mark sq" aria-hidden="true"></i>Brand Kit</span><span class="item-p">$900 <small>with a website</small></span><span class="item-d">Includes: Logo, business card design, color palette, fonts, one-page brand guide, social profile and cover images and email signature. $1,100 on its own.</span></label><label class="item sub" data-k="photo-shoot"><input class="pk-in" type="checkbox" value="photo-shoot"><span class="item-n"><i class="mark sq" aria-hidden="true"></i>On-site photo shoot</span><span class="item-p">$400</span><span class="item-d">Up to 1 hour on-site and 25 edited photos.</span></label></div></div><div class="pair-c"><h3 class="items-h">Monthly care <span>Optional</span></h3><div class="box group rv"><label class="item sub" data-k="care"><input class="pk-in" type="checkbox" value="care"><span class="item-n"><i class="mark sq" aria-hidden="true"></i>Care plans</span><span class="item-p"><small>from</small> $79<small>/mo</small></span><span class="item-d">Hosting included. We keep your site fast, safe and up to date. Cancel anytime. <a href="/care-plans.html">See the three plans</a></span></label></div></div></div><div class="est-stick"><a class="est-bar" id="estBar" href="#estSum" hidden><span>Your estimate</span><b id="estBarN">$2,000</b></a></div><div class="box sum rv" id="estSum"><h3 class="sum-h">Your estimate</h3><ul class="sum-lines" id="estLines"><li><span>Growth website</span><b>$2,000</b></li></ul><p class="sum-row sum-total"><span>One-time total</span><b class="est-n" id="estTotal">$2,000</b></p><p class="sum-row"><span>To start (50% deposit)</span><b id="estDep">$1,000</b></p><p class="fine" id="estPay">50% deposit to start, the rest before launch.</p><p class="sum-row" id="estCare" hidden><span>Monthly care</span><b><small>from</small> $79<small>/mo</small></b></p><p class="sum-row sum-due"><span>Due today</span><b>$0</b></p><p class="fine" id="estNote">The 20-minute quote call is free. This is an estimate, not a quote. You get your exact price in writing on the free call.</p><div class="btns"><a class="btn btn-primary" href="/contact.html#book">Book a free call</a><a class="btn btn-ghost btn-wrap" id="estText" href="sms:+13126000590">Text Andrew this estimate</a></div></div></div>
-  <div class="stamp-row"><div class="stamp"><b>Founding client offer</b><span>Launch for $1,200 (normally $1,500). First 3 clients only, in return for a Google review and a case study.</span><i>3 of 3 spots left</i></div><a class="more-link" href="/pricing.html">Compare the packages side by side</a></div>
+  <div class="items boxed"><div class="boxes"><a class="box pk rv" href="/pricing.html#p-launch"><span class="item"><span class="item-n">Launch</span><span class="item-p">$1,500</span><span class="item-d">Get online with a clean, professional site.</span><span class="item-s"><i>Up to 3 pages</i><i>1 to 2 weeks</i></span></span></a><a class="box pk rv pop" href="/pricing.html#p-growth"><span class="item"><span class="item-n">Growth<span class="tag">Most popular</span></span><span class="item-p">$2,000</span><span class="item-d">A custom site built to bring in leads.</span><span class="item-s"><i>Up to 5 pages</i><i>2 to 3 weeks</i></span></span></a><a class="box pk rv" href="/pricing.html#p-premium"><span class="item"><span class="item-n">Premium</span><span class="item-p">from $3,500</span><span class="item-d">A complete site with copywriting and extra support, priced to fit your project.</span><span class="item-s"><i>Up to 8 pages</i><i>3 to 4 weeks</i></span></span></a></div></div>
+  <div class="stamp-row"><div class="stamp"><b>Founding client offer</b><span>Launch for $1,200 (normally $1,500). First 3 clients only, in return for a Google review and a case study.</span><i>3 of 3 spots left</i></div><a class="more-link" href="/pricing.html">See what’s in each package</a></div>
 </div></section>
 
 <section class="sec band" aria-labelledby="how-h"><div class="wrap">
@@ -133,6 +67,7 @@
     <li><span class="num">2</span><h3>You see it first</h3><p class="muted">I design and build your site. Nothing goes live until you approve it.</p></li>
     <li><span class="num">3</span><h3>Launch</h3><p class="muted">Your site goes live on a domain in your name. It's yours.</p></li>
   </ol>
+  <p class="sec-end"><a href="/sample.html">See a sample site with your business name on it</a></p>
 </div></section>
 
 <section class="sec" aria-labelledby="me-h"><div class="wrap me">
@@ -144,6 +79,7 @@
     <li>Replies within 24 hours</li>
     <li>A flat price in writing before any work starts</li>
     <li>Your domain stays in your name</li>
+    <li>Serving Elgin, the Fox Valley and Chicagoland</li>
     <li>Hablo español. <a href="/es.html" lang="es" hreflang="es">Ver esta página en español</a></li>
   </ul>
 </div></section>
@@ -152,17 +88,6 @@
 <section class="sec" id="proof" aria-labelledby="proof-h" hidden><div class="wrap">
   <div class="sec-head"><h2 id="proof-h">What clients say.</h2></div>
   <div class="row"><!-- Real reviews or project cards go here. --></div>
-</div></section>
-
-<section class="sec band" aria-labelledby="faq-h"><div class="wrap narrow">
-  <div class="sec-head"><h2 id="faq-h">Quick answers.</h2></div>
-  <div class="acc "><div class="acc-item"><h3><button type="button" class="acc-btn" aria-expanded="false" aria-controls="a-own-site" id="q-own-site">Who owns the website?<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h3><div class="acc-body" id="a-own-site" role="region" aria-labelledby="q-own-site"><div><div class="acc-in"><p>You do. Your domain is in your name, and your words, photos and logo are yours. We host your site as part of your care plan, so there&#x27;s no extra website bill. If you ever leave, we give you your website files. Your logo files and website files are handed over once your final payment is made.</p></div></div></div></div><div class="acc-item"><h3><button type="button" class="acc-btn" aria-expanded="false" aria-controls="a-time-how" id="q-time-how">How long does a website take?<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h3><div class="acc-body" id="a-time-how" role="region" aria-labelledby="q-time-how"><div><div class="acc-in"><p>1 to 4 weeks depending on the package: 1 to 2 weeks for Launch, 2 to 3 weeks for Growth and 3 to 4 weeks for Premium. The clock starts once we have your text, photos and logo.</p></div></div></div></div><div class="acc-item"><h3><button type="button" class="acc-btn" aria-expanded="false" aria-controls="a-pay-how" id="q-pay-how">How does payment work?<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></h3><div class="acc-body" id="a-pay-how" role="region" aria-labelledby="q-pay-how"><div><div class="acc-in"><p>A 50% deposit starts the project and the rest is due before launch. Projects over $2,500 split into 50% to start, 25% at design approval and 25% before launch. Pay by Zelle or cash. Card payments are coming soon. Invoices are due in 7 days.</p></div></div></div></div></div>
-  <p class="sec-end"><a href="/faq.html">See all questions</a></p>
-</div></section>
-
-<section class="sec" aria-labelledby="area-h"><div class="wrap">
-  <div class="sec-head"><h2 id="area-h">Serving Elgin and Chicagoland.</h2><p class="muted">In person or over video, across the Fox Valley, the northwest suburbs and Chicago.</p></div>
-  <div class="chips"><a class="chip" href="/web-design-elgin.html">Elgin</a><a class="chip" href="/web-design-south-elgin.html">South Elgin</a><a class="chip" href="/web-design-bartlett.html">Bartlett</a><a class="chip" href="/web-design-schaumburg.html">Schaumburg</a><span class="chip">Hoffman Estates</span><span class="chip">Barrington</span><span class="chip">South Barrington</span><span class="chip">Inverness</span><a class="chip" href="/web-design-st-charles.html">St. Charles</a><span class="chip">Geneva</span><span class="chip">Algonquin</span><a class="chip" href="/web-design-crystal-lake.html">Crystal Lake</a><span class="chip">Naperville</span><span class="chip">Chicago</span></div>
 </div></section>
 
 <section class="sec cta-band" aria-labelledby="cta-h"><div class="wrap">
@@ -178,12 +103,11 @@
     <p>Based in Elgin, IL. Serving Chicagoland.</p>
     <p><a href="tel:+13126000590">312-600-0590</a><br><a href="mailto:andrew@callesgroup.com">andrew@callesgroup.com</a></p>
   </div>
-  <nav class="ftr-col" aria-label="Pages"><b>Pages</b><a href="/">Home</a><a href="/pricing.html">Website Packages</a><a href="/care-plans.html">Care Plans</a><a href="/faq.html">FAQ</a><a href="/get-found.html">Get Found</a><a href="/contact.html#book">Book a free call</a><a href="/pay-deposit.html">Pay your deposit</a><a href="/es.html" lang="es">Español</a></nav>
+  <nav class="ftr-col" aria-label="Pages"><b>Pages</b><a href="/">Home</a><a href="/pricing.html">Website Packages</a><a href="/care-plans.html">Care Plans</a><a href="/faq.html">FAQ</a><a href="/get-found.html">Get Found</a><a href="/sample.html">See a sample site</a><a href="/contact.html#book">Book a free call</a><a href="/pay-deposit.html">Pay your deposit</a><a href="/es.html" lang="es">Español</a></nav>
   <nav class="ftr-col" aria-label="Web design near you"><b>Web design near you</b><a href="/web-design-elgin.html">Web design Elgin</a><a href="/web-design-south-elgin.html">Web design South Elgin</a><a href="/web-design-bartlett.html">Web design Bartlett</a><a href="/web-design-schaumburg.html">Web design Schaumburg</a><a href="/web-design-st-charles.html">Web design St. Charles</a><a href="/web-design-crystal-lake.html">Web design Crystal Lake</a></nav>
 </div>
 <div class="wrap ftr-base"><span>&copy; <span id="yr">2026</span> Calles Group</span><a href="/privacy-policy.html">Privacy policy</a></div>
 </footer>
 <script src="/assets/site.js" defer></script>
-<script src="/assets/tools.js" defer></script>
 </body>
 </html>

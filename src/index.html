@@ -1,90 +1,24 @@
 <!--meta {"title": "Web Design in Elgin, IL | Websites & Branding | Calles Group",
  "description": "Websites for contractors and local businesses in Elgin and the Fox Valley. See a sample with your name on it. Flat prices from $1,500. Free quote call.",
- "nav": "home", "schema": ["business"], "scripts": "<script src=\"/assets/tools.js\" defer></script>\n"} -->
+ "nav": "home", "schema": ["business"]} -->
 
-<section class="hero hero-home" id="top"><div class="wrap">
+<!-- Pitch links (?b=Business+Name&t=trade&c=Town) used to open here. They now open the sample page. -->
+<script>if(/[?&]b=/.test(location.search))location.replace("/sample.html"+location.search+location.hash)</script>
+
+<section class="hero hero-split" id="top"><div class="wrap">
   <div class="hero-copy">
-    <p class="hello" id="hello" hidden></p>
     <h1>Your website should pull its weight.</h1>
     <p class="lede">Right now you’re losing jobs you never hear about. People search, can’t find you, and call the next guy. I’m Andrew, and I build websites that fix that.</p>
-    <form class="try" id="demoForm" action="/contact.html" autocomplete="off">
-      <label class="try-l" for="dBiz">See it with your business name</label>
-      <input class="try-in" id="dBiz" name="biz" type="text" maxlength="40" placeholder="Type your business name" enterkeyhint="done" autocapitalize="words" spellcheck="false">
-      <span class="try-l" id="dTradeL">Your trade</span>
-      <div class="chips-row" id="dTrades" role="group" aria-labelledby="dTradeL"><noscript>Turn on JavaScript to try the sample.</noscript></div>
-    </form>
-    <div class="btns"><a class="btn btn-primary" href="/contact.html#book">Book a free call</a><a class="btn btn-ghost" id="demoText" href="{{sms}}">Text Andrew</a></div>
+    <div class="btns"><a class="btn btn-primary" href="/contact.html#book">Book a free call</a></div>
     <p class="small muted">Free 20-minute quote call. Replies {{reply}}, from Andrew, not a bot.</p>
   </div>
-  <div class="demo" id="demo">
-    <div class="phone rv"><div class="ps" id="ps" data-pal="0" aria-label="Sample website">
-      <div class="ps-bar"><b class="ps-name" id="psName">Your Business Name</b><span class="ps-menu" aria-hidden="true"></span></div>
-      <div class="ps-hero">
-        <p class="ps-kicker" id="psKick">Roofing in Elgin, IL</p>
-        <p class="ps-h" id="psHead">Roof repair and replacement, done right the first time.</p>
-        <div class="ps-cta"><span class="ps-call" id="psCall">Call now</span><span class="ps-quote" id="psQuote">Free estimate</span></div>
-      </div>
-      <div class="ps-photo" id="psPhoto">Your job photos go here</div>
-      <ul class="ps-svc"><li id="psS1">Roof replacement</li><li id="psS2">Storm damage repair</li><li id="psS3">Gutters and siding</li></ul>
-      <p class="ps-rev"><span class="ps-stars" aria-hidden="true">&#9734;&#9734;&#9734;&#9734;&#9734;</span><span id="psRev">Your Google reviews show here</span></p>
-      <p class="ps-foot" id="psFoot">Serving Elgin and nearby towns</p>
-    </div></div>
-    <div class="tune">
-      {{swatches}}
-      <label class="town"><span>Town</span><input id="dTown" name="town" type="text" maxlength="28" value="Elgin" autocapitalize="words" spellcheck="false" form="demoForm"></label>
-    </div>
-    <p class="small muted demo-note">This is a sample. Your real site is designed around your own photos, services and colors.</p>
-  </div>
-</div></section>
-
-<section class="sec" id="watch" aria-labelledby="watch-h"><div class="wrap">
-  <div class="sec-head"><h2 id="watch-h">The 40-second version.</h2><p class="muted">What I do, how it goes and what it costs.</p></div>
-  <div class="vid"><video id="introVid" controls playsinline preload="none" poster="/assets/video/intro-poster.jpg" width="1920" height="1080" aria-label="Calles Group in 40 seconds: the problem, a sample site, the three steps and the prices"><source src="/assets/video/intro.mp4" type="video/mp4"></video></div>
-</div></section>
-
-<section class="sec band" id="worth" aria-labelledby="worth-h"><div class="wrap">
-  <div class="sec-head"><h2 id="worth-h">How much are missed calls costing you?</h2><p class="muted">People who can’t find you don’t leave a voicemail. They just call someone else. Three numbers show what that costs.</p></div>
-  <div class="calc" id="calc" data-pkgs="{{pkgdata}}">
-    <ol class="lines">
-      <li class="line">
-        <div class="line-top"><label for="cJob"><i class="n" aria-hidden="true">1</i>One job is worth</label><span class="money">$<input id="cJob" type="number" inputmode="numeric" min="50" max="1000000" step="50" value="12000"></span></div>
-        <input id="cJobR" type="range" min="100" max="40000" step="100" value="12000" aria-label="What one job is worth, slider">
-        <p class="hint" id="cJobHint">A starting guess for roofing. Put in your real number.</p>
-      </li>
-      <li class="line">
-        <div class="line-top"><label for="cCalls"><i class="n" aria-hidden="true">2</i>Calls you miss each month</label><output id="cCallsV" for="cCalls">4</output></div>
-        <input id="cCalls" type="range" min="1" max="30" step="1" value="4">
-        <p class="hint" id="cCallsHint">4 a month is about one a week.</p>
-      </li>
-      <li class="line">
-        <div class="line-top"><span class="lab" id="cWinL"><i class="n" aria-hidden="true">3</i>Out of 10 calls, how many become jobs?</span>
-          <span class="step" role="group" aria-labelledby="cWinL"><button type="button" id="cWinDn" aria-label="One fewer">&minus;</button><output class="val" id="cWin">3</output><button type="button" id="cWinUp" aria-label="One more">+</button></span></div>
-      </li>
-    </ol>
-    <div class="total loss rv">
-      <p class="total-l"><span class="tag tag-loss">You could be missing about</span></p>
-      <p class="total-n" id="cYear">$172,800</p>
-      <p class="total-l">a year</p>
-      <div class="total-s"><div><b id="cMonth">$14,400</b><span>a month</span></div><div><b id="cJobs">1.2</b><span>jobs a month</span></div></div>
-      <div class="viz">
-        <p class="viz-h">Now put that next to the price of a website</p>
-        <div class="chips-row" id="cPkgs" role="group" aria-label="Website package"></div>
-        <div class="bars" aria-hidden="true">
-          <div class="bar-row"><span class="bar-l">What you miss in a year</span><b class="bar-v loss" id="cBarLossV">$172,800</b><span class="bar"><i class="bar-f loss" id="cBarLoss"></i></span></div>
-          <div class="bar-row"><span class="bar-l" id="cBarSiteL">A Launch website, paid once</span><b class="bar-v" id="cBarSiteV">$1,500</b><span class="bar"><i class="bar-f" id="cBarSite"></i></span></div>
-        </div>
-        <p class="pay" id="cPay"></p>
-      </div>
-      <div class="btns"><a class="btn btn-primary" href="/contact.html#book">Book a free call</a><a class="btn btn-ghost btn-wrap" id="cText" href="{{sms}}">Text Andrew these numbers</a></div>
-      <p class="fine">A what-if with your own numbers, not a promise. No website can guarantee calls. A site that shows up, loads fast and makes calling easy gives you a fair shot at them.</p>
-    </div>
-  </div>
+  <div class="vid" id="watch"><video id="introVid" controls playsinline preload="none" poster="/assets/video/intro-poster.jpg" width="1920" height="1080" aria-label="Calles Group in 40 seconds: the problem, a sample site, the three steps and the prices"><source src="/assets/video/intro.mp4" type="video/mp4"></video></div>
 </div></section>
 
 <section class="sec" id="price" aria-labelledby="price-h"><div class="wrap">
   <div class="sec-head"><h2 id="price-h">What it costs.</h2><p class="muted">Flat prices. You get your exact number in writing on the free quote call.</p></div>
-  {{lineitems}}
-  <div class="stamp-row">{{stamp}}<a class="more-link" href="/pricing.html">Compare the packages side by side</a></div>
+  {{pricecards}}
+  <div class="stamp-row">{{stamp}}<a class="more-link" href="/pricing.html">See what’s in each package</a></div>
 </div></section>
 
 <section class="sec band" aria-labelledby="how-h"><div class="wrap">
@@ -94,6 +28,7 @@
     <li><span class="num">2</span><h3>You see it first</h3><p class="muted">I design and build your site. Nothing goes live until you approve it.</p></li>
     <li><span class="num">3</span><h3>Launch</h3><p class="muted">Your site goes live on a domain in your name. It's yours.</p></li>
   </ol>
+  <p class="sec-end"><a href="/sample.html">See a sample site with your business name on it</a></p>
 </div></section>
 
 <section class="sec" aria-labelledby="me-h"><div class="wrap me">
@@ -105,6 +40,7 @@
     <li>Replies {{reply}}</li>
     <li>A flat price in writing before any work starts</li>
     <li>Your domain stays in your name</li>
+    <li>Serving Elgin, the Fox Valley and Chicagoland</li>
     <li>Hablo español. <a href="/es.html" lang="es" hreflang="es">Ver esta página en español</a></li>
   </ul>
 </div></section>
@@ -113,17 +49,6 @@
 <section class="sec" id="proof" aria-labelledby="proof-h" hidden><div class="wrap">
   <div class="sec-head"><h2 id="proof-h">What clients say.</h2></div>
   <div class="row"><!-- Real reviews or project cards go here. --></div>
-</div></section>
-
-<section class="sec band" aria-labelledby="faq-h"><div class="wrap narrow">
-  <div class="sec-head"><h2 id="faq-h">Quick answers.</h2></div>
-  {{faq own-site time-how pay-how}}
-  <p class="sec-end"><a href="/faq.html">See all questions</a></p>
-</div></section>
-
-<section class="sec" aria-labelledby="area-h"><div class="wrap">
-  <div class="sec-head"><h2 id="area-h">Serving Elgin and Chicagoland.</h2><p class="muted">In person or over video, across the Fox Valley, the northwest suburbs and Chicago.</p></div>
-  {{towns}}
 </div></section>
 
 {{cta Your business is good. Let's make it look that way. | Tell me about your business and I'll reply {{reply}} with a plan and a flat price.}}

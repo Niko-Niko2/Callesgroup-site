@@ -101,6 +101,7 @@ b,strong{font-weight:700}
 .hero-copy{display:grid;gap:20px;align-content:start;min-width:0}
 .hero-copy .lede{font-size:1.1rem;color:var(--muted);max-width:46ch}
 .hero-short{padding-bottom:24px}
+@media (min-width:940px){.hero-split .wrap{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center}}
 .hero-short .hero-copy{max-width:720px}
 @media (min-width:940px){.hero-home .wrap{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center}}
 /* On phones the sample sits right under the form, and the buttons come after it. */
@@ -458,6 +459,7 @@ a.chip:hover{background:var(--accent);color:var(--on-accent)}
   .box,.card.pkg,.card.plan,.total,.prows{border-color:color-mix(in srgb,var(--ink) 36%,var(--bg));--glow:color-mix(in srgb,var(--accent) 26%,transparent)}
 }
 .box,.prows{background:var(--surface);border-radius:16px}
+a.box{text-decoration:none;color:inherit}
 a.box:hover{border-color:var(--accent)}
 .box.pop,.card.pop{border-color:var(--hot);box-shadow:0 0 0 1.5px var(--hot)}
 .pop .tag{background:var(--hot);border-color:var(--hot);color:var(--on-hot);font-weight:800}
@@ -521,6 +523,7 @@ a.box:hover{border-color:var(--accent)}
 .box.group{padding:2px 18px}
 .box.group .item:last-child{border-bottom:0}
 .boxes .item-p{font-size:1.5rem;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.boxes .item-d{grid-column:1/-1;max-width:none}
 .boxed .item.due{margin-top:22px}
 @media (min-width:900px){
   .boxes{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
@@ -572,3 +575,7 @@ a.box:hover{border-color:var(--accent)}
 .vid-play svg{width:18px;height:18px;flex:none}
 .vid-play:hover span{background:var(--accent-hover)}
 @media (min-width:700px){.vid-play span{min-height:52px;padding:0 24px 0 18px;font-size:1.05rem}.vid-play svg{width:22px;height:22px}}
+/* In the home hero the video is half the width, so the play button stays small and clear of the words on the poster. */
+.hero .vid-play{padding:12px}
+.hero .vid-play span{min-height:40px;padding:0 16px 0 12px;font-size:.9rem}
+.hero .vid-play svg{width:18px;height:18px}

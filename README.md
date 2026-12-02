@@ -6,6 +6,10 @@ The pages are plain HTML, one stylesheet (`assets/styles.css`) and two small scr
 
 The redesign was built on the `v2-estimate` branch and went live on 2026-11-13. Work on a branch, preview, then merge into `main`.
 
+## The home page is five sections
+
+Hero (headline, one Book a free call button, the intro video), the three prices, the three steps, who Andrew is, and the closing call band. Nothing on it needs explaining: no forms, sliders or things to tick. The interactive selling tools (sample site, missed-calls calculator, estimate builder) live on `sample.html`, which the home page links to once and which pitch links open. Before adding a section to the home page, take one away.
+
 ## The one rule: prices live in one file
 
 Every price, package, feature, care plan, extra, policy and FAQ answer lives in **`data/offers.json`**. The pages are generated from it by **`tools/build.py`**. Don't edit the `.html` files in the root by hand, because the next build overwrites them.
@@ -31,11 +35,11 @@ python3 tools/build.py
 
 ## How the packages are organized
 
-Every website package in `offers.json` carries the same facts in the same order: `pages`, `timeline`, `rounds` (of changes), then `includes` (what it adds) and `buildsOn` (the package below it). The package cards on `pricing.html` show those three rows identically on every card, then "What's included", so the three compare at a glance. The home page shows each website package in its own outlined box (three across on a desktop, stacked on a phone), then Add-ons and Monthly care in two grouped boxes, then the "Due today $0" line.
+Every website package in `offers.json` carries the same facts in the same order: `pages`, `timeline`, `rounds` (of changes), then `includes` (what it adds) and `buildsOn` (the package below it). The package cards on `pricing.html` show those three rows identically on every card, then "What's included", so the three compare at a glance. The home page shows each website package as a plain outlined box (`{{pricecards}}`: name, price, one line, pages, timeline) that links to its card on `pricing.html`. The sample page and the Spanish page show the same three boxes as an estimate builder, then Add-ons and Monthly care in two grouped boxes, then the "Due today $0" line.
 
-## The estimate on the home page
+## The estimate on the sample page
 
-The price section on the home page (and the Spanish page) is an estimate builder. A visitor taps a website box to pick it, ticks add-ons and monthly care, and the last box adds it up: one-time total, 50% to start, and "Due today $0". Nothing leaves the page. `tools/build.py` (`t_lineitems`) writes the boxes and passes every price and rule to `assets/tools.js` in `data-est`, so the script holds no prices. The rules live in `offers.json`: the Brand Kit's `withWebsite` price and `includesKeys` (it covers the logo), and the photo shoot's `includedIn` (Premium already has it). The build stops if `withWebsite` and the two Brand Kit notes disagree. Growth is picked to start with.
+The price section on the sample page (and the Spanish page) is an estimate builder. A visitor taps a website box to pick it, ticks add-ons and monthly care, and the last box adds it up: one-time total, 50% to start, and "Due today $0". Nothing leaves the page. `tools/build.py` (`t_lineitems`) writes the boxes and passes every price and rule to `assets/tools.js` in `data-est`, so the script holds no prices. The rules live in `offers.json`: the Brand Kit's `withWebsite` price and `includesKeys` (it covers the logo), and the photo shoot's `includedIn` (Premium already has it). The build stops if `withWebsite` and the two Brand Kit notes disagree. Growth is picked to start with.
 
 The section above it is the missed-calls calculator: what one job is worth, calls missed a month, wins out of 10. Red is used only there, for money a visitor could be missing. Orange is used only for the popular tag.
 
@@ -66,16 +70,16 @@ Care plans show monthly prices only (no yearly prices, no switch). Each plan's `
   To add a real calendar, paste a booking link (a Google Calendar appointment schedule or a Wix Bookings page) into `business.booking.url` in `data/offers.json` and rebuild. A "See open times" button then shows above the request.
 - **Payments**: `policies.payment.methods` lists what Andrew takes today (Zelle, cash) and `policies.payment.soon` is the card-payments line. The same facts are written out in the `pay-how` FAQ answer, in English and Spanish. Online payment is switched off (`"flags": { "paymentsLive": false }`). Once there's a pay button or payment link, set it to `true` and rebuild. `pay-deposit.html` then shows `<div id="wix-payment-mount">` in place of the card / Zelle / check instructions. Put the button or link inside it (edit `t_payment()` in `tools/build.py` if it's a plain link).
 
-## The selling tools on the home page
+## The selling tools on the sample page
 
-All three run in the visitor's browser (`assets/tools.js`). Nothing they type is sent anywhere unless they tap a text or call button.
+They live on `sample.html` (and on the Spanish page, `es.html`). All three run in the visitor's browser (`assets/tools.js`). Nothing they type is sent anywhere unless they tap a text or call button.
 
 - **The sample site.** The visitor types their business name on the estimate, picks a trade and a town, and the phone shows a sample home page with their name on it. The sample never shows invented reviews, photos or credentials: those spots say "Your job photos go here" and "Your Google reviews show here".
 - **The missed-calls calculator.** What one job is worth, calls missed a month and wins out of 10 give a yearly figure in red, two bars that set it next to a website's price, and how fast each package would be paid back.
-- **Pitch links.** Add the owner's details to the home page address and it opens already filled in, with a hello by name:
+- **Pitch links.** Add the owner's details to the sample page address and it opens already filled in, with a hello by name. Old links to the home page (`/?b=...`) still work: the home page forwards them to the sample page.
 
   ```
-  https://www.callesgroup.com/?b=Garcia+Roofing&t=roofing&c=Elgin
+  https://www.callesgroup.com/sample.html?b=Garcia+Roofing&t=roofing&c=Elgin
   https://www.callesgroup.com/es.html?b=Techos+Garc%C3%ADa&t=roofing&c=Elgin
   ```
 
@@ -83,7 +87,7 @@ All three run in the visitor's browser (`assets/tools.js`). Nothing they type is
 
 ## The intro video
 
-The home page has a 40-second video under the hero (`#watch` in `src/index.html`): the problem, the sample phone, the three steps, the prices and the call to action. The files are `assets/video/intro.mp4` and `assets/video/intro-poster.jpg` (the still shown before it plays). The video loads only when a visitor presses play (`preload="none"`), so it doesn't slow the page. `assets/site.js` adds the play button over the poster; without JavaScript the video's own controls show. It is English only, so it is not on `es.html`.
+The home page has a 40-second video in the hero, beside the headline on a desktop and under the call button on a phone (`#watch` in `src/index.html`): the problem, the sample phone, the three steps, the prices and the call to action. The files are `assets/video/intro.mp4` and `assets/video/intro-poster.jpg` (the still shown before it plays). The video loads only when a visitor presses play (`preload="none"`), so it doesn't slow the page. `assets/site.js` adds the play button over the poster; without JavaScript the video's own controls show. It is English only, so it is not on `es.html`.
 
 The video is filmed from a web page, the same way the site is built, so it can be made again in about two minutes:
 
@@ -174,7 +178,7 @@ All of it uses one easing, `cubic-bezier(.2,.7,.2,1)` (`--ease`), and with "redu
 Serve the site on port 8765 (`python3 -m http.server 8765` in this folder), then:
 
     python3 tools/tests/check.py         # links, anchors, titles, structured data, prices against offers.json
-    python3 tools/tests/test_tools.py    # the selling tools on the home page, the Spanish page, booking
+    python3 tools/tests/test_tools.py    # the selling tools on the sample page, the home page, the Spanish page, booking
     python3 tools/tests/test_motion.py   # pricing boxes, the price roll, reveals, scripts off, reduce motion,
                                          # and sideways scroll at 320, 344, 360, 390, 430, 900 and 1280px
 
