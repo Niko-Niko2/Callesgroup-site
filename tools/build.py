@@ -671,8 +671,10 @@ def render(slug, meta, body, schemas=()):
         robots="index, follow" if meta.get("index", True) else "noindex, follow",
         verify='<meta name="google-site-verification" content="ADdwPb9axnmWCbzpY3gyaaUnq09scu5mJBVPGQg933g">\n' if slug == "index" else "",
         jsonld=jsonld(schemas)))
-    out = head + fill(part("header"), {**COMMON, **L, "navlinks": navlinks}) + body.strip() + "\n" + \
-        fill(part("footer"), {**COMMON, **L, "footlinks": foot, "townlinks": towns, "year": datetime.date.today().year, "scripts": meta.get("scripts", "")})
+    # Ad landing pages ("bare": true) get a header and footer with no menu, so every click stays on the page.
+    bare = "-bare" if meta.get("bare") else ""
+    out = head + fill(part("header" + bare), {**COMMON, **L, "navlinks": navlinks}) + body.strip() + "\n" + \
+        fill(part("footer" + bare), {**COMMON, **L, "footlinks": foot, "townlinks": towns, "year": datetime.date.today().year, "scripts": meta.get("scripts", "")})
     open(os.path.join(ROOT, slug + ".html"), "w", encoding="utf-8").write(out)
     return url if meta.get("index", True) else None
 

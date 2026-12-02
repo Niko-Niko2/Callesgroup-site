@@ -696,3 +696,14 @@ a.box:hover{border-color:var(--accent)}
 .hero .vid-play{padding:12px}
 .hero .vid-play span{min-height:40px;padding:0 16px 0 12px;font-size:.9rem}
 .hero .vid-play svg{width:18px;height:18px}
+
+/* Ad landing pages (contractors.html): no menu, just the phone and one button. */
+.hdr-cta{display:flex;align-items:center;gap:14px;margin-left:auto}
+.hdr-tel{display:inline-flex;align-items:center;gap:8px;color:var(--accent);font-weight:600;text-decoration:none;white-space:nowrap}
+.hdr-tel svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:599px){.hdr-tel span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.hdr-tel{min-width:44px;min-height:44px;justify-content:center;border:1px solid var(--line-2);border-radius:999px}}
+.ftr-bare .ftr-base{margin-top:0}
+.lp-book .card{margin-bottom:28px}
+.lp-trades{margin-top:14px}
+.lp-short{display:none}
+@media (max-width:479px){.lp-long{display:none}.lp-short{display:inline}}

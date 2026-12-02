@@ -2,6 +2,8 @@
 
 ## Backlog
 
+- 2026-12-02, contractors.html: ad landing page for the Google Search campaign (no menu, booking on the page, noindex). On branch contractors-landing, waiting for Andrew's OK. Next: add the Google Ads tag and conversion events once he sends the AW- ID.
+
 - 2026-12-02, contact.html: "Book a call" still only opens a text message. A real booking link in `business.booking.url` (a Google Calendar appointment page) would make it one tap. Needs Andrew to create the page.
 - 2026-12-02, privacy-policy.html: still says "we" (left alone on purpose, it is a legal page).
 - 2026-12-02, assets/styles.css: the old swipe row, calculator and wix-box styles are no longer used and can be pruned.
