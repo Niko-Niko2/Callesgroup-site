@@ -7,8 +7,7 @@ import sys, os, subprocess
 from playwright.sync_api import sync_playwright
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))
 B = HERE + "/build"; OUT = ROOT + "/assets/video"; FPS = 30
-CUTS = [0, 7.2, 12.0, 19.2, 26.4, 31.2, 36.0, 40.8]     # scene starts, in seconds (same as T in gen.py)
-POSTER_AT = 3.6
+sys.path.insert(0, HERE); from timeline import CUTS, POSTER_AT
 CHROME = os.environ.get("CHROME", "/usr/bin/google-chrome")
 def run(*a): subprocess.run(a, check=True)
 with sync_playwright() as p:
