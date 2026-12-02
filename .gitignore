@@ -2,3 +2,4 @@ tools/__pycache__/
 _preview/
 _tools/
 tools/video/build/
+tools/video/__pycache__/

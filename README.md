@@ -98,8 +98,9 @@ The video is filmed from a web page, the same way the site is built, so it can b
 python3 tools/video/gen.py && python3 tools/video/audio.py && python3 tools/video/film.py
 ```
 
-- `tools/video/gen.py` writes the page it is filmed from. Prices, page counts, timelines, the lowest care plan price, the phone number and the reply time come from `data/offers.json`. The phone sample's styles come from `assets/styles.css`. The words and the timing (`seek()`, scene times in `T`) are in this file.
-- `tools/video/audio.py` writes the music. The timed sounds match the scene times in `gen.py`.
+- `tools/video/gen.py` writes the page it is filmed from. Prices, page counts, timelines, the lowest care plan price, the phone number and the reply time come from `data/offers.json`. The phone sample's styles come from `assets/styles.css`. The words and the motion (`seek()`) are in this file.
+- `tools/video/timeline.py` holds every time in the video: when each scene starts and when each thing on screen happens. The picture and the sound both read it, so they stay together. It runs at 120 beats a minute (a beat is half a second, a bar is two), scene changes sit on bar lines, and it is 40 seconds long.
+- `tools/video/audio.py` writes the soundtrack: an upbeat track plus a sound for each thing on screen (typing, taps, the "Not found" buzz, the price roll and its ding, the checks). It is made by code, so nothing is licensed from anyone.
 - `tools/video/film.py` films each scene, joins them, adds the sound and saves the poster. It needs Python Playwright, Google Chrome and ffmpeg. `film.py preview 3.6,27.5` saves still frames to look at first; `film.py 3 5` films only those scenes again.
 
 **After a price change, run the three commands again and publish the new `intro.mp4`**, or the video will show the old price. The video never shows the founding offer, reviews or any number that isn't in `offers.json`. "Garcia Roofing" is a sample name, the same one used in the pitch link example.
