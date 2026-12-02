@@ -563,6 +563,75 @@ a.box:hover{border-color:var(--accent)}
 .reel-s{position:absolute;left:0;top:0;will-change:transform}
 .reel-s i{display:block;font-style:normal}
 
+/* Home page: the three-step story. A small phone plays search, site, call once when it comes into view (site.js sets data-step).
+   Tapping a step shows its scene again. Nothing loops. With scripts off the phone shows the website scene and all three steps read as text. */
+.story{display:grid;gap:22px;justify-items:center}
+@media (min-width:860px){.story{grid-template-columns:auto minmax(0,1fr);gap:72px;align-items:center;justify-items:start}.story-phone{width:290px}}
+.story-phone{position:relative;width:min(236px,66vw);aspect-ratio:9/11.5;border:8px solid #0B0B0B;border-radius:34px;overflow:hidden;background:var(--field);box-shadow:0 0 0 1px var(--line-2),0 34px 60px -34px rgba(0,0,0,.9)}
+.sc{position:absolute;inset:0;display:grid;align-content:start;gap:9px;padding:18px 14px;opacity:0;transform:translateY(10px);transition:opacity .4s var(--ease),transform .4s var(--ease)}
+.story[data-step="0"] .sc-1,.story[data-step="1"] .sc-1,.story[data-step="2"] .sc-2,.story[data-step="3"] .sc-3{opacity:1;transform:none}
+.sc-search{display:flex;align-items:center;gap:8px;height:38px;margin-bottom:4px;padding:0 13px;border:1.5px solid var(--line-2);border-radius:999px;font-weight:600;font-size:.84rem}
+.sc-search svg{flex:none;width:15px;height:15px;fill:none;stroke:var(--muted);stroke-width:2.2;stroke-linecap:round}
+.sc-type{display:inline-block;overflow:hidden;white-space:nowrap;max-width:0}
+.sc-row{display:flex;align-items:center;justify-content:space-between;gap:10px;height:44px;padding:0 9px 0 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:.8rem;transform:translateY(-53px)}
+.sc-row span{width:55%;height:7px;border-radius:4px;background:var(--line-2)}
+.sc-row i{font-style:normal;font-weight:700;font-size:.72rem;line-height:1;padding:7px 10px;border-radius:7px;border:1px solid var(--line-2);color:var(--muted)}
+.sc-row.you{border-color:var(--accent);opacity:0;transform:scale(.94)}
+.sc-row.you i{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.story[data-step="1"] .sc-type{max-width:11em;transition:max-width .9s steps(15) .35s}
+.story[data-step="1"] .sc-row{transform:none;transition:transform .5s var(--ease) 1.35s}
+.story[data-step="1"] .sc-row.you{opacity:1;transition:opacity .45s var(--ease) 1.5s,transform .45s var(--ease) 1.5s}
+/* The website scene borrows the sample site's Daylight colors, so it reads as a real page opening. */
+.sc-2{gap:0;padding:0;background:#FFFFFF;color:#0F172A}
+.sc-bar{display:flex;align-items:center;justify-content:space-between;padding:15px 16px 12px;font-weight:800;font-size:.8rem}
+.sc-bar span{width:16px;height:11px;border-block:2px solid currentColor}
+.sc-h{width:80%;height:13px;margin:4px 16px 0;border-radius:4px;background:#0F172A;transform-origin:left}
+.sc-h.s{width:54%;margin-top:7px}
+.sc-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:16px 16px 0}
+.sc-tiles i{aspect-ratio:1;border-radius:8px;background:#DCE5F8}
+.sc-li{width:72%;height:7px;margin:14px 16px 0;border-radius:4px;background:#D5DCEC}
+.sc-li.s{width:50%;margin-top:8px}
+.sc-cta{display:grid;place-items:center;height:40px;margin:18px 16px 0;border-radius:9px;background:#1F4FE0;color:#FFFFFF;font-weight:700;font-size:.82rem}
+@keyframes wipe{from{transform:scaleX(0)}to{transform:none}}
+@keyframes tap{0%{transform:none;box-shadow:0 0 0 0 rgba(31,79,224,.55)}35%{transform:scale(.95)}100%{transform:none;box-shadow:0 0 0 14px rgba(31,79,224,0)}}
+.story[data-step="2"] .sc-2>*{animation:rise .45s var(--ease) both}
+.story[data-step="2"] .sc-h{animation:wipe .5s var(--ease) .25s both}
+.story[data-step="2"] .sc-h.s{animation-delay:.35s}
+.story[data-step="2"] .sc-tiles{animation-delay:.55s}
+.story[data-step="2"] .sc-li{animation-delay:.75s}
+.story[data-step="2"] .sc-li.s{animation-delay:.85s}
+.story[data-step="2"] .sc-cta{animation:rise .45s var(--ease) 1.05s both,tap .6s var(--ease) 2.1s}
+.sc-3{align-content:center;justify-items:center;gap:4px;text-align:center}
+.sc-ring{position:relative;display:grid;place-items:center;width:76px;height:76px;margin-bottom:16px;border-radius:50%;background:var(--accent);color:var(--on-accent)}
+.sc-ring svg{width:30px;height:30px;fill:currentColor}
+.sc-ring::before,.sc-ring::after{content:"";position:absolute;inset:0;border-radius:50%;border:1.5px solid var(--accent);opacity:0}
+@keyframes ring{from{opacity:.75;transform:none}to{opacity:0;transform:scale(1.9)}}
+.story[data-step="3"] .sc-ring::before{animation:ring 1.5s ease-out .25s 2}
+.story[data-step="3"] .sc-ring::after{animation:ring 1.5s ease-out .75s 2}
+.sc-calling{font-size:.8rem;font-weight:600;color:var(--muted)}
+.sc-who{font-weight:800;font-size:1.08rem}
+.story-steps{list-style:none;margin:0;padding:0;display:grid;width:100%;max-width:540px}
+.story-steps li{position:relative;display:grid;gap:2px;padding:12px 0 12px 20px;border-left:2px solid var(--line-2)}
+.story-steps li::before{content:"";position:absolute;left:-2px;top:0;width:2px;height:0;background:var(--accent)}
+.story-steps h3{transition:color .3s var(--ease)}
+.js .story-steps li{cursor:pointer}
+.js .story-steps li:not(.on) h3{color:var(--muted)}
+.js .story-steps li:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.story-steps li.on::before{height:100%}
+.story.play .story-steps li.on::before{transition:height 3s linear}
+
+/* Home page: how fast a website pays for itself. One tap, the visitor's own number, the real price from offers.json. */
+.price-more{display:grid;gap:16px;margin-top:24px;align-items:stretch}
+@media (min-width:860px){.price-more{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}}
+.price-more .stamp{max-width:none;align-content:center}
+.payback{display:grid;gap:12px;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.payback-q{font-weight:700;font-size:1.05rem}
+.payback .chips-row{flex-wrap:wrap;overflow:visible}
+.payback .pick{min-height:44px;padding:0 15px;font-size:.95rem}
+.payback-a{font-weight:600;font-size:1.12rem;min-height:3.3em}
+.payback-a b{display:inline-block;font-weight:800;color:var(--accent);animation:pop .45s var(--ease) both}
+@media (min-width:560px){.payback-a{min-height:1.65em}}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
 }

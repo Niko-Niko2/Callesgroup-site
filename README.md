@@ -6,9 +6,12 @@ The pages are plain HTML, one stylesheet (`assets/styles.css`) and two small scr
 
 The redesign was built on the `v2-estimate` branch and went live on 2026-11-13. Work on a branch, preview, then merge into `main`.
 
-## The home page is five sections
+## The home page is six sections
 
-Hero (headline, one Book a free call button, the intro video), the three prices, the three steps, who Andrew is, and the closing call band. Nothing on it needs explaining: no forms, sliders or things to tick. The interactive selling tools (sample site, missed-calls calculator, estimate builder) live on `sample.html`, which the home page links to once and which pitch links open. Before adding a section to the home page, take one away.
+Hero (headline, one Book a free call button, the intro video), the three-step story (found, trusted, called), the three prices, the three steps of working together, who Andrew is, and the closing call band. Nothing on it needs explaining: no forms, sliders or things to tick. The one optional tap is the payback line under the prices.
+
+- **The story** (`#story` in `src/index.html`): a small phone plays three scenes once when it comes into view: a search with "Your business" in the results, the website opening, and the call. `assets/site.js` sets `data-step` (0 waiting, then 1, 2, 3, three seconds each) and the stylesheet does the rest. Tapping a step shows its scene again. It never loops. With less motion asked for it stands still on the first scene; with scripts off the phone shows the website scene and the three steps read as plain text. The scenes are shapes only: no reviews, ratings or numbers.
+- **The payback line** (`#payback`): "What's one job worth to you?" with six amounts to tap. It answers with how many jobs pay for the lowest-priced website (`{{from websites}}`, so the price comes from `offers.json`). Nothing is picked to start with, so the number is always the visitor's own. It keeps its "Just the math, not a promise" line. The interactive selling tools (sample site, missed-calls calculator, estimate builder) live on `sample.html`, which the home page links to once and which pitch links open. Before adding a section to the home page, take one away.
 
 ## The one rule: prices live in one file
 
@@ -165,7 +168,7 @@ Wix still runs the quote form, bookings and invoices. `js/wix/` holds Wix's form
 
 ## Animation rules
 
-Three things move on their own, once each, as they come into view. Everything else moves only in answer to the visitor (a switch, an accordion, a button press, the sample changing trade).
+Three things move on their own, once each, as they come into view (on the home page the third is the story in the small phone; on the sample page it is the sample site). Everything else moves only in answer to the visitor (a switch, an accordion, a button press, the sample changing trade).
 
 1. **Boxes that hold a price rise in.** `site.js` adds `.in` to anything with the class `rv` when it is on screen; the stylesheet gives that a look only for `.card.rv`, `.box.rv` and `.prows.rv`. Text sections do not fade in. If the browser never reports what is on screen, everything is shown after 1.5 seconds, so nothing can stay hidden.
 2. **Prices roll like a slot machine.** The first time a price (`.item-p`, `.price`, `.prow-p`, `.total-n`, `.total-s b`) is on screen, each digit spins two full turns and lands back on itself, left to right. The real price never leaves the page: the digits only show other numbers while they are visibly spinning, screen readers are given the real price for that second and a half, and the plain text is put back exactly as it was. When it lands, the box around it gets `.lit` for 0.9 seconds. Changing a calculator number mid-roll simply wins.

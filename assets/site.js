@@ -176,6 +176,48 @@
     prices.forEach(function (el) { pio.observe(el); });
   }
 
+  // Home page story: a small phone plays search, site, call once when it comes into view. Tapping a step shows its scene again.
+  // Visitors who ask for less motion get the first scene, standing still, and can still tap through.
+  var story = d.getElementById("story");
+  if (story) {
+    var steps = [].slice.call(story.querySelectorAll(".story-steps li")), stTimer;
+    var go = function (n, auto) {
+      clearTimeout(stTimer); story.classList.toggle("play", !!auto); story.dataset.step = n;
+      steps.forEach(function (li) {
+        var on = +li.dataset.s === n; li.classList.toggle("on", on);
+        if (on) li.setAttribute("aria-current", "step"); else li.removeAttribute("aria-current");
+      });
+      if (auto && n < steps.length) stTimer = setTimeout(function () { go(n + 1, true); }, 3000);
+    };
+    steps.forEach(function (li) {
+      li.tabIndex = 0;
+      li.addEventListener("click", function () { go(+li.dataset.s); });
+      li.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(+li.dataset.s); } });
+    });
+    if (!reduce && "IntersectionObserver" in window) {
+      go(0);
+      var sio = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { sio.disconnect(); go(1, true); } }, { threshold: 0.6 });
+      sio.observe(story.querySelector(".story-phone"));
+    } else go(1);
+  }
+
+  // Home page: how many jobs pay for a website. The price comes from offers.json through data-price.
+  var pay = d.getElementById("payback");
+  if (pay) {
+    var cost = +pay.dataset.price.replace(/\D/g, ""), jobs = d.getElementById("pbJobs"), ans = d.getElementById("pbA");
+    [250, 500, 1000, 2500, 5000, 10000].forEach(function (v, i, all) {
+      var b = d.createElement("button"); b.type = "button"; b.className = "pick"; b.setAttribute("aria-pressed", "false");
+      b.textContent = "$" + v.toLocaleString("en-US") + (i === all.length - 1 ? "+" : "");
+      b.addEventListener("click", function () {
+        [].forEach.call(jobs.children, function (c) { c.setAttribute("aria-pressed", c === b); });
+        var n = Math.ceil(cost / v);
+        ans.innerHTML = "A " + pay.dataset.price + " website pays for itself in <b>" + n + (n === 1 ? " job" : " jobs") + "</b>.";
+      });
+      jobs.appendChild(b);
+    });
+    pay.hidden = false;
+  }
+
   // Intro video: a play button over the poster (the whole poster is the button). Without this script the video's own controls work.
   var vid = d.getElementById("introVid");
   if (vid) {

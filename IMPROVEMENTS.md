@@ -2,7 +2,7 @@
 
 ## Backlog
 
-- 2026-12-01, index.html: STAGED on branch `simplify-home`, waiting for Andrew's OK. Home page cut to five sections (hero with the video, three prices, three steps, about, call band). Sample site, calculator and estimate builder moved to a new `sample.html`; old `/?b=` pitch links forward there. Why: Andrew said the home page was too hard to understand, mainly the calculator and sample site.
+- 2026-12-01, index.html: STAGED on branch `simplify-home`, waiting for Andrew's OK. Home page cut to five sections (hero with the video, three prices, three steps, about, call band). Added a three-step animated story (found, trusted, called) between the hero and the prices, and a one-tap payback line under the prices; Andrew turned down the loss-framed calculator options as too aggressive. Sample site, calculator and estimate builder moved to a new `sample.html`; old `/?b=` pitch links forward there. Why: Andrew said the home page was too hard to understand, mainly the calculator and sample site.
 - 2026-12-01, es.html: still the long version (sample, calculator, estimate, booking). Give it the same five-section cut if the English one goes live.
 
 - 2026-11-15, pricing.html: add the 50% deposit links under Launch ($750) and Growth ($1,000) once the payment links exist.
