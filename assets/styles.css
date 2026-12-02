@@ -697,13 +697,42 @@ a.box:hover{border-color:var(--accent)}
 .hero .vid-play span{min-height:40px;padding:0 16px 0 12px;font-size:.9rem}
 .hero .vid-play svg{width:18px;height:18px}
 
-/* Ad landing pages (contractors.html): no menu, just the phone and one button. */
+/* Ad landing pages (contractors.html): no menu, just the phone and one button.
+   The hero is the story: the words on the left, the phone playing search, site, call on the right, the three steps under the words. */
 .hdr-cta{display:flex;align-items:center;gap:14px;margin-left:auto}
 .hdr-tel{display:inline-flex;align-items:center;gap:8px;color:var(--accent);font-weight:600;text-decoration:none;white-space:nowrap}
 .hdr-tel svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media (max-width:599px){.hdr-tel span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.hdr-tel{min-width:44px;min-height:44px;justify-content:center;border:1px solid var(--line-2);border-radius:999px}}
-.ftr-bare .ftr-base{margin-top:0}
-.lp-book .card{margin-bottom:28px}
-.lp-trades{margin-top:14px}
 .lp-short{display:none}
 @media (max-width:479px){.lp-long{display:none}.lp-short{display:inline}}
+.ftr-bare .ftr-base{margin-top:0}
+.lp-story{gap:32px;justify-items:stretch}
+.lp-story .story-phone{justify-self:center}
+.lp-how{display:grid;gap:14px;min-width:0}
+@media (min-width:860px){
+  .lp-story{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"copy phone" "how phone";column-gap:clamp(48px,7vw,96px);row-gap:36px;align-items:center}
+  .lp-story .hero-copy{grid-area:copy;align-self:end}
+  .lp-story .story-phone{grid-area:phone;width:300px}
+  .lp-how{grid-area:how;align-self:start}
+}
+.lp-book{scroll-margin-top:var(--hdr)}
+.lp-book #details{display:block;scroll-margin-top:calc(var(--hdr) + 120px)}
+.lp-book .switch-row{margin-bottom:18px}
+/* Motion: the hero words rise once on load, and each part below fades up as it scrolls in. None of it runs for visitors who ask for less motion. */
+@media (prefers-reduced-motion:no-preference){
+  .js .lp-story .hero-copy>*{animation:rise .6s var(--ease) both}
+  .js .lp-story .hero-copy>:nth-child(2){animation-delay:.08s}
+  .js .lp-story .hero-copy>:nth-child(3){animation-delay:.16s}
+  .js .lp-story .hero-copy>:nth-child(4){animation-delay:.24s}
+  .js .lp-story .hero-copy>:nth-child(5){animation-delay:.32s}
+  .js .lp-story .story-phone{animation:rise .7s var(--ease) .2s both}
+  .js .sec-head.rv:not(.in),.js .steps .rv:not(.in),.js .me .rv:not(.in){opacity:0;transform:translateY(16px)}
+  .js .sec-head.rv,.js .steps .rv,.js .me .rv{transition:opacity .5s var(--ease),transform .5s var(--ease)}
+  .js .steps .rv.in .num{animation:pop .45s var(--ease) .15s both}
+}
+/* Phones: a call bar that slides up once the first button is out of view, and steps aside at the booking part. */
+.lp-stick{position:fixed;inset:auto 0 0 0;z-index:60;display:flex;gap:10px;padding:10px var(--gut) calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .3s var(--ease)}
+.lp-stick.on{transform:none}
+.lp-stick .btn{flex:1 1 0}
+.lp-stick .btn-ghost{flex:0 0 auto}
+@media (min-width:760px){.lp-stick{display:none}}

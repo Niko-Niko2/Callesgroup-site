@@ -309,9 +309,8 @@ def t_pricecards():
     return '<div class="items boxed"><div class="boxes">%s</div></div>' % "".join(out)
 
 
-def t_story():
-    """Home pages: the three-step story. A small phone plays search, site, call once (assets/site.js); the three lines beside it say the same in words."""
-    T = {"h": "Un buen sitio web hace tres cosas.", "q": "pintor cerca de mí", "you": "Su negocio", "call": "Llamar", "now": "Llamar ahora", "calling": "Llamando",
+def story_words():
+    return {"h": "Un buen sitio web hace tres cosas.", "q": "pintor cerca de mí", "you": "Su negocio", "call": "Llamar", "now": "Llamar ahora", "calling": "Llamando",
          "s": [("La gente lo encuentra", "Hecho para aparecer cuando alguien busca su oficio en su ciudad."),
                ("Confían en usted", "Su trabajo, sus servicios y sus reseñas en un solo lugar, limpio y claro."),
                ("Le llaman", "Un toque para llamarle o escribirle, desde el celular.")]} if LANG == "es" else \
@@ -319,19 +318,50 @@ def t_story():
          "s": [("People find you", "Built to show up when someone searches for your trade in your town."),
                ("They trust you", "Your work, your services and your reviews in one clean place."),
                ("They call you", "One tap to call or text, right from their phone.")]}
+
+
+def story_phone(T):
+    """The small phone that plays search, site, call (assets/site.js sets data-step on the .story around it)."""
     row = '<div class="sc-row"><span></span><i>%s</i></div>' % T["call"]
-    steps = "".join('<li data-s="%d"><h3>%s</h3><p class="muted">%s</p></li>' % (i + 1, esc(a), esc(b)) for i, (a, b) in enumerate(T["s"]))
-    return ('<section class="sec band" id="why" aria-labelledby="why-h"><div class="wrap">'
-            '<div class="sec-head"><h2 id="why-h">%s</h2></div>'
-            '<div class="story" id="story" data-step="2"><div class="story-phone" aria-hidden="true">'
+    return ('<div class="story-phone" aria-hidden="true">'
             '<div class="sc sc-1"><div class="sc-search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span class="sc-type">%s</span></div>'
             '<div class="sc-row you"><b>%s</b><i>%s</i></div>%s</div>'
             '<div class="sc sc-2"><div class="sc-bar"><b>%s</b><span></span></div><div class="sc-h"></div><div class="sc-h s"></div>'
             '<div class="sc-tiles"><i></i><i></i><i></i></div><div class="sc-li"></div><div class="sc-li s"></div><div class="sc-cta">%s</div></div>'
             '<div class="sc sc-3"><div class="sc-ring"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .57 3.6 1 1 0 0 1-.25 1z"/></svg></div>'
             '<p class="sc-calling">%s</p><p class="sc-who">%s</p></div>'
-            '</div><ol class="story-steps">%s</ol></div></div></section>'
-            % (T["h"], T["q"], T["you"], T["call"], row * 3, T["you"], T["now"], T["calling"], T["you"], steps))
+            '</div>' % (T["q"], T["you"], T["call"], row * 3, T["you"], T["now"], T["calling"], T["you"]))
+
+
+def story_steps(T):
+    return '<ol class="story-steps">%s</ol>' % "".join(
+        '<li data-s="%d"><h3>%s</h3><p class="muted">%s</p></li>' % (i + 1, esc(a), esc(c)) for i, (a, c) in enumerate(T["s"]))
+
+
+def t_story():
+    """Home pages: the three-step story. A small phone plays search, site, call once (assets/site.js); the three lines beside it say the same in words."""
+    T = story_words()
+    return ('<section class="sec band" id="why" aria-labelledby="why-h"><div class="wrap">'
+            '<div class="sec-head"><h2 id="why-h">%s</h2></div>'
+            '<div class="story" id="story" data-step="2">%s%s</div></div></section>'
+            % (T["h"], story_phone(T), story_steps(T)))
+
+
+def t_lpphone():
+    """Ad landing page: the same phone, searching for a contractor."""
+    return story_phone(dict(story_words(), q="roofer near me"))
+
+
+def t_lpsteps():
+    T = story_words()
+    return story_steps(dict(T, s=[("People find you", "Someone nearby searches for your trade. Your business shows up."),
+                                  ("They trust you", "They see your work and your services on one clean page."),
+                                  ("They call you", "One tap and your phone rings.")]))
+
+
+def t_quoteform():
+    """The scripts that mount Wix's quote form in <div id="quote">. Shared by contact.html and the ad landing page."""
+    return part("quote-form").replace("{{needs}}", t_needs())
 
 
 def t_payback():
@@ -489,7 +519,7 @@ def contact_ways():
             % (B["phoneHref"], B["phoneDisplay"], B["email"], B["email"], B["phoneHref"], B["smsHref"], B["email"]))
 
 
-def t_booking():
+def t_booking(where=""):
     """Book a call. The visitor picks a day and one of Andrew's call times, then texts it or asks for a call back.
     The times come from business.booking.hours in offers.json (24-hour clock, the hours a call can start).
     Put a real scheduler link in business.booking.url to add a "See open times" button on top."""
@@ -504,7 +534,7 @@ def t_booking():
          "fine": "Free %d-minute call, in person or video. Andrew confirms the time by text. On a computer, text %s."}
     top = ('<a class="btn btn-primary" href="%s" rel="noopener">%s</a><p class="muted">%s</p>' % (esc(bk["url"]), T["open"], T["or"])) if bk.get("url") else ""
     second = '<a class="btn btn-ghost" href="%s">%s</a>' % (B["phoneHref"], T["call"]) if es else \
-        '<a class="btn btn-ghost" data-bk-form href="/contact.html#details">%s</a>' % T["call"]
+        '<a class="btn btn-ghost" data-bk-form href="%s#details">%s</a>' % ("" if where == "here" else "/contact.html", T["call"])
     hrs = bk["hours"]
     return ('<div class="bk" data-bk data-weekday="%s" data-weekend="%s">%s'
             '<fieldset class="bk-group"><legend>%s</legend><div class="bk-picks" data-bk-days></div></fieldset>'
@@ -594,6 +624,9 @@ TOKENS = {
     "faqgroup": t_faqgroup,  # {{faqgroup Care plans}}
     "faqall": t_faqall,      # every FAQ, grouped
     "needs": t_needs,        # JSON map of ?need= keys for the contact page
+    "lpphone": t_lpphone,    # ad landing page: the story phone
+    "lpsteps": t_lpsteps,    # ad landing page: the three story steps
+    "quoteform": t_quoteform,  # the Wix quote form scripts
     "booking": t_booking,    # the call request (day, time of day, text or call back)
     "payment": t_payment,    # payment mount, or the placeholder while flags.paymentsLive is false
     "ways": contact_ways,    # call / text / email buttons
