@@ -2,8 +2,7 @@
 
 ## Backlog
 
-- 2026-12-01, index.html: STAGED on branch `simplify-home`, waiting for Andrew's OK. Home page cut to five sections (hero with the video, three prices, three steps, about, call band). Added a three-step animated story (found, trusted, called) between the hero and the prices, and a one-tap payback line under the prices; Andrew turned down the loss-framed calculator options as too aggressive. Sample site, calculator and estimate builder moved to a new `sample.html`; old `/?b=` pitch links forward there. Why: Andrew said the home page was too hard to understand, mainly the calculator and sample site.
-- 2026-12-01, es.html: still the long version (sample, calculator, estimate, booking). Give it the same five-section cut if the English one goes live.
+- 2026-12-01, es.html: still the long version (sample, calculator, estimate, booking). The English home page went live simplified on 2026-12-01; give this the same cut when Andrew asks.
 
 - 2026-11-15, pricing.html: add the 50% deposit links under Launch ($750) and Growth ($1,000) once the payment links exist.
 - 2026-11-15, es.html: the care plans page has no Spanish version; the Spanish page only shows "desde $79/mes".
@@ -13,6 +12,8 @@
 - 2026-12-01, es.html: a Spanish cut of the intro video.
 
 ## Done
+
+- 2026-12-01: Home page simplified and published. Cut from eleven phone screens to about six: hero with one Book a free call button and the intro video, an animated three-step story (people find you, they trust you, they call you), three plain price boxes, a one-tap payback line ("What's one job worth to you?"), the three steps, about, and the call band. The sample site, missed-calls calculator and estimate builder moved to `sample.html`; old `/?b=` pitch links forward there. Why: Andrew said the home page was too hard to understand, and chose showing what a website does over loss-framed (FOMO) calculator options, which he found too aggressive.
 
 - 2026-12-01: Intro video added to the home page under the hero ("The 40-second version."), with its source in `tools/video/` so it can be re-rendered from `offers.json`. Why: Andrew asked for a video for the site; it tells the whole pitch in 40 seconds without pushing the call button down. Loads only on play.
 
