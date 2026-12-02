@@ -2,7 +2,8 @@
 
 ## Backlog
 
-- 2026-12-02, contractors.html: ad landing page for the Google Search campaign (no menu, booking on the page, noindex). On branch contractors-landing, waiting for Andrew's OK. Next: add the Google Ads tag and conversion events once he sends the AW- ID.
+- 2026-12-02, contractors.html: add the Google Ads tag and conversion events once Andrew sends the AW- ID (needs his OK, it is a third-party script).
+
 
 - 2026-12-02, contact.html: "Book a call" still only opens a text message. A real booking link in `business.booking.url` (a Google Calendar appointment page) would make it one tap. Needs Andrew to create the page.
 - 2026-12-02, privacy-policy.html: still says "we" (left alone on purpose, it is a legal page).
@@ -16,6 +17,8 @@
 - 2026-12-01, es.html: a Spanish cut of the intro video.
 
 ## Done
+
+- 2026-12-02, contractors.html: ad landing page for the Google Search campaign. No menu, animated story phone in the hero, booking picker and quote form on the page, call bar on phones, noindex. Why: ad clicks need one page with one job, book a free call.
 
 - 2026-12-02: Plain-words pricing published, fixing every point of the 2026-12-01 audit (site scored 7 of 10 for ease of understanding). Every page with a price now says a care plan comes with every website, from $79 a month (Andrew's rule), plus a new "What do I pay each month?" answer. One main button name everywhere (Book a free call). Package, extras and care plan words rewritten without trade words. Website cards stacked on phones, founding offer below them, extras as one list, one care plan up front with Plus and Pro behind "Need more done each month?" (the $479 plan renamed from Growth to Pro, Andrew's pick), an animated "When you pay" line, "$750 to start" under each price and the care plan's daily price. Tag is "Recommended". Wix line moved to the FAQ only. Copy says "I". The loss calculator is gone everywhere; `es.html` mirrors the simple home page and `muestra.html` is the Spanish sample page. Why: Andrew said the packages and care plans were too much to follow, even for him.
 
