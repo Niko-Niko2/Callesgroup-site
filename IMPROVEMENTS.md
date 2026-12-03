@@ -20,6 +20,8 @@
 
 ## Done
 
+- 2026-12-03: Clarity pass with Ads in the mix (Niko asked for 9/10 "easy to understand"). Home: new headline and lede that say all three things I do; "What it costs" became "What I do." with three boxes (Website paid once, Care plan monthly with every site, Ads monthly and optional) and moved above the story; founding stamp off the home page. Pricing: nav and breadcrumb say "Pricing", new lede, Step 1 / Step 2 / Optional / Optional labels, "When you pay for your website." moved next to the website steps, Ads after it. es.html headline and lede match. No prices changed, no bundles. Why: a visitor couldn't tell from the home page that ads exist, and the pricing page mixed one-time, monthly and optional costs without saying which was which.
+
 - 2026-12-03: Ads service added. Pricing page: new Ads section after the care plan (Ads Starter $349/mo + $500 setup, Ads Growth $599/mo + $750 setup, ad-budget box, 3-month fine print) and a jump menu (Websites, Care plan, Ads, Extras); new meta description. Home and es.html: one Ads line under the prices. FAQ: six ads answers in a new Ads group. es.html: the same section in Spanish with the six FAQs. `?need=ads` on the contact page. Copy says "I" and buttons say "Book a free call" (site rules). Why: Niko now sells ad management.
 
 - 2026-12-02, all pages: added the Google tag Andrew sent from Google Ads, and changed the privacy policy cookies paragraph to say so. Why: Google Ads needs it to count booked calls.

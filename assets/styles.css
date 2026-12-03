@@ -744,3 +744,5 @@ a.box:hover{border-color:var(--accent)}
 .price-jump{margin-top:22px}
 .ads-line{margin-top:10px}
 .ads-faq{margin-top:32px}
+.svc .item-p{white-space:nowrap}
+.svc .item-p small{font-size:.5em;font-weight:600;color:var(--muted);letter-spacing:0}

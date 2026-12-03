@@ -88,7 +88,7 @@ with sync_playwright() as p:
     pg = page(); pg.goto(B + "/index.html"); pg.wait_for_timeout(300)
     ok("home page stays put without a pitch link", pg.url.endswith("/index.html") and pg.locator(".hero .btn").count() == 1 and pg.inner_text(".hero .btn") == "Book a free call" and not pg.errs, pg.url)
     ok("home page is six sections", pg.locator("main > section:not([hidden])").count() == 6, pg.locator("main > section:not([hidden])").count())
-    ok("home says what starts each site and that a care plan comes with it", "$1,000 to start" in pg.inner_text("#price .boxes") and "Recommended" in pg.inner_text("#price .boxes") and "It starts at $79 a month." in pg.inner_text("#price .care-note"), pg.inner_text("#price .care-note"))
+    ok("home says what I do and when you pay for each", all(w in pg.inner_text("#price .boxes") for w in ("Website", "Paid once", "Care plan", "Monthly, with every site", "Ads", "Monthly, optional")), pg.inner_text("#price .boxes"))
     ok("story stands still on its first scene when less motion is asked for", pg.get_attribute("#story", "data-step") == "1" and pg.locator(".story-steps li.on").count() == 1)
     pg.click(".story-steps li[data-s='3']")
     ok("tapping a step shows its scene", pg.get_attribute("#story", "data-step") == "3" and pg.get_attribute(".story-steps li[data-s='3']", "aria-current") == "step" and pg.evaluate("getComputedStyle(document.querySelector('.sc-3')).opacity") == "1")

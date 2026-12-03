@@ -121,7 +121,7 @@ def find(lst, key):
 COMMON = {"phone": B["phoneDisplay"], "phoneHref": B["phoneHref"], "email": B["email"],
           "replyTime": B["replyTime"], "tagline": B["tagline"], "base": BASE, "smsHref": B["smsHref"]}
 
-NAV = [("home", "/", "Home"), ("pricing", "/pricing.html", "Website Packages"),
+NAV = [("home", "/", "Home"), ("pricing", "/pricing.html", "Pricing"),
        ("care", "/care-plans.html", "Care Plans"), ("faq", "/faq.html", "FAQ"), ("found", "/get-found.html", "Get Found")]
 NAV_ES = [("home", "/es.html", "Inicio"), ("pricing", "/pricing.html", "Paquetes (en inglés)")]
 
@@ -503,6 +503,25 @@ def t_ads():
             % ("".join(cards), esc(W["budget"]), esc(W["fine"])))
 
 
+def t_services():
+    """Home page: what I do, as three boxes (website, care plan, ads). Each says when you pay it and links to its part of the pricing page.
+    Prices come from offers.json."""
+    low = min(D["packages"], key=lambda p: p["price"])
+    ads = min(D["adPlans"]["plans"], key=lambda p: p["monthly"])
+    items = [("Website", "<small>from</small> " + money(low["price"]), "Paid once", "I design and build it. Your web address stays in your name.",
+              "/pricing.html#packages", "3 packages"),
+             ("Care plan", money(care_low()["monthly"]) + "<small>/mo</small>", "Monthly, with every site", "I keep it online, fix anything broken and make your changes.",
+              "/pricing.html#care", "Cancel anytime"),
+             ("Ads", "<small>from</small> " + money(ads["monthly"]) + "<small>/mo</small>", "Monthly, optional", "Facebook, Instagram and Google ads, shown to people nearby.",
+              "/pricing.html#ads", "2 plans")]
+    out = []
+    for name, price, when, line, href, chip in items:
+        out.append('<a class="box pk svc rv" href="%s"><span class="item"><span class="item-n">%s</span><span class="item-p">%s</span>'
+                   '<span class="item-st">%s</span><span class="item-d">%s</span><span class="item-s"><i>%s</i></span></span></a>'
+                   % (href, esc(name), price, esc(when), esc(line), esc(chip)))
+    return '<div class="items boxed"><div class="boxes">%s</div></div>' % "".join(out)
+
+
 def t_adsline():
     """Home pages: one line under the website prices that points to the Ads section."""
     es = LANG == "es"
@@ -707,7 +726,8 @@ TOKENS = {
     "policy": t_policy,      # {{policy payment deposit}}
     "pricecards": t_pricecards,  # home: the three website prices as plain boxes
     "ads": t_ads,              # pricing / Spanish page: the two ads cards, budget box and fine print
-    "adsline": t_adsline,      # home pages: one line pointing to the ads
+    "adsline": t_adsline,
+    "services": t_services,    # home: what I do, as three boxes      # home pages: one line pointing to the ads
     "adsfaq": t_adsfaq,
     "adsub": lambda: esc((D["adPlans"]["es"] if LANG == "es" else D["adPlans"])["sub"]),        # Spanish page: the ads FAQs
     "lineitems": t_lineitems,  # sample pages: packages and extras as estimate line items

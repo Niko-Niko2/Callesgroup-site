@@ -35,7 +35,8 @@ for f in pages:
 # prices on the home pages must be the ones in offers.json
 for f in ("index.html", "es.html", "pricing.html"):
     t = open(os.path.join(ROOT, f), encoding="utf-8").read()
-    for p in D["packages"]:
+    # the home page shows what I do (website from the lowest price, care plan, ads), not every package
+    for p in (D["packages"] if f != "index.html" else [min(D["packages"], key=lambda x: x["price"])]):
         if "${:,}".format(p["price"]) not in t: bad.append((f, "price missing for " + p["key"]))
 sm = open(os.path.join(ROOT, "sitemap.xml")).read(); print("sitemap urls:", sm.count("<loc>"), "es in sitemap:", "es.html" in sm, "identical twins:", sm == open(os.path.join(ROOT, "site-pages.xml")).read())
 print("pages checked:", len(pages)); print("PROBLEMS:", bad or "none"); print("notes:", notes or "none")

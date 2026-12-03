@@ -12,6 +12,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 D = json.load(open(os.path.join(ROOT, "data", "offers.json"), encoding="utf-8"))
 money = lambda n: "${:,}".format(n)
 PK = [("from " if p.get("priceFrom") else "") + money(p["price"]) for p in D["packages"]]
+# the home page shows what I do: website from the lowest price, the care plan, ads from the lowest plan
+_lo = lambda xs, k: min(x[k] for x in xs)
+HOME = ["from ${:,}".format(_lo(D["packages"], "price")), "${:,}/mo".format(_lo(D["carePlans"], "monthly")), "from ${:,}/mo".format(_lo(D["adPlans"]["plans"], "monthly"))]
 ok = 0; bad = []
 def check(name, cond, detail=""):
     global ok
@@ -35,18 +38,17 @@ with sync_playwright() as p:
     pg.goto(B + "/index.html", wait_until="load"); pg.wait_for_timeout(500)
     cells = lambda: pg.evaluate("document.querySelectorAll('.reel-c').length")
     before_t, before_w = pg.evaluate(TXT, "#price .item-p"), pg.evaluate(WID, "#price .item-p")
-    check("home shows the three package prices", before_t[:3] == PK, str(before_t[:3]))
+    check("home shows what I do: website, care plan, ads", before_t[:3] == HOME, str(before_t[:3]))
     check("nothing rolls before the prices are on screen", pg.evaluate("document.querySelectorAll('#price .reel-c').length") == 0)
-    check("three package boxes", pg.locator("#price .boxes .box").count() == 3)
-    check("popular box is marked", pg.locator("#price .boxes .box.pop").count() == 1 and "Growth" in pg.inner_text("#price .boxes .box.pop"))
+    check("three boxes", pg.locator("#price .boxes .box").count() == 3)
     check("home keeps it simple: no estimate, calculator or sample phone", pg.locator("#est,#calc,#ps,#price .box.group,#price input").count() == 0)
-    check("each price box opens its card on the pricing page", pg.evaluate("[...document.querySelectorAll('#price .boxes .box')].map(a=>a.getAttribute('href'))") == ["/pricing.html#p-launch", "/pricing.html#p-growth", "/pricing.html#p-premium"])
+    check("each box opens its part of the pricing page", pg.evaluate("[...document.querySelectorAll('#price .boxes .box')].map(a=>a.getAttribute('href'))") == ["/pricing.html#packages", "/pricing.html#care", "/pricing.html#ads"])
     bw = pg.evaluate("getComputedStyle(document.querySelector('#price .box')).borderTopWidth")
     check("box outline is 1.5px", bw == "1.5px", bw)
     pg.evaluate("document.querySelector('#price').scrollIntoView()"); pg.wait_for_timeout(560)
     check("prices roll once on screen", pg.evaluate("document.querySelectorAll('#price .reel-c').length") >= 8, str(cells()))
     sr = pg.evaluate(TXT, "#price .sr")
-    check("screen readers still get the real price while it rolls", sr[:2] == PK[:2], str(sr[:3]))
+    check("screen readers still get the real price while it rolls", len(sr) >= 2 and all(x in h for x, h in zip(sr, HOME)), str(sr[:3]))
     check("the rolling digits are hidden from screen readers", pg.evaluate("[...document.querySelectorAll('#price .reel-c')].every(c=>c.closest('[aria-hidden=true]'))"))
     mid_w = pg.evaluate(WID, "#price .item-p")
     check("no width jump while rolling", all(abs(a - b) < 0.6 for a, b in zip(before_w, mid_w)), str([round(a - b, 2) for a, b in zip(before_w, mid_w)]))
@@ -154,7 +156,7 @@ with sync_playwright() as p:
     check("reduced motion: boxes visible at once", pg.evaluate("[...document.querySelectorAll('.box.rv')].every(b=>getComputedStyle(b).opacity==='1')"))
     pg.evaluate("document.querySelector('#price').scrollIntoView()"); pg.wait_for_timeout(450)
     check("reduced motion: prices do not roll", pg.evaluate("document.querySelectorAll('.reel-c').length") == 0)
-    check("reduced motion: prices shown", pg.evaluate(TXT, "#price .item-p")[:3] == PK)
+    check("reduced motion: prices shown", pg.evaluate(TXT, "#price .item-p")[:3] == HOME)
     pg.goto(B + "/sample.html", wait_until="load"); pg.wait_for_timeout(300)
     check("reduced motion: sample visible at once", pg.locator(".ps>*").count() > 3 and pg.evaluate("[...document.querySelectorAll('.ps>*')].every(e=>getComputedStyle(e).opacity==='1')"))
     c.close()
@@ -162,7 +164,7 @@ with sync_playwright() as p:
     # ---------- scripts off ----------
     c = br.new_context(viewport={"width": 390, "height": 844}, java_script_enabled=False)
     pg = c.new_page(); pg.goto(B + "/index.html", wait_until="load")
-    check("scripts off: boxes and prices visible", pg.is_visible("#price .box") and pg.inner_text("#price .box >> nth=0 >> .item-p") == PK[0])
+    check("scripts off: boxes and prices visible", pg.is_visible("#price .box") and pg.inner_text("#price .box >> nth=0 >> .item-p") == HOME[0])
     check("scripts off: the call button and the video show", pg.is_visible(".hero .btn-primary") and pg.is_visible("#introVid"))
     pg.goto(B + "/sample.html", wait_until="load")
     check("scripts off: sample visible", pg.is_visible("#psName"))
