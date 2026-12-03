@@ -2,7 +2,7 @@
 
 ## Backlog
 
-- 2026-12-02, contractors.html: add the Google Ads tag and conversion events once Andrew sends the AW- ID (needs his OK, it is a third-party script).
+- 2026-12-02, all pages: Google Ads tracking is built and switched off (branch ads-tracking). To turn on: put the AW- tag ID and conversion label in `ads` in offers.json, rebuild, publish. The privacy policy cookies paragraph changes with it, so Andrew needs to OK that wording.
 
 
 - 2026-12-02, contact.html: "Book a call" still only opens a text message. A real booking link in `business.booking.url` (a Google Calendar appointment page) would make it one tap. Needs Andrew to create the page.

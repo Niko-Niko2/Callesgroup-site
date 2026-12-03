@@ -136,6 +136,16 @@ After sending, the visitor goes to `/thank-you.html`.
 2. In `data/offers.json`, under `serviceArea.towns`, add `"page": "web-design-<slug>.html"` to the town (or add the town).
 3. Run `python3 tools/build.py`. The page, footer links, "Also serving nearby" chips, home page chips and both sitemaps all update.
 
+## Google Ads tracking
+
+Off by default: no page loads anything from Google until `ads.googleTag` in `data/offers.json` has a tag ID.
+
+```
+"ads": { "googleTag": "AW-123456789", "bookLabel": "AbCdEfGh", "callLabel": "" }
+```
+
+Fill it in, run `python3 tools/build.py`, and every page gets the Google tag (`ads_tag()` in `tools/build.py`, `{{adstag}}` in `partials/head.html`). `assets/site.js` sends the conversions: `bookLabel` fires on a tap on any "text Andrew" link and once on `thank-you.html` after the quote form is sent (the form leaves a `cgLead` note in the browser, so opening the thank-you page directly counts nothing). `callLabel` is optional and fires on a tap on the phone number; without it, phone taps count as a booked call. The cookies paragraph in the privacy policy (`t_cookies()`) switches to the tracking wording by itself when the tag is on.
+
 ## The look: Graphite & Bone
 
 Andrew's graphite background, off-white text, and no brand color: buttons and the things you can tap are bone white (`--accent`). The color on the page comes from the sample site in the phone, plus one signal color (orange for the Recommended tag; the red that marked missed money went away with the old calculator). Everything else stays neutral, with hairlines for lists, one clear outline for every box that holds a price, and plenty of room between sections. If a page starts to feel busy, take something away before adding a color.

@@ -242,6 +242,19 @@
     pb.addEventListener("click", function () { pb.remove(); vid.controls = true; vid.play(); vid.focus(); });
   }
 
+  // Google Ads conversions. Only runs when data/offers.json has a Google tag (tools/build.py then sets window.CG_ADS).
+  // book: a tap on a "text Andrew" link, or the quote form sent (counted once on the thank-you page it lands on).
+  // call: a tap on the phone number. Without its own label it counts as a booked call.
+  var ads = window.CG_ADS;
+  if (ads && window.gtag) {
+    var conv = function (k) { if (ads[k]) window.gtag("event", "conversion", { send_to: ads[k], transport_type: "beacon" }); };
+    d.addEventListener("click", function (e) {
+      var a = e.target.closest ? e.target.closest("a[href]") : null, h = a ? a.getAttribute("href") : "";
+      if (h.indexOf("sms:") === 0) conv("book"); else if (h.indexOf("tel:") === 0) conv(ads.call ? "call" : "book");
+    });
+    try { if (/thank-you/.test(location.pathname) && sessionStorage.getItem("cgLead")) { sessionStorage.removeItem("cgLead"); conv("book"); } } catch (e) {}
+  }
+
   de.classList.add("ready");
   var yr = d.getElementById("yr"); if (yr) yr.textContent = new Date().getFullYear();
 })();

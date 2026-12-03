@@ -599,6 +599,35 @@ def t_faqall():
     return "".join(out)
 
 
+# ---------- Google Ads ----------
+# Off until data/offers.json has "ads": {"googleTag": "AW-..."}. With no tag, no page loads anything from Google.
+# bookLabel is the conversion label for a booked call (a text to Andrew, or the quote form sent).
+# callLabel is optional: a tap on the phone number. Without it, phone taps count as a booked call.
+# assets/site.js sends the events; the labels reach it through window.CG_ADS.
+
+def ads_tag():
+    A = D.get("ads", {})
+    tag = A.get("googleTag", "")
+    if not tag:
+        return ""
+    send = {k: "%s/%s" % (tag, A[k + "Label"]) for k in ("book", "call") if A.get(k + "Label")}
+    return ('<script async src="https://www.googletagmanager.com/gtag/js?id=%s"></script>\n'
+            '<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}'
+            'gtag("js",new Date());gtag("config","%s");window.CG_ADS=%s</script>\n'
+            % (tag, tag, json.dumps(send, separators=(",", ":"))))
+
+
+def t_cookies():
+    """Privacy policy: the cookies paragraph. It changes the day the Google tag is switched on."""
+    if D.get("ads", {}).get("googleTag"):
+        return ("We use a Google Ads tag to count how many people book a call after clicking one of our ads. "
+                "Google may set cookies to do that. We don't use them to build a profile of you, and we don't sell your information. "
+                "Our hosting provider and Wix (for the quote form) may also use strictly necessary cookies to keep the site secure and the form working. "
+                "You can block or delete cookies in your browser settings.")
+    return ("Our site doesn't set tracking or advertising cookies. Our hosting provider and Wix (for the quote form) may use strictly necessary cookies "
+            "to keep the site secure and the form working. You can block or delete cookies in your browser settings.")
+
+
 TOKENS = {
     "price": t_price,      # {{price growth}}     -> $2,000
     "swatches": t_swatches,  # the sample site's color buttons
@@ -630,6 +659,7 @@ TOKENS = {
     "booking": t_booking,    # the call request (day, time of day, text or call back)
     "payment": t_payment,    # payment mount, or the placeholder while flags.paymentsLive is false
     "ways": contact_ways,    # call / text / email buttons
+    "cookies": t_cookies,    # privacy policy: the cookies paragraph
     "policy": t_policy,      # {{policy payment deposit}}
     "pricecards": t_pricecards,  # home: the three website prices as plain boxes
     "lineitems": t_lineitems,  # sample pages: packages and extras as estimate line items
@@ -703,7 +733,7 @@ def render(slug, meta, body, schemas=()):
         title=esc(meta["title"]), description=esc(meta["description"]), url=url,
         robots="index, follow" if meta.get("index", True) else "noindex, follow",
         verify='<meta name="google-site-verification" content="ADdwPb9axnmWCbzpY3gyaaUnq09scu5mJBVPGQg933g">\n' if slug == "index" else "",
-        jsonld=jsonld(schemas)))
+        adstag=ads_tag(), jsonld=jsonld(schemas)))
     # Ad landing pages ("bare": true) get a header and footer with no menu, so every click stays on the page.
     bare = "-bare" if meta.get("bare") else ""
     out = head + fill(part("header" + bare), {**COMMON, **L, "navlinks": navlinks}) + body.strip() + "\n" + \

@@ -2,6 +2,11 @@
   "flags": {
     "paymentsLive": false
   },
+  "ads": {
+    "googleTag": "",
+    "bookLabel": "",
+    "callLabel": ""
+  },
   "business": {
     "name": "Calles Group",
     "owner": "Andrew Calles",
