@@ -2,7 +2,7 @@
 
 ## Backlog
 
-- 2026-12-02, all pages: Google Ads tracking is built and switched off (branch ads-tracking). To turn on: put the AW- tag ID and conversion label in `ads` in offers.json, rebuild, publish. The privacy policy cookies paragraph changes with it, so Andrew needs to OK that wording.
+- 2026-12-02, all pages: the Google tag (GTM-M6HKN6GG) is live, but no conversion fires yet. Next: put the Book appointments event from Google Ads into `ads.bookEvent` in offers.json, rebuild, publish.
 
 
 - 2026-12-02, contact.html: "Book a call" still only opens a text message. A real booking link in `business.booking.url` (a Google Calendar appointment page) would make it one tap. Needs Andrew to create the page.
@@ -17,6 +17,8 @@
 - 2026-12-01, es.html: a Spanish cut of the intro video.
 
 ## Done
+
+- 2026-12-02, all pages: added the Google tag Andrew sent from Google Ads, and changed the privacy policy cookies paragraph to say so. Why: Google Ads needs it to count booked calls.
 
 - 2026-12-02, contractors.html: ad landing page for the Google Search campaign. No menu, animated story phone in the hero, booking picker and quote form on the page, call bar on phones, noindex. Why: ad clicks need one page with one job, book a free call.
 

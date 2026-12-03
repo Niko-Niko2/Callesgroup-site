@@ -247,7 +247,12 @@
   // call: a tap on the phone number. Without its own label it counts as a booked call.
   var ads = window.CG_ADS;
   if (ads && window.gtag) {
-    var conv = function (k) { if (ads[k]) window.gtag("event", "conversion", { send_to: ads[k], transport_type: "beacon" }); };
+    // A value with a slash is an older "AW-123/AbCd" label; anything else is the event's own name.
+    var conv = function (k) {
+      var v = ads[k]; if (!v) return;
+      if (v.indexOf("/") > 0) window.gtag("event", "conversion", { send_to: v, transport_type: "beacon" });
+      else window.gtag("event", v, { transport_type: "beacon" });
+    };
     d.addEventListener("click", function (e) {
       var a = e.target.closest ? e.target.closest("a[href]") : null, h = a ? a.getAttribute("href") : "";
       if (h.indexOf("sms:") === 0) conv("book"); else if (h.indexOf("tel:") === 0) conv(ads.call ? "call" : "book");

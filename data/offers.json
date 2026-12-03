@@ -3,9 +3,9 @@
     "paymentsLive": false
   },
   "ads": {
-    "googleTag": "",
-    "bookLabel": "",
-    "callLabel": ""
+    "googleTag": "GTM-M6HKN6GG",
+    "bookEvent": "",
+    "callEvent": ""
   },
   "business": {
     "name": "Calles Group",

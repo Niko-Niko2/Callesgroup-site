@@ -600,21 +600,25 @@ def t_faqall():
 
 
 # ---------- Google Ads ----------
-# Off until data/offers.json has "ads": {"googleTag": "AW-..."}. With no tag, no page loads anything from Google.
-# bookLabel is the conversion label for a booked call (a text to Andrew, or the quote form sent).
-# callLabel is optional: a tap on the phone number. Without it, phone taps count as a booked call.
-# assets/site.js sends the events; the labels reach it through window.CG_ADS.
+# Off until data/offers.json has "ads": {"googleTag": "..."}. With no tag, no page loads anything from Google.
+# googleTag is the ID from the tag Google Ads hands out: "GTM-..." (the newer kind, set up on Google's side,
+# so it gets no config line) or "AW-..." / "G-..." (the older kind, which does).
+# bookEvent is what to send for a booked call (a text to Andrew, or the quote form sent). callEvent is optional:
+# a tap on the phone number; without it, phone taps count as a booked call. Each is copied from the event snippet
+# in Google Ads: either an event name ("conversion_event_...") or an older "AW-123/AbCd" send_to value.
+# assets/site.js sends the events; they reach it through window.CG_ADS.
 
 def ads_tag():
     A = D.get("ads", {})
     tag = A.get("googleTag", "")
     if not tag:
         return ""
-    send = {k: "%s/%s" % (tag, A[k + "Label"]) for k in ("book", "call") if A.get(k + "Label")}
-    return ('<script async src="https://www.googletagmanager.com/gtag/js?id=%s"></script>\n'
+    send = {k: A[k + "Event"] for k in ("book", "call") if A.get(k + "Event")}
+    gtm = tag.startswith("GTM-")
+    return ('<script async src="https://www.googletagmanager.com/%s?id=%s"></script>\n'
             '<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}'
-            'gtag("js",new Date());gtag("config","%s");window.CG_ADS=%s</script>\n'
-            % (tag, tag, json.dumps(send, separators=(",", ":"))))
+            'gtag("js",new Date());%swindow.CG_ADS=%s</script>\n'
+            % ("gtm.js" if gtm else "gtag/js", tag, "" if gtm else 'gtag("config","%s");' % tag, json.dumps(send, separators=(",", ":"))))
 
 
 def t_cookies():
