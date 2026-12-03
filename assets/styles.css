@@ -736,3 +736,11 @@ a.box:hover{border-color:var(--accent)}
 .lp-stick .btn{flex:1 1 0}
 .lp-stick .btn-ghost{flex:0 0 auto}
 @media (min-width:760px){.lp-stick{display:none}}
+
+/* Ads (pricing page and es.html): two cards, then the ad-budget box */
+@media (min-width:900px){.pkgs.two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:760px}}
+.ad-budget{max-width:760px;margin-top:24px}
+.pkgs.two~.note-line{max-width:760px}
+.price-jump{margin-top:22px}
+.ads-line{margin-top:10px}
+.ads-faq{margin-top:32px}

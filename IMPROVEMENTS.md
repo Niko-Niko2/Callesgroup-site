@@ -2,6 +2,8 @@
 
 ## Backlog
 
+- 2026-12-03, contact.html: add an option named exactly "Ads" to the Wix quote form's "What do you need?" field (Wix dashboard, Forms). `?need=ads` already ticks it once it exists; until then the ad plans go into the message box.
+
 - 2026-12-02, all pages: the Google tag (GTM-M6HKN6GG) is live, but no conversion fires yet. Next: put the Book appointments event from Google Ads into `ads.bookEvent` in offers.json, rebuild, publish.
 
 
@@ -17,6 +19,8 @@
 - 2026-12-01, es.html: a Spanish cut of the intro video.
 
 ## Done
+
+- 2026-12-03: Ads service added. Pricing page: new Ads section after the care plan (Ads Starter $349/mo + $500 setup, Ads Growth $599/mo + $750 setup, ad-budget box, 3-month fine print) and a jump menu (Websites, Care plan, Ads, Extras); new meta description. Home and es.html: one Ads line under the prices. FAQ: six ads answers in a new Ads group. es.html: the same section in Spanish with the six FAQs. `?need=ads` on the contact page. Copy says "I" and buttons say "Book a free call" (site rules). Why: Niko now sells ad management.
 
 - 2026-12-02, all pages: added the Google tag Andrew sent from Google Ads, and changed the privacy policy cookies paragraph to say so. Why: Google Ads needs it to count booked calls.
 

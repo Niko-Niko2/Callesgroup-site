@@ -267,6 +267,72 @@
       ]
     }
   ],
+  "adPlans": {
+    "head": "Ads",
+    "sub": "I run Facebook, Instagram and Google ads that bring you customers. You set your ad budget. I do the work.",
+    "budget": "Your ad budget is separate. You pay Facebook or Google directly, on your own card, in your own account. Most local businesses start at $500 to $1,000 a month. Spending over $3,000 a month on ads? I'll quote you.",
+    "fine": "3-month minimum, then month to month. Setup and first month paid upfront. You own your ad accounts and everything in them.",
+    "homeLine": "Facebook, Instagram and Google ads, from $349/mo.",
+    "plans": [
+      {
+        "key": "ads-starter",
+        "name": "Ads Starter",
+        "monthly": 349,
+        "setup": 500,
+        "pitch": "Your business in front of people nearby, every day.",
+        "features": [
+          "Facebook + Instagram ads (or Google)",
+          "$500 one-time setup",
+          "I check your ads every week",
+          "2 new ad designs a month",
+          "Monthly report: what you spent, what you got"
+        ],
+        "es": {
+          "pitch": "Su negocio frente a la gente de su zona, todos los días.",
+          "features": [
+            "Anuncios en Facebook + Instagram (o Google)",
+            "$500 de configuración, una sola vez",
+            "Reviso sus anuncios cada semana",
+            "2 diseños de anuncio nuevos al mes",
+            "Reporte mensual: cuánto gastó y qué obtuvo"
+          ]
+        }
+      },
+      {
+        "key": "ads-growth",
+        "name": "Ads Growth",
+        "monthly": 599,
+        "setup": 750,
+        "pitch": "Facebook, Instagram and Google, working together.",
+        "features": [
+          "Facebook + Instagram AND Google ads",
+          "$750 one-time setup",
+          "Everything in Starter, on both",
+          "4 new ad designs a month",
+          "Ads that follow people who visited your site",
+          "20-minute monthly call"
+        ],
+        "es": {
+          "pitch": "Facebook, Instagram y Google, trabajando juntos.",
+          "features": [
+            "Anuncios en Facebook + Instagram Y Google",
+            "$750 de configuración, una sola vez",
+            "Todo lo de Starter, en los dos",
+            "4 diseños de anuncio nuevos al mes",
+            "Anuncios que siguen a quienes visitaron su sitio",
+            "Llamada mensual de 20 minutos"
+          ]
+        }
+      }
+    ],
+    "es": {
+      "head": "Anuncios",
+      "sub": "Manejo sus anuncios en Facebook, Instagram y Google para traerle clientes. Usted decide cuánto invertir en anuncios. Yo hago el trabajo.",
+      "budget": "Su presupuesto de anuncios va aparte. Usted le paga directo a Facebook o Google, con su propia tarjeta, en su propia cuenta. La mayoría de los negocios locales empiezan con $500 a $1,000 al mes. ¿Invierte más de $3,000 al mes en anuncios? Le doy una cotización.",
+      "fine": "Mínimo de 3 meses, después mes a mes. La configuración y el primer mes se pagan por adelantado. Usted es dueño de sus cuentas de anuncios y de todo lo que hay en ellas.",
+      "homeLine": "Anuncios en Facebook, Instagram y Google, desde $349/mes."
+    }
+  },
   "policies": {
     "payment": {
       "deposit": "50% deposit to start, the rest before launch.",
@@ -433,6 +499,66 @@
       "group": "Care plans",
       "q": "Do unused hours roll over?",
       "a": "No. Each month's hours of changes are for that month."
+    },
+    {
+      "id": "ads-spend",
+      "group": "Ads",
+      "q": "How much should I spend on ads?",
+      "a": "At least $500 a month. Less than that and the ads don't have enough to learn who your customers are. Most local businesses start at $500 to $1,000 a month.",
+      "es": {
+        "q": "¿Cuánto debo invertir en anuncios?",
+        "a": "Por lo menos $500 al mes. Con menos, los anuncios no tienen suficiente para aprender quiénes son sus clientes. La mayoría de los negocios locales empiezan con $500 a $1,000 al mes."
+      }
+    },
+    {
+      "id": "ads-who-pays",
+      "group": "Ads",
+      "q": "Who pays for the ads?",
+      "a": "You do, directly to Facebook or Google, on your own card. I never hold your ad money. My fee is separate.",
+      "es": {
+        "q": "¿Quién paga los anuncios?",
+        "a": "Usted, directo a Facebook o Google, con su propia tarjeta. Yo nunca manejo el dinero de sus anuncios. Mi tarifa va aparte."
+      }
+    },
+    {
+      "id": "ads-guarantee",
+      "group": "Ads",
+      "q": "Do you guarantee leads?",
+      "a": "No. Nobody honest can. I guarantee the work: set up right, checked every week, and a report every month showing where every dollar went.",
+      "es": {
+        "q": "¿Me garantiza clientes?",
+        "a": "No. Nadie honesto puede hacerlo. Le garantizo el trabajo: bien configurado, revisado cada semana y un reporte cada mes que muestra a dónde fue cada dólar."
+      }
+    },
+    {
+      "id": "ads-minimum",
+      "group": "Ads",
+      "q": "Why is there a 3-month minimum?",
+      "a": "Ads take time to learn who your customers are. Month one is mostly learning. Months two and three are where it pays off. After 3 months, it's month to month.",
+      "es": {
+        "q": "¿Por qué hay un mínimo de 3 meses?",
+        "a": "Los anuncios necesitan tiempo para aprender quiénes son sus clientes. El primer mes es más que nada para aprender. En el segundo y tercer mes es cuando da resultado. Después de 3 meses, es mes a mes."
+      }
+    },
+    {
+      "id": "ads-owner",
+      "group": "Ads",
+      "q": "Who owns the ad account?",
+      "a": "You do. The account, the data and everything I build are yours. If you leave, I just remove my access.",
+      "es": {
+        "q": "¿De quién es la cuenta de anuncios?",
+        "a": "Suya. La cuenta, los datos y todo lo que yo haga son suyos. Si se va, yo solo quito mi acceso."
+      }
+    },
+    {
+      "id": "ads-your-part",
+      "group": "Ads",
+      "q": "What do I need to do?",
+      "a": "Send me your photos and your offer, approve your first ads, and answer your leads fast. Ads only make money if someone picks up the phone.",
+      "es": {
+        "q": "¿Qué tengo que hacer yo?",
+        "a": "Mándeme sus fotos y su oferta, apruebe sus primeros anuncios y conteste rápido a quienes le escriban. Los anuncios solo dejan dinero si alguien contesta el teléfono."
+      }
     }
   ],
   "brandingNote_es": "¿También quiere sitio web? Agregue el Brand Kit por $900 en lugar de $1,100.",

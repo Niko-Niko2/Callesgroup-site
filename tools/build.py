@@ -484,6 +484,40 @@ def t_care(where="page"):
             % (care_card(plans[0], main=True, button=page), esc(D["careMore"]), more))
 
 
+def t_ads():
+    """Ads: two cards like the website packages (name, monthly price, one line, checklist, button), then the ad-budget box
+    and the fine print. Words and prices are in adPlans in offers.json (English, and Spanish under es)."""
+    A, es = D["adPlans"], LANG == "es"
+    W = A["es"] if es else A
+    L = STR[LANG]
+    href = L["bookHref"] if es else None
+    cards = []
+    for p in A["plans"]:
+        pitch, feats = (p["es"]["pitch"], p["es"]["features"]) if es else (p["pitch"], p["features"])
+        cards.append(
+            '<article class="card pkg ad rv" id="%s"><h3>%s</h3><div class="price">%s<small>%s</small></div>'
+            '<p class="muted pitch">%s</p><div class="pkg-list">%s</div><a class="btn btn-primary" href="%s">%s</a></article>'
+            % (p["key"], esc(p["name"]), money(p["monthly"]), L["mo"], esc(pitch), tick_list(feats),
+               href or "/contact.html?need=ads#book", esc(L["book"])))
+    return ('<div class="pkgs two">%s</div><div class="wix-box ad-budget rv"><p>%s</p></div><p class="note-line">%s</p>'
+            % ("".join(cards), esc(W["budget"]), esc(W["fine"])))
+
+
+def t_adsline():
+    """Home pages: one line under the website prices that points to the Ads section."""
+    es = LANG == "es"
+    W = D["adPlans"]["es"] if es else D["adPlans"]
+    head = W["head"]
+    href = "#anuncios" if es else "/pricing.html#ads"
+    more = "Ver anuncios" if es else "See ads"
+    return '<p class="note-line ads-line"><b>%s:</b> %s <a href="%s">%s</a></p>' % (esc(head), esc(W["homeLine"]), href, more)
+
+
+def t_adsfaq():
+    """Spanish page: the ads FAQs."""
+    return t_faqes(*[f["id"] for f in D["faqs"] if f["group"] == "Ads"])
+
+
 def t_faqgroup(*words):
     return accordion([(f["id"], f["q"], "<p>%s</p>" % esc(f["a"])) for f in faq_items(group=" ".join(words))])
 
@@ -507,6 +541,12 @@ def t_needs():
     for c in D["carePlans"]:
         lab = "the %s care plan (%s/mo)" % (c["name"], money(c["monthly"]))
         n[c["key"]] = {"checks": ["Care plan"], "label": lab, "note": "I'm interested in %s." % lab}
+    # "Ads" ticks once that option exists in the Wix form; until then the note in the message box carries it.
+    ads = " or ".join("%s (%s/mo)" % (p["name"], money(p["monthly"])) for p in D["adPlans"]["plans"])
+    n["ads"] = {"checks": ["Ads"], "label": "ads", "note": "I'm interested in ads: %s." % ads}
+    for p in D["adPlans"]["plans"]:
+        lab = "%s (%s/mo)" % (p["name"], money(p["monthly"]))
+        n[p["key"]] = {"checks": ["Ads"], "label": lab, "note": "I'm interested in %s." % lab}
     return json.dumps(n, ensure_ascii=False)
 
 
@@ -666,6 +706,10 @@ TOKENS = {
     "cookies": t_cookies,    # privacy policy: the cookies paragraph
     "policy": t_policy,      # {{policy payment deposit}}
     "pricecards": t_pricecards,  # home: the three website prices as plain boxes
+    "ads": t_ads,              # pricing / Spanish page: the two ads cards, budget box and fine print
+    "adsline": t_adsline,      # home pages: one line pointing to the ads
+    "adsfaq": t_adsfaq,
+    "adsub": lambda: esc((D["adPlans"]["es"] if LANG == "es" else D["adPlans"])["sub"]),        # Spanish page: the ads FAQs
     "lineitems": t_lineitems,  # sample pages: packages and extras as estimate line items
     "stamp": t_stamp,          # the founding offer as a rubber stamp
     "faqes": t_faqes,          # {{faqes own-site time-how}} in Spanish

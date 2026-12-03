@@ -73,6 +73,10 @@ The sample phone has six color sets (Daylight, Ember, Evergreen, Barn red, Harbo
 
 The cards, care plan cards, "from" prices, quote form pre-fill and structured data all update on their own.
 
+## Ads
+
+Ad management (Facebook, Instagram and Google) lives in `adPlans` in `data/offers.json`: the two plans (`monthly`, `setup`, `pitch`, `features`, plus `es`), the heading line `sub`, the ad-budget box `budget`, the fine print `fine` and the home page line `homeLine`, each with a Spanish twin under `adPlans.es`. The ads FAQs are the `"group": "Ads"` entries in `faqs`. `{{ads}}` draws the two cards, budget box and fine print (`#ads` on `pricing.html`, `#anuncios` on `es.html`), `{{adsline}}` the one line under the home prices, `{{adsfaq}}` the Spanish FAQs. Ads buttons go to `/contact.html?need=ads#book`, which ticks the form's "Ads" box once that option exists in the Wix form and writes the plans into the message box. Ad prices are not in the intro video or og-image, so changing them needs only a rebuild. The client always pays the ad budget to Facebook or Google directly: never word it otherwise.
+
 ## Care plans
 
 Care plans show monthly prices only (no yearly prices, no switch). Each plan's `features` in `offers.json` is a list of `{"t": text, "bold": true, "spotlight": true}`; the spotlight line is highlighted. The words above and below the card are `careHead` and `careFine`. Every website comes with a plan, and the plan keeps the site online (hosting): say it that way, and never name the hosting company on the site. Wix is mentioned only in the "Do I need Wix?" answer.

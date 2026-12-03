@@ -93,7 +93,7 @@ with sync_playwright() as p:
     check("when you pay: stops wait off screen", pg.evaluate("getComputedStyle(document.querySelector('.payline li')).opacity") == "0")
     pg.evaluate("document.querySelector('.payline').scrollIntoView({block:'center'})"); pg.wait_for_timeout(2200)
     check("when you pay: all four stops arrive", pg.evaluate("[...document.querySelectorAll('.payline li')].every(e=>getComputedStyle(e).opacity==='1')"))
-    pg.evaluate("document.querySelector('.more-plans').open = true"); pg.wait_for_timeout(1200)
+    pg.evaluate("const m=document.querySelector('.more-plans'); m.open = true; m.scrollIntoView({block:'center'})"); pg.wait_for_timeout(1200)
     check("opening Need more shows the two bigger plans", pg.evaluate("['care-plus','care-growth'].every(i=>getComputedStyle(document.getElementById(i)).opacity==='1')"))
     check("package prices right after rolling", pg.evaluate(TXT, ".pkg .price")[:3] == PK, str(pg.evaluate(TXT, ".pkg .price")[:3]))
     check("package cards have the strong outline", pg.evaluate("getComputedStyle(document.querySelector('#p-launch')).borderTopWidth") == "1.5px")
