@@ -12,7 +12,7 @@ TOWNS = [{'slug': 'elgin',
   'desc': 'Elgin-based web design for local businesses. Mobile-friendly websites from '
           '$1,500, logos and Google Business Profile setup. Free quote in 24 hours.',
   'h1': 'Web design in Elgin, IL',
-  'lead': 'Calles Group is an Elgin web design studio. I build mobile-friendly websites, logos and branding '
+  'lead': 'Calles Group is an Elgin web design studio. I build websites that work great on phones, plus logos and branding '
           'for the businesses that keep this city running, at flat prices you see before I start.',
   'why_h': "A web designer who's actually from here",
   'why': ['Elgin is home base. When you call 312-600-0590 or send a quote request, you reach Andrew Calles, '
@@ -31,10 +31,10 @@ TOWNS = [{'slug': 'elgin',
            'suburbs and Chicago. Elgin businesses get the same flat prices as everyone else.'],
           ['How much does a website cost in Elgin?',
            'My websites start at $1,500 for a Launch site of up to 3 pages. A Growth site is $2,000 and a '
-           'Premium site with full copywriting starts at $3,500. You get a flat price on your free call, '
+           'Premium site, where I write all the words for you, starts at $3,500. You get a flat price on your free call, '
            'before any work starts.'],
           ['Can you help my Elgin business show up on Google Maps?',
-           'Yes. Google Business Profile setup is included in the Growth and Premium packages. I set up your categories, service area, hours and photos so you can show up when '
+           'Yes. Growth and Premium include your Google Maps listing, set up right: what you do, the area you cover, your hours and photos, so you can show up when '
            'people nearby search for what you do.']]},
  {'slug': 'south-elgin',
   'name': 'South Elgin',
@@ -59,10 +59,10 @@ TOWNS = [{'slug': 'elgin',
   'faq': [['Are you close to South Elgin?',
            'Yes. Calles Group is based in Elgin, right next to South Elgin along the Fox River.'],
           ['What does a basic website cost?',
-           'A Launch site with up to 3 pages, a contact form and basic SEO is $1,500 and takes 1 to 2 weeks '
+           'A Launch site with up to 3 pages, a contact form and the basics so Google can find you is $1,500 and takes 1 to 2 weeks '
            'once I have your text, photos and logo.'],
           ['Do I own my website?',
-           'Yes. Your domain is set up in your name, and if you ever stop working with me, I give you your '
+           'Yes. Your web address is set up in your name, and if you ever stop working with me, I give you your '
            'website files.']]},
  {'slug': 'bartlett',
   'name': 'Bartlett',
@@ -76,8 +76,8 @@ TOWNS = [{'slug': 'elgin',
   'why': ['Your customers in Bartlett, Streamwood and Hanover Park compare a few businesses on their phone '
           'before they call anyone. I build sites that load fast, show your work clearly and put your phone '
           'number and quote button where people can tap them.',
-          'I also set up the parts of Google that send local calls: your Business Profile, your service '
-          'area and the page titles that tell Google you serve Bartlett.'],
+          'I also set up the parts of Google that send local calls: your Google Maps listing, the area '
+          'you cover and the page titles that tell Google you serve Bartlett.'],
   'who': ['Contractors and remodelers',
           'Auto repair and detailing',
           'Health, wellness and fitness studios',
@@ -105,7 +105,7 @@ TOWNS = [{'slug': 'elgin',
           'customers to the competitor one search result down. A modern site with clear pricing, real photos '
           'and an easy quote form gives people a reason to pick you.',
           "I'm a one-person studio based in Elgin, so you work directly with me, get flat prices "
-          'instead of agency retainers, and own your site and domain outright.'],
+          'instead of agency monthly fees, and own your site and web address outright.'],
   'who': ['Professional services and consultants',
           'Restaurants and catering',
           'Salons, spas and med-spas',
@@ -114,7 +114,7 @@ TOWNS = [{'slug': 'elgin',
           'Startups that need a logo and site together'],
   'faq': [['Why hire an Elgin studio instead of a big Schaumburg agency?',
            'You work directly with the person building your site, you get flat package prices with no '
-           'retainer, and your site and domain are in your name.'],
+           'agency fees every month, and your site and web address are in your name.'],
           ['Do you offer branding too?',
            'Yes. A logo is $500 with 3 concepts, 2 rounds of changes and a full file pack. '
            'Getting a website too? Add the Brand Kit for $900 instead of $1,100.']]},
@@ -157,7 +157,7 @@ TOWNS = [{'slug': 'elgin',
           'more calls from local searches, with flat prices and no long contracts.',
   'why_h': 'Get found across McHenry County',
   'why': ['Crystal Lake customers search for businesses across a wide area, from Algonquin and Cary to the '
-          'rest of McHenry County. I set up your site and Google Business Profile so they clearly list the '
+          'rest of McHenry County. I set up your site and your Google Maps listing so they clearly list the '
           'towns you serve, which helps you show up in more of those searches.',
           'Every site is built mobile-first, loads fast and makes it easy to call, text or request a quote '
           'in one tap.'],
@@ -170,7 +170,8 @@ TOWNS = [{'slug': 'elgin',
   'faq': [['Do you work with businesses in Crystal Lake and Algonquin?',
            "Yes. I'm based in Elgin and serve Crystal Lake, Algonquin and the surrounding McHenry and Kane "
            'County towns.'],
-          ["What's included for local SEO?",
-           'Every site gets basic SEO. The Growth package adds Google Business Profile setup and SEO setup.'],
+          ['Will my site help me show up in local searches?',
+           'Yes. Every site gets the basics so Google can find you. Growth adds your Google Maps listing, set up '
+           'right, plus extra setup to show up in searches across McHenry County.'],
           ['Do I have to sign a long contract?',
            'No. Websites are a flat, one-time price, and monthly care plans can be canceled anytime.']]}]

@@ -57,7 +57,7 @@ The home pages show each website package as a plain outlined box (`{{pricecards}
 
 The price section on `sample.html` (and `muestra.html`, the Spanish one) is an estimate builder. A visitor taps a website box to pick it and ticks add-ons, and the last box adds it up: one-time total, 50% to start, the care plan as a monthly line (always there, not a tick box), and "Due today $0". Nothing leaves the page. `tools/build.py` (`t_lineitems`) writes the boxes and passes every price and rule to `assets/tools.js` in `data-est`, so the script holds no prices. The rules live in `offers.json`: the Brand Kit's `withWebsite` price and `includesKeys` (it covers the logo), and the photo shoot's `includedIn` (Premium already has it). The build stops if `withWebsite` and the two Brand Kit notes disagree. Growth is picked to start with.
 
-The sample phone has six color sets (Daylight, Ember, Evergreen, Barn red, Harbor, Glacier). Colors are in `assets/styles.css` (`.ps` and `.sw` share them), names in `PALETTES` in `tools/build.py`, and a pitch link picks one with `p=0` to `p=5`. The scoreboard in `_tools/sprint.html` keeps its own copy of the list.
+The sample phone has six color sets (Daylight, Ember, Evergreen, Barn red, Harbor, Glacier). Colors are in `assets/styles.css` (`.ps` and `.sw` share them), names in `PALETTES` in `tools/build.py`, and a pitch link picks one with `p=0` to `p=5`.
 
 ## How to change a price
 
@@ -166,15 +166,6 @@ To redraw the link preview image, open `tools/og-image.html` at 1200 by 630 in a
 
 Every box that holds a price shares one outline, set in one place near the end of `assets/styles.css` ("Pricing boxes"): the home page package boxes (`.box`), the package and care plan cards (`.card.pkg`, `.card.plan`) and the package rows on town pages (`.prows`). The outline is 1.5px in a strong neutral (text color mixed into the page color), 2px on ordinary 1x desktop screens, which would otherwise round it down to 1px. The popular package gets the accent color and a second ring. `.lit` is the short moment the outline turns to the accent color after a price finishes rolling (see Animation rules).
 
-### Color options (temporary)
-
-Andrew is choosing a new look. `tools/looks.py` holds eleven options (A to K) as sets of the same eleven tokens, and adds a switcher to the private preview only:
-
-    python3 tools/build.py && python3 tools/preview.py && python3 tools/looks.py
-    python3 tools/looks.py --check     # contrast of every option
-
-Nothing in the real pages changes. When a look is chosen: copy its tokens into `:root` in `assets/styles.css`, set `color-scheme`, update `theme-color` in `partials/head.html`, `favicon.svg`, `tools/og-image.html` and the scoreboard in `_tools/`. A light look also needs the darker form error color, the softer phone shadow and the check mark color that `looks.py` writes for it, and a two-tone look (G, J) needs its dark set on `.hdr`, `.hero`, `.cta-band` and `.ftr`. Then delete `tools/looks.py` and this section.
-
 ## Publishing
 
 The site is hosted on GitHub Pages (deploy from `main`, root folder; custom domain in `CNAME`). DNS stays at Wix: `callesgroup.com` A records point to GitHub Pages and `www` is a CNAME to `niko-niko2.github.io`. Every push to `main` goes live.
@@ -183,7 +174,7 @@ The site is hosted on GitHub Pages (deploy from `main`, root folder; custom doma
 2. Check it locally: `python3 -m http.server 8765`, then open http://localhost:8765 at phone and desktop widths.
 3. Commit and push to `main`. GitHub Pages deploys it in about a minute.
 
-`.assetsignore` keeps `src/`, `partials/`, `tools/`, `data/`, `README.md` and `palette-preview.html` off the public site. `html_handling: "none"` keeps every URL ending in `.html`.
+GitHub Pages serves every file in the repo, including `src/`, `partials/`, `tools/`, `data/` and this README (the repo is public anyway). `robots.txt` asks search engines to skip those folders so only the real pages get indexed.
 
 Wix still runs the quote form, bookings and invoices. `js/wix/` holds Wix's form scripts, unchanged (`config.js` holds the site's public client ID). Don't edit them.
 

@@ -1,4 +1,9 @@
 User-agent: *
 Allow: /
+Disallow: /src/
+Disallow: /partials/
+Disallow: /tools/
+Disallow: /data/
+Disallow: /_preview/
 
 Sitemap: https://www.callesgroup.com/sitemap.xml

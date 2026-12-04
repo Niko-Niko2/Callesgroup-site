@@ -7,7 +7,6 @@
 
 - 2026-12-02, contact.html: "Book a call" still only opens a text message. A real booking link in `business.booking.url` (a Google Calendar appointment page) would make it one tap. Needs Andrew to create the page.
 - 2026-12-02, privacy-policy.html: still says "we" (left alone on purpose, it is a legal page).
-- 2026-12-02, assets/styles.css: the old swipe row, calculator and wix-box styles are no longer used and can be pruned.
 
 - 2026-11-15, pricing.html: add the 50% deposit links under Launch ($750) and Growth ($1,000) once the payment links exist.
 - 2026-11-15, es.html: the care plans page has no Spanish version; the Spanish page only shows "desde $79/mes".
@@ -17,6 +16,8 @@
 - 2026-12-01, es.html: a Spanish cut of the intro video.
 
 ## Done
+
+- 2026-12-04, all pages: tune-up. Town pages and Get Found now use plain words ("your Google Maps listing", "web address", "I write all the words") instead of Google Business Profile, SEO, domain, copywriting and retainer; Get Found's closing line says "I" not "we". The video poster (the biggest thing on the home page's first screen) went from 72 KB to 37 KB. Unused styles from the old calculator, swipe row and Wix box are gone, pixel-checked on every page. Removed leftover files from the abandoned Cloudflare setup and the color picker (palette-preview.html, wrangler.jsonc, .assetsignore, tools/looks.py). robots.txt now keeps the source folders out of Google. The video play button reads its full label to screen readers. Why: Niko asked for a re-audit for speed and looks; the site already scored 98 to 100 on speed, so this is cleanup, not a redesign.
 
 - 2026-12-03: Clarity pass with Ads in the mix (Niko asked for 9/10 "easy to understand"). Home: new headline and lede that say all three things I do; "What it costs" became "What I do." with three boxes (Website paid once, Care plan monthly with every site, Ads monthly and optional) and moved above the story; founding stamp off the home page. Pricing: nav and breadcrumb say "Pricing", new lede, Step 1 / Step 2 / Optional / Optional labels, "When you pay for your website." moved next to the website steps, Ads after it. es.html headline and lede match. No prices changed, no bundles. Why: a visitor couldn't tell from the home page that ads exist, and the pricing page mixed one-time, monthly and optional costs without saying which was which.
 

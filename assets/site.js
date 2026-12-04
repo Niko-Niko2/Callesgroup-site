@@ -236,7 +236,7 @@
   // Intro video: a play button over the poster (the whole poster is the button). Without this script the video's own controls work.
   var vid = d.getElementById("introVid");
   if (vid) {
-    var pb = d.createElement("button"); pb.type = "button"; pb.className = "vid-play"; pb.setAttribute("aria-label", "Play video");
+    var pb = d.createElement("button"); pb.type = "button"; pb.className = "vid-play";
     pb.innerHTML = '<span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>Play video &middot; 0:40</span>';
     vid.controls = false; vid.parentNode.appendChild(pb);
     pb.addEventListener("click", function () { pb.remove(); vid.controls = true; vid.play(); vid.focus(); });
