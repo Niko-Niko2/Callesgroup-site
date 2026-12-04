@@ -2,7 +2,6 @@
 
 ## Backlog
 
-- 2026-12-03, all pages: the Google tag (AW-18609811003) is live, but no conversion fires yet. Next: put the Book appointments event from Google Ads into `ads.bookEvent` in offers.json, rebuild, publish.
 
 
 - 2026-12-02, contact.html: "Book a call" still only opens a text message. A real booking link in `business.booking.url` (a Google Calendar appointment page) would make it one tap. Needs Andrew to create the page.
@@ -17,6 +16,8 @@
 - 2026-12-01, es.html: a Spanish cut of the intro video.
 
 ## Done
+
+- 2026-12-03, all pages: the Book appointment conversion from Google Ads now fires on a sent quote form (thank-you page), a tap on a "text Andrew" link and a tap on the phone number. Why: so Google Ads can tell which clicks turn into booked calls.
 
 - 2026-12-03, all pages: swapped the Google tag from GTM-M6HKN6GG to the AW-18609811003 gtag.js one, because Google Ads said the tag was missing and asked for this exact one. One tag per page, so the old one came out.
 

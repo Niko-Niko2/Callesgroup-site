@@ -614,6 +614,9 @@ def ads_tag():
     if not tag:
         return ""
     send = {k: A[k + "Event"] for k in ("book", "call") if A.get(k + "Event")}
+    # The value and currency Google Ads puts in its event snippet (its default worth of one conversion).
+    if A.get("value") is not None and A.get("currency"):
+        send["value"], send["currency"] = A["value"], A["currency"]
     gtm = tag.startswith("GTM-")
     return ('<script async src="https://www.googletagmanager.com/%s?id=%s"></script>\n'
             '<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}'

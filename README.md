@@ -141,7 +141,7 @@ After sending, the visitor goes to `/thank-you.html`.
 The Google tag is on every page (`ads_tag()` in `tools/build.py`, `{{adstag}}` in `partials/head.html`). It is set in `data/offers.json`:
 
 ```
-"ads": { "googleTag": "AW-18609811003", "bookEvent": "", "callEvent": "" }
+"ads": { "googleTag": "AW-18609811003", "bookEvent": "AW-18609811003/LaTtCNOPhcQdELvc7KlF", "callEvent": "", "value": 1.0, "currency": "USD" }
 ```
 
 `googleTag` is the ID from the tag Google Ads hands out. Empty it and rebuild, and no page loads anything from Google. `bookEvent` and `callEvent` come from the event snippet Google Ads shows for a conversion: paste the event name (`conversion_event_...`) or, for an older account, the `AW-123/AbCd` value. `assets/site.js` sends them: `bookEvent` fires on a tap on any "text Andrew" link and once on `thank-you.html` after the quote form is sent (the form leaves a `cgLead` note in the browser, so opening the thank-you page directly counts nothing). `callEvent` is optional and fires on a tap on the phone number; without it, phone taps count as a booked call. The cookies paragraph in the privacy policy (`t_cookies()`) uses the tracking wording while a tag is set.

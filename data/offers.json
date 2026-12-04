@@ -4,8 +4,10 @@
   },
   "ads": {
     "googleTag": "AW-18609811003",
-    "bookEvent": "",
-    "callEvent": ""
+    "bookEvent": "AW-18609811003/LaTtCNOPhcQdELvc7KlF",
+    "callEvent": "",
+    "value": 1.0,
+    "currency": "USD"
   },
   "business": {
     "name": "Calles Group",

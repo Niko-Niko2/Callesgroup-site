@@ -250,7 +250,11 @@
     // A value with a slash is an older "AW-123/AbCd" label; anything else is the event's own name.
     var conv = function (k) {
       var v = ads[k]; if (!v) return;
-      if (v.indexOf("/") > 0) window.gtag("event", "conversion", { send_to: v, transport_type: "beacon" });
+      if (v.indexOf("/") > 0) {
+        var o = { send_to: v, transport_type: "beacon" };
+        if (ads.currency) { o.value = ads.value; o.currency = ads.currency; }
+        window.gtag("event", "conversion", o);
+      }
       else window.gtag("event", v, { transport_type: "beacon" });
     };
     d.addEventListener("click", function (e) {
