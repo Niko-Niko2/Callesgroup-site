@@ -166,8 +166,7 @@ b,strong{font-weight:700}
 .demo-note{text-align:center;max-width:36ch}
 
 /* Calculator */
-.calc{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
-@media (min-width:900px){.calc{grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:48px;align-items:start}}
+
 .lines{list-style:none;margin:0;padding:0;border-top:1px solid var(--line-2);display:grid}
 .line{display:grid;gap:8px;padding:16px 0;border-bottom:1px solid var(--line)}
 
@@ -726,6 +725,8 @@ a.box:hover{border-color:var(--accent)}
 @media (min-width:760px){.lp-stick{display:none}}
 
 /* Ads (pricing page and es.html): two cards, then the ad-budget box */
+.wix-box{margin-top:24px;padding:20px 22px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
+.wix-box p{margin:0}
 @media (min-width:900px){.pkgs.two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:760px}}
 .ad-budget{max-width:760px;margin-top:24px}
 .pkgs.two~.note-line{max-width:760px}
