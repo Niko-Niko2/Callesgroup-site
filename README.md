@@ -8,7 +8,7 @@ The redesign was built on the `v2-estimate` branch and went live on 2026-11-13. 
 
 ## The home page is six sections
 
-Hero (headline, one Book a free call button, the intro video), the three-step story (found, trusted, called), the three prices, the three steps of working together, who Andrew is, and the closing call band. Nothing on it needs explaining: no forms, sliders or things to tick. The one optional tap is the payback line under the prices.
+Hero (headline, one Book a free call button, the intro video), "What I do." (three boxes: Website from the lowest package price, paid once; Care plan, monthly with every site; Ads, monthly and optional; `{{services}}` / `t_services()`, each linking to its part of `pricing.html`, plus the payback line), the three-step story (found, trusted, called), the three steps of working together, who Andrew is, and the closing call band. The founding offer is on `pricing.html` and `es.html`, not the English home page. `es.html` keeps the three package boxes, since there is no Spanish pricing page. Nothing on it needs explaining: no forms, sliders or things to tick. The one optional tap is the payback line under the prices.
 
 - **The story** (`{{story}}`, words in `t_story()` in `tools/build.py`): a small phone plays three scenes once when it comes into view: a search with "Your business" in the results, the website opening, and the call. `assets/site.js` sets `data-step` (0 waiting, then 1, 2, 3, three seconds each) and the stylesheet does the rest. Tapping a step shows its scene again. It never loops. With less motion asked for it stands still on the first scene; with scripts off the phone shows the website scene and the three steps read as plain text. The scenes are shapes only: no reviews, ratings or numbers.
 - **The payback line** (`{{payback}}`): "What's one job worth to you?" with six amounts to tap. It answers with how many jobs pay for the lowest-priced website (the price comes from `offers.json`; the words are in `t_payback()`). Nothing is picked to start with, so the number is always the visitor's own. It keeps its "Just the math, not a promise" line. The interactive selling tools (sample site, missed-calls calculator, estimate builder) live on `sample.html`, which the home page links to once and which pitch links open (the Spanish twin is `muestra.html`). Before adding a section to the home page, take one away.
@@ -72,6 +72,10 @@ The sample phone has six color sets (Daylight, Ember, Evergreen, Barn red, Harbo
 3. Run `python3 tools/build.py`, look at the page, then commit and publish.
 
 The cards, care plan cards, "from" prices, quote form pre-fill and structured data all update on their own.
+
+## Ads
+
+Ad management (Facebook, Instagram and Google) lives in `adPlans` in `data/offers.json`: the two plans (`monthly`, `setup`, `pitch`, `features`, plus `es`), the heading line `sub`, the ad-budget box `budget`, the fine print `fine` and the home page line `homeLine`, each with a Spanish twin under `adPlans.es`. The ads FAQs are the `"group": "Ads"` entries in `faqs`. `{{ads}}` draws the two cards, budget box and fine print (`#ads` on `pricing.html`, `#anuncios` on `es.html`), `{{adsline}}` the one line under the home prices, `{{adsfaq}}` the Spanish FAQs. Ads buttons go to `/contact.html?need=ads#book`, which ticks the form's "Ads" box once that option exists in the Wix form and writes the plans into the message box. Ad prices are not in the intro video or og-image, so changing them needs only a rebuild. The client always pays the ad budget to Facebook or Google directly: never word it otherwise.
 
 ## Care plans
 
