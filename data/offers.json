@@ -206,7 +206,7 @@
     ]
   },
   "photosNote": "Outside 25 miles, including Chicago, there's a $75 travel fee.",
-  "customBand": "Need something that's not here? Tell me on your call and I'll give you a clear, flat price.",
+  "customBand": "Need something that's not on the menu? Off-menu work is $100 an hour. Tell me on your call.",
   "carePlans": [
     {
       "key": "care-essentials",
@@ -419,10 +419,10 @@
       "id": "pay-how",
       "group": "Payment",
       "q": "How does payment work?",
-      "a": "A 50% deposit starts the project and the rest is due before launch. Projects over $2,500 split into 50% to start, 25% when you approve the design and 25% before launch. Pay by Zelle or cash. Card payments are coming soon. Invoices are due in 7 days.",
+      "a": "A 50% deposit starts the project and the rest is due before launch. Projects over $2,500 split into 50% to start, 25% when you approve the design and 25% before launch. The deposit is never waived. Pay by Zelle or cash. Card payments are coming soon. Invoices are due in 7 days.",
       "es": {
         "q": "¿Cómo se paga?",
-        "a": "Un depósito del 50% inicia el proyecto y el resto se paga antes del lanzamiento. Los proyectos de más de $2,500 se dividen en 50% al inicio, 25% al aprobar el diseño y 25% antes del lanzamiento. Puede pagar por Zelle o en efectivo. Pronto aceptaremos tarjeta. Las facturas vencen en 7 días."
+        "a": "Un depósito del 50% inicia el proyecto y el resto se paga antes del lanzamiento. Los proyectos de más de $2,500 se dividen en 50% al inicio, 25% al aprobar el diseño y 25% antes del lanzamiento. El depósito nunca se omite. Puede pagar por Zelle o en efectivo. Pronto aceptaremos tarjeta. Las facturas vencen en 7 días."
       }
     },
     {
@@ -445,7 +445,7 @@
       "id": "pay-extra",
       "group": "Payment",
       "q": "What if I need work outside my package?",
-      "a": "Need something that's not here? Tell me on your call and I'll give you a clear, flat price."
+      "a": "Need something that's not on the menu? Off-menu work is $100 an hour. Tell me on your call."
     },
     {
       "id": "own-site",
