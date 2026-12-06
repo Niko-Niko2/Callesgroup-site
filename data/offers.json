@@ -139,12 +139,12 @@
   "founding": {
     "key": "founding",
     "title": "Founding client offer",
-    "text": "Launch for $1,200 (normally $1,500). First 3 clients only, in return for a Google review and letting me show your site as an example.",
+    "text": "Launch for $1,200 (normally $1,500). First 3 clients only, in return for a case study about your project. Ends at 3 clients or January 31, 2027.",
     "spotsLeft": 3,
     "spotsTotal": 3,
     "es": {
       "title": "Oferta para clientes fundadores",
-      "text": "Launch por $1,200 (normalmente $1,500). Solo los primeros 3 clientes, a cambio de una reseña en Google y de dejarme mostrar su sitio como ejemplo."
+      "text": "Launch por $1,200 (normalmente $1,500). Solo los primeros 3 clientes, a cambio de un caso de estudio sobre su proyecto. Termina al llegar a 3 clientes o el 31 de enero de 2027."
     },
     "price": 1200
   },
@@ -205,7 +205,7 @@
     ]
   },
   "photosNote": "Outside 25 miles, including Chicago, there's a $75 travel fee.",
-  "customBand": "Need something that's not here? Tell me on your call and I'll give you a clear, flat price.",
+  "customBand": "Need something that's not on the menu? Off-menu work is $100 an hour. Tell me on your call.",
   "carePlans": [
     {
       "key": "care-essentials",
@@ -352,8 +352,9 @@
       }
     },
     "ownership": [
-      "Your domain is in your name, and your words, photos and logo are yours.",
-      "Your care plan keeps your site online. If you leave, I give you your website files."
+      "Your domain is in your name.",
+      "I host the site while you're on a care plan.",
+      "Leave anytime with your files."
     ],
     "rounds": "A round of changes is one list of all your feedback, sent within 5 business days. Extra rounds are $100 per hour.",
     "pause": "If a project goes quiet for 30 days, it pauses and the next payment comes due. Restarting costs $150.",
@@ -418,10 +419,10 @@
       "id": "pay-how",
       "group": "Payment",
       "q": "How does payment work?",
-      "a": "A 50% deposit starts the project and the rest is due before launch. Projects over $2,500 split into 50% to start, 25% when you approve the design and 25% before launch. Pay by Zelle or cash. Card payments are coming soon. Invoices are due in 7 days.",
+      "a": "A 50% deposit starts the project and the rest is due before launch. Projects over $2,500 split into 50% to start, 25% when you approve the design and 25% before launch. The deposit is never waived. Pay by Zelle or cash. Card payments are coming soon. Invoices are due in 7 days.",
       "es": {
         "q": "¿Cómo se paga?",
-        "a": "Un depósito del 50% inicia el proyecto y el resto se paga antes del lanzamiento. Los proyectos de más de $2,500 se dividen en 50% al inicio, 25% al aprobar el diseño y 25% antes del lanzamiento. Puede pagar por Zelle o en efectivo. Pronto aceptaremos tarjeta. Las facturas vencen en 7 días."
+        "a": "Un depósito del 50% inicia el proyecto y el resto se paga antes del lanzamiento. Los proyectos de más de $2,500 se dividen en 50% al inicio, 25% al aprobar el diseño y 25% antes del lanzamiento. El depósito nunca se omite. Puede pagar por Zelle o en efectivo. Pronto aceptaremos tarjeta. Las facturas vencen en 7 días."
       }
     },
     {
@@ -444,16 +445,16 @@
       "id": "pay-extra",
       "group": "Payment",
       "q": "What if I need work outside my package?",
-      "a": "Need something that's not here? Tell me on your call and I'll give you a clear, flat price."
+      "a": "Need something that's not on the menu? Off-menu work is $100 an hour. Tell me on your call."
     },
     {
       "id": "own-site",
       "group": "Ownership",
       "q": "Who owns the website?",
-      "a": "You do. Your domain (your web address) is in your name, and your words, photos and logo are yours. Every website comes with a care plan that keeps it online, and that is your only monthly bill. If you ever leave, I give you your website files. Your logo files and website files are handed over once your final payment is made.",
+      "a": "You do. Your domain is in your name. I host the site while you're on a care plan. Leave anytime with your files. Your words, photos and logo are yours too. Your logo files and website files are handed over once your final payment is made.",
       "es": {
         "q": "¿De quién es el sitio web?",
-        "a": "Es suyo. Su dominio (su dirección web) está a su nombre, y sus textos, fotos y logo son suyos. Todo sitio incluye un plan de mantenimiento que lo mantiene en línea, y esa es su única mensualidad. Si algún día se va, le doy los archivos de su sitio. Los archivos de su logo y de su sitio se entregan después del pago final."
+        "a": "Es suyo. Su dominio está a su nombre. Yo alojo el sitio mientras tenga un plan de mantenimiento. Puede irse cuando quiera con sus archivos. Sus textos, fotos y logo también son suyos. Los archivos de su logo y de su sitio se entregan después del pago final."
       }
     },
     {
