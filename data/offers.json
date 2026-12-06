@@ -495,7 +495,7 @@
       "id": "care-cancel",
       "group": "Care plans",
       "q": "Can I cancel a care plan?",
-      "a": "Yes, anytime. Plans are billed automatically each month, and your plan runs to the end of that month. Your domain is in your name. I host the site while you're on a care plan. Leave anytime with your files."
+      "a": "Yes, anytime. Plans are billed automatically each month, and your plan runs to the end of that month. Leave anytime with your files."
     },
     {
       "id": "care-hours",
@@ -568,9 +568,9 @@
   "careHead": {
     "title": "One plan keeps it running.",
     "sub": "Every website I build comes with a care plan. It keeps your site online, working and up to date.",
-    "bold": "Your domain is in your name. I host the site while you're on a care plan. Leave anytime with your files."
+    "bold": "Cancel anytime. Leave anytime with your files."
   },
-  "careFine": "Billed monthly. Cancel anytime. Your domain is in your name. I host the site while you're on a care plan. Leave anytime with your files.",
+  "careFine": "Billed monthly. Cancel anytime.",
   "careMore": "Need more done each month?",
   "careNote": "Every website comes with a care plan that keeps it online and up to date. Cancel anytime.",
   "careNote_es": "Todo sitio incluye un plan de mantenimiento que lo mantiene en línea y al día. Cancele cuando quiera."
