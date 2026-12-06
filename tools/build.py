@@ -39,7 +39,7 @@ STR = {
            "langHref": "/es.html", "langOther": "es", "langName": "Español", "callText": "Call or text",
            "pagesLabel": "Pages", "areaLabel": "Web design near you", "privacy": "Privacy policy",
            "textBtn": "Text Andrew", "ctaFine": "Or call %s. Replies %s.",
-           "popular": "Recommended", "spots": "%d of %d spots left", "due": "Due today",
+           "popular": "Recommended", "spots": "%d of %d spots left. Ends at 3 clients or %s, whichever comes first.", "due": "Due today",
            "start": "%s to start", "startFrom": "from %s to start", "perDay": "About %s a day", "rounds": "%d rounds of changes",
            "dueNote": "The %d-minute call is free.", "from": "from", "mo": "/mo",
            "care": ("Care plan", "Comes with every website. Keeps your site online and up to date. Cancel anytime."),
@@ -60,7 +60,7 @@ STR = {
            "langHref": "/", "langOther": "en", "langName": "English", "callText": "Llame o escriba al",
            "pagesLabel": "Páginas", "areaLabel": "Zonas de servicio (en inglés)", "tagline": "Con base en Elgin, IL. Servimos a todo Chicagoland.", "privacy": "Política de privacidad (en inglés)",
            "textBtn": "Escríbale a Andrew", "ctaFine": "O llame al %s. Le respondo en menos de 24 horas.",
-           "popular": "Recomendado", "spots": "Quedan %d de %d lugares", "due": "A pagar hoy",
+           "popular": "Recomendado", "spots": "Quedan %d de %d lugares. Termina con 3 clientes o el %s, lo que pase primero.", "due": "A pagar hoy",
            "start": "%s para empezar", "startFrom": "desde %s para empezar", "perDay": "Como %s al día", "rounds": "%d rondas de cambios",
            "dueNote": "La llamada de %d minutos es gratis.", "from": "desde", "mo": "/mes",
            "care": ("Plan de mantenimiento", "Incluido con todo sitio. Lo mantiene en línea y al día. Cancele cuando quiera."),
@@ -206,7 +206,13 @@ def t_cta(title, text):
 
 def spots_text():
     f = D["founding"]
-    return STR[LANG]["spots"] % (f["spotsLeft"], f["spotsTotal"])
+    y, m, d = (int(x) for x in f["ends"].split("-"))
+    if datetime.date(y, m, d) < datetime.date.today():
+        print("WARNING: the founding offer ended %s. Set founding.spotsLeft to 0 or change founding.ends." % f["ends"])
+    months = (["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+              if LANG == "en" else ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"])
+    when = "%s %d, %d" % (months[m - 1], d, y) if LANG == "en" else "%d de %s de %d" % (d, months[m - 1], y)
+    return STR[LANG]["spots"] % (f["spotsLeft"], f["spotsTotal"], when)
 
 
 def sentence(items):

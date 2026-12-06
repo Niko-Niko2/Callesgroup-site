@@ -62,8 +62,7 @@ TOWNS = [{'slug': 'elgin',
            'A Launch site with up to 3 pages, a contact form and the basics so Google can find you is $1,500 and takes 1 to 2 weeks '
            'once I have your text, photos and logo.'],
           ['Do I own my website?',
-           'Yes. Your web address is set up in your name, and if you ever stop working with me, I give you your '
-           'website files.']]},
+           "Your domain is in your name. I host the site while you're on a care plan. Leave anytime with your files."]]},
  {'slug': 'bartlett',
   'name': 'Bartlett',
   'title': 'Web Design in Bartlett, IL | Calles Group',

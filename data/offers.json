@@ -139,12 +139,13 @@
   "founding": {
     "key": "founding",
     "title": "Founding client offer",
-    "text": "Launch for $1,200 (normally $1,500). First 3 clients only, in return for a Google review and letting me show your site as an example.",
+    "text": "Launch for $1,200 (normally $1,500). First 3 clients only, in return for a case study (showing the site as an example).",
     "spotsLeft": 3,
     "spotsTotal": 3,
+    "ends": "2027-01-31",
     "es": {
       "title": "Oferta para clientes fundadores",
-      "text": "Launch por $1,200 (normalmente $1,500). Solo los primeros 3 clientes, a cambio de una reseña en Google y de dejarme mostrar su sitio como ejemplo."
+      "text": "Launch por $1,200 (normalmente $1,500). Solo los primeros 3 clientes, a cambio de un caso de estudio (mostrar el sitio como ejemplo)."
     },
     "price": 1200
   },
@@ -352,8 +353,8 @@
       }
     },
     "ownership": [
-      "Your domain is in your name, and your words, photos and logo are yours.",
-      "Your care plan keeps your site online. If you leave, I give you your website files."
+      "Your domain is in your name. I host the site while you're on a care plan. Leave anytime with your files.",
+      "Your words, photos and logo are yours."
     ],
     "rounds": "A round of changes is one list of all your feedback, sent within 5 business days. Extra rounds are $100 per hour.",
     "pause": "If a project goes quiet for 30 days, it pauses and the next payment comes due. Restarting costs $150.",
@@ -428,10 +429,10 @@
       "id": "pay-monthly",
       "group": "Payment",
       "q": "What do I pay each month?",
-      "a": "Every website comes with a care plan. It starts at $79 a month and keeps your site online, covers small changes and includes a monthly check. That is your only monthly bill. Cancel anytime, and you keep your website files.",
+      "a": "Every website comes with a care plan. It starts at $79 a month and keeps your site online, covers small changes and includes a monthly check. For a website, that's your only monthly bill. Your domain is in your name. I host the site while you're on a care plan. Leave anytime with your files.",
       "es": {
         "q": "¿Cuánto pago cada mes?",
-        "a": "Todo sitio incluye un plan de mantenimiento. Empieza en $79 al mes: mantiene su sitio en línea, cubre cambios pequeños e incluye una revisión mensual. Esa es su única mensualidad. Cancele cuando quiera y se queda con los archivos de su sitio."
+        "a": "Todo sitio incluye un plan de mantenimiento. Empieza en $79 al mes: mantiene su sitio en línea, cubre cambios pequeños e incluye una revisión mensual. Para un sitio web, esa es su única mensualidad. Su dominio está a su nombre. Yo alojo el sitio mientras tenga un plan de mantenimiento. Puede irse cuando quiera con sus archivos."
       }
     },
     {
@@ -450,10 +451,10 @@
       "id": "own-site",
       "group": "Ownership",
       "q": "Who owns the website?",
-      "a": "You do. Your domain (your web address) is in your name, and your words, photos and logo are yours. Every website comes with a care plan that keeps it online, and that is your only monthly bill. If you ever leave, I give you your website files. Your logo files and website files are handed over once your final payment is made.",
+      "a": "Your domain is in your name. I host the site while you're on a care plan. Leave anytime with your files. Your words, photos and logo are yours. Every website comes with a care plan, and for a website, that's your only monthly bill. Your logo files and website files are handed over once your final payment is made.",
       "es": {
         "q": "¿De quién es el sitio web?",
-        "a": "Es suyo. Su dominio (su dirección web) está a su nombre, y sus textos, fotos y logo son suyos. Todo sitio incluye un plan de mantenimiento que lo mantiene en línea, y esa es su única mensualidad. Si algún día se va, le doy los archivos de su sitio. Los archivos de su logo y de su sitio se entregan después del pago final."
+        "a": "Su dominio está a su nombre. Yo alojo el sitio mientras tenga un plan de mantenimiento. Puede irse cuando quiera con sus archivos. Sus textos, fotos y logo son suyos. Todo sitio incluye un plan de mantenimiento y, para un sitio web, esa es su única mensualidad. Los archivos de su logo y de su sitio se entregan después del pago final."
       }
     },
     {
@@ -494,7 +495,7 @@
       "id": "care-cancel",
       "group": "Care plans",
       "q": "Can I cancel a care plan?",
-      "a": "Yes, anytime. Plans are billed automatically each month, and your plan runs to the end of that month. If you leave, I give you your website files."
+      "a": "Yes, anytime. Plans are billed automatically each month, and your plan runs to the end of that month. Your domain is in your name. I host the site while you're on a care plan. Leave anytime with your files."
     },
     {
       "id": "care-hours",
@@ -567,9 +568,9 @@
   "careHead": {
     "title": "One plan keeps it running.",
     "sub": "Every website I build comes with a care plan. It keeps your site online, working and up to date.",
-    "bold": "Cancel anytime, and you keep your website files."
+    "bold": "Your domain is in your name. I host the site while you're on a care plan. Leave anytime with your files."
   },
-  "careFine": "Billed monthly. Cancel anytime. If you leave, I give you your website files.",
+  "careFine": "Billed monthly. Cancel anytime. Your domain is in your name. I host the site while you're on a care plan. Leave anytime with your files.",
   "careMore": "Need more done each month?",
   "careNote": "Every website comes with a care plan that keeps it online and up to date. Cancel anytime.",
   "careNote_es": "Todo sitio incluye un plan de mantenimiento que lo mantiene en línea y al día. Cancele cuando quiera."
