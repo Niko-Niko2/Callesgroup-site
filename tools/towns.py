@@ -10,7 +10,7 @@ TOWNS = [{'slug': 'elgin',
   'name': 'Elgin',
   'title': 'Web Design in Elgin, IL | Website Developer | Calles Group',
   'desc': 'Elgin-based web design for local businesses. Mobile-friendly websites from '
-          '$1,500, logos and Google Business Profile setup. Free quote in 24 hours.',
+          '$1,500, logos and Google Business Profile setup. Replies in under an hour.',
   'h1': 'Web design in Elgin, IL',
   'lead': 'Calles Group is an Elgin web design studio. I build websites that work great on phones, plus logos and branding '
           'for the businesses that keep this city running, at flat prices you see before I start.',
@@ -40,7 +40,7 @@ TOWNS = [{'slug': 'elgin',
   'name': 'South Elgin',
   'title': 'Web Design in South Elgin, IL | Calles Group',
   'desc': 'Websites, logos and branding for South Elgin businesses from a designer just up the Fox River in '
-          'Elgin. Flat prices from $1,500 and a free quote in 24 hours.',
+          'Elgin. Flat prices from $1,500 and replies in under an hour.',
   'h1': 'Web design in South Elgin, IL',
   'lead': "I'm right next door in Elgin, building clean, phone-ready websites and logos for South Elgin "
           'businesses, with prices you see before I start.',
@@ -67,7 +67,7 @@ TOWNS = [{'slug': 'elgin',
   'name': 'Bartlett',
   'title': 'Web Design in Bartlett, IL | Calles Group',
   'desc': 'Mobile-friendly websites, logos and Google Business Profile setup for Bartlett, IL businesses. '
-          'Flat prices from $1,500. Elgin-based, free quote in 24 hours.',
+          'Flat prices from $1,500. Elgin-based, replies in under an hour.',
   'h1': 'Web design in Bartlett, IL',
   'lead': 'Bartlett businesses deserve a website that looks as professional as the work they do. I design '
           'and build them from Elgin, a short drive west, at flat prices.',
@@ -95,7 +95,7 @@ TOWNS = [{'slug': 'elgin',
   'name': 'Schaumburg',
   'title': 'Web Design in Schaumburg, IL | Calles Group',
   'desc': 'Web design and branding for Schaumburg small businesses: phone-ready websites from $1,500, logos '
-          'and local SEO setup. Free quote reply within 24 hours.',
+          'and local SEO setup. Replies in under an hour.',
   'h1': 'Web design in Schaumburg, IL',
   'lead': 'Schaumburg is one of the busiest business areas in the suburbs. I help small businesses there '
           'stand out with a sharp, fast website and branding that looks established from day one.',
@@ -121,7 +121,7 @@ TOWNS = [{'slug': 'elgin',
   'name': 'St. Charles',
   'title': 'Web Design in St. Charles, IL | Calles Group',
   'desc': 'Websites, logos and branding for St. Charles, IL businesses, from a Fox Valley studio in Elgin. '
-          'Flat prices from $1,500 and a free quote in 24 hours.',
+          'Flat prices from $1,500 and replies in under an hour.',
   'h1': 'Web design in St. Charles, IL',
   'lead': 'I build websites and brands for St. Charles businesses that want to look as polished online as '
           'they do in person, from a fellow Fox Valley studio in Elgin.',
@@ -150,7 +150,7 @@ TOWNS = [{'slug': 'elgin',
   'name': 'Crystal Lake',
   'title': 'Web Design in Crystal Lake, IL | Calles Group',
   'desc': 'Phone-ready websites, logos and Google Business Profile setup for Crystal Lake and McHenry County '
-          'businesses. Flat prices from $1,500. Free quote in 24 hours.',
+          'businesses. Flat prices from $1,500. Replies in under an hour.',
   'h1': 'Web design in Crystal Lake, IL',
   'lead': 'From my base in Elgin, I design websites and branding for Crystal Lake businesses that want '
           'more calls from local searches, with flat prices and no long contracts.',

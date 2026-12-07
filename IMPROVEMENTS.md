@@ -17,6 +17,9 @@
 
 ## Done
 
+- 2026-12-07, contractors.html: text-first on phones (Text Andrew button with pre-filled text, sticky bar Call + Text Andrew), consent line under form. Why: contractors on phones text faster than they fill forms (Andrew's call).
+- 2026-12-07, sitewide: reply promise changed from "within 24 hours" to "in under an hour, 7 AM to 9 PM" (offers.json replyTime, EN + ES, town meta). Why: speed to lead.
+
 - 2026-12-06, pricing, es, sample pages, FAQ, care plans, South Elgin: founding offer is now in return for a case study (no Google review) and shows its end (3 clients or Jan 31, 2027) next to the spots counter; ownership line is Andrew's exact words ("Your domain is in your name. I host the site while you're on a care plan. Leave anytime with your files."); "For a website, that's your only monthly bill." Why: Andrew's 2026-12-05 audit.
 
 - 2026-12-04, all pages: tune-up. Town pages and Get Found now use plain words ("your Google Maps listing", "web address", "I write all the words") instead of Google Business Profile, SEO, domain, copywriting and retainer; Get Found's closing line says "I" not "we". The video poster (the biggest thing on the home page's first screen) went from 72 KB to 37 KB. Unused styles from the old calculator, swipe row and Wix box are gone, pixel-checked on every page. Removed leftover files from the abandoned Cloudflare setup and the color picker (palette-preview.html, wrangler.jsonc, .assetsignore, tools/looks.py). robots.txt now keeps the source folders out of Google. The video play button reads its full label to screen readers. Why: Niko asked for a re-audit for speed and looks; the site already scored 98 to 100 on speed, so this is cleanup, not a redesign.

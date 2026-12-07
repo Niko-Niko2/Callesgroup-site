@@ -59,7 +59,7 @@ STR = {
            "book": "Agende su llamada gratis", "bookShort": "Agendar", "bookHref": "/es.html#llamada",
            "langHref": "/", "langOther": "en", "langName": "English", "callText": "Llame o escriba al",
            "pagesLabel": "Páginas", "areaLabel": "Zonas de servicio (en inglés)", "tagline": "Con base en Elgin, IL. Servimos a todo Chicagoland.", "privacy": "Política de privacidad (en inglés)",
-           "textBtn": "Escríbale a Andrew", "ctaFine": "O llame al %s. Le respondo en menos de 24 horas.",
+           "textBtn": "Escríbale a Andrew", "ctaFine": "O llame al %s. Le respondo en menos de una hora, de 7 AM a 9 PM.",
            "popular": "Recomendado", "spots": "Quedan %d de %d lugares. Termina con 3 clientes o el %s, lo que pase primero.", "due": "A pagar hoy",
            "start": "%s para empezar", "startFrom": "desde %s para empezar", "perDay": "Como %s al día", "rounds": "%d rondas de cambios",
            "dueNote": "La llamada de %d minutos es gratis.", "from": "desde", "mo": "/mes",
@@ -903,7 +903,7 @@ def build_towns():
             '<p class="sec-end rv"><a href="/faq.html">More answers in the FAQ</a></p></div></section>' % (esc(t["name"]), faq) +
             '<section class="sec sec-mid"><div class="wrap"><div class="sec-head rv"><h2>Also serving nearby</h2><p class="muted">%s</p></div><div class="chips rv">%s</div></div></section>'
             % (esc(D["serviceArea"]["note"]), others) +
-            t_cta("Let's get your %s business more calls." % esc(t["name"]), "Tell me about your business and I'll reply %s with a plan and a flat price." % B["replyTime"]))
+            t_cta("Let's get your %s business more calls." % esc(t["name"]), "Tell me about your business. I reply %s." % B["replyTime"]))
         service = {"@context": "https://schema.org", "@type": "Service", "serviceType": "Web design", "name": t["h1"], "url": url,
                    "description": t["desc"], "provider": {"@id": BASE + "/#business", "@type": "ProfessionalService", "name": B["name"],
                    "telephone": "+1-312-600-0590", "url": BASE + "/"},
