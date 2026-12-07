@@ -1,18 +1,17 @@
 <!--meta {"title": "Websites for Contractors | Elgin & Chicagoland | Calles Group",
- "description": "Websites built for contractors in Elgin and Chicagoland. People find you, trust you and call you. Book a free 20-minute call. 312-600-0590.",
- "nav": "", "index": false, "bare": true, "scripts": "<script src=\"/assets/tools.js\" defer></script>\n"} -->
+ "description": "Websites built for contractors in Elgin and Chicagoland. People find you, trust you and call you. Text Andrew at 312-600-0590.",
+ "nav": "", "index": false, "bare": true, "smsFor": "contracting"} -->
 
-<!-- AD LANDING PAGE for Google Search ads. No menu on purpose: every button books a call.
+<!-- AD LANDING PAGE for Google Search ads. No menu on purpose: every button texts Andrew or goes to the form.
      Kept out of the sitemap and search (noindex) so it never competes with the town pages.
-     Five parts only: the promise, how a site gets calls, how working together goes, who Andrew is, book. -->
+     Five parts only: the promise, how a site gets calls, how working together goes, who Andrew is, text or send the form. -->
 
 <section class="hero lp-hero"><div class="wrap story lp-story" id="story" data-step="2">
   <div class="hero-copy">
     <p class="eyebrow">Websites for contractors</p>
     <h1>Get a website that makes your phone ring.</h1>
     <p class="lede">People search for a contractor near them. If they can’t find you, they call someone else. Fix that fast.</p>
-    <div class="btns"><a class="btn btn-primary lp-m" href="sms:+13126000590?&amp;body=Hi%20Andrew%2C%20I%20saw%20your%20site.%20I%20want%20a%20website%20for%20my%20business.">Text Andrew</a><a class="btn btn-ghost lp-m" href="#book">Book a free call</a><a class="btn btn-primary lp-d" href="#book">Book a free call</a></div>
-    <p class="small muted">Andrew replies in under an hour, 7 AM to 9 PM. Free 20-minute call. No pressure.</p>
+    {{textcta lp}}
   </div>
   {{lpphone}}
   <div class="lp-how">
@@ -24,7 +23,7 @@
 <section class="sec band" aria-labelledby="how-h"><div class="wrap">
   <div class="sec-head rv"><h2 id="how-h">Three steps. That’s it.</h2><p class="muted">For roofers, plumbers, HVAC, electricians, landscapers, remodelers, painters and concrete crews.</p></div>
   <ol class="steps">
-    <li class="rv"><span class="num">1</span><h3>We talk</h3><p class="muted">A free 20-minute call. You tell me about your business. I give you a plan and a flat price.</p></li>
+    <li class="rv"><span class="num">1</span><h3>We talk</h3><p class="muted">Text me about your business. I give you a plan and a flat price.</p></li>
     <li class="rv"><span class="num">2</span><h3>I build it</h3><p class="muted">You see your site first. Nothing goes live until you say yes.</p></li>
     <li class="rv"><span class="num">3</span><h3>Your phone rings</h3><p class="muted">Your site goes live. It’s in your name, and it’s yours.</p></li>
   </ol>
@@ -45,35 +44,23 @@
 </div></section>
 
 <section class="sec band lp-book" id="book" aria-labelledby="book-h"><div class="wrap narrow">
-  <div class="sec-head"><h2 id="book-h">Book your free call.</h2><p class="muted">Pick a time, or send your details and Andrew will call you.</p></div>
+  <div class="sec-head"><h2 id="book-h">Text me about your business.</h2><p class="muted">Or send the form and I’ll text you back. No pressure.</p></div>
   <div class="ct-main">
     <span id="details"></span>
-    <div class="switch-row">
-      <div class="seg seg-wide" data-switch="mode" role="group" aria-label="How do you want to start?">
-        <button type="button" data-value="book" data-hash="book" aria-pressed="true">Pick a time</button>
-        <button type="button" data-value="details" data-hash="details" aria-pressed="false">Have Andrew call me</button>
-      </div>
+    {{textcta here}}
+    <h3 class="h3 ct-or" id="form">Or send me a message</h3>
+    <div class="card form-card" id="formCard">
+      <div class="ct-bar" aria-hidden="true"><i id="ctBar"></i></div>
+      <!-- WIX FORM MOUNT: the same quote form as contact.html. Do not rebuild it. -->
+      <div id="quote"></div>
+      <noscript><p>The form needs JavaScript. Call or text {{phone}}. I reply in under an hour, 7 AM to 9 PM.</p></noscript>
     </div>
-    <div class="mode" data-mode-show="book">
-      <div class="card">{{booking here}}</div>
-    </div>
-    <div class="mode" data-mode-show="details" data-pre-hide>
-      <div class="card form-card" id="formCard">
-        <div class="ct-bar" aria-hidden="true"><i id="ctBar"></i></div>
-        <!-- WIX FORM MOUNT: the same quote form as contact.html. Do not rebuild it. -->
-        <div id="quote"></div>
-        <noscript><p>The form needs JavaScript. Call or text {{phone}} and Andrew will reply in under an hour, 7 AM to 9 PM.</p></noscript>
-      </div>
-      <p class="small muted ct-fine">By sending, you agree Andrew can text you about your request. Reply STOP anytime. See the <a href="/privacy-policy.html">privacy policy</a>.</p>
-    </div>
+    <p class="small muted ct-fine">By sending, you agree Andrew can text you about your request. Reply STOP anytime. See the <a href="/privacy-policy.html">privacy policy</a>.</p>
     <div class="other-ways">
-      <h3 class="h3">Rather talk now?</h3>
+      <h3 class="h3">Rather call or email?</h3>
       {{ways}}
     </div>
   </div>
 </div></section>
-
-<!-- Phones: a text and call bar that stays at the bottom once the first button has scrolled away (assets/site.js). -->
-<div class="lp-stick" data-stick hidden><a class="btn btn-ghost" href="{{tel}}">Call</a><a class="btn btn-primary" href="sms:+13126000590?&amp;body=Hi%20Andrew%2C%20I%20saw%20your%20site.%20I%20want%20a%20website%20for%20my%20business.">Text Andrew</a></div>
 
 {{quoteform}}

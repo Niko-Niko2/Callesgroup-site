@@ -1,49 +1,38 @@
-<!--meta {"title": "Get a Free Website Quote | Elgin, IL | Calles Group",
- "description": "Book a free 20-minute quote call for a website, Brand Kit or care plan in Elgin, IL, or send your details. Replies in under an hour. Call or text 312-600-0590.",
- "nav": "contact", "crumb": "Contact", "scripts": "<script src=\"/assets/tools.js\" defer></script>\n"} -->
+<!--meta {"title": "Text Andrew for a Website Quote | Elgin, IL | Calles Group",
+ "description": "Text Andrew at 312-600-0590 about a website, Brand Kit, care plan or ads in Elgin, IL, or send the form. I reply in under an hour, 7 AM to 9 PM.",
+ "nav": "contact", "crumb": "Contact"} -->
 
-<section class="ct" aria-label="Book a free call or get a quote"><div class="wrap ct-grid">
+<section class="ct" aria-label="Text Andrew or send a message"><div class="wrap ct-grid">
   <div class="ct-intro">
-    <p class="eyebrow">Free call</p>
+    <p class="eyebrow">Contact</p>
     <h1>Let's talk about your business.</h1>
     <p class="need-line" id="needLine" hidden></p>
     <ol class="trust">
-      <li><span class="num">1</span>Pick a time or send your details</li>
+      <li><span class="num">1</span>Text me or send the form</li>
       <li><span class="num">2</span>Get a plan and a price</li>
       <li><span class="num">3</span>You decide, no pressure</li>
     </ol>
-    <p class="fast"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12"/><path d="M16 9v7l5 3"/></svg><span><b>Replies in under an hour, 7 AM to 9 PM.</b> From Andrew, not a bot.</span></p>
+    <p class="fast"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12"/><path d="M16 9v7l5 3"/></svg><span><b>I reply in under an hour, 7 AM to 9 PM.</b> From Andrew, not a bot.</span></p>
   </div>
 
   <div class="ct-main">
+    <!-- TEXT FIRST: phones get a "Text Andrew" button, computers get the number big. The form sits right under it.
+         #book and #details are old link targets; they land here too. -->
     <span id="book"></span><span id="details"></span>
-    <div class="switch-row">
-      <div class="seg seg-wide" data-switch="mode" role="group" aria-label="How do you want to start?">
-        <button type="button" data-value="book" data-hash="book" aria-pressed="true">Book a call</button>
-        <button type="button" data-value="details" data-hash="details" aria-pressed="false">Send your details</button>
-      </div>
-    </div>
+    <h2 class="sr">Text Andrew</h2>
+    {{textcta here}}
 
-    <div class="mode" data-mode-show="book">
-      <!-- BOOKING: pick a day and a time of day, then text it or ask for a call back.
-           Add a scheduler link to business.booking.url in data/offers.json to show "See open times" on top. -->
-      <h2 class="sr">Book a free call</h2>
-      {{booking}}
+    <h2 class="h3 ct-or" id="form">Or send me a message</h2>
+    <div class="card form-card" id="formCard">
+      <div class="ct-bar" aria-hidden="true"><i id="ctBar"></i></div>
+      <!-- WIX FORM MOUNT: Wix installs the quote form (ID 8b564ebe-a6cc-4e87-8255-c3ebdfde4c20) here. Do not rebuild it. -->
+      <div id="quote"></div>
+      <noscript><p>The quote form needs JavaScript. Call or text {{phone}}, or email {{email}}. I reply {{reply}}.</p></noscript>
     </div>
-
-    <div class="mode" data-mode-show="details" data-pre-hide>
-      <h2 class="sr">Quote request form</h2>
-      <div class="card form-card" id="formCard">
-        <div class="ct-bar" aria-hidden="true"><i id="ctBar"></i></div>
-        <!-- WIX FORM MOUNT: Wix installs the quote form (ID 8b564ebe-a6cc-4e87-8255-c3ebdfde4c20) here. Do not rebuild it. -->
-        <div id="quote"></div>
-        <noscript><p>The quote form needs JavaScript. Call or text {{phone}}, or email {{email}}, and Andrew will reply {{reply}}.</p></noscript>
-      </div>
-      <p class="small muted ct-fine">See the <a href="/privacy-policy.html">privacy policy</a>.</p>
-    </div>
+    <p class="small muted ct-fine">By sending, you agree Andrew can text you about your request. Reply STOP anytime. See the <a href="/privacy-policy.html">privacy policy</a>.</p>
 
     <div class="other-ways">
-      <h2 class="h3">Rather talk now?</h2>
+      <h2 class="h3">Rather call or email?</h2>
       {{ways}}
     </div>
   </div>

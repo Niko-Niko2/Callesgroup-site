@@ -62,20 +62,12 @@
     biz: "El nombre de su negocio", kick: function (t, c) { return t + " en " + c; }, call: "Llamar ahora", quote: "Presupuesto gratis",
     photo: "Aquí van las fotos de sus trabajos", rev: "Aquí se ven sus reseñas de Google", foot: function (c) { return "Servicio en " + c + " y alrededores"; },
     hello: function (b) { return "Hola, " + b + ". Esta muestra es para usted."; },
-    smsDemo: function (s) { return s.biz ? "Hola Andrew, soy de " + s.biz + ". Vi la muestra del sitio para mi negocio de " + s.trade.toLowerCase() + " en " + s.town + ". Quiero una llamada gratis." : "Hola Andrew, vi la muestra en callesgroup.com. Quiero una llamada gratis para mi negocio."; },
-    smsBook: function (s, when) { return "Hola Andrew" + (s.biz ? ", soy de " + s.biz : "") + ". Quiero una llamada gratis " + when + "."; },
-    note: function (s, when) { return "Favor de llamarme " + when + "." + (s.biz ? " Negocio: " + s.biz + "." : ""); },
-    today: "Hoy", when: function (day, time, isToday) { return (isToday ? "hoy" : "el " + day) + " a las " + time; },
-    loc: "es-US"
+    smsDemo: function (s) { return "Hola Andrew" + (s.biz ? ", soy de " + s.biz : "") + ". Quiero una página web para mi negocio" + (s.other ? "" : " de " + s.trade.toLowerCase()) + " en " + s.town + ". Vi la muestra en su sitio."; }
   } : {
     biz: "Your Business Name", kick: function (t, c) { return t + " in " + c; }, call: "Call now", quote: "Free estimate",
     photo: "Your job photos go here", rev: "Your Google reviews show here", foot: function (c) { return "Serving " + c + " and nearby towns"; },
     hello: function (b) { return b + ", this sample is for you."; },
-    smsDemo: function (s) { return s.biz ? "Hi Andrew, it's " + s.biz + ". I saw the sample site for my " + s.trade.toLowerCase() + " business in " + s.town + ". I'd like a free call." : "Hi Andrew, I saw the sample site on callesgroup.com. I'd like a free call for my business."; },
-    smsBook: function (s, when) { return "Hi Andrew" + (s.biz ? ", it's " + s.biz : "") + ". I'd like a free call " + when + "."; },
-    note: function (s, when) { return "Please call me " + when + "." + (s.biz ? " Business: " + s.biz + "." : ""); },
-    today: "Today", when: function (day, time, isToday) { return (isToday ? "today" : day) + " at " + time; },
-    loc: "en-US"
+    smsDemo: function (s) { return "Hi Andrew" + (s.biz ? ", it's " + s.biz : "") + ". I want a website for my " + (s.other ? "" : s.trade.toLowerCase() + " ") + "business in " + s.town + ". I saw the sample site."; }
   };
 
   function clean(v, n) { return String(v == null ? "" : v).replace(/[<>\u0000-\u001f]/g, "").replace(/\s+/g, " ").trim().slice(0, n); }
@@ -104,7 +96,7 @@
   S.biz = clean(S.biz, 40); S.town = clean(S.town, 28) || "Elgin"; S.pal = +S.pal >= 0 && +S.pal <= 5 ? Math.floor(+S.pal) : 0;
   function save() { try { sessionStorage.setItem("cg", JSON.stringify(S)); } catch (e) {} }
   if (linked) save();  // a pitch link's name follows the owner to the booking page
-  function view() { var t = trade(S.tk); return { biz: S.biz, trade: t.n[L], town: S.town }; }
+  function view() { var t = trade(S.tk); return { biz: S.biz, trade: t.n[L], town: S.town, other: t.k === "other" }; }
   var listeners = [];
   function changed() { save(); listeners.forEach(function (fn) { fn(); }); }
 
@@ -129,7 +121,8 @@
         b.setAttribute("aria-pressed", +b.dataset.pal === S.pal);
         if (+b.dataset.pal === S.pal && $("swName")) $("swName").textContent = b.dataset.name;
       });
-      var tx = $("demoText"); if (tx) tx.href = sms(T.smsDemo(view()));
+      // Every "Text Andrew" link in the sample's hero carries the trade and town the visitor picked.
+      [].forEach.call(d.querySelectorAll("[data-demo-text] a[href^='sms:']"), function (a) { a.href = sms(T.smsDemo(view())); });
       if (animate && !reduce) { ps.classList.remove("swap"); void ps.offsetWidth; ps.classList.add("swap"); clearTimeout(swapT); swapT = setTimeout(function () { ps.classList.remove("swap"); }, 600); }
     };
     bizIn.value = S.biz; townIn.value = S.town;
@@ -196,33 +189,4 @@
     }
   }
 
-  /* ---------- 3. Ask for a call time ---------- */
-  // The times offered are Andrew's call hours, set in data/offers.json and passed in on the element.
-  [].forEach.call(d.querySelectorAll("[data-bk]"), function (bk) {
-    var days = bk.querySelector("[data-bk-days]"), times = bk.querySelector("[data-bk-times]"), biz = bk.querySelector("#bkBiz");
-    var sum = bk.querySelector("[data-bk-sum]"), text = bk.querySelector("[data-bk-text]"), form = bk.querySelector("[data-bk-form]");
-    var nums = function (v, fallback) { var a = String(v || "").split(",").map(Number).filter(function (n) { return n >= 0 && n < 24; }); return a.length ? a : fallback; };
-    var hours = { wd: nums(bk.dataset.weekday, [18, 19, 20]), we: nums(bk.dataset.weekend, [15, 16, 17, 18]) };
-    var now = new Date(), list = [], cur = 0;
-    // Today is offered only while a call time is still at least an hour or so away.
-    for (var i = 0; list.length < 6 && i < 12; i++) {
-      var day = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
-      var hrs = (day.getDay() === 0 || day.getDay() === 6) ? hours.we : hours.wd;
-      if (i === 0) hrs = hrs.filter(function (h) { return h >= now.getHours() + 2; });
-      if (hrs.length) list.push({ label: day.toLocaleDateString(T.loc, { weekday: "short", month: "short", day: "numeric" }), hrs: hrs, today: i === 0 });
-    }
-    var button = function (label, on) { var b = d.createElement("button"); b.type = "button"; b.className = "pick"; b.textContent = label; b.setAttribute("aria-pressed", on); return b; };
-    var clock = function (h) { return new Date(2000, 0, 1, h).toLocaleTimeString(T.loc, { hour: "numeric", minute: "2-digit" }); };
-    list.forEach(function (it, i) { var b = button(it.today ? T.today : it.label, i === 0); b.dataset.i = i; days.appendChild(b); });
-    var fillTimes = function () { times.textContent = ""; list[cur].hrs.forEach(function (h, j) { times.appendChild(button(clock(h), j === 0)); }); };
-    if (biz) biz.value = S.biz;
-    var when = function () { var it = list[cur], tt = times.querySelector('[aria-pressed="true"]'); return T.when(it.label, tt ? tt.textContent : "", it.today); };
-    var paint = function () { var w = when(); sum.textContent = w.charAt(0).toUpperCase() + w.slice(1); text.href = sms(T.smsBook(view(), w)); };
-    days.addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; cur = +b.dataset.i; press(days, b); fillTimes(); paint(); });
-    times.addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; press(times, b); paint(); });
-    if (biz) biz.addEventListener("input", function () { S.biz = clean(biz.value, 40); save(); paint(); });
-    // "Have Andrew call me": carry the chosen time into the quote form's message box.
-    if (form) form.addEventListener("click", function () { window.CG_CALL_NOTE = T.note(view(), when()); if (window.cgSetNote) window.cgSetNote(); });
-    fillTimes(); paint();
-  });
 })();

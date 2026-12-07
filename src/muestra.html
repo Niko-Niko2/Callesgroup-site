@@ -1,5 +1,5 @@
 <!--meta {"title": "Vea una Muestra con el Nombre de su Negocio | Calles Group",
- "description": "Escriba el nombre de su negocio y vea una muestra de sitio web para su oficio. Después sume un estimado con precios fijos. Llamada gratis.",
+ "description": "Escriba el nombre de su negocio y vea una muestra de sitio web para su oficio. Después sume un estimado con precios fijos. Mándele un texto a Andrew.",
  "nav": "", "lang": "es", "scripts": "<script src=\"/assets/tools.js\" defer></script>\n"} -->
 
 <section class="hero hero-home" id="top"><div class="wrap">
@@ -14,8 +14,7 @@
       <span class="try-l" id="dTradeL">Su oficio</span>
       <div class="chips-row" id="dTrades" role="group" aria-labelledby="dTradeL"><noscript>Active JavaScript para probar la muestra.</noscript></div>
     </form>
-    <div class="btns"><a class="btn btn-primary" href="/es.html#llamada">Agende su llamada gratis</a><a class="btn btn-ghost" id="demoText" href="{{sms}}">Escríbale a Andrew</a></div>
-    <p class="small muted">Llamada gratis de 20 minutos. Respondo en menos de una hora, de 7 AM a 9 PM. Le atiende Andrew, en español.</p>
+    <div class="tf-wrap" data-demo-text>{{textcta}}</div>
   </div>
   <div class="demo" id="demo">
     <div class="phone rv"><div class="ps" id="ps" data-pal="0" aria-label="Sitio web de muestra">
@@ -39,7 +38,7 @@
 </div></section>
 
 <section class="sec band" id="price" aria-labelledby="price-h"><div class="wrap">
-  <div class="sec-head"><h2 id="price-h">Lo que cuesta.</h2><p class="muted">Precios fijos. Usted recibe su número exacto por escrito en la llamada gratis.</p></div>
+  <div class="sec-head"><h2 id="price-h">Lo que cuesta.</h2><p class="muted">Precios fijos. Usted recibe su precio exacto por escrito antes de empezar.</p></div>
   {{lineitems}}
   <div class="stamp-row">{{stamp}}</div>
 </div></section>

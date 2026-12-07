@@ -201,20 +201,6 @@
     } else go(1);
   }
 
-  // Ad landing page: the call bar at the bottom of a phone. It shows once the first button has scrolled away
-  // and hides while the booking part is on screen, so it never covers the thing it points to.
-  var stick = d.querySelector("[data-stick]");
-  if (stick && "IntersectionObserver" in window) {
-    var first = d.querySelector(".hero .btn-primary"), bookSec = d.getElementById("book"), seen = { first: true, book: false };
-    stick.hidden = false;
-    var sio2 = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { seen[e.target === first ? "first" : "book"] = e.isIntersecting; });
-      stick.classList.toggle("on", !seen.first && !seen.book);
-    });
-    if (first) sio2.observe(first);
-    if (bookSec) sio2.observe(bookSec);
-  }
-
   // Home page: how many jobs pay for a website. The price comes from offers.json through data-price.
   var pay = d.getElementById("payback");
   if (pay) {

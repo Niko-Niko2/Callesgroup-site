@@ -187,7 +187,7 @@ h1,h2,p{{margin:0}} h1,h2{{font-weight:700;letter-spacing:-.022em;line-height:1.
 
 <section class="sc" id="s4"><h2 class="ttl an" id="t4">Here’s how it goes.</h2><div class="corner an" id="c4">{LOCK}</div>
   <div class="rows"><i class="pl" id="pl"></i>
-    <div class="row an" id="k1"><div class="num" id="n1">1</div><div><h3>Free quote call</h3><p>20 minutes. You get a plan and a flat price.</p></div></div>
+    <div class="row an" id="k1"><div class="num" id="n1">1</div><div><h3>Text me</h3><p>Tell me about your business. Get a flat price.</p></div></div>
     <div class="row an" id="k2"><div class="num" id="n2">2</div><div><h3>You see it first</h3><p>Nothing goes live until you approve it.</p></div></div>
     <div class="row an" id="k3"><div class="num" id="n3">3</div><div><h3>Launch</h3><p>On a domain in your name. It’s yours.</p></div></div>
   </div></section>
@@ -201,9 +201,9 @@ h1,h2,p{{margin:0}} h1,h2{{font-weight:700;letter-spacing:-.022em;line-height:1.
   <p class="care an" id="care">Care plans from <b>{CARE} a month</b>. Hosting included.</p></section>
 
 <section class="sc" id="s6"><div class="s6l"><h2 class="an" id="h6">You work with me directly.</h2><p class="an" id="s6p">I’m Andrew Calles. Calles Group is me, based in Elgin.</p>
-  <div class="list"><div class="li an" id="i1">{check(1)}Replies {REPLY}</div><div class="li an" id="i2">{check(2)}A flat price in writing</div><div class="li an" id="i3">{check(3)}Your domain stays in your name</div><div class="li an" id="i4">{check(4)}Hablo español</div></div></div></section>
+  <div class="list"><div class="li an" id="i1">{check(1)}I reply {REPLY}</div><div class="li an" id="i2">{check(2)}A flat price in writing</div><div class="li an" id="i3">{check(3)}Your domain stays in your name</div><div class="li an" id="i4">{check(4)}Hablo español</div></div></div></section>
 
-<section class="sc" id="s7"><div class="ctr" id="c7"><div class="an" id="lk7">{LOCK}</div><h2 class="an" id="h7a">Your business is good.</h2><h2 class="an" id="h7b">Let’s make it look that way.</h2><div class="btn an" id="b7">Book a free call<i class="rip big" id="rp7"></i></div><div class="contact an" id="ct7"><span>{PHONE}</span><i></i><span>callesgroup.com</span></div></div></section>
+<section class="sc" id="s7"><div class="ctr" id="c7"><div class="an" id="lk7">{LOCK}</div><h2 class="an" id="h7a">Your business is good.</h2><h2 class="an" id="h7b">Let’s make it look that way.</h2><div class="btn an" id="b7">Text Andrew<i class="rip big" id="rp7"></i></div><div class="contact an" id="ct7"><span>{PHONE}</span><i></i><span>callesgroup.com</span></div></div></section>
 
 <div id="bar"></div>
 <script>

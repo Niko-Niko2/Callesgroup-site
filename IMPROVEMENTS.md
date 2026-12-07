@@ -5,7 +5,6 @@
 - 2026-12-03, contact.html: add an option named exactly "Ads" to the Wix quote form's "What do you need?" field (Wix dashboard, Forms). `?need=ads` already ticks it once it exists; until then the ad plans go into the message box.
 
 
-- 2026-12-02, contact.html: "Book a call" still only opens a text message. A real booking link in `business.booking.url` (a Google Calendar appointment page) would make it one tap. Needs Andrew to create the page.
 - 2026-12-02, privacy-policy.html: still says "we" (left alone on purpose, it is a legal page).
 
 - 2026-11-15, pricing.html: add the 50% deposit links under Launch ($750) and Growth ($1,000) once the payment links exist.
@@ -17,6 +16,7 @@
 
 ## Done
 
+- 2026-12-07, sitewide (EN + ES): text first. Main button on phones is "Text Andrew" (sms with a typed hello, matching the town or trade); on computers the number is set big ("Text 312-600-0590"); the quote form is the second option everywhere and sits right under it on the contact page, with the consent line. Call-time picker and the contractors sticky bar removed; every "Book a free call" line replaced. Intro video and og-image re-made with the new button. Google Ads conversions on text taps, call taps and the thank-you page are tested. Why: Andrew's call, people text faster than they book.
 - 2026-12-07, contractors.html: text-first on phones (Text Andrew button with pre-filled text, sticky bar Call + Text Andrew), consent line under form. Why: contractors on phones text faster than they fill forms (Andrew's call).
 - 2026-12-07, sitewide: reply promise changed from "within 24 hours" to "in under an hour, 7 AM to 9 PM" (offers.json replyTime, EN + ES, town meta). Why: speed to lead.
 

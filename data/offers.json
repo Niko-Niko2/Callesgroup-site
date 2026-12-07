@@ -22,29 +22,6 @@
     "replyTime": "in under an hour, 7 AM to 9 PM",
     "siteUrl": "https://www.callesgroup.com",
     "wixFormId": "8b564ebe-a6cc-4e87-8255-c3ebdfde4c20",
-    "booking": {
-      "service": "Free quote call",
-      "minutes": 20,
-      "where": "In person or video",
-      "url": "",
-      "hours": {
-        "weekday": [
-          18,
-          19,
-          20
-        ],
-        "weekend": [
-          15,
-          16,
-          17,
-          18,
-          19,
-          20
-        ]
-      },
-      "hoursNote": "Weekdays after 6pm. Saturday and Sunday after 3pm.",
-      "hoursNote_es": "Entre semana después de las 6 pm. Sábado y domingo después de las 3 pm."
-    },
     "languages": [
       "English",
       "Spanish"
@@ -110,7 +87,7 @@
       "name": "Premium",
       "price": 3500,
       "pitch": "I write the words, take the photos and build it all. Priced to fit your project.",
-      "pages": "Up to 8 (bigger sites quoted on your call)",
+      "pages": "Up to 8 (bigger sites quoted for you)",
       "timeline": "3 to 4 weeks",
       "rounds": 3,
       "buildsOn": "Growth",
@@ -123,7 +100,7 @@
       ],
       "es": {
         "pitch": "Yo escribo los textos, tomo las fotos y hago todo el sitio. El precio depende de su proyecto.",
-        "pages": "Hasta 8 (sitios más grandes se cotizan en la llamada)",
+        "pages": "Hasta 8 (sitios más grandes se cotizan aparte)",
         "timeline": "De 3 a 4 semanas",
         "includes": [
           "Yo escribo todos los textos por usted",
@@ -206,7 +183,7 @@
     ]
   },
   "photosNote": "Outside 25 miles, including Chicago, there's a $75 travel fee.",
-  "customBand": "Need something that's not on the menu? Off-menu work is $100 an hour. Tell me on your call.",
+  "customBand": "Need something that's not on the menu? Off-menu work is $100 an hour. Just text me.",
   "carePlans": [
     {
       "key": "care-essentials",
@@ -445,7 +422,7 @@
       "id": "pay-extra",
       "group": "Payment",
       "q": "What if I need work outside my package?",
-      "a": "Need something that's not on the menu? Off-menu work is $100 an hour. Tell me on your call."
+      "a": "Need something that's not on the menu? Off-menu work is $100 an hour. Just text me."
     },
     {
       "id": "own-site",

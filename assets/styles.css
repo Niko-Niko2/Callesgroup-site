@@ -55,6 +55,14 @@ b,strong{font-weight:700}
 .btn-wrap{white-space:normal;text-align:center;line-height:1.3;padding-block:12px}
 .btn-sm{min-height:44px;padding:0 14px;font-size:.9rem}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
+/* Text first. Phones (.tf-m): a "Text Andrew" button, the form button under it. Computers (.tf-d): the number, big, then the form. */
+@media (max-width:759px){.tf-d{display:none!important}}
+@media (min-width:760px){.tf-m{display:none!important}}
+.tf{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.tf-num{flex:1 1 100%;color:var(--accent);text-decoration:none;font-weight:800;font-size:clamp(1.9rem,3.6vw,2.7rem);line-height:1.1;letter-spacing:-.01em;white-space:nowrap}
+.tf-num span{display:block;font-size:.95rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.tf-num:hover{color:var(--accent-hover)}
+@media (max-width:759px){.tf{flex-direction:column;align-items:stretch;max-width:440px;width:100%}}
 @media (max-width:479px){.btns .btn{flex:1 1 100%}}
 
 /* Header */
@@ -82,10 +90,10 @@ b,strong{font-weight:700}
   .nav .nav-phone{display:flex;color:var(--accent)}
 }
 /* Phones: the wordmark and the two header buttons need about 470px at full size, so anything narrower gets the compact header. */
-@media (max-width:479px){.brand{font-size:.8rem;letter-spacing:.08em;gap:.5em}.hdr-m .btn-sm{padding:0 11px}}
-@media (max-width:374px){.hdr-m{gap:6px}.hdr-m .btn-sm{padding:0 9px}}
+@media (max-width:479px){.brand{font-size:.8rem;letter-spacing:.08em;gap:.5em}.hdr-m .btn-sm{padding:0 9px}}
+@media (max-width:374px){.hdr-m{gap:6px}.hdr-m .btn-sm{padding:0 7px;font-size:.88rem}}
 @media (max-width:374px){.brand{font-size:.74rem;letter-spacing:.06em}}
-@media (max-width:359px){:root{--gut:14px}.brand{font-size:.68rem;letter-spacing:.04em}.hdr .wrap{gap:8px}.hdr-m .btn-sm{padding:0 8px;font-size:.84rem}}
+@media (max-width:359px){:root{--gut:14px}.brand{font-size:.68rem;letter-spacing:.04em}.hdr .wrap{gap:8px}.hdr-m .btn-sm{padding:0 6px;font-size:.8rem}}
 
 /* Sections: generous space, a hairline, and a slightly lifted band every other one */
 .sec{padding-block:clamp(56px,9vw,96px)}
@@ -373,15 +381,6 @@ a.chip:hover{background:var(--accent);color:var(--on-accent)}
 .ways{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:460px}
 .ways .btn{width:100%;padding:0 10px}
 .ways-num{color:var(--muted)}
-.bk{display:grid;gap:22px}
-.bk-group{display:grid;gap:10px;border:0;margin:0;padding:0;min-width:0}
-.bk-group legend,.bk-l{font-weight:600;padding:0;margin-bottom:10px;display:block}
-.bk-picks{display:flex;flex-wrap:wrap;gap:8px}
-.bk-picks .pick{min-height:46px;font-size:.95rem}
-.bk-in{width:100%;min-height:52px;padding:10px 14px;border-radius:10px;border:1.5px solid var(--line-2);background:var(--field);color:var(--ink);font:inherit}
-.bk-in:focus{outline:none;border-color:var(--accent)}
-.bk-sum{border-left:3px solid var(--accent);padding:4px 0 4px 14px;color:var(--muted)}
-.bk-sum span{display:block;color:var(--ink);font-weight:700;font-size:1.1rem}
 .form-card{padding:24px;gap:0;overflow:hidden}
 .ct-bar{height:3px;margin:-24px -24px 22px;background:var(--line)}
 .ct-bar i{display:block;height:100%;width:8%;background:var(--accent);transition:width .4s var(--ease)}
@@ -690,8 +689,6 @@ a.box:hover{border-color:var(--accent)}
 .hdr-tel{display:inline-flex;align-items:center;gap:8px;color:var(--accent);font-weight:600;text-decoration:none;white-space:nowrap}
 .hdr-tel svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media (max-width:599px){.hdr-tel span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.hdr-tel{min-width:44px;min-height:44px;justify-content:center;border:1px solid var(--line-2);border-radius:999px}}
-.lp-short{display:none}
-@media (max-width:479px){.lp-long{display:none}.lp-short{display:inline}}
 .ftr-bare .ftr-base{margin-top:0}
 .lp-story{gap:32px;justify-items:stretch}
 .lp-story .story-phone{justify-self:center}
@@ -704,7 +701,6 @@ a.box:hover{border-color:var(--accent)}
 }
 .lp-book{scroll-margin-top:var(--hdr)}
 .lp-book #details{display:block;scroll-margin-top:calc(var(--hdr) + 120px)}
-.lp-book .switch-row{margin-bottom:18px}
 /* Motion: the hero words rise once on load, and each part below fades up as it scrolls in. None of it runs for visitors who ask for less motion. */
 @media (prefers-reduced-motion:no-preference){
   .js .lp-story .hero-copy>*{animation:rise .6s var(--ease) both}
@@ -717,15 +713,6 @@ a.box:hover{border-color:var(--accent)}
   .js .sec-head.rv,.js .steps .rv,.js .me .rv{transition:opacity .5s var(--ease),transform .5s var(--ease)}
   .js .steps .rv.in .num{animation:pop .45s var(--ease) .15s both}
 }
-/* Phones: a call bar that slides up once the first button is out of view, and steps aside at the booking part. */
-.lp-stick{position:fixed;inset:auto 0 0 0;z-index:60;display:flex;gap:10px;padding:10px var(--gut) calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .3s var(--ease)}
-.lp-stick.on{transform:none}
-.lp-stick .btn{flex:1 1 0}
-.lp-stick .btn-ghost{flex:0 0 auto}
-@media (min-width:760px){.lp-stick{display:none}}
-.lp-d{display:none}
-@media (min-width:760px){.lp-m{display:none}.lp-d{display:inline-flex}}
-
 /* Ads (pricing page and es.html): two cards, then the ad-budget box */
 .wix-box{margin-top:24px;padding:20px 22px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
 .wix-box p{margin:0}
@@ -737,3 +724,9 @@ a.box:hover{border-color:var(--accent)}
 .ads-faq{margin-top:32px}
 .svc .item-p{white-space:nowrap}
 .svc .item-p small{font-size:.5em;font-weight:600;color:var(--muted);letter-spacing:0}
+/* Contact page: the text button or number, then the form right under it */
+.ct-main .tf-reply{display:none}
+.ct-or{margin:30px 0 14px;padding-top:24px;border-top:1px solid var(--line)}
+@media (min-width:760px){.ct-or{margin-top:22px}}
+.tf-wrap{display:grid;gap:12px;min-width:0}
+@media (max-width:939px){.hero-home .tf-wrap{order:5}}

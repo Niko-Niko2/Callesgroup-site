@@ -15,7 +15,7 @@ TOWNS = [{'slug': 'elgin',
   'lead': 'Calles Group is an Elgin web design studio. I build websites that work great on phones, plus logos and branding '
           'for the businesses that keep this city running, at flat prices you see before I start.',
   'why_h': "A web designer who's actually from here",
-  'why': ['Elgin is home base. When you call 312-600-0590 or send a quote request, you reach Andrew Calles, '
+  'why': ['Elgin is home base. When you text 312-600-0590 or send the form, you reach Andrew Calles, '
           'the person who designs and builds your site, not a call center or an out-of-state agency.',
           'Most Elgin customers find a contractor, salon or restaurant on their phone, often by searching '
           'for something nearby. Every site I build is designed for phones first and set up so Google knows '
@@ -31,7 +31,7 @@ TOWNS = [{'slug': 'elgin',
            'suburbs and Chicago. Elgin businesses get the same flat prices as everyone else.'],
           ['How much does a website cost in Elgin?',
            'My websites start at $1,500 for a Launch site of up to 3 pages. A Growth site is $2,000 and a '
-           'Premium site, where I write all the words for you, starts at $3,500. You get a flat price on your free call, '
+           'Premium site, where I write all the words for you, starts at $3,500. You get a flat price in writing, '
            'before any work starts.'],
           ['Can you help my Elgin business show up on Google Maps?',
            'Yes. Growth and Premium include your Google Maps listing, set up right: what you do, the area you cover, your hours and photos, so you can show up when '
@@ -87,7 +87,7 @@ TOWNS = [{'slug': 'elgin',
            "Yes. I'm based in Elgin and work with businesses in Bartlett and the nearby northwest "
            'suburbs.'],
           ['Can you redesign my existing website?',
-           'Yes. Tell me about your current site on your free call and I\'ll give you a clear, flat price.'],
+           'Yes. Text me about your current site and I\'ll give you a clear, flat price.'],
           ['How long does a website take?',
            '1 to 2 weeks for a Launch site, 2 to 3 weeks for Growth and 3 to 4 weeks for Premium. Timelines '
            'start once I have your text, photos and logo.']]},

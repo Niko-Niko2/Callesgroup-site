@@ -1,6 +1,6 @@
 # Calles Group website
 
-The live site is https://www.callesgroup.com, hosted on GitHub Pages from `main`. Wix (site ID 95f7b2da-02f4-4d86-b63c-1c979194352b) still runs the quote form, bookings, invoices and DNS. This repo holds every file, and `main` should always match what is live.
+The live site is https://www.callesgroup.com, hosted on GitHub Pages from `main`. Wix (site ID 95f7b2da-02f4-4d86-b63c-1c979194352b) still runs the quote form, invoices and DNS. This repo holds every file, and `main` should always match what is live.
 
 The pages are plain HTML, one stylesheet (`assets/styles.css`) and two small scripts (`assets/site.js` for menus and switches, `assets/tools.js` for the selling tools). There's no framework and nothing builds at runtime. Every page reads fine with JavaScript off.
 
@@ -8,7 +8,7 @@ The redesign was built on the `v2-estimate` branch and went live on 2026-11-13. 
 
 ## The home page is six sections
 
-Hero (headline, one Book a free call button, the intro video), "What I do." (three boxes: Website from the lowest package price, paid once; Care plan, monthly with every site; Ads, monthly and optional; `{{services}}` / `t_services()`, each linking to its part of `pricing.html`, plus the payback line), the three-step story (found, trusted, called), the three steps of working together, who Andrew is, and the closing call band. The founding offer is on `pricing.html` and `es.html`, not the English home page. `es.html` keeps the three package boxes, since there is no Spanish pricing page. Nothing on it needs explaining: no forms, sliders or things to tick. The one optional tap is the payback line under the prices.
+Hero (headline, the Text Andrew button with the form button under it, the intro video), "What I do." (three boxes: Website from the lowest package price, paid once; Care plan, monthly with every site; Ads, monthly and optional; `{{services}}` / `t_services()`, each linking to its part of `pricing.html`, plus the payback line), the three-step story (found, trusted, called), the three steps of working together, who Andrew is, and the closing call band. The founding offer is on `pricing.html` and `es.html`, not the English home page. `es.html` keeps the three package boxes, since there is no Spanish pricing page. Nothing on it needs explaining: no forms, sliders or things to tick. The one optional tap is the payback line under the prices.
 
 - **The story** (`{{story}}`, words in `t_story()` in `tools/build.py`): a small phone plays three scenes once when it comes into view: a search with "Your business" in the results, the website opening, and the call. `assets/site.js` sets `data-step` (0 waiting, then 1, 2, 3, three seconds each) and the stylesheet does the rest. Tapping a step shows its scene again. It never loops. With less motion asked for it stands still on the first scene; with scripts off the phone shows the website scene and the three steps read as plain text. The scenes are shapes only: no reviews, ratings or numbers.
 - **The payback line** (`{{payback}}`): "What's one job worth to you?" with six amounts to tap. It answers with how many jobs pay for the lowest-priced website (the price comes from `offers.json`; the words are in `t_payback()`). Nothing is picked to start with, so the number is always the visitor's own. It keeps its "Just the math, not a promise" line. The interactive selling tools (sample site, missed-calls calculator, estimate builder) live on `sample.html`, which the home page links to once and which pitch links open (the Spanish twin is `muestra.html`). Before adding a section to the home page, take one away.
@@ -26,7 +26,7 @@ tools/towns.py       the local copy for each town page
 tools/og-image.html  source for og-image.png (the link preview image)
 assets/styles.css    all styles; colors are tokens at the top of the file
 assets/site.js       menu, switches, accordions, swipe dots
-assets/tools.js      the sample site in the phone, the estimate, pitch links and the call request
+assets/tools.js      the sample site in the phone, the estimate and pitch links
 assets/fonts/        the typeface (Montserrat, SIL Open Font License), hosted here
 ```
 
@@ -42,10 +42,16 @@ One rule a visitor has to understand: **one price to build the website, one smal
 
 - **Websites** (`packages` in `offers.json`): every package carries the same facts in the same order: `pages`, `timeline`, `rounds` (of changes), then `includes` (what it adds, in plain words) and `buildsOn` (the package below it). The cards on `pricing.html` are stacked on a phone and three across on a desktop, with the list always open. Under each price is what starts it ("$750 to start": half the price, from the payment policy).
 - **Care plan** (`carePlans`): one plan is shown up front, the lowest-priced one. The bigger plans sit behind "Need more done each month?" (`careMore`). Each price also shows as a daily price (12 months over 365 days). The $479 plan is named Pro; its key is still `care-growth`, so old `?need=` links keep working. `careNote` / `careNote_es` is the one-sentence version shown under the prices on the home pages.
-- **Extras** (logo, Brand Kit, photo shoot): one short list on `pricing.html` (`{{extras}}`), no cards and no buttons. They are added on the call.
-- **When you pay** (`#pay` on `pricing.html`): four stops on a line that draws itself once (free call, half to start, the rest before launch, the care plan monthly).
+- **Extras** (logo, Brand Kit, photo shoot): one short list on `pricing.html` (`{{extras}}`), no cards and no buttons. They are added when we talk.
+- **When you pay** (`#pay` on `pricing.html`): four stops on a line that draws itself once (we talk, half to start, the rest before launch, the care plan monthly).
 
-**One button name.** The main button everywhere is "Book a free call" (`/contact.html#book`). Package and plan buttons carry what was picked: `/contact.html?need=growth#book`. "Text Andrew" is the only second button. Don't bring back "Get a free quote".
+**Text first (since 2026-12-07).** Nothing on the site asks people to book a call. Every call to action is `{{textcta}}` (`t_textcta()` in `tools/build.py`):
+- **Phones** (under 760px, `.tf-m`): a "Text Andrew" button. It is an `sms:` link with a hello already typed: "Hi Andrew, I want a website for my business." Town pages say "my Elgin business" (set per town), and a page can name its trade with `"smsFor"` in its meta (contractors.html: "contracting"). The sample pages type the trade and town the visitor picked. Spanish: "Hola Andrew, quiero una página web para mi negocio." Under it, a "Send a message" button to the form (`/contact.html#form`).
+- **Computers** (760px and up, `.tf-d`): "Text 312-600-0590", set big, with the same form button under it. The header button says "Text 312-600-0590" too.
+- Under both: "I reply in under an hour, 7 AM to 9 PM."
+- Package, care plan, founding and ads buttons (`pick_btns()`): on a phone, "Text Andrew" with the pick typed in ("I'm interested in Growth."); on a computer, "Ask about Growth" to `/contact.html?need=growth#form`, which ticks it in the form.
+- There is no sticky bottom bar on any page. The words live in `STR` (`book`, `textNum`, `formBtn`, `reply`, `smsBody`, `pickBody`, `adsBody`).
+Don't bring back "Book a free call" or "Get a free quote".
 
 **Plain words.** No trade words in anything a visitor reads: say "Your Google Maps listing", not "Google Business Profile setup"; "I write the words", not "copywriting"; "your web address", not "domain" on its own. The copy says "I", not "we" (the privacy policy is the one exception). The tag on the middle package is "Recommended".
 
@@ -75,17 +81,15 @@ The cards, care plan cards, "from" prices, quote form pre-fill and structured da
 
 ## Ads
 
-Ad management (Facebook, Instagram and Google) lives in `adPlans` in `data/offers.json`: the two plans (`monthly`, `setup`, `pitch`, `features`, plus `es`), the heading line `sub`, the ad-budget box `budget`, the fine print `fine` and the home page line `homeLine`, each with a Spanish twin under `adPlans.es`. The ads FAQs are the `"group": "Ads"` entries in `faqs`. `{{ads}}` draws the two cards, budget box and fine print (`#ads` on `pricing.html`, `#anuncios` on `es.html`), `{{adsline}}` the one line under the home prices, `{{adsfaq}}` the Spanish FAQs. Ads buttons go to `/contact.html?need=ads#book`, which ticks the form's "Ads" box once that option exists in the Wix form and writes the plans into the message box. Ad prices are not in the intro video or og-image, so changing them needs only a rebuild. The client always pays the ad budget to Facebook or Google directly: never word it otherwise.
+Ad management (Facebook, Instagram and Google) lives in `adPlans` in `data/offers.json`: the two plans (`monthly`, `setup`, `pitch`, `features`, plus `es`), the heading line `sub`, the ad-budget box `budget`, the fine print `fine` and the home page line `homeLine`, each with a Spanish twin under `adPlans.es`. The ads FAQs are the `"group": "Ads"` entries in `faqs`. `{{ads}}` draws the two cards, budget box and fine print (`#ads` on `pricing.html`, `#anuncios` on `es.html`), `{{adsline}}` the one line under the home prices, `{{adsfaq}}` the Spanish FAQs. Ads buttons text Andrew with the plan typed in (phones) or go to `/contact.html?need=ads#form` (computers), which ticks the form's "Ads" box once that option exists in the Wix form and writes the plans into the message box. Ad prices are not in the intro video or og-image, so changing them needs only a rebuild. The client always pays the ad budget to Facebook or Google directly: never word it otherwise.
 
 ## Care plans
 
 Care plans show monthly prices only (no yearly prices, no switch). Each plan's `features` in `offers.json` is a list of `{"t": text, "bold": true, "spotlight": true}`; the spotlight line is highlighted. The words above and below the card are `careHead` and `careFine`. Every website comes with a plan, and the plan keeps the site online (hosting): say it that way, and never name the hosting company on the site. Wix is mentioned only in the "Do I need Wix?" answer.
 
-## Booking and payments
+## Contact and payments
 
-- **Booking** works today without any setup. On `contact.html` (and on the Spanish page) the visitor picks a day and one of Andrew's call times, then taps "Text Andrew this time" (opens their messages app with the request written out) or "Have Andrew call me" (opens the quote form with the time already in the message box). Andrew confirms by text.
-  The call times are `business.booking.hours` in `data/offers.json`: the hours a call can start, on a 24-hour clock, for weekdays and for weekends (today: weekdays 18, 19, 20 and weekends 15 to 20). Change the sentence in `hoursNote` and `hoursNote_es` to match.
-  To add a real calendar, paste a booking link (a Google Calendar appointment schedule or a Wix Bookings page) into `business.booking.url` in `data/offers.json` and rebuild. A "See open times" button then shows above the request.
+- **Contact** (`contact.html`): the text button (phones) or the number big (computers), then the quote form right under it, then the consent line ("By sending, you agree Andrew can text you about your request. Reply STOP anytime."), then call / text / email. The call-time picker was removed on 2026-12-07; old `#book` and `#details` links still land at the top of the form side, and `/es.html#llamada` lands on the Spanish closing band.
 - **Payments**: `policies.payment.methods` lists what Andrew takes today (Zelle, cash) and `policies.payment.soon` is the card-payments line. The same facts are written out in the `pay-how` FAQ answer, in English and Spanish. Online payment is switched off (`"flags": { "paymentsLive": false }`). Once there's a pay button or payment link, set it to `true` and rebuild. `pay-deposit.html` then shows `<div id="wix-payment-mount">` in place of the card / Zelle / check instructions. Put the button or link inside it (edit `t_payment()` in `tools/build.py` if it's a plain link).
 
 ## The selling tools on the sample pages
@@ -94,7 +98,7 @@ They live on `sample.html` and `muestra.html` (Spanish). Both run in the visitor
 
 - **The sample site.** The visitor types their business name, picks a trade and a town, and the phone shows a sample home page with their name on it. The sample never shows invented reviews, photos or credentials: those spots say "Your job photos go here" and "Your Google reviews show here".
 - **The estimate** (see above).
-- **Pitch links.** Add the owner's details to the sample page address and it opens already filled in, with a hello by name. Old links to the home pages (`/?b=...`, `/es.html?b=...`) still work: they forward to the sample pages. The business name follows the owner to the booking page.
+- **Pitch links.** Add the owner's details to the sample page address and it opens already filled in, with a hello by name. Old links to the home pages (`/?b=...`, `/es.html?b=...`) still work: they forward to the sample pages. The business name and trade go into the typed text message.
 
   ```
   https://www.callesgroup.com/sample.html?b=Garcia+Roofing&t=roofing&c=Elgin
@@ -124,7 +128,7 @@ python3 tools/video/gen.py && python3 tools/video/audio.py && python3 tools/vide
 
 ## The Spanish pages
 
-`src/es.html` builds `es.html`, the Spanish home page: the same story, prices and payback line as the English one, plus the call request (`#llamada`) and four FAQs, because there are no Spanish contact or FAQ pages. `src/muestra.html` builds `muestra.html`, the Spanish sample page. Spanish prices and policy sentences live in `offers.json` next to the English ones (`es` inside each package, `founding.es`, `brandingNote_es`, `careNote_es`, and `es` inside the FAQs it shows), so a price change is still made in one file. The two home pages point at each other with `hreflang` tags, and so do the two sample pages. Interface words (menu, buttons) for both languages are in `STR` at the top of `tools/build.py`; the story and payback words are in `t_story()` and `t_payback()`.
+`src/es.html` builds `es.html`, the Spanish home page: the same story, prices and payback line as the English one, plus four FAQs, because there are no Spanish contact or FAQ pages. Its buttons text Andrew; the form button goes to the English form (`/contact.html#form`, labeled "en inglés"). `src/muestra.html` builds `muestra.html`, the Spanish sample page. Spanish prices and policy sentences live in `offers.json` next to the English ones (`es` inside each package, `founding.es`, `brandingNote_es`, `careNote_es`, and `es` inside the FAQs it shows), so a price change is still made in one file. The two home pages point at each other with `hreflang` tags, and so do the two sample pages. Interface words (menu, buttons) for both languages are in `STR` at the top of `tools/build.py`; the story and payback words are in `t_story()` and `t_payback()`.
 
 ## The quote form
 
@@ -148,7 +152,7 @@ The Google tag is on every page (`ads_tag()` in `tools/build.py`, `{{adstag}}` i
 "ads": { "googleTag": "AW-18609811003", "bookEvent": "AW-18609811003/LaTtCNOPhcQdELvc7KlF", "callEvent": "", "value": 1.0, "currency": "USD" }
 ```
 
-`googleTag` is the ID from the tag Google Ads hands out. Empty it and rebuild, and no page loads anything from Google. `bookEvent` and `callEvent` come from the event snippet Google Ads shows for a conversion: paste the event name (`conversion_event_...`) or, for an older account, the `AW-123/AbCd` value. `assets/site.js` sends them: `bookEvent` fires on a tap on any "text Andrew" link and once on `thank-you.html` after the quote form is sent (the form leaves a `cgLead` note in the browser, so opening the thank-you page directly counts nothing). `callEvent` is optional and fires on a tap on the phone number; without it, phone taps count as a booked call. The cookies paragraph in the privacy policy (`t_cookies()`) uses the tracking wording while a tag is set.
+`googleTag` is the ID from the tag Google Ads hands out. Empty it and rebuild, and no page loads anything from Google. `bookEvent` and `callEvent` come from the event snippet Google Ads shows for a conversion: paste the event name (`conversion_event_...`) or, for an older account, the `AW-123/AbCd` value. `assets/site.js` sends them: `bookEvent` fires on a tap on any "text Andrew" link and once on `thank-you.html` after the quote form is sent (the form leaves a `cgLead` note in the browser, so opening the thank-you page directly counts nothing). `test_tools.py` checks all three: a text tap, a call tap, and the thank-you page. `callEvent` is optional and fires on a tap on the phone number; without it, phone taps count as a booked call. The cookies paragraph in the privacy policy (`t_cookies()`) uses the tracking wording while a tag is set.
 
 ## The look: Graphite & Bone
 
@@ -176,7 +180,7 @@ The site is hosted on GitHub Pages (deploy from `main`, root folder; custom doma
 
 GitHub Pages serves every file in the repo, including `src/`, `partials/`, `tools/`, `data/` and this README (the repo is public anyway). `robots.txt` asks search engines to skip those folders so only the real pages get indexed.
 
-Wix still runs the quote form, bookings and invoices. `js/wix/` holds Wix's form scripts, unchanged (`config.js` holds the site's public client ID). Don't edit them.
+Wix still runs the quote form and invoices. `js/wix/` holds Wix's form scripts, unchanged (`config.js` holds the site's public client ID). Don't edit them.
 
 `sitemap.xml` and `site-pages.xml` are always identical. `site-pages.xml` is the one submitted to Google Search Console. Keep the `google-site-verification` meta tag on the home page (it's in `tools/build.py`).
 
@@ -200,7 +204,7 @@ All of it uses one easing, `cubic-bezier(.2,.7,.2,1)` (`--ease`), and with "redu
 Serve the site on port 8765 (`python3 -m http.server 8765` in this folder), then:
 
     python3 tools/tests/check.py         # links, anchors, titles, structured data, prices against offers.json
-    python3 tools/tests/test_tools.py    # the selling tools on the sample page, the home page, the Spanish page, booking
+    python3 tools/tests/test_tools.py    # the selling tools on the sample page, the home page, the Spanish page, text-first contact and the Google Ads conversions
     python3 tools/tests/test_motion.py   # pricing boxes, the price roll, reveals, scripts off, reduce motion,
                                          # and sideways scroll at 320, 344, 360, 390, 430, 900 and 1280px
 
