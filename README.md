@@ -170,6 +170,8 @@ The site is hosted on GitHub Pages (deploy from `main`, root folder; custom doma
 
 GitHub Pages serves every file in the repo, including `src/`, `partials/`, `tools/`, `data/` and this README (the repo is public anyway). `robots.txt` asks search engines to skip those folders so only the real pages get indexed.
 
+`llms.txt` (root) is a plain-text summary of the business for AI tools (ChatGPT, Perplexity, Google AI). `tools/build.py` writes it from `data/offers.json` on every build, so never hand-edit it. It is not in the sitemap on purpose (sitemaps are for pages).
+
 Wix still runs the quote form and invoices. `js/wix/` holds Wix's form scripts, unchanged (`config.js` holds the site's public client ID). Don't edit them.
 
 `sitemap.xml` and `site-pages.xml` are always identical. `site-pages.xml` is the one submitted to Google Search Console. Keep the `google-site-verification` meta tag on the home page (it's in `tools/build.py`).

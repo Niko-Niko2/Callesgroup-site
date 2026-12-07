@@ -955,8 +955,61 @@ def sitemap(urls):
         open(os.path.join(ROOT, f), "w", encoding="utf-8").write(xml)
 
 
+def llms_txt():
+    """llms.txt: plain-text summary for AI tools (llmstxt.org). Built from offers.json so prices never drift."""
+    pk = D["packages"]
+    lines = ["# %s" % B["name"], "",
+             "> Web design, branding, care plans and Facebook/Instagram/Google ads for local businesses. "
+             "Run by %s, based in %s, %s. Serving the Fox Valley, the northwest suburbs and Chicago. "
+             "English and Spanish." % (B["owner"], B["city"], B["state"]), "",
+             "Written in Andrew's own words (\"I\" means Andrew).", "",
+             "Flat prices, shown before any work starts. Every website comes with a monthly care plan "
+             "(hosting included). No lead or results guarantees.", "",
+             "## Contact", "",
+             "- Text or call Andrew at %s. I reply %s." % (B["phoneDisplay"], B["replyTime"]),
+             "- Email: %s" % B["email"],
+             "- Contact form: %s/contact.html#form" % BASE, "",
+             "## Websites", ""]
+    for p in pk:
+        lines.append("- %s: %s%s. %s Pages: %s. Timeline: %s." % (
+            p["name"], "from " if p.get("priceFrom") else "", money(p["price"]), p["pitch"], p["pages"], p["timeline"]))
+    f = D["founding"]
+    lines += ["- %s: %s Offer ends %s or when spots run out." % (f["title"], f["text"], f["ends"]), "",
+              "## Care plans (monthly, cancel anytime, hosting included)", ""]
+    for c in D["carePlans"]:
+        lines.append("- %s: %s/mo. %s." % (c["name"], money(c["monthly"]), "; ".join(x["t"] for x in c["features"])))
+    lines += ["", "## Ads", ""]
+    for a in D["adPlans"]["plans"]:
+        lines.append("- %s: %s/mo + %s one-time setup. %s" % (a["name"], money(a["monthly"]), money(a["setup"]), a["pitch"]))
+    lines += ["- " + D["adPlans"]["budget"], "- " + D["adPlans"]["fine"], "", "## Branding and photos", ""]
+    for b in D["branding"]:
+        lines.append("- %s: %s%s." % (b["name"], money(b["price"]),
+                     " (%s with a website)" % money(b["withWebsite"]) if b.get("withWebsite") else ""))
+    ph = D["photos"]
+    lines += ["- %s: %s. %s. %s" % (ph["name"], money(ph["price"]), "; ".join(ph["features"]), D["photosNote"]), "",
+              "## Payment and ownership", "",
+              "- " + D["policies"]["payment"]["deposit"], "- " + D["policies"]["payment"]["over2500"],
+              "- Payment by %s." % " or ".join(D["policies"]["payment"]["methods"]).replace("Cash", "cash")]
+    lines += ["- " + o for o in D["policies"]["ownership"]]
+    towns = D["serviceArea"]["towns"]
+    lines += ["", "## Service area", "",
+              "%s. %s" % (", ".join(t["name"] for t in towns), D["serviceArea"]["note"]), ""]
+    lines += ["- [Web design in %s, IL](%s/%s)" % (t["name"], BASE, t["page"]) for t in towns if t.get("page")]
+    lines += ["", "## Key pages", "",
+              "- [Home](%s/)" % BASE,
+              "- [Prices](%s/pricing.html): websites, branding, care plans and ads" % BASE,
+              "- [Care plans](%s/care-plans.html)" % BASE,
+              "- [Get found on Google](%s/get-found.html): local SEO and Google Business Profile" % BASE,
+              "- [FAQ](%s/faq.html)" % BASE,
+              "- [Contact](%s/contact.html)" % BASE,
+              "- [En español](%s/es.html)" % BASE, ""]
+    open(os.path.join(ROOT, "llms.txt"), "w", encoding="utf-8").write("\n".join(lines))
+
+
 if __name__ == "__main__":
     build_redirects()
     urls = build_src() + build_towns()
     sitemap(sorted(urls, key=lambda u: (u != BASE + "/", u)))
     print("sitemap.xml and site-pages.xml:", len(urls), "pages")
+    llms_txt()
+    print("built llms.txt")
