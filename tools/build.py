@@ -156,7 +156,7 @@ def t_textcta(where="page"):
     h = esc(page_sms())
     form = "" if where == "here" else '<a class="btn btn-ghost" href="%s">%s</a>' % ("#form" if where == "lp" else L["formHref"], esc(L["formBtn"]))
     return ('<div class="tf"><a class="btn btn-primary" href="%s">%s</a>%s</div><p class="small muted tf-reply">%s</p>'
-            % (h, esc(L["book"]), form, esc(L["reply"] % B["phoneDisplay"])))
+            % (h, esc(L["book"]), form, esc((L["reply"] % B["phoneDisplay"]).split(". ")[0] + "." if where == "here" else L["reply"] % B["phoneDisplay"])))
 
 
 def pick_btns(key, name, cls="primary", body="pickBody"):
