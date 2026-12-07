@@ -46,11 +46,11 @@ One rule a visitor has to understand: **one price to build the website, one smal
 - **When you pay** (`#pay` on `pricing.html`): four stops on a line that draws itself once (we talk, half to start, the rest before launch, the care plan monthly).
 
 **Text first (since 2026-12-07).** Nothing on the site asks people to book a call. Every call to action is `{{textcta}}` (`t_textcta()` in `tools/build.py`):
-- **Phones** (under 760px, `.tf-m`): a "Text Andrew" button. It is an `sms:` link with a hello already typed: "Hi Andrew, I want a website for my business." Town pages say "my Elgin business" (set per town), and a page can name its trade with `"smsFor"` in its meta (contractors.html: "contracting"). The sample pages type the trade and town the visitor picked. Spanish: "Hola Andrew, quiero una página web para mi negocio." Under it, a "Send a message" button to the form (`/contact.html#form`).
-- **Computers** (760px and up, `.tf-d`): "Text 312-600-0590", set big, with the same form button under it. The header button says "Text 312-600-0590" too.
-- Under both: "I reply in under an hour, 7 AM to 9 PM."
-- Package, care plan, founding and ads buttons (`pick_btns()`): on a phone, "Text Andrew" with the pick typed in ("I'm interested in Growth."); on a computer, "Ask about Growth" to `/contact.html?need=growth#form`, which ticks it in the form.
-- There is no sticky bottom bar on any page. The words live in `STR` (`book`, `textNum`, `formBtn`, `reply`, `smsBody`, `pickBody`, `adsBody`).
+- **Two choices, every page and every width:** "Text Andrew" (an `sms:` link with a hello already typed: "Hi Andrew, I want a website for my business."; town pages say "my Elgin business", a page can name its trade with `"smsFor"` in its meta, e.g. contractors.html "contracting"; the sample pages type the trade and town picked; Spanish: "Hola Andrew, quiero una página web para mi negocio.") and "Contact form" (`/contact.html#form`). The header button is "Text Andrew" too, one label.
+- Under them: "Or text 312-600-0590. I reply in under an hour, 7 AM to 9 PM." (the number is there for computers with no texting app).
+- Package, care plan, founding and ads buttons (`pick_btns()`): on a phone (`.tf-m`), "Text Andrew" with the pick typed in ("I'm interested in Growth."); on a computer (`.tf-d`, 760px and up), "Contact form" to `/contact.html?need=growth#form`, which ticks it in the form.
+- There is no sticky bottom bar on any page. The words live in `STR` (`book`, `formBtn`, `reply`, `smsBody`, `pickBody`, `adsBody`).
+- Stylesheet and script links carry a fingerprint (`/assets/styles.css?v=1a2b3c4d`, `bust()` in `tools/build.py`) so a browser never mixes a new page with an old cached stylesheet. On 2026-12-07 that mix showed "Text Andrew Text 312-600-0590" on one button.
 Don't bring back "Book a free call" or "Get a free quote".
 
 **Plain words.** No trade words in anything a visitor reads: say "Your Google Maps listing", not "Google Business Profile setup"; "I write the words", not "copywriting"; "your web address", not "domain" on its own. The copy says "I", not "we" (the privacy policy is the one exception). The tag on the middle package is "Recommended".
@@ -89,7 +89,7 @@ Care plans show monthly prices only (no yearly prices, no switch). Each plan's `
 
 ## Contact and payments
 
-- **Contact** (`contact.html`): the text button (phones) or the number big (computers), then the quote form right under it, then the consent line ("By sending, you agree Andrew can text you about your request. Reply STOP anytime."), then call / text / email. The call-time picker was removed on 2026-12-07; old `#book` and `#details` links still land at the top of the form side, and `/es.html#llamada` lands on the Spanish closing band.
+- **Contact** (`contact.html`): the Text Andrew button, then the quote form right under it, then the consent line ("By sending, you agree Andrew can text you about your request. Reply STOP anytime."), then call / text / email. The call-time picker was removed on 2026-12-07; old `#book` and `#details` links still land at the top of the form side, and `/es.html#llamada` lands on the Spanish closing band.
 - **Payments**: `policies.payment.methods` lists what Andrew takes today (Zelle, cash) and `policies.payment.soon` is the card-payments line. The same facts are written out in the `pay-how` FAQ answer, in English and Spanish. Online payment is switched off (`"flags": { "paymentsLive": false }`). Once there's a pay button or payment link, set it to `true` and rebuild. `pay-deposit.html` then shows `<div id="wix-payment-mount">` in place of the card / Zelle / check instructions. Put the button or link inside it (edit `t_payment()` in `tools/build.py` if it's a plain link).
 
 ## The selling tools on the sample pages

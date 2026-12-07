@@ -17,6 +17,7 @@ Each src file starts with a meta comment:
 Tokens look like {{name}} or {{name arg arg}}. See TOKENS at the bottom of this file.
 """
 import datetime
+import hashlib
 import html
 import json
 import os
@@ -37,9 +38,9 @@ LANG = "en"  # the language of the page being built; build_src sets it from the 
 STR = {
     "en": {"skip": "Skip to content", "navLabel": "Main", "close": "Close", "menu": "Menu", "home": "/",
            "book": "Text Andrew", "bookShort": "Text Andrew", "textNum": "Text %s", "textWord": "Text",
-           "formBtn": "Send a message", "formHref": "/contact.html#form", "reply": "I reply in under an hour, 7 AM to 9 PM.",
+           "formBtn": "Contact form", "formHref": "/contact.html#form", "reply": "Or text %s. I reply in under an hour, 7 AM to 9 PM.",
            "smsBody": "Hi Andrew, I want a website for my %sbusiness.", "pickBody": "Hi Andrew, I want a website for my business. I'm interested in %s.",
-           "ask": "Ask about %s", "adsBody": "Hi Andrew, I want ads for my business. I'm interested in %s.",
+           "ask": "Contact form", "adsBody": "Hi Andrew, I want ads for my business. I'm interested in %s.",
            "langHref": "/es.html", "langOther": "es", "langName": "Español", "callText": "Call or text",
            "pagesLabel": "Pages", "areaLabel": "Web design near you", "privacy": "Privacy policy",
            "textBtn": "Text Andrew", "ctaFine": "Rather talk? Call %s.",
@@ -61,7 +62,7 @@ STR = {
                    "smsMe": ", it's %s", "smsCare": ", plus the monthly care plan"}},
     "es": {"skip": "Ir al contenido", "navLabel": "Principal", "close": "Cerrar", "menu": "Menú", "home": "/es.html",
            "book": "Mándele un texto a Andrew", "bookShort": "Mensaje", "textNum": "Mándele un texto al %s", "textWord": "Mándele un texto al",
-           "formBtn": "Use el formulario (en inglés)", "formHref": "/contact.html#form", "reply": "Le respondo en menos de una hora, de 7 AM a 9 PM, en español.",
+           "formBtn": "Formulario (en inglés)", "formHref": "/contact.html#form", "reply": "O escriba al %s. Le respondo en menos de una hora, de 7 AM a 9 PM, en español.",
            "smsBody": "Hola Andrew, quiero una página web para mi negocio%s.", "pickBody": "Hola Andrew, quiero una página web para mi negocio. Me interesa %s.",
            "ask": "Mándele un texto a Andrew", "adsBody": "Hola Andrew, quiero anuncios para mi negocio. Me interesa %s.",
            "langHref": "/", "langOther": "en", "langName": "English", "callText": "Llame o escriba al",
@@ -148,26 +149,25 @@ def page_sms():
 
 
 def t_textcta(where="page"):
-    """The main call to action. Phones: a "Text Andrew" button, then the form button under it.
-    Computers: "Text 312-600-0590" set big, then the form button. {{textcta here}} leaves out the form button
+    """The main call to action, two choices only: "Text Andrew" and "Contact form". The line under them gives the number
+    (for computers with no texting app) and the reply promise. {{textcta here}} leaves out the form button
     (the form sits right under it), {{textcta lp}} points it at the form on the same page."""
     L = STR[LANG]
     h = esc(page_sms())
     form = "" if where == "here" else '<a class="btn btn-ghost" href="%s">%s</a>' % ("#form" if where == "lp" else L["formHref"], esc(L["formBtn"]))
-    return ('<div class="tf"><a class="btn btn-primary tf-m" href="%s">%s</a>'
-            '<a class="tf-num tf-d" href="%s"><span>%s</span> %s</a>%s</div><p class="small muted tf-reply">%s</p>'
-            % (h, esc(L["book"]), h, esc(L["textWord"]), B["phoneDisplay"], form, esc(L["reply"])))
+    return ('<div class="tf"><a class="btn btn-primary" href="%s">%s</a>%s</div><p class="small muted tf-reply">%s</p>'
+            % (h, esc(L["book"]), form, esc(L["reply"] % B["phoneDisplay"])))
 
 
 def pick_btns(key, name, cls="primary", body="pickBody"):
     """Package, care plan and ads buttons. Phones: text Andrew with the pick already typed.
-    Computers: the contact page, with the pick ticked in the form and the number big on top."""
+    Computers: "Contact form", with the pick ticked in the form (a text link does nothing on most computers)."""
     L = STR[LANG]
     h = esc(sms_href(L[body] % name))
     if LANG == "es":
         return '<a class="btn btn-%s" href="%s">%s</a>' % (cls, h, esc(L["book"]))
     return ('<a class="btn btn-%s tf-m" href="%s">%s</a><a class="btn btn-%s tf-d" href="/contact.html?need=%s#form">%s</a>'
-            % (cls, h, esc(L["book"]), cls, key, esc(L["ask"] % name)))
+            % (cls, h, esc(L["book"]), cls, key, esc(L["ask"])))
 
 
 NAV = [("home", "/", "Home"), ("pricing", "/pricing.html", "Pricing"),
@@ -818,7 +818,7 @@ def render(slug, meta, body, schemas=()):
     navlinks = "".join('<a href="%s"%s>%s</a>' % (h, ' aria-current="page"' if meta.get("nav") == k else "", n) for k, h, n in nav)
     foot = "".join('<a href="%s">%s</a>' % (h, n) for k, h, n in nav)
     foot += ('<a href="/muestra.html">Vea una muestra</a><a href="%s">%s</a><a href="/" lang="en">English</a>' % (esc(page_sms()), L["book"])) if lang == "es" else \
-        '<a href="/sample.html">See a sample site</a><a href="%s">Text Andrew</a><a href="/contact.html#form">Send a message</a><a href="/pay-deposit.html">Pay your deposit</a><a href="/es.html" lang="es">Español</a>' % esc(page_sms())
+        '<a href="/sample.html">See a sample site</a><a href="%s">Text Andrew</a><a href="/contact.html#form">Contact form</a><a href="/pay-deposit.html">Pay your deposit</a><a href="/es.html" lang="es">Español</a>' % esc(page_sms())
     towns = "".join('<a href="/%s">Web design %s</a>' % (t["page"], esc(t["name"])) for t in D["serviceArea"]["towns"] if t.get("page"))
     # The English home page and the Spanish page point at each other for search engines.
     alt = ('<link rel="alternate" hreflang="en" href="%s/">\n<link rel="alternate" hreflang="es" href="%s/es.html">\n'
@@ -834,8 +834,17 @@ def render(slug, meta, body, schemas=()):
     hdr = {**COMMON, **L, "navlinks": navlinks, "textHref": esc(page_sms()), "textNum": L["textNum"] % B["phoneDisplay"]}
     out = head + fill(part("header" + bare), hdr) + body.strip() + "\n" + \
         fill(part("footer" + bare), {**COMMON, **L, "footlinks": foot, "townlinks": towns, "year": datetime.date.today().year, "scripts": meta.get("scripts", "")})
-    open(os.path.join(ROOT, slug + ".html"), "w", encoding="utf-8").write(out)
+    open(os.path.join(ROOT, slug + ".html"), "w", encoding="utf-8").write(bust(out))
     return url if meta.get("index", True) else None
+
+
+def bust(page):
+    """Add a short fingerprint to the stylesheet and script links (/assets/styles.css?v=1a2b3c4d), so a visitor's browser
+    never mixes a new page with an old cached stylesheet. It changes only when the file does."""
+    for f in ("styles.css", "site.js", "tools.js"):
+        h = hashlib.md5(open(os.path.join(ROOT, "assets", f), "rb").read()).hexdigest()[:8]
+        page = page.replace('"/assets/%s"' % f, '"/assets/%s?v=%s"' % (f, h))
+    return page
 
 
 def build_src():

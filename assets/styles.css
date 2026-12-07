@@ -55,13 +55,10 @@ b,strong{font-weight:700}
 .btn-wrap{white-space:normal;text-align:center;line-height:1.3;padding-block:12px}
 .btn-sm{min-height:44px;padding:0 14px;font-size:.9rem}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
-/* Text first. Phones (.tf-m): a "Text Andrew" button, the form button under it. Computers (.tf-d): the number, big, then the form. */
+/* Text first: "Text Andrew" and "Contact form". Card buttons: .tf-m shows on phones (text), .tf-d on computers (form). */
 @media (max-width:759px){.tf-d{display:none!important}}
 @media (min-width:760px){.tf-m{display:none!important}}
 .tf{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
-.tf-num{flex:1 1 100%;color:var(--accent);text-decoration:none;font-weight:800;font-size:clamp(1.9rem,3.6vw,2.7rem);line-height:1.1;letter-spacing:-.01em;white-space:nowrap}
-.tf-num span{display:block;font-size:.95rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
-.tf-num:hover{color:var(--accent-hover)}
 @media (max-width:759px){.tf{flex-direction:column;align-items:stretch;max-width:440px;width:100%}}
 @media (max-width:479px){.btns .btn{flex:1 1 100%}}
 
@@ -725,7 +722,6 @@ a.box:hover{border-color:var(--accent)}
 .svc .item-p{white-space:nowrap}
 .svc .item-p small{font-size:.5em;font-weight:600;color:var(--muted);letter-spacing:0}
 /* Contact page: the text button or number, then the form right under it */
-.ct-main .tf-reply{display:none}
 .ct-or{margin:30px 0 14px;padding-top:24px;border-top:1px solid var(--line)}
 @media (min-width:760px){.ct-or{margin-top:22px}}
 .tf-wrap{display:grid;gap:12px;min-width:0}
