@@ -11,8 +11,8 @@
     <p class="eyebrow">Websites for contractors</p>
     <h1>Get a website that makes your phone ring.</h1>
     <p class="lede">People search for a contractor near them. If they can’t find you, they call someone else. Fix that fast.</p>
-    <div class="btns"><a class="btn btn-primary" href="#book">Book a free call</a></div>
-    <p class="small muted">Free 20-minute call. No pressure. Andrew replies {{reply}}.</p>
+    <div class="btns"><a class="btn btn-primary lp-m" href="sms:+13126000590?&amp;body=Hi%20Andrew%2C%20I%20saw%20your%20site.%20I%20want%20a%20website%20for%20my%20business.">Text Andrew</a><a class="btn btn-ghost lp-m" href="#book">Book a free call</a><a class="btn btn-primary lp-d" href="#book">Book a free call</a></div>
+    <p class="small muted">Andrew replies in under an hour, 7 AM to 9 PM. Free 20-minute call. No pressure.</p>
   </div>
   {{lpphone}}
   <div class="lp-how">
@@ -36,7 +36,7 @@
     <p class="muted">I’m Andrew Calles. Calles Group is me, based in Elgin. I pick up the phone, I build your site, and I’m here after it launches.</p>
   </div>
   <ul class="facts-list rv">
-    <li>I reply {{reply}}</li>
+    <li>I reply in under an hour, 7 AM to 9 PM</li>
     <li>A flat price in writing before any work starts</li>
     <li>Your website stays in your name</li>
     <li>Local: Elgin, the Fox Valley and Chicagoland</li>
@@ -62,9 +62,9 @@
         <div class="ct-bar" aria-hidden="true"><i id="ctBar"></i></div>
         <!-- WIX FORM MOUNT: the same quote form as contact.html. Do not rebuild it. -->
         <div id="quote"></div>
-        <noscript><p>The form needs JavaScript. Call or text {{phone}} and Andrew will reply {{reply}}.</p></noscript>
+        <noscript><p>The form needs JavaScript. Call or text {{phone}} and Andrew will reply in under an hour, 7 AM to 9 PM.</p></noscript>
       </div>
-      <p class="small muted ct-fine">See the <a href="/privacy-policy.html">privacy policy</a>.</p>
+      <p class="small muted ct-fine">By sending, you agree Andrew can text you about your request. Reply STOP anytime. See the <a href="/privacy-policy.html">privacy policy</a>.</p>
     </div>
     <div class="other-ways">
       <h3 class="h3">Rather talk now?</h3>
@@ -73,7 +73,7 @@
   </div>
 </div></section>
 
-<!-- Phones: a call bar that stays at the bottom once the first button has scrolled away (assets/site.js). -->
-<div class="lp-stick" data-stick hidden><a class="btn btn-ghost" href="{{tel}}">Call</a><a class="btn btn-primary" href="#book">Book a free call</a></div>
+<!-- Phones: a text and call bar that stays at the bottom once the first button has scrolled away (assets/site.js). -->
+<div class="lp-stick" data-stick hidden><a class="btn btn-ghost" href="{{tel}}">Call</a><a class="btn btn-primary" href="sms:+13126000590?&amp;body=Hi%20Andrew%2C%20I%20saw%20your%20site.%20I%20want%20a%20website%20for%20my%20business.">Text Andrew</a></div>
 
 {{quoteform}}
