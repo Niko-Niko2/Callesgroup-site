@@ -72,7 +72,6 @@ The sample phone has six color sets (Daylight, Ember, Evergreen, Barn red, Harbo
    - `faqs`, `policies`, `founding`, `brandingNote` and `photosNote` in `offers.json`, and their Spanish twins (`es` inside packages, FAQs and `founding`, plus `brandingNote_es`). The "What do I pay each month?" answer has the lowest care plan price written out, in both languages
    - page titles and descriptions at the top of each `src/*.html` file, and the town copy in `tools/towns.py`
    - `tools/og-image.html` ("Websites from $1,500")
-   - the intro video shows every package price and the lowest care plan price. It reads them from `offers.json`, but the video file is only made again when you run it: see "The intro video"
    - the founding rate is also the number `founding.price` (it feeds the deposit table), so change both it and the sentence
    Quick check: `grep -rn '\$2,500' src partials tools data`
 3. Run `python3 tools/build.py`, look at the page, then commit and publish.
@@ -111,20 +110,11 @@ The three-slider missed-calls calculator was retired on 2026-12-02: Andrew found
 
 ## The intro video
 
-The home page has a 40-second video in the hero, beside the headline on a desktop and under the call button on a phone (`#watch` in `src/index.html`): the problem, the sample phone, the three steps, the prices and the call to action. The files are `assets/video/intro.mp4` and `assets/video/intro-poster.jpg` (the still shown before it plays). The video loads only when a visitor presses play (`preload="none"`), so it doesn't slow the page. `assets/site.js` adds the play button over the poster; without JavaScript the video's own controls show. It is English only, so it is not on `es.html`.
+The home page has a 41-second video in the hero, beside the headline on a desktop and under the Text Andrew button on a phone (`#watch` in `src/index.html`): someone needs what you do, can't find you, calls the next guy; a site builds piece by piece; now they find you and call; you see it first; your web address is in your name; Andrew's based in Elgin; Text Andrew 312-600-0590, reply in under an hour, 7 AM to 9 PM. No prices, so a price change never needs a new video. A narrator (third person: "Andrew builds...", never "I'm Andrew") reads it; the on-screen words match what he says.
 
-The video is filmed from a web page, the same way the site is built, so it can be made again in about two minutes:
+Two cuts: `assets/video/home-wide.mp4` (16:9, computers) and `home-tall.mp4` (9:16, phones under 760px, picked by `<source media>`), each with a poster `.jpg`. `assets/site.js` swaps in the tall poster on phones and adds the play button; without JavaScript the video's own controls show. `preload="none"`, so it costs nothing until played. English only, not on `es.html`.
 
-```
-python3 tools/video/gen.py && python3 tools/video/audio.py && python3 tools/video/film.py
-```
-
-- `tools/video/gen.py` writes the page it is filmed from. Prices, page counts, timelines, the lowest care plan price, the phone number and the reply time come from `data/offers.json`. The phone sample's styles come from `assets/styles.css`. The words and the motion (`seek()`) are in this file.
-- `tools/video/timeline.py` holds every time in the video: when each scene starts and when each thing on screen happens. The picture and the sound both read it, so they stay together. It runs at 120 beats a minute (a beat is half a second, a bar is two), scene changes sit on bar lines, and it is 40 seconds long.
-- `tools/video/audio.py` writes the soundtrack: an upbeat track plus a sound for each thing on screen (typing, taps, the "Not found" buzz, the price roll and its ding, the checks). It is made by code, so nothing is licensed from anyone.
-- `tools/video/film.py` films each scene, joins them, adds the sound and saves the poster. It needs Python Playwright, Google Chrome and ffmpeg. `film.py preview 3.6,27.5` saves still frames to look at first; `film.py 3 5` films only those scenes again.
-
-**After a price change, run the three commands again and publish the new `intro.mp4`**, or the video will show the old price. The video never shows the founding offer, reviews or any number that isn't in `offers.json`. "Garcia Roofing" is a sample name, the same one used in the pitch link example.
+Source is in `tools/video/`: `video.html` (the picture, a `seek(t)` timeline, `?fmt=wide|tall`), `timeline.js` (every time, shared by picture and sound, plus where each narrator line starts), `sound.py` + `synth.py` (the music and sound effects, made by code so nothing is licensed), `vo/*.wav` (narrator lines; `vo_split.py take.mp3` cuts a new one-take recording into them), `render.js` (Playwright frame capture). Make it again with `bash tools/video/build.sh` (needs node + playwright, python3 + numpy + scipy, ffmpeg; about 4 minutes).
 
 ## The Spanish pages
 

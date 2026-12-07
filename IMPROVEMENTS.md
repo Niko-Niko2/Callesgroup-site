@@ -10,11 +10,12 @@
 - 2026-11-15, pricing.html: add the 50% deposit links under Launch ($750) and Growth ($1,000) once the payment links exist.
 - 2026-11-15, es.html: the care plans page has no Spanish version; the Spanish page only shows "desde $79/mes".
 
-- 2026-12-01, index.html: a vertical (9:16) cut of the intro video for phones and for Facebook/Instagram. The wide video's text gets small on a phone.
 - 2026-12-01, index.html: `VideoObject` structured data for the intro video, once it has been live a while.
 - 2026-12-01, es.html: a Spanish cut of the intro video.
 
 ## Done
+
+- 2026-12-07: Intro video, version 3. Slow, one idea per screen, narrator voice, new code-made music (dark minor key into a warm build with rising notes). Text-first ending (Text Andrew 312-600-0590, under an hour, 7 AM to 9 PM), contractors first, no prices, no roofer ("someone needs what you do"). Phones now get a vertical cut. Source rewritten in `tools/video/`. Why: the old one said Book a free call and 24 hours, and Niko wanted it slower with new music.
 
 - 2026-12-07, sitewide (EN + ES): text first. Main button on phones is "Text Andrew" (sms with a typed hello, matching the town or trade); on computers the number is set big ("Text 312-600-0590"); the quote form is the second option everywhere and sits right under it on the contact page, with the consent line. Call-time picker and the contractors sticky bar removed; every "Book a free call" line replaced. Intro video and og-image re-made with the new button. Google Ads conversions on text taps, call taps and the thank-you page are tested. Why: Andrew's call, people text faster than they book.
 - 2026-12-07, contractors.html: text-first on phones (Text Andrew button with pre-filled text, sticky bar Call + Text Andrew), consent line under form. Why: contractors on phones text faster than they fill forms (Andrew's call).

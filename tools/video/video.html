@@ -1,0 +1,211 @@
+<!doctype html>
+<!-- Calles Group homepage video v3 (slow, text-first). seek(t) timeline. ?fmt=wide (1920x1080) | tall (1080x1920). Times in timeline.js, shared with sound.py -->
+<html><head><meta charset="utf-8">
+<script src="timeline.js"></script>
+<style>
+@font-face{font-family:M;src:url(../../assets/fonts/montserrat.woff2) format("woff2");font-weight:100 900}
+:root{--bg:#151515;--surface:#1E1E1E;--ink:#EDEAE6;--muted:#A8A49E;--loss:#FF7A6E;--g:#183A2D;--o:#F5B83D}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);overflow:hidden}
+body.wide,body.wide #stage{width:1920px;height:1080px}
+body.tall,body.tall #stage{width:1080px;height:1920px}
+body{font-family:M,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+#stage{position:absolute;left:0;top:0;overflow:hidden;background:var(--bg)}
+#glow{position:absolute;inset:-300px;background:radial-gradient(ellipse 50% 40% at 50% 50%,#2A2723 0%,#151515 70%)}
+/* side caption (phone scenes) */
+#cap{position:absolute;display:flex;align-items:center;z-index:30}
+.wide #cap{left:150px;width:900px;top:0;bottom:0;justify-content:flex-start;text-align:left}
+.tall #cap{left:60px;right:60px;top:170px;height:430px;justify-content:center;text-align:center}
+#capIn{font-weight:800;line-height:1.06;letter-spacing:-.025em}
+.wide #capIn{font-size:96px}.tall #capIn{font-size:100px;text-wrap:balance}
+.w{display:inline-block}
+.bn{background:var(--ink);color:var(--bg);padding:0 .14em;border-radius:.12em}
+.hl{color:var(--loss)}
+/* center scenes */
+#big{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:35;padding:0 80px}
+#big h1{font-weight:800;letter-spacing:-.03em;line-height:1.04}
+.wide #big h1{font-size:120px}.tall #big h1{font-size:118px;text-wrap:balance}
+#big p{font-weight:600;color:var(--muted);margin-top:28px;line-height:1.3}
+.wide #big p{font-size:46px}.tall #big p{font-size:50px;text-wrap:balance}
+#big p b{color:var(--ink);font-weight:700}
+.ci{opacity:0}
+.stamp{width:220px;height:220px;border-radius:50%;background:var(--ink);display:grid;place-items:center;margin-bottom:56px;box-shadow:0 30px 90px #000a}
+.addr{display:flex;align-items:center;gap:22px;background:#0E0E0E;border:3px solid #3A3733;border-radius:80px;padding:26px 54px;font-size:62px;font-weight:700;margin-bottom:60px;box-shadow:0 30px 90px #000a}
+.addr i{display:inline-block;width:4px;height:62px;background:var(--ink);margin-left:-14px}
+.mark{width:190px;height:190px;margin-bottom:26px}
+.wm{font-size:46px;letter-spacing:.14em;font-weight:300;margin-bottom:56px}.wm b{font-weight:800}
+.num{display:inline-block;background:var(--ink);color:var(--bg);font-weight:900;border-radius:90px;white-space:nowrap;margin-top:34px;box-shadow:0 20px 70px #0009}
+.wide .num{font-size:96px;padding:22px 70px}.tall .num{font-size:92px;padding:26px 62px}
+.or{font-size:38px!important;margin-top:52px!important}
+/* phone */
+#pwrap{position:absolute;z-index:12}
+.wide #pwrap{left:1180px;top:60px;width:480px;height:960px}
+.tall #pwrap{left:255px;top:650px;width:570px;height:1140px}
+#phone{position:absolute;left:0;top:0;width:600px;height:1200px;border-radius:84px;background:#0A0A0A;border:2px solid #3A3733;box-shadow:0 40px 120px #000c,inset 0 0 0 6px #1a1a1a;transform-origin:0 0}
+#screen{position:absolute;left:16px;top:16px;right:16px;bottom:16px;border-radius:68px;overflow:hidden;background:#F6F5F2;color:#16181B}
+#notch{position:absolute;left:50%;top:14px;width:140px;height:36px;margin-left:-70px;background:#0A0A0A;border-radius:20px;z-index:20}
+.status{position:absolute;left:0;right:0;top:0;height:62px;display:flex;justify-content:space-between;align-items:center;padding:0 50px 0 56px;font-weight:700;font-size:23px;z-index:15;color:#16181B}
+.bars{display:flex;gap:4px;align-items:flex-end}.bars i{display:block;width:6px;background:currentColor;border-radius:2px}
+.view{position:absolute;left:0;right:0;top:62px;bottom:0;overflow:hidden}
+/* search views */
+.sbar{margin:26px 26px 0;height:84px;border-radius:42px;background:#fff;border:2px solid #DDD9D2;display:flex;align-items:center;gap:16px;padding:0 28px;font-size:32px;font-weight:600;box-shadow:0 6px 20px #0001}
+.caret{display:inline-block;width:3px;height:36px;background:#16181B;vertical-align:middle;margin-left:2px}
+.row{margin:20px 26px 0;height:128px;border-radius:24px;background:#fff;border:2px solid #E6E3DD;display:flex;align-items:center;padding:0 24px;gap:18px}
+.row .tx{flex:1}.row .l1{height:22px;width:70%;background:#D7D3CC;border-radius:11px}.row .l2{height:16px;width:46%;background:#E6E3DD;border-radius:8px;margin-top:14px}
+.row .cb{height:62px;padding:0 30px;border-radius:31px;background:#16181B;color:#fff;font-size:26px;font-weight:700;display:flex;align-items:center}
+.row.miss{border:3px solid var(--loss);background:#FFF1EF}
+.row.miss b{flex:1;font-size:30px}.row.miss em{font-style:normal;font-weight:800;color:#D9453A;font-size:30px}
+.row.you{border:3px solid var(--o);background:#FFF8EA;height:150px}
+.row.you b{display:block;font-size:34px}.row.you span{display:block;font-size:22px;color:#6C6862;font-weight:600;margin-top:6px}
+.row.you .cb{background:var(--o);color:#151515}
+.calling{position:absolute;inset:0;background:#151515f2;color:#EDEAE6;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:16;opacity:0}
+.calling .av{width:170px;height:170px;border-radius:50%;background:#2E2C29;display:grid;place-items:center;position:relative}
+.calling .pl{position:absolute;inset:0;border-radius:50%;border:5px solid #EDEAE6}
+.calling p{font-size:30px;color:#A8A49E;font-weight:600;margin-top:40px}
+.calling b{font-size:40px;margin-top:10px}
+/* build view (illustration of a contractor site) */
+#bv{background:#fff}
+.pc{opacity:0}
+#b1{background:var(--g);color:#fff;display:flex;align-items:center;gap:14px;padding:22px 26px;font-weight:800;font-size:30px}
+#b1 i{display:block;width:44px;height:44px;border-radius:10px;background:var(--o)}
+#b2{background:#F3F1EC;padding:30px 30px 28px}
+#b2 small{display:block;font-size:22px;font-weight:700;color:#2F6B4F;letter-spacing:.02em}
+#b2 h2{font-size:52px;font-weight:800;line-height:1.04;letter-spacing:-.02em;color:#151515;margin-top:8px}
+#b3{margin:24px 30px 0;height:110px;border-radius:55px;background:var(--o);color:#151515;display:flex;align-items:center;justify-content:center;gap:14px;font-size:42px;font-weight:800}
+#b4{margin:24px 30px 0;height:240px;border-radius:22px;overflow:hidden;position:relative}
+#b4 span{position:absolute;left:14px;bottom:12px;background:#000a;color:#fff;font-size:20px;font-weight:700;padding:6px 14px;border-radius:12px}
+#b5{display:flex;gap:10px;margin:22px 30px 0;flex-wrap:wrap}
+#b5 span{font-size:22px;font-weight:700;background:#F3F1EC;border-radius:20px;padding:12px 18px;color:#333}
+#b6{margin:22px 30px 0;font-size:22px;color:#6C6862;font-weight:600;display:flex;gap:12px;align-items:center}
+#b6 b{color:#C9A23A;font-size:28px;letter-spacing:2px}
+#tap{position:absolute;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;background:#ffffff55;border:6px solid #151515;z-index:19;opacity:0}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:80;pointer-events:none}
+#redge{position:absolute;inset:0;z-index:79;pointer-events:none;box-shadow:inset 0 0 180px 40px #FF7A6E;opacity:0}
+</style></head><body>
+<div id="stage">
+ <div id="glow"></div>
+ <div id="cap"><div id="capIn"></div></div>
+ <div id="big"></div>
+ <div id="pwrap"><div id="phone"><div id="notch"></div><div id="screen">
+  <div class="status"><span>7:15</span><span class="bars"><i style="height:10px"></i><i style="height:16px"></i><i style="height:22px"></i><i style="height:28px"></i></span></div>
+  <div class="view" id="sv">
+   <div class="sbar"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#8A867F" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5.5 5.5"/></svg><span><span id="q"></span><i class="caret" id="qc"></i></span></div>
+   <div id="rows"></div>
+   <div class="calling" id="call1"><div class="av"><i class="pl" id="pl1"></i><svg width="80" height="80" viewBox="0 0 24 24" fill="#A8A49E"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 21c.8-4.3 4.2-6.8 8.5-6.8s7.7 2.5 8.5 6.8z"/></svg></div><p>Calling</p><b>The next guy</b></div>
+  </div>
+  <div class="view" id="bv"></div>
+  <div class="view" id="sv2">
+   <div class="sbar"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#8A867F" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5.5 5.5"/></svg><span>contractor near me</span></div>
+   <div class="row you" id="yr"><div class="tx"><b>Your Business</b><span>Serving Elgin, IL</span></div><div class="cb" id="cb2">Call</div></div>
+   <div class="row"><div class="tx"><div class="l1"></div><div class="l2"></div></div><div class="cb">Call</div></div>
+   <div class="row"><div class="tx"><div class="l1"></div><div class="l2"></div></div><div class="cb">Call</div></div>
+   <div class="calling" id="call2"><div class="av" style="background:#F5B83D"><i class="pl" id="pl2" style="border-color:#F5B83D"></i><svg width="80" height="80" viewBox="0 0 24 24" fill="#151515"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></div><p>Calling</p><b>Your Business</b></div>
+  </div>
+  <div id="tap"></div>
+ </div></div></div>
+ <div id="redge"></div>
+ <div id="flash"></div>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+const FMT=(new URLSearchParams(location.search).get('fmt'))||'wide';document.body.className=FMT;
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), seg=(t,a,b)=>cl((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3), eo5=x=>1-Math.pow(1-x,5), eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const back=x=>{const c=1.7,c3=c+1;return 1+c3*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const lerp=(a,b,x)=>a+(b-a)*x;
+function rnd(n){const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)}
+const T=window.TL;const P=T.PIECES;
+const PSCALE=FMT==='wide'?0.8:0.95;
+// side captions: [start, end, html]
+const CAPS=[
+ [0,T.RES,'Someone needs what you do.'],
+ [T.RES+0.2,T.NEXT,'They can&rsquo;t <span class="bn">find you.</span>'],
+ [T.NEXT,T.LOST-0.15,'So they call the next guy.'],
+ [T.BUILD+0.1,T.CAP2,'Andrew builds websites for <span class="bn">contractors.</span>'],
+ [T.CAP2,T.FOUND,'Easy to find. <span class="bn">Easy to call.</span>'],
+ [T.FOUND+0.1,T.APPROVE-0.15,'Now they <span class="bn">find you.</span>'],
+];
+const CHECK='<svg width="130" height="130" viewBox="0 0 24 24" fill="none" stroke="#151515" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg>';
+const LOCK='<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#A8A49E" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>';
+const MARK='<svg class="mark ci" data-d="0" viewBox="0 0 64 64"><rect x="4" y="8" width="56" height="48" rx="9" fill="#EDEAE6"/><rect x="4" y="20" width="56" height="2.5" fill="#151515"/><circle cx="13" cy="14.5" r="2.2" fill="#151515"/><circle cx="20" cy="14.5" r="2.2" fill="#151515"/><circle cx="27" cy="14.5" r="2.2" fill="#151515"/><text x="32" y="47" text-anchor="middle" font-family="M" font-weight="800" font-size="21" fill="#151515">CG</text></svg>';
+// center scenes: [start, end, html]; .ci children rise in at data-d seconds after start
+const CENTER=[
+ [T.LOST,T.BUILD-0.1,'<h1 class="ci" data-d="0">That job</h1><h1 class="ci" data-d="0.55">was <span class="hl">yours.</span></h1>'],
+ [T.APPROVE,T.OWN-0.1,`<div class="stamp ci" data-d="0" data-pop="1">${CHECK}</div><h1 class="ci" data-d="0.35">You see it first.</h1><p class="ci" data-d="1.0">Nothing goes live until <b>you say yes.</b></p>`],
+ [T.OWN,T.ME-0.1,`<div class="addr ci" data-d="0">${LOCK}<span id="dom"></span><i id="dc"></i></div><h1 class="ci" data-d="0.9">Your web address.</h1><p class="ci" data-d="1.4"><b>In your name.</b></p>`],
+ [T.ME,T.CTA-0.1,'<h1 class="ci" data-d="0">Andrew&rsquo;s based in Elgin.</h1><p class="ci" data-d="0.6"><b>You work with him directly.</b></p>'],
+ [T.CTA,99,`${MARK}<div class="wm ci" data-d="0.1"><b>CALLES</b> GROUP</div><h1 class="ci" data-d="0.3">Text Andrew.</h1><div><span class="num ci" data-d="0.7" data-pop="1">312-600-0590</span></div><p class="ci" data-d="1.4"><b>He replies in under an hour.</b><br>7 AM to 9 PM.</p><p class="ci or" data-d="2.4">Or use the form at callesgroup.com</p>`],
+];
+const HOUSE=`<svg width="100%" height="100%" viewBox="0 0 560 230" preserveAspectRatio="xMidYMid slice"><rect width="560" height="230" fill="#CFE3EE"/><circle cx="470" cy="52" r="26" fill="#F7D774"/><rect y="170" width="560" height="60" fill="#6FA35A"/><rect x="150" y="96" width="230" height="92" fill="#F3EDE2"/><path d="M130 100 265 30 400 100z" fill="#3B4A57"/><rect x="246" y="130" width="40" height="58" rx="3" fill="#B5553A"/><rect x="172" y="120" width="48" height="40" rx="3" fill="#9CC4D8"/><rect x="312" y="120" width="48" height="40" rx="3" fill="#9CC4D8"/><circle cx="70" cy="128" r="40" fill="#3F7D45"/><rect x="64" y="150" width="12" height="40" fill="#6B4A2E"/></svg>`;
+const PH='<svg width="44" height="44" viewBox="0 0 24 24" fill="#151515"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>';
+$('#bv').innerHTML=`<div class="pc" id="b1"><i></i>Your Business</div>
+ <div class="pc" id="b2"><small>SERVING ELGIN, IL</small><h2>Done right the first time.</h2></div>
+ <div class="pc" id="b3">${PH}Call now</div>
+ <div class="pc" id="b4">${HOUSE}<span>Your job photos</span></div>
+ <div class="pc" id="b5"><span>Repairs</span><span>Installs</span><span>Free estimates</span></div>
+ <div class="pc" id="b6"><b>&#9734;&#9734;&#9734;&#9734;&#9734;</b>Your Google reviews show here</div>`;
+const R='<div class="row"><div class="tx"><div class="l1"></div><div class="l2"></div></div><div class="cb">Call</div></div>';
+$('#rows').innerHTML=R.replace('class="cb"','class="cb" id="cb1"')+R+R+'<div class="row miss" id="miss"><b>Your business</b><em>Not found</em></div>';
+const Q='contractor near me';
+let curCap=-2,curBig=-2;
+function words(html){const d=document.createElement('div');d.innerHTML=html;let o='';
+ d.childNodes.forEach(n=>{const cls=n.nodeType===1?n.className:'';const txt=n.textContent;
+  if(cls==='bn'){o+=`<span class="w bn">${txt}</span> `;return}
+  txt.split(/\s+/).forEach(w=>{if(w)o+=`<span class="w ${cls}">${w}</span> `})});return o}
+function caption(t){const i=CAPS.findIndex(c=>t>=c[0]&&t<c[1]);const ci=$('#capIn');
+ if(i!==curCap){curCap=i;ci.innerHTML=i<0?'':words(CAPS[i][2])}
+ if(i<0)return;const c=CAPS[i];const d0=c[0]===0?0.15:0;
+ ci.querySelectorAll('.w').forEach((w,k)=>{const p=eo5(seg(t-c[0],d0+k*0.07,d0+k*0.07+0.35));const out=seg(t,c[1]-0.2,c[1]);
+  w.style.opacity=(p*(1-out)).toFixed(3);w.style.transform=`translateY(${(1-p)*40-out*16}px)`});
+ ci.style.transform=`scale(${1+0.025*seg(t,c[0],c[1])})`;ci.style.transformOrigin=FMT==='wide'?'0 50%':'50% 50%'}
+function center(t){const i=CENTER.findIndex(c=>t>=c[0]&&t<c[1]);const b=$('#big');
+ if(i!==curBig){curBig=i;b.innerHTML=i<0?'':CENTER[i][2]}
+ if(i<0)return;const c=CENTER[i];const out=c[1]>90?0:seg(t,c[1]-0.25,c[1]);
+ b.querySelectorAll('.ci').forEach(e=>{const d=+e.dataset.d;let p,tr;
+  if(e.dataset.pop){p=back(seg(t-c[0],d,d+0.45));e.style.opacity=(cl(p*3)*(1-out)).toFixed(3);tr=`scale(${p})`}
+  else{p=eo5(seg(t-c[0],d,d+0.5));e.style.opacity=(p*(1-out)).toFixed(3);tr=`translateY(${(1-p)*44-out*20}px)`}
+  e.style.transform=tr});
+ b.style.transform=`scale(${1+0.02*seg(t,c[0],Math.min(c[1],c[0]+4))})`;
+ // typed domain
+ const dm=$('#dom');if(dm){const s='yourbusiness.com';const n=Math.round(cl((t-c[0]-0.25)/0.55)*s.length);dm.textContent=s.slice(0,n);$('#dc').style.opacity=(t-c[0]<1||Math.floor(t*2.5)%2)?1:0}
+ if(i===CENTER.length-1&&t>c[0]+1.4){const nm=b.querySelector('.num');nm.style.transform=`scale(${1+0.025*Math.sin((t-c[0]-1.4)*3.2)})`}}
+function tapAt(el,t,t0){const tp=$('#tap');if(t<t0-0.35||t>t0+0.6){return false}
+ const sr=$('#screen'),hr=sr.getBoundingClientRect(),r=el.getBoundingClientRect(),sc=hr.width/sr.offsetWidth;
+ tp.style.left=((r.left+r.width/2-hr.left)/sc)+'px';tp.style.top=((r.top+r.height/2-hr.top)/sc)+'px';
+ const a=eo(seg(t,t0-0.35,t0));const pr=t>=t0?1-0.2*Math.sin(Math.PI*seg(t,t0,t0+0.16)):1;
+ tp.style.opacity=a*(1-seg(t,t0+0.3,t0+0.6));tp.style.transform=`scale(${lerp(1.6,1,a)*pr})`;return true}
+function calling(id,pl,t,t0,t1){const e=$(id);const a=eo(seg(t,t0,t0+0.3))*(1-seg(t,t1-0.25,t1));e.style.opacity=a.toFixed(3);
+ const k=((t-t0)%0.9)/0.9;$(pl).style.transform=`scale(${1+k*0.7})`;$(pl).style.opacity=(1-k).toFixed(3)}
+window.seek=function(t){
+ $('#glow').style.transform=`translate(${Math.sin(t*.4)*40}px,${Math.cos(t*.33)*40}px)`;
+ caption(t);center(t);
+ // ---------- phone ----------
+ const showA=t<T.LOST, showB=t>=T.BUILD&&t<T.APPROVE;const pw=$('#pwrap'),ph=$('#phone');
+ pw.style.display=(showA||showB)?'block':'none';
+ let x=0,y=0,rot=0,s=PSCALE;
+ if(showA){const a=eo5(seg(t,0,0.6));y=lerp(500,0,a);s=PSCALE*(1+0.03*t/T.LOST);
+  const o=eio(seg(t,T.LOST-0.45,T.LOST-0.1));y+=o*1400;rot=o*6}
+ if(showB){const a=eo5(seg(t,T.BUILD,T.BUILD+0.6));y=lerp(1400,0,a);rot=lerp(-6,0,a);s=PSCALE*(1+0.02*seg(t,T.BUILD,T.APPROVE));
+  const o=eio(seg(t,T.APPROVE-0.45,T.APPROVE-0.1));y+=o*1400;
+  if(t>=T.FOUND-0.25&&t<T.FOUND+0.3){const sw=Math.sin(Math.PI*seg(t,T.FOUND-0.25,T.FOUND+0.3));s*=1-0.04*sw}}
+ ph.style.transform=`translate(${x}px,${y}px) rotate(${rot}deg) scale(${s})`;
+ $('#sv').style.display=showA?'block':'none';$('#bv').style.display=(showB&&t<T.FOUND)?'block':'none';$('#sv2').style.display=(showB&&t>=T.FOUND)?'block':'none';
+ let tapped=false;
+ if(showA){const n=Math.floor(cl((t-T.TYPE)/1.5)*Q.length);$('#q').textContent=Q.slice(0,n);$('#qc').style.opacity=(n<Q.length||Math.floor(t*2.5)%2)?1:0;
+  [...$('#rows').children].forEach((r,k)=>{const d=k<3?T.RES+k*0.18:T.MISS;const p=eo5(seg(t,d,d+0.4));r.style.opacity=p;r.style.transform=`translateY(${(1-p)*50}px)`});
+  const m=$('#miss');if(t>=T.MISS){const sh=t<T.MISS+0.5?Math.sin((t-T.MISS)*60)*14*(1-seg(t,T.MISS,T.MISS+0.5)):0;m.style.transform=`translateX(${sh}px)`}
+  tapped=tapAt($('#cb1'),t,T.TAP1);
+  calling('#call1','#pl1',t,T.TAP1+0.25,T.LOST);
+  $('#rows').firstChild.style.borderColor=(t>=T.TAP1)?'#16181B':'';}
+ if(showB&&t<T.FOUND){[...$('#bv').children].forEach((e,k)=>{const p=back(seg(t,P[k],P[k]+0.4));e.style.opacity=cl(p*2);e.style.transform=`translateY(${(1-p)*40}px) scale(${lerp(.92,1,cl(p))})`});
+  const g=t>=T.DONE?1-seg(t,T.DONE,T.DONE+0.9):0;$('#b3').style.boxShadow=`0 0 0 ${g*18}px #F5B83D66`}
+ if(showB&&t>=T.FOUND){const p=back(seg(t,T.FOUND+0.2,T.FOUND+0.6));$('#yr').style.transform=`scale(${lerp(.9,1,cl(p))})`;$('#yr').style.boxShadow=`0 0 0 ${(t>=T.FOUND+0.4?1-seg(t,T.FOUND+0.4,T.FOUND+1.4):0)*16}px #F5B83D66`;
+  tapped=tapAt($('#cb2'),t,T.TAP2);calling('#call2','#pl2',t,T.TAP2+0.25,T.APPROVE)}
+ if(!tapped)$('#tap').style.opacity=0;
+ $('#redge').style.opacity=(t>=T.LOST&&t<T.BUILD)?0.3*(0.6+0.4*Math.sin((t-T.LOST)*5)):0;
+ let fl=0;for(const [a,g] of [[T.LOST,.35],[T.DONE,.2],[T.TAP2,.15],[T.CTA,.12]])if(t>=a)fl=Math.max(fl,g*(1-seg(t,a,a+0.14)));
+ $('#flash').style.opacity=fl.toFixed(3);
+};
+window.ready=document.fonts.ready.then(()=>seek(0));
+</script>
+</body></html>
