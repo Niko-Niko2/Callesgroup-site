@@ -36,7 +36,7 @@ LANG = "en"  # the language of the page being built; build_src sets it from the 
 
 # Every interface word that changes with the language. Page copy lives in src/*.html.
 STR = {
-    "en": {"skip": "Skip to content", "ogalt": "A little website in work boots pulls a van loaded with cash. Your website has to pull its weight.", "navLabel": "Main", "close": "Close", "menu": "Menu", "home": "/", "homeName": "Home",
+    "en": {"skip": "Skip to content", "ogalt": "A little website in work boots pulls a van loaded with cash. Make your website pull its weight.", "navLabel": "Main", "close": "Close", "menu": "Menu", "home": "/", "homeName": "Home",
            "book": "Text Andrew", "bookShort": "Text Andrew", "typed": "Your text, already typed",
            "formBtn": "Contact form", "formHref": "/contact.html#form", "reply": "Or text %s. We reply in under an hour, 7 AM to 9 PM.",
            "smsBody": "Hi Andrew, I want a website for my %sbusiness.", "pickBody": "Hi Andrew, I want a website for my business. I'm interested in %s.",
@@ -375,8 +375,8 @@ def van_rig(you, place):
     return rig('<g transform="translate(306 78) scale(.68)">%s</g>' % (VAN_ART % (cash, you, esc(place))), (329, 282), "0 0 900 318")
 
 
-# The line under the word that matters. It hangs loose like the rope, then snaps tight with it.
-TAUT = '<em class="must">%s<svg viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><path d="M2 5Q50 25 98 5"/></svg></em>'
+# The line under "pull" ("jale"). It is tied to the leg of the p (the j), hangs loose like the rope, then snaps tight with it.
+TAUT = '<em class="must">%s<svg viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><path d="M8 5Q53 25 98 5"/></svg></em>'
 
 
 def van_hero(h1, text, place="Elgin, IL", crumb="", cta="page", cls="", pull=False):
@@ -415,9 +415,9 @@ def t_hero(kind="home"):
                         crumb='<p class="crumbs">Websites for contractors</p>', cta="lp")
     # Three lines on a phone, two on a computer: .m breaks only on phones, .d only from there up.
     if LANG == "es":
-        return van_hero('Su sitio web <br class="m">%s <br class="d">jalar <br class="m">parejo.' % TAUT % "tiene que",
+        return van_hero('Haga que su <br class="m">sitio web <br class="d">%s <br class="m">parejo.' % TAUT % "jale",
                         "Hacemos sitios que sí jalan.<br>Precios fijos desde %s." % t_from("websites"), cls="say", pull=True)
-    return van_hero('Your website <br class="m">%s to <br class="d">pull <br class="m">its weight.' % TAUT % "has",
+    return van_hero('Make your <br class="m">website <br class="d">%s <br class="m">its weight.' % TAUT % "pull",
                     "We build websites that do.<br>Flat prices from %s." % t_from("websites"), cls="say", pull=True)
 
 

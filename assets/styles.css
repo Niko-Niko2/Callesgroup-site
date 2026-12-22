@@ -264,13 +264,13 @@ html[lang=es] .lot-top h1{font-size:clamp(2.6rem,12.9vw,5.2rem)}
   .hp{margin:calc(-44px - clamp(70px,7.6vw,86px)) 0 -76px}
 }
 /* The home page: the website pulls the van in, so the phone steps aside and the road holds just the name field.
-   The line under "has" hangs loose like the rope and snaps tight with it. */
+   The line under "pull" is tied to the leg of the p. It hangs loose like the rope and snaps tight with it. */
 .lot h1 .d{display:none}
 .lot-pull{--strides:5}
 .lot-top h1.say{font-size:min(17.6vw,7rem);line-height:1}
 html[lang=es] .lot-top h1.say{font-size:min(15vw,6rem)}
 .must{position:relative;font-style:normal;white-space:nowrap}
-.must svg{position:absolute;left:0;top:.965em;width:100%;height:.3em;overflow:visible}
+.must svg{position:absolute;left:0;top:.99em;width:100%;height:.3em;overflow:visible}
 .must path{fill:none;stroke:currentColor;stroke-width:.075em;stroke-linecap:round;vector-effect:non-scaling-stroke;transform:scaleY(.12);transform-origin:0 5px}
 .lot-pull .lot-van{margin:34px -6px 0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .lot-pull .road .wrap{grid-template-columns:minmax(0,1fr)}
@@ -851,8 +851,8 @@ html:has(.est-bar:not([hidden])){scroll-padding-bottom:84px}  /* tabbing never l
   /* The home page: held off the screen until site.js starts the walk. If the script never comes, it slides in by itself. */
   @keyframes tow{from{transform:translateX(calc(var(--strides)*115px))}to{transform:none}}
   .js:not(.parked):not(.ready) .lot-pull .rig-g{animation:tow 1.2s var(--ease) 3.5s backwards}
-  @keyframes taut{0%{transform:scaleY(1)}38%{transform:scaleY(-.32)}62%{transform:scaleY(.42)}82%{transform:scaleY(.02)}100%{transform:scaleY(.12)}}
-  .js:not(.parked):not(.ready) .must path{transform:scaleY(1)}
+  @keyframes taut{0%{transform:scaleY(.9)}38%{transform:scaleY(-.3)}62%{transform:scaleY(.42)}82%{transform:scaleY(.02)}100%{transform:scaleY(.12)}}
+  .js:not(.parked):not(.ready) .must path{transform:scaleY(.9)}
   .js.ready:not(.parked) .must path{animation:taut .55s ease-out .5s backwards}
 
   @keyframes deal{from{opacity:0;transform:translate(-26px,8px) rotate(-14deg)}to{opacity:1;transform:none}}
