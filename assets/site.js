@@ -19,17 +19,24 @@
     addEventListener("scroll", onScroll, { passive: true }); onScroll();
   }
 
-  // Full-height menu panel below 1100px.
+  // Full-height menu panel below 1100px. While it is open the page behind it is out of reach, for fingers and for the Tab key.
   var nav = d.getElementById("nav"), mb = d.getElementById("menuBtn");
   if (nav && mb) {
-    var setMenu = function (open) {
+    var setMenu = function (open, quiet) {
+      if (open === nav.classList.contains("open")) return;
       nav.classList.toggle("open", open); mb.setAttribute("aria-expanded", open);
       d.body.style.overflow = open ? "hidden" : "";
-      if (open) { var c = nav.querySelector(".nav-close"); c && c.focus(); } else mb.focus();
+      d.querySelectorAll(".skip,.brand,.hdr-m,main,footer").forEach(function (el) { el.inert = open; });
+      if (!quiet) (open ? nav.querySelector(".nav-close") : mb).focus();
     };
     mb.addEventListener("click", function (e) { e.preventDefault(); setMenu(true); });
+    mb.addEventListener("keydown", function (e) { if (e.key === " ") { e.preventDefault(); setMenu(true); } });
     nav.addEventListener("click", function (e) { if (e.target.closest(".nav-close")) setMenu(false); });
-    d.addEventListener("keydown", function (e) { if (e.key === "Escape" && nav.classList.contains("open")) setMenu(false); });
+    d.addEventListener("keydown", function (e) { if (e.key === "Escape") setMenu(false); });
+    // Never left open behind someone: a tablet turned sideways gets the full header, and the Back button gets the page.
+    var wide = matchMedia("(min-width:1100px)");
+    if (wide.addEventListener) wide.addEventListener("change", function () { setMenu(false, true); });
+    addEventListener("pagehide", function () { setMenu(false, true); });
   }
 
   // Questions open and close.

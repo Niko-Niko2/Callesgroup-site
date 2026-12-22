@@ -677,7 +677,8 @@ summary::after{content:"";flex:none;width:9px;height:9px;margin-right:5px;border
 .est-stick{position:sticky;bottom:0;height:0;z-index:20}
 .est-bar{position:absolute;right:0;bottom:12px;width:100%;max-width:420px;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:0 18px;border-radius:var(--r);background:var(--accent);color:var(--on-accent);text-decoration:none;font-weight:700;box-shadow:0 12px 30px -12px rgba(0,0,0,.6);transition:opacity .2s var(--ease),transform .2s var(--ease)}
 .est-bar b{font-family:var(--display);font-size:1.7rem;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
-.est-bar.off{opacity:0;pointer-events:none;transform:translateY(8px)}
+.est-bar.off{visibility:hidden;opacity:0;transform:translateY(8px);transition:opacity .2s var(--ease),transform .2s var(--ease),visibility 0s .2s}
+html:has(.est-bar:not([hidden])){scroll-padding-bottom:84px}  /* tabbing never leaves a box under the bar */
 @media (min-width:1100px){
   .est{grid-template-columns:minmax(0,1fr) 320px;gap:28px;align-items:start}
   .est-side{position:sticky;top:calc(var(--hdr) + 20px);margin-top:14px}

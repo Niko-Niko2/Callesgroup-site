@@ -132,6 +132,14 @@
       var b = e.target.closest("button"); if (!b) return;
       S.tk = b.dataset.k; press(chips, b); paint(true); changed();
     });
+    // On a phone the trades are a row to swipe: the one tapped, reached with the Tab key or named in a pitch link slides to the middle.
+    var slide = function (b, how) {
+      if (!b || chips.scrollWidth <= chips.clientWidth) return;
+      var r = b.getBoundingClientRect(), q = chips.getBoundingClientRect();
+      chips.scrollTo({ left: chips.scrollLeft + r.left - q.left - (q.width - r.width) / 2, behavior: reduce ? "auto" : how });
+    };
+    ["click", "focusin"].forEach(function (ev) { chips.addEventListener(ev, function (e) { slide(e.target.closest("button"), "smooth"); }); });
+    slide(chips.querySelector("[aria-pressed=true]"), "auto");
     d.querySelector(".swatches").addEventListener("click", function (e) {
       var b = e.target.closest(".sw"); if (!b) return; S.pal = +b.dataset.pal; paint(false); save();
     });

@@ -126,7 +126,13 @@ with sync_playwright() as p:
     box = lambda sel: pg.evaluate("s=>{const r=document.querySelector(s).getBoundingClientRect();return [Math.round(r.top),Math.round(r.right),Math.round(r.height)]}", sel)
     was = box("#menuBtn"); pg.click("#menuBtn"); pg.wait_for_timeout(300)
     ok("Close sits where Menu was", box(".nav-close") == was, (was, box(".nav-close")))
-    pg.keyboard.press("Escape"); ok("Escape closes the menu", not pg.is_visible(".nav-close"))
+    keys = [pg.keyboard.press("Tab") or pg.evaluate("!document.activeElement || document.activeElement === document.body || !!document.activeElement.closest('#nav')") for i in range(14)]
+    ok("the Tab key stays in the open menu", all(keys), keys)
+    pg.keyboard.press("Escape"); ok("Escape closes the menu, back on its button", not pg.is_visible(".nav-close") and pg.evaluate("document.activeElement.id") == "menuBtn")
+    pg.keyboard.press("Space"); ok("Space opens the menu too", pg.is_visible(".nav-close"))
+    pg.set_viewport_size({"width": 1200, "height": 800}); pg.wait_for_timeout(200)
+    ok("turning a tablet sideways closes the menu and frees the page", pg.evaluate("!document.querySelector('main').inert && document.body.style.overflow === ''"))
+    pg.set_viewport_size({"width": 390, "height": 844})
     # the visitor's business name on the home page
     pg.fill("#tryBiz", "Garcia Roofing")
     ok("the name goes on the van and every phone", pg.evaluate("document.getElementById('vanName').textContent").replace(" ", "") == "GarciaRoofing" and set(pg.locator("[data-biz]").all_text_contents()) == {"Garcia Roofing"}, pg.locator("[data-biz]").all_text_contents())
