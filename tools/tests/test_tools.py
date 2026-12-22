@@ -2,6 +2,7 @@
 """Browser tests for the selling tools. Run against a local server on :8765."""
 from urllib.parse import unquote
 from playwright.sync_api import sync_playwright
+from util import wix_form
 B = "http://localhost:8765"; fails = []
 def ok(name, cond, got=""):
     print(("PASS " if cond else "FAIL ") + name + ("" if cond else "  -> " + str(got)[:200]))
@@ -9,8 +10,11 @@ def ok(name, cond, got=""):
 def body(href): return unquote(href.split("body=")[1])
 with sync_playwright() as p:
     br = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
-    def page(w=390, h=844):
-        c = br.new_context(viewport={"width": w, "height": h}, reduced_motion="reduce"); pg = c.new_page(); errs = []
+    def page(w=390, h=844, form=False):
+        c = br.new_context(viewport={"width": w, "height": h}, reduced_motion="reduce")
+        c.route("**/*", lambda r: r.continue_() if r.request.url.startswith((B, "data:")) else r.abort())  # nothing leaves this machine
+        if form: wix_form(c)
+        pg = c.new_page(); errs = []
         pg.on("pageerror", lambda e: errs.append(str(e))); pg.errs = errs; return pg
     # 1. sample site follows the form
     pg = page(); pg.goto(B + "/sample.html"); pg.wait_for_timeout(300)
@@ -35,26 +39,36 @@ with sync_playwright() as p:
     pg.check("input[value='photo-shoot']", force=True); pg.check("input[value=premium]", force=True)
     ok("Premium already has the photo shoot: $3,500 + $900", t() == "$4,400" and "In Premium" in pg.inner_text("label[data-k='photo-shoot'] .item-p") and "25% when you approve the design" in pg.inner_text("#estPay"), t() + pg.inner_text("#estPay"))
     pg.uncheck("input[value='brand-kit']", force=True)
-    ok("the care plan is a line on every estimate, not a tick box", pg.locator("#est input[value=care]").count() == 0 and "With every site" in pg.inner_text("#est"))
+    ok("the care plan is a line on every estimate, not a tick box", pg.locator("#est input[value=care]").count() == 0 and "With every website" in pg.inner_text("#est"))
     ok("unticking the kit brings the logo back, care is its own monthly line", t() == "$4,000" and not pg.is_disabled("input[value=logo]") and pg.inner_text("label[data-k=logo] .item-p") == "$500" and pg.is_visible("#estCare") and "$79" in pg.inner_text("#estCare"), t())
     ok("estimate text message", body(pg.get_attribute("#estText", "href")) == "Hi Andrew, it's Garcia Roofing. My estimate from your site: Premium website $3,500, Logo $500. One-time total $4,000, plus the monthly care plan. I want a website for my business.", body(pg.get_attribute("#estText", "href")))
     ok("picking a package does not leave the page", pg.url.endswith("/sample.html"))
     ok("brand kit says what is in it", "business card design" in pg.inner_text("label[data-k='brand-kit']") and "$1,100 on its own" in pg.inner_text("label[data-k='brand-kit']"))
     ok("six sample colors, named", pg.locator(".sw").count() == 6 and pg.inner_text("#swName") == "Barn red", pg.inner_text("#swName"))
     ok("no script errors on the sample page", not pg.errs, pg.errs)
-    # 3. text first: no call picker, the form is right under the text button, the consent line under the form
-    pg.goto(B + "/contact.html"); pg.wait_for_timeout(400)
+    # 3. text first: no call picker, the text button in the opening, the form beside it (a stand-in for Wix's, see util.py)
+    pg = page(form=True); pg.goto(B + "/contact.html"); pg.wait_for_selector("#quote .form-field")
     ok("no call picker anywhere on contact", pg.locator("[data-bk],[data-switch=mode]").count() == 0)
-    ok("phone: Text Andrew, then the form", pg.inner_text(".ct-main .tf .btn") == "Text Andrew" and pg.is_visible("#formCard"))
-    ok("contact text message", body(pg.get_attribute(".ct-main .tf .btn", "href")) == "Hi Andrew, I want a website for my business.", body(pg.get_attribute(".ct-main .tf .btn", "href")))
+    ok("phone: Text Andrew, then the form", pg.inner_text(".ct-intro .btn") == "Text Andrew" and pg.is_visible("#formCard"))
+    ok("contact text message", body(pg.get_attribute(".ct-intro .btn", "href")) == "Hi Andrew, I want a website for my business.", body(pg.get_attribute(".ct-intro .btn", "href")))
     ok("consent line under the form", "By sending, you agree Andrew can text you about your request. Reply STOP anytime." in pg.inner_text(".ct-main"))
     ok("reply promise", "I reply in under an hour, 7 AM to 9 PM." in pg.inner_text(".ct-intro"))
-    pg.goto(B + "/contact.html?need=growth#form"); pg.wait_for_timeout(400)
-    ok("package buttons land on the form and say what was picked", pg.is_visible("#formCard") and "Growth website" in pg.inner_text("#needLine"))
-    pg.goto(B + "/contact.html?need=care-growth#form"); pg.wait_for_timeout(400)
+    ok("a form that loads shows no error", not pg.is_visible("#formDown"))
+    ticked = lambda: pg.locator("#quote .form-choice--selected").all_inner_texts()
+    ok("nothing is ticked without a package", ticked() == [], ticked())
+    pg.goto(B + "/contact.html?need=growth#form"); pg.wait_for_selector("#quote .form-choice--selected")
+    ok("package buttons land on the form, say what was picked and tick it", pg.is_visible("#formCard") and "Growth website" in pg.inner_text("#needLine") and ticked() == ["Website"], ticked())
+    pg.evaluate("sessionStorage.setItem('cg', JSON.stringify({biz: 'Garcia Roofing'}))"); pg.reload(); pg.wait_for_selector("#quote .form-choice--selected")
+    pg.click("#quote .form-next"); pg.wait_for_timeout(150); pg.click("#quote .form-next"); pg.wait_for_selector("#quote textarea")
+    filled = pg.evaluate("[...document.querySelectorAll('#quote input,#quote textarea')].map(e => e.value).join(' | ')")
+    ok("the business name they typed and the package are already in the form", "Garcia Roofing" in filled and "Growth" in filled, filled)
+    pg.evaluate("sessionStorage.clear()"); pg.goto(B + "/contact.html?need=care-growth#form"); pg.wait_for_timeout(400)
     ok("the top care plan is called Pro", "the Pro care plan ($479/mo)" in pg.inner_text("#needLine"), pg.inner_text("#needLine"))
-    dk = page(1280, 900); dk.goto(B + "/contact.html"); dk.wait_for_timeout(300)
-    ok("computer: Text Andrew, the number, the form right under it", dk.inner_text(".ct-main .tf .btn") == "Text Andrew" and "312-600-0590" in dk.inner_text(".ct-main .tf-reply") and dk.is_visible("#formCard"))
+    ok("no script errors with the form", not pg.errs, pg.errs)
+    off = page(); off.goto(B + "/contact.html"); off.wait_for_selector("#formDown", state="visible", timeout=14000)
+    ok("if the form can't load, the card says what to do instead", "312-600-0590" in off.inner_text("#formDown") and not off.is_visible(".ct-bar") and not off.is_visible(".ct-fine"), off.inner_text("#formCard"))
+    dk = page(1280, 900, form=True); dk.goto(B + "/contact.html"); dk.wait_for_selector("#quote .form-field")
+    ok("computer: Text Andrew, the number, the form beside it", dk.inner_text(".ct-intro .btn") == "Text Andrew" and "312-600-0590" in dk.inner_text(".ct-intro") and dk.evaluate("document.querySelector('#formCard').getBoundingClientRect().left > document.querySelector('.ct-intro .btn').getBoundingClientRect().right"))
     ok("computer header button is one label", dk.inner_text(".nav .btn-primary") == "Text Andrew", dk.inner_text(".nav .btn-primary"))
     dk.goto(B + "/index.html"); hero = [t.strip() for t in dk.locator(".hero .tf .btn").all_inner_texts()]
     ok("two choices: Text Andrew and Contact form", hero == ["Text Andrew", "Contact form"], hero)
@@ -95,7 +109,7 @@ with sync_playwright() as p:
     pg = page(); pg.goto(B + "/index.html"); pg.wait_for_timeout(300)
     ok("home page stays put without a pitch link", pg.url.endswith("/index.html") and pg.inner_text(".hero .tf .btn-primary") == "Text Andrew" and not pg.errs, pg.url)
     ok("home page is four sections", pg.locator("main > section:not([hidden])").count() == 4, pg.locator("main > section:not([hidden])").count())
-    ok("home says what I do and when you pay for each", all(w in pg.inner_text("#price") for w in ("Pay once", "Care plan", "With every website, monthly", "Ads", "Optional, monthly")), pg.inner_text("#price"))
+    ok("home says what I do and when you pay for each", all(w in pg.inner_text("#price") for w in ("Pay once", "Care plan", "With every website", "/mo", "Ads", "Optional")), pg.inner_text("#price"))
     ok("story stands still on its first scene when less motion is asked for", pg.get_attribute("#story", "data-step") == "1" and pg.locator(".story-steps li.on").count() == 1)
     pg.click(".story-steps li[data-s='3']")
     ok("tapping a step shows its scene", pg.get_attribute("#story", "data-step") == "3" and pg.get_attribute(".story-steps li[data-s='3']", "aria-current") == "step" and pg.evaluate("getComputedStyle(document.querySelector('.sc-3')).opacity") == "1")
@@ -108,11 +122,15 @@ with sync_playwright() as p:
     # the visitor's business name on the home page
     pg.fill("#tryBiz", "Garcia Roofing")
     ok("the name goes on the van and every phone", pg.evaluate("document.getElementById('vanName').textContent").replace(" ", "") == "GarciaRoofing" and set(pg.locator("[data-biz]").all_text_contents()) == {"Garcia Roofing"}, pg.locator("[data-biz]").all_text_contents())
-    ok("the name goes in the typed text, everywhere", all(body(h) == "Hi Andrew, it’s Garcia Roofing. I want a website for my business." for h in pg.evaluate("[...document.querySelectorAll('a[href^=\"sms:\"]')].map(a=>a.getAttribute('href'))")), pg.inner_text("[data-hello]"))
+    ok("the name goes in the typed text, everywhere", all(body(h) == "Hi Andrew, it's Garcia Roofing. I want a website for my business." for h in pg.evaluate("[...document.querySelectorAll('a[href^=\"sms:\"]')].map(a=>a.getAttribute('href'))")), pg.inner_text("[data-hello]"))
     pg.fill("#tryBiz", "<img src=x onerror=window.__y=1>" ); ok("a hostile name is inert", pg.evaluate("window.__y") is None and pg.locator(".lot img").count() == 0)
     pg.fill("#tryBiz", ""); ok("clearing the name puts everything back", pg.inner_text("[data-hello]") == "Hi Andrew, I want a website for my business." and not pg.is_visible("#tryGo"))
     pg.fill("#tryBiz", "Garcia Roofing"); pg.click("#tryGo"); pg.wait_for_timeout(500)
     ok("the name carries over to the sample page", pg.url.endswith("/sample.html") and pg.inner_text("#psName") == "Garcia Roofing", pg.url)
+    pg.goto(B + "/pricing.html"); hs = pg.evaluate("[...document.querySelectorAll('a[href^=\"sms:\"]')].map(a=>a.getAttribute('href'))")
+    ok("and into the texts on every other page", len(hs) > 5 and all(body(h).startswith("Hi Andrew, it's Garcia Roofing. ") for h in hs), body(hs[0]))
+    pg.goto(B + "/web-design-elgin.html"); ok("and onto the van on the town pages", "Garcia" in pg.evaluate("document.getElementById('vanName').textContent"))
+    pg.goto(B + "/404.html"); ok("a wrong address gets a page with a way home and the text button", pg.is_visible("main a[href='/']") and pg.is_visible(".hdr-m .btn-primary") and "noindex" in pg.get_attribute("meta[name=robots]", "content"))
     pg.goto(B + "/index.html"); pg.click("#watch"); pg.wait_for_timeout(200)
     ok("the video opens in a box, phones get the tall cut", pg.locator("dialog.vbox.tall video[src$='home-tall.mp4']").count() == 1)
     pg.click("dialog .btn"); pg.wait_for_timeout(200); ok("closing it removes it", pg.locator("dialog").count() == 0)
@@ -125,18 +143,18 @@ with sync_playwright() as p:
     c = br.new_context(java_script_enabled=False, viewport={"width": 390, "height": 844}); pg = c.new_page(); pg.goto(B + "/index.html")
     ok("home reads with scripts off", pg.is_visible("h1") and pg.is_visible("#price .price") and pg.is_visible(".thread") and pg.locator(".story-steps li p").count() == 3 and pg.is_visible(".sc-2") and not pg.is_visible("#payback"))
     pg.goto(B + "/sample.html")
-    ok("reads with scripts off", pg.is_visible("h1") and pg.is_visible(".items") and pg.is_visible("#psName"))
+    ok("reads with scripts off", pg.is_visible("h1") and pg.is_visible("#est") and pg.is_visible("#psName"))
     ok("scripts off: estimate still shows the popular total", pg.inner_text("#estTotal") == "$2,000" and not pg.is_visible("#estBar"))
     pg.goto(B + "/pricing.html"); ok("inner pages have a way back", pg.locator(".crumbs a[href='/']").count() == 1); ok("package cards share the same three facts", pg.locator("#p-growth .item-s i").all_inner_texts() == ["Up to 5 pages", "2 to 3 weeks", "3 rounds of changes"] and "Everything in Launch, plus:" in pg.inner_text("#p-growth") and "$1,000 to start" in pg.inner_text("#p-growth"), pg.locator("#p-growth .item-s i").all_inner_texts())
     ok("pricing shows one care plan up front, the bigger two behind a tap", pg.is_visible("#care-essentials") and not pg.is_visible("#care-plus") and not pg.is_visible("#care-growth") and "About $2.60 a day" in pg.inner_text("#care-essentials"))
-    ok("extras are one short list with no buttons", pg.locator("#branding .item").count() == 3 and pg.locator("#branding .btn").count() == 0 and "$1,100 on its own" in pg.inner_text("#brand-kit"))
+    ok("extras are one short list with no buttons", pg.locator("#branding .rate").count() == 3 and pg.locator("#branding .btn").count() == 0 and "$1,100 on its own" in pg.inner_text("#brand-kit"))
     vis = lambda: set(pg.evaluate("[...document.querySelectorAll('main .btn')].filter(b => b.offsetParent).map(b => b.innerText.trim())")) - {""}
     ok("one button name on the pricing page", vis() == {"Text Andrew", "Contact form"}, vis())
     ok("when you pay reads with scripts off", pg.locator(".payline li").count() == 4 and pg.is_visible(".payline li >> nth=3"))
     pg.goto(B + "/care-plans.html"); ok("care plans page: one plan, one button name", pg.is_visible("#care-essentials .btn") and not pg.is_visible("#care-growth") and pg.locator("#care-growth h3").text_content() == "Pro")
-    for f in ("faq.html", "get-found.html", "web-design-elgin.html", "care-plans.html"):
+    for f in ("faq.html", "get-found.html", "web-design-elgin.html", "care-plans.html", "sample.html"):
         pg.goto(B + "/" + f); names = vis()  # buttons inside a closed "Need more?" are not shown
-        ok("one button name on " + f, names <= {"Text Andrew", "Contact form"}, names)
-    pg.goto(B + "/contact.html"); ok("contact shows the text button and the form with scripts off", pg.is_visible(".ct-main .tf .btn") and pg.is_visible("#formCard"))
+        ok("one button name on " + f, names <= ({"Text Andrew", "Contact form"} | ({"Text Andrew this estimate"} if f == "sample.html" else set())), names)
+    pg.goto(B + "/contact.html"); ok("contact shows the text button and the form with scripts off", pg.is_visible(".ct-intro .btn") and pg.is_visible("#formCard") and "The form needs JavaScript." in pg.inner_text("#formCard"))
     br.close()
 print("\n%d failed" % len(fails) if fails else "\nall passed")

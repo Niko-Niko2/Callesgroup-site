@@ -5,7 +5,7 @@
   var need = window.CG_NEED = NEEDS[new URLSearchParams(location.search).get("need")];
   if (need && need.label) { var l = document.getElementById("needLine"); l.textContent = "You\u2019re asking about " + need.label + ". You can change it below."; l.hidden = false; }
   // If the form can't load (Wix is down, or the connection drops), the card says what to do instead.
-  window.cgFormDown = function (down) { document.getElementById("formDown").hidden = !down; document.getElementById("quote").hidden = down; };
+  window.cgFormDown = function (down) { document.getElementById("formDown").hidden = !down; document.getElementById("quote").hidden = down; document.getElementById("formCard").classList.toggle("down", down); };
   setTimeout(function () { if (!document.querySelector("#quote .form-field, #quote .form-success")) window.cgFormDown(true); }, 12000);
 })();
 </script>

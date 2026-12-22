@@ -36,7 +36,7 @@ LANG = "en"  # the language of the page being built; build_src sets it from the 
 
 # Every interface word that changes with the language. Page copy lives in src/*.html.
 STR = {
-    "en": {"skip": "Skip to content", "navLabel": "Main", "close": "Close", "menu": "Menu", "home": "/", "homeName": "Home",
+    "en": {"skip": "Skip to content", "ogalt": "A white work van with \u201cYour business\u201d on its side. Your name is on the van. Put it on a website.", "navLabel": "Main", "close": "Close", "menu": "Menu", "home": "/", "homeName": "Home",
            "book": "Text Andrew", "bookShort": "Text Andrew", "typed": "Your text, already typed",
            "formBtn": "Contact form", "formHref": "/contact.html#form", "reply": "Or text %s. I reply in under an hour, 7 AM to 9 PM.",
            "smsBody": "Hi Andrew, I want a website for my %sbusiness.", "pickBody": "Hi Andrew, I want a website for my business. I'm interested in %s.",
@@ -50,7 +50,7 @@ STR = {
            "logo": "3 designs to choose from, 2 rounds of changes and all the files.",
            "photos": "I come to you. Up to 1 hour and 25 edited photos.",
            "groups": ("Add-ons", "Monthly care"), "pages": "%s pages",
-           "est": {"optional": "Optional", "included": "With every site",
+           "est": {"optional": "Optional", "included": "With every website",
                    "incl": "What's included", "plus": "Everything in %s, plus:", "title": "Your estimate",
                    "total": "One-time total", "start": "To start", "monthly": "Monthly care", "bar": "Your estimate",
                    "fine": "This is an estimate, not a quote. You get your exact price in writing before any work starts.",
@@ -59,7 +59,7 @@ STR = {
                    "site": "%s website", "inKit": "In the Brand Kit", "inPremium": "In Premium", "founding": "Founding client rate: %s for %s.",
                    "sms": "Hi Andrew%s. My estimate from your site: %s. One-time total %s%s. I want a website for my business.",
                    "smsMe": ", it's %s", "smsCare": ", plus the monthly care plan"}},
-    "es": {"skip": "Ir al contenido", "navLabel": "Principal", "close": "Cerrar", "menu": "Menú", "home": "/es.html", "homeName": "Inicio",
+    "es": {"skip": "Ir al contenido", "ogalt": "Una camioneta de trabajo blanca con \u201cYour business\u201d (su negocio) escrito al lado.", "navLabel": "Principal", "close": "Cerrar", "menu": "Menú", "home": "/es.html", "homeName": "Inicio",
            "book": "Mándele un texto a Andrew", "bookShort": "Mensaje", "typed": "Su mensaje, ya escrito",
            "formBtn": "Formulario (en inglés)", "formHref": "/contact.html#form", "reply": "O escriba al %s. Le respondo en menos de una hora, de 7 AM a 9 PM, en español.",
            "smsBody": "Hola Andrew, quiero una página web para mi negocio%s.", "pickBody": "Hola Andrew, quiero una página web para mi negocio. Me interesa %s.",
@@ -470,7 +470,7 @@ def t_thread(kind="home"):
 
 def t_watch():
     """The intro video as a small button. It opens in a box over the page (assets/site.js); without scripts it is a plain link to the file."""
-    return ('<a class="watch" id="watch" href="/assets/video/home-wide.mp4" data-tall="/assets/video/home-tall.mp4"><span class="watch-p"><img src="/assets/video/thumb.jpg" width="176" height="99" alt="" loading="lazy"></span>'
+    return ('<a class="watch" id="watch" href="/assets/video/home-wide.mp4" data-tall="/assets/video/home-tall.mp4"><span class="watch-p"><img src="/assets/video/thumb.jpg" width="152" height="86" alt="" loading="lazy"></span>'
             '<span class="watch-t"><b>Watch the video</b>41 seconds, with sound</span></a>')
 
 
@@ -855,7 +855,7 @@ def render(slug, meta, body, schemas=()):
     alt = ('<link rel="alternate" hreflang="en" href="%s/">\n<link rel="alternate" hreflang="es" href="%s/es.html">\n'
            '<link rel="alternate" hreflang="x-default" href="%s/">\n' % (BASE, BASE, BASE)) if slug in ("index", "es") else \
           ('<link rel="alternate" hreflang="en" href="%s/sample.html">\n<link rel="alternate" hreflang="es" href="%s/muestra.html">\n' % (BASE, BASE)) if slug in ("sample", "muestra") else ""
-    head = fill(part("head"), dict(COMMON, lang=lang, skip=L["skip"], alternates=alt,
+    head = fill(part("head"), dict(COMMON, lang=lang, skip=L["skip"], ogalt=esc(L["ogalt"]), alternates=alt,
         title=esc(meta["title"]), description=esc(meta["description"]), url=url,
         robots="index, follow" if meta.get("index", True) else "noindex, follow",
         verify='<meta name="google-site-verification" content="ADdwPb9axnmWCbzpY3gyaaUnq09scu5mJBVPGQg933g">\n' if slug == "index" else "",
@@ -870,14 +870,16 @@ def render(slug, meta, body, schemas=()):
 
 
 def typo(page):
-    """Typography for the finished page: curly quotes and apostrophes, and phone numbers and hours that never break across two lines.
+    """Typography for the finished page: curly quotes and apostrophes, phone numbers and hours that never break across two lines,
+    and one-letter words ("I", "a", Spanish "y", "o") that never get left behind at the end of a line.
     Only the words between tags are touched, never a tag, a comment or a script. Text messages keep plain apostrophes, because they live in links."""
     out = []
-    for bit in re.split(r"(<!--[\s\S]*?-->|<script\b[\s\S]*?</script>|<[^>]*>)", page):
+    for bit in re.split(r"(<!--[\s\S]*?-->|<script\b[\s\S]*?</script>|<title>[^<]*</title>|<[^>]*>)", page):
         if not bit.startswith("<"):
             bit = bit.replace("&#x27;", "'").replace("&quot;", '"').replace("'", "\u2019")
             bit = re.sub(r'(^|[\s(])"', "\\1\u201c", bit).replace('"', "\u201d")
             bit = re.sub(r"(\d{3}-\d{3}-\d{4}|\d+ AM (?:to|a) \d+ PM)", r'<span class="nb">\1</span>', bit)
+            bit = re.sub(r"(?<![\w\u2019])([IAaYyOoEeUu]) (?=[\w$\u00bf])", "\\1\u00a0", bit)
         out.append(bit)
     return "".join(out)
 

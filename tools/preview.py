@@ -56,7 +56,7 @@ def main():
     for f in os.listdir(os.path.join(ROOT, "assets", "fonts")):
         shutil.copy(os.path.join(ROOT, "assets", "fonts", f), os.path.join(OUT, "assets", "fonts", f))
     shutil.copytree(os.path.join(ROOT, "assets", "video"), os.path.join(OUT, "assets", "video"))
-    for f in ("favicon.svg", "og-image.png"):
+    for f in ("favicon.svg", "apple-touch-icon.png", "og-image.png"):
         shutil.copy(os.path.join(ROOT, f), os.path.join(OUT, f))
     print("preview copy:", n, "pages in", OUT)
 

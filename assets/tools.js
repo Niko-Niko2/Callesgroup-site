@@ -1,5 +1,5 @@
-/* Calles Group selling tools: the live sample site, the estimate, pitch links and the call request.
-   Everything runs in the visitor's browser. Nothing typed here is sent anywhere unless they tap a text or call button.
+/* Calles Group selling tools: the live sample site, the estimate and pitch links.
+   Everything runs in the visitor's browser. Nothing typed here is sent anywhere unless they tap the text button.
 
    Pitch links: add these to the sample page address (sample.html, or muestra.html in Spanish) to open it already filled in for one owner.
      ?b=Business+Name   &t=roofing   &c=Elgin   &p=0..5 (sample colors, in the order of the buttons: Daylight, Ember, Evergreen, Barn red, Harbor, Glacier)

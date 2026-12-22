@@ -58,7 +58,8 @@ h1{font-size:clamp(2.9rem,12.4vw,4.6rem)}
 h2{font-size:clamp(2.3rem,8.6vw,3.4rem)}
 h3,.h3{font-size:1.2rem;font-weight:700;line-height:1.25;letter-spacing:-.01em}
 p{margin:0}
-p,.pitch,.item-d,.ticks li{text-wrap:pretty}
+p,.item-d,.thread li{text-wrap:pretty}
+.lede,.pitch,.ticks li,.payline p,.sec-head p,.close-t p,.ftr-main p{text-wrap:balance}
 b,strong{font-weight:700}
 ul,ol{margin:0;padding:0;list-style:none}
 ::selection{background:var(--hi);color:var(--on-hi)}
@@ -108,7 +109,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .btn-ghost{border-color:var(--line-2);color:var(--ink);background:transparent}
 .btn-ghost:hover{border-color:var(--ink)}
 .btn:active{transform:translateY(1px) scale(.985)}
-.btn-wrap{white-space:normal;text-align:center;text-wrap:balance;line-height:1.3;padding-block:12px}
+.btn-wrap,.card .btn{white-space:normal;text-align:center;text-wrap:balance;line-height:1.3;padding-block:12px}
 .btn-sm{min-height:44px;padding:0 14px;font-size:.9rem}
 .btns{display:flex;flex-wrap:wrap;gap:10px}
 /* "Text Andrew" and "Contact form", side by side when they fit. Card buttons: .tf-m shows on phones (text), .tf-d on computers (form). */
@@ -148,12 +149,12 @@ ul,ol{margin:0;padding:0;list-style:none}
   .nav .nav-close{display:flex;align-self:flex-end;margin-bottom:6px;min-height:44px;border:1.5px solid var(--line-2)}
   .nav .nav-phone{display:flex}
 }
-/* The wordmark and the two header buttons need about 470px at full size. Anything narrower gets the compact header. */
-@media (max-width:479px){.brand{font-size:.8rem;letter-spacing:.08em;gap:.5em}.hdr-m .btn-sm{padding:0 9px}}
-@media (max-width:374px){.brand{font-size:.74rem;letter-spacing:.06em}.hdr-m{gap:6px}.hdr-m .btn-sm{padding:0 7px;font-size:.88rem}}
-@media (max-width:359px){:root{--gut:14px}.brand{font-size:.68rem;letter-spacing:.04em}.hdr .wrap{gap:8px}.hdr-m .btn-sm{padding:0 6px;font-size:.8rem}}
 /* The ad landing page: no menu, just the phone and one button */
 .hdr-cta{display:flex;align-items:center;gap:14px;margin-left:auto}
+/* The wordmark and the two header buttons need about 470px at full size. Anything narrower gets the compact header. */
+@media (max-width:479px){.brand{font-size:.8rem;letter-spacing:.08em;gap:.5em}.hdr-m{gap:6px}.hdr .btn-sm{padding:0 9px}}
+@media (max-width:389px){.brand{font-size:.74rem;letter-spacing:.06em}.hdr-m,.hdr-cta{gap:6px}.hdr .btn-sm{padding:0 7px;font-size:.88rem}}
+@media (max-width:359px){:root{--gut:14px}.brand{font-size:.68rem;letter-spacing:.04em}.hdr .wrap{gap:8px}.hdr .btn-sm{padding:0 6px;font-size:.8rem}}
 .hdr-tel{display:inline-flex;align-items:center;gap:8px;font-weight:600;text-decoration:none;white-space:nowrap}
 .hdr-tel svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media (max-width:599px){.hdr-tel{min-width:44px;min-height:44px;justify-content:center;border:1px solid var(--line-2);border-radius:var(--r-s)}.hdr-tel>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
@@ -177,6 +178,8 @@ ul,ol{margin:0;padding:0;list-style:none}
 .stage-road{padding-block:26px 44px}
 .say{font-size:1.15rem;font-weight:600;line-height:1.45;max-width:36ch;text-wrap:balance}
 /* The strip of road with links to the parts of a long page */
+/* When the next section is graphite too, the road simply runs on */
+.stage+.sec:not(.paper,.band){padding-top:clamp(20px,3vw,36px)}
 .jump{background:#151515}
 .jump .wrap{display:flex;flex-wrap:wrap;gap:0 22px;padding-block:4px}
 .jump a{display:flex;align-items:center;min-height:46px;font-weight:600;font-size:.95rem;text-decoration:none}
@@ -216,6 +219,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .plate label,.plate-l{font-weight:700;font-size:1.02rem;line-height:1.3}
 .plate input,.town input{width:100%;min-width:0;min-height:56px;padding:0 14px;border:2px solid #6A655D;border-radius:var(--r-s);background:#0C0C0C;color:#EDEAE6;font:700 1.1rem var(--font)}
 .plate input::placeholder{color:#A8A49E;font-weight:500;opacity:1}
+.plate input:placeholder-shown{text-overflow:ellipsis}
 .plate input:focus,.town input:focus{outline:none;border-color:var(--hi)}
 .plate-n{display:grid;gap:4px;align-content:start;font-size:.88rem;color:var(--muted);min-height:3.2em}
 .plate-n a{color:var(--hi)}
@@ -232,6 +236,9 @@ ul,ol{margin:0;padding:0;list-style:none}
 .hp-photo{display:grid;place-items:center;min-height:6em;padding:0 .8em;text-align:center;border:1.5px dashed #7C89A6;border-radius:.75em;background:#EEF2FB;color:#46516B}
 .hp-li{height:.62em;width:86%;border-radius:.3em;background:#D5DCEC}.hp-li.s{width:58%}
 .hp-rev{color:#46516B}
+@media (max-width:389px){.road .plate input{padding:0 12px;font-size:1rem}}
+@media (max-width:374px){.lot{--pw:124px}.road .wrap{gap:14px}}
+@media (min-width:600px) and (max-width:939px){.road .wrap{align-items:center}}
 @media (min-width:940px){
   .lot{--pw:clamp(156px,16vw,196px)}
   .lot-top{padding-top:30px;grid-template-columns:minmax(0,37%) minmax(0,1fr);column-gap:44px;align-items:end}
@@ -313,6 +320,7 @@ a.pkg:hover .pkg-more{text-decoration-thickness:3px}
     .pkg-more,.pkg>.btn{align-self:end}
   }
 }
+@media (min-width:760px) and (max-width:939px){.pkg .price{font-size:2.8rem}}
 @media (min-width:940px){.pkgs{column-gap:18px}.pkg{padding:24px}.pkg.pop{padding-block:36px}.pkg>.tag,.pk>label>.tag{left:22px}}
 /* Arriving from a package card on another page: the card you tapped is outlined for a moment */
 .pkg:target{scroll-margin-top:calc(var(--hdr) + 34px)}
@@ -325,6 +333,7 @@ a.pkg:hover .pkg-more{text-decoration-thickness:3px}
 .rate-w{margin-top:2px;font-weight:700;font-size:.95rem}
 .rate-d{grid-column:1/-1;grid-row:2}
 .rate-d a,.item-d a,.note-line a{white-space:nowrap}
+@media (max-width:359px){.item-d a{white-space:normal}}
 .rate-d a{color:var(--ink)}
 .rate .price{font-size:2.6rem;text-align:right}
 @media (min-width:760px){
@@ -470,6 +479,8 @@ summary::after{content:"";flex:none;width:9px;height:9px;margin-right:5px;border
 .watch-p{position:relative;flex:none;border-radius:var(--r-s);overflow:hidden}
 .watch-p img{width:152px;height:86px;object-fit:cover}
 .watch-p::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1.5px var(--line-2);transition:box-shadow .15s var(--ease)}
+.watch-p::before{content:"";position:absolute;left:50%;top:50%;width:36px;height:36px;margin:-18px;border-radius:50%;background:#151515 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23EDEAE6' d='M9.5 7v10l8-5z'/%3E%3C/svg%3E") center/28px;transition:transform .18s var(--ease)}
+.watch:hover .watch-p::before{transform:scale(1.12)}
 .watch:hover .watch-p::after{box-shadow:inset 0 0 0 3px var(--hi)}
 .watch-t{display:grid}
 .watch b{color:var(--ink);font-size:1.05rem}
@@ -594,13 +605,13 @@ summary::after{content:"";flex:none;width:9px;height:9px;margin-right:5px;border
 .demo-top .chips-row::-webkit-scrollbar{display:none}
 .tune{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:18px 28px;padding-top:28px}
 .swatches{display:grid;gap:10px}
-.sw-row{display:flex;gap:10px}
-.sw-l,.town span{font-size:.92rem;font-weight:600;color:var(--muted)}
+.sw-row{display:flex;gap:10px;align-items:center;min-height:44px}
+.sw-l,.town span{font-size:.92rem;font-weight:600;line-height:1.4;color:var(--muted)}
 .sw-l b{color:var(--ink)}
 .sw{width:40px;height:40px;border-radius:50%;border:2px solid var(--line-2);cursor:pointer;padding:0;background:linear-gradient(135deg,var(--p-bg) 50%,var(--p-ac) 50%)}
 .sw[aria-pressed=true]{border-color:var(--bg);outline:2px solid var(--accent)}
 .town{display:grid;gap:10px}
-.town input{width:9.5rem;min-height:44px;font-size:1rem}
+.town input{width:9.5rem;height:44px;min-height:0;font-size:1rem}
 .demo-note{flex-basis:100%}
 .tf-wrap{display:grid;gap:12px;padding-block:28px 48px}
 @media (min-width:940px){
@@ -655,7 +666,7 @@ summary::after{content:"";flex:none;width:9px;height:9px;margin-right:5px;border
 .est-bar{position:absolute;right:0;bottom:12px;width:100%;max-width:420px;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:0 18px;border-radius:var(--r);background:var(--accent);color:var(--on-accent);text-decoration:none;font-weight:700;box-shadow:0 12px 30px -12px rgba(0,0,0,.6);transition:opacity .2s var(--ease),transform .2s var(--ease)}
 .est-bar b{font-family:var(--display);font-size:1.7rem;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
 .est-bar.off{opacity:0;pointer-events:none;transform:translateY(8px)}
-@media (min-width:1000px){
+@media (min-width:1100px){
   .est{grid-template-columns:minmax(0,1fr) 320px;gap:28px;align-items:start}
   .est-side{position:sticky;top:calc(var(--hdr) + 20px);margin-top:14px}
   .est-stick{display:none}
@@ -679,6 +690,7 @@ summary::after{content:"";flex:none;width:9px;height:9px;margin-right:5px;border
 .ct-bar{height:4px;border-radius:2px;background:var(--line);overflow:hidden}
 .ct-bar i{display:block;height:100%;width:8%;background:var(--ink);transition:width .4s var(--ease)}
 .form-down{padding:6px 0 4px}
+.form-card.down .ct-bar,.form-card.down .ct-fine{display:none}
 @media (min-width:940px){
   .ct .wrap{grid-template-columns:minmax(0,1fr) minmax(0,520px);column-gap:64px}
   .ct .stage-obj{align-self:start;margin-bottom:56px}
@@ -739,8 +751,8 @@ summary::after{content:"";flex:none;width:9px;height:9px;margin-right:5px;border
   .ftr-contact b,.ftr-contact a[href^=mailto]{grid-column:1/-1}
 }
 @media (max-width:379px){.ftr{font-size:.86rem}.ftr-grid{column-gap:14px}}
-@media (min-width:760px){.ftr-grid{grid-template-columns:repeat(3,auto);justify-content:space-between;gap:36px}.ftr-main{grid-column:1/-1}}
-@media (min-width:940px){.ftr-grid{grid-template-columns:repeat(4,auto)}.ftr-main{grid-column:auto}}
+@media (min-width:760px){.ftr-grid{grid-template-columns:repeat(3,auto);justify-content:space-between;gap:36px}.ftr-main{grid-column:1/-1}.ftr-col a{white-space:nowrap}}
+@media (min-width:940px){.ftr-grid{grid-template-columns:minmax(0,1fr) repeat(3,auto);column-gap:clamp(32px,6vw,84px)}.ftr-main{grid-column:auto}}
 
 /* ---------- 13. Motion ---------- */
 /* Everything plays once and never loops: the van and its phone arrive, the story plays, the pages are dealt out, prices roll,
