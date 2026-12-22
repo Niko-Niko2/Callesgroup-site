@@ -126,7 +126,8 @@ ul,ol{margin:0;padding:0;list-style:none}
 .hdr .wrap{display:flex;align-items:center;gap:12px;height:var(--hdr)}
 .brand{display:flex;align-items:center;gap:.6em;text-decoration:none;min-height:44px;font-weight:300;font-size:1rem;letter-spacing:.12em;white-space:nowrap}
 .brand b{font-weight:800}
-.brand-m{flex:none;width:2.2em;height:2.2em}
+.brand-m{flex:none;width:2.2em;height:2.2em;transition:transform .25s var(--ease)}
+.brand:hover .brand-m{transform:rotate(-13deg)}  /* leans into it, like the one in the home page's opening */
 .nav{display:flex;align-items:center;gap:2px;margin-left:auto}
 .nav a{display:flex;align-items:center;min-height:44px;padding:0 11px;border-radius:8px;color:var(--muted);text-decoration:none;font-weight:600;font-size:.92rem}
 .nav a:hover,.nav a[aria-current=page]{color:var(--ink)}
@@ -261,6 +262,41 @@ html[lang=es] .lot-top h1{font-size:clamp(2.6rem,12.9vw,5.2rem)}
   .plate{padding-bottom:22px}
   .hp{margin:calc(-44px - clamp(70px,7.6vw,86px)) 0 -76px}
 }
+/* The home page: the website pulls the van in, so the phone steps aside and the road holds just the name field.
+   The line under "has" hangs loose like the rope and snaps tight with it. */
+.lot h1 .d{display:none}
+.lot-pull{--strides:5}
+.lot-top h1:has(.must){font-size:min(17.6vw,7rem);line-height:1}
+html[lang=es] .lot-top h1:has(.must){font-size:min(15vw,6rem)}
+.must{position:relative;font-style:normal;white-space:nowrap}
+.must svg{position:absolute;left:0;top:.965em;width:100%;height:.3em;overflow:visible}
+.must path{fill:none;stroke:currentColor;stroke-width:.075em;stroke-linecap:round;vector-effect:non-scaling-stroke;transform:scaleY(.12);transform-origin:0 5px}
+.lot-pull .lot-van{margin:34px -6px 0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.lot-pull .road .wrap{grid-template-columns:minmax(0,1fr);padding-bottom:26px}
+.lot-pull .plate-n{min-height:0;grid-auto-flow:column;justify-content:space-between;gap:16px}
+.rig{width:100%;height:auto;overflow:visible}
+.rig .van-body{transform-origin:435px 324px}.load{transform-origin:584px 34px}
+.cash{fill:#36955B;stroke:#151515;stroke-width:6}.cash-w{fill:#FBFAF8;stroke:#151515;stroke-width:5}.cash-s{font:800 46px var(--display);fill:#151515}
+.win-b{fill:#FBFAF8;stroke:#151515;stroke-width:7}.win-l{stroke:#151515;stroke-width:10}.win-f{fill:#151515}.belt{fill:#1E4FD8;stroke:#151515;stroke-width:6}
+.leg,.rope{fill:none;stroke:#151515;stroke-width:18;stroke-linecap:round;stroke-linejoin:round}
+.rope{stroke-width:14}.rope-i{stroke:#EDEAE6;stroke-width:5.5;stroke-dasharray:10 5}
+.boot-l{fill:#B8743C;stroke:#151515;stroke-width:6;stroke-linejoin:round}.boot-s{stroke:#151515;stroke-width:8;stroke-linecap:round}
+.sweat{fill:#fff;stroke:#151515;stroke-width:4;opacity:0}
+@media (min-width:600px){
+  .lot h1 .m{display:none}.lot h1 .d{display:inline}
+  .lot-top h1:has(.must){font-size:min(11vw,8.4rem)}
+  html[lang=es] .lot-top h1:has(.must){font-size:min(9.6vw,7.3rem)}
+}
+@media (min-width:940px){
+  .lot-pull{--strides:6}
+  .lot-pull .lot-top{grid-template-columns:max(34%,322px) minmax(0,1fr)}
+  .lot-pull .lot-van{margin:0;width:100%}
+  .lot-pull .road .wrap{padding-block:34px 26px}
+  .lot-pull .plate{grid-template-columns:auto minmax(0,26rem) 1fr;gap:20px;align-items:center;padding:0}
+  .lot-pull .plate-n{display:block}
+}
+@media (min-width:1300px){.lot-pull{--strides:7}}
+@media (min-width:1500px){.lot-pull{--strides:8}}
 /* The page-not-found page: the same lot, an empty road */
 .lost .road{height:72px}
 @media (min-width:940px){.lost .lot-van{width:100%}}
@@ -363,21 +399,30 @@ a.pkg:hover .pkg-more{text-decoration-thickness:3px}
 @media (max-width:759px){.offer-p{grid-template-columns:minmax(0,1fr) auto;align-items:end;padding-bottom:14px;border-bottom:1.5px dashed var(--line-2)}.offer-p .price{grid-area:1/2/3/3}.offer-p p:first-child{font-size:1.55rem;font-weight:700;line-height:1.2}}
 @media (min-width:760px){.offer{grid-template-columns:auto minmax(0,1fr) auto;align-items:center;padding:22px 26px}.offer-p{padding-right:26px;border-right:1.5px dashed var(--line-2)}.offer-p p:first-child{font-weight:700}}
 
-/* What one job is worth: one tap, the visitor's own number, counted out in tally marks */
+/* What one job is worth: one tap, the visitor's own number, and the little website pulls its price to the flag, one pull per job */
 .payback{display:grid;gap:16px;margin-top:52px}
 .payback-q{font-family:var(--display);font-weight:800;font-size:2.1rem;line-height:1}
 .payback-a{font-weight:600;font-size:1.12rem;line-height:1.45;min-height:3em;text-wrap:balance}
 .payback-a b{font-weight:800}
-.tally{height:40px;width:auto;overflow:visible;fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round}
+.track{overflow:hidden;overflow:clip visible}
+.rig-r .win-f{transform:scaleX(-1)}
+.iron{fill:#151515}.iron-r{fill:none;stroke:#151515;stroke-width:17}.iron-t{font:800 60px var(--display);fill:var(--hi)}
+.ground{stroke:var(--ink);stroke-width:8;stroke-linecap:round}
+.marks path{stroke:var(--line-2);stroke-width:6;stroke-linecap:round}.marks text{font:800 48px var(--display);fill:var(--line-2)}
+.marks .on path{stroke:var(--ink)}.marks .on text{fill:var(--ink)}
+.flag-p{stroke:var(--ink);stroke-width:9;stroke-linecap:round}.flag-c{fill:var(--bg);stroke:var(--ink);stroke-width:7;stroke-linejoin:round;transition:fill .2s var(--ease)}
+.flag text{font:800 54px var(--display);fill:var(--ink)}
+.paid .flag-c{fill:var(--hi)}
 .chips-row{display:flex;flex-wrap:wrap;gap:8px}
 .pick{flex:none;min-height:44px;padding:0 15px;border:1.5px solid var(--line-2);border-radius:999px;background:transparent;color:var(--ink);font:600 .95rem var(--font);cursor:pointer;white-space:nowrap;transition:border-color .15s var(--ease),background-color .15s var(--ease),color .15s var(--ease)}
 .pick:hover{border-color:var(--ink)}
+.payback .chips-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.payback .pick{padding:0 6px}
 .pick[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 @media (min-width:940px){
-  .payback{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);column-gap:56px;row-gap:14px;align-items:center}
+  .payback{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);column-gap:56px;row-gap:14px;align-items:center}
   .payback-q,.payback .chips-row,.payback>.fine{grid-column:1}
-  .payback-a{grid-area:2/2/3/3;min-height:0}
-  .tally-w{grid-area:1/2/2/3;align-self:end;min-height:40px}
+  .payback-a{grid-area:4/2/5/3;min-height:0}
+  .track{grid-area:1/2/4/3;align-self:end}
 }
 
 /* The care plan: one plan up front, the bigger ones behind a tap */
@@ -802,6 +847,13 @@ html:has(.est-bar:not([hidden])){scroll-padding-bottom:84px}  /* tabbing never l
   .js:not(.parked) .van-body{transform-box:fill-box;transform-origin:18% 100%;animation:brake 1.7s ease-in-out .1s backwards}
   .js:not(.parked) .hp{animation:phonein .6s var(--ease) 1.15s backwards}
 
+  /* The home page: held off the screen until site.js starts the walk. If the script never comes, it slides in by itself. */
+  @keyframes tow{from{transform:translateX(calc(var(--strides)*115px))}to{transform:none}}
+  .js:not(.parked):not(.ready) .lot-pull .rig-g{animation:tow 1.2s var(--ease) 3.5s backwards}
+  @keyframes taut{0%{transform:scaleY(1)}38%{transform:scaleY(-.32)}62%{transform:scaleY(.42)}82%{transform:scaleY(.02)}100%{transform:scaleY(.12)}}
+  .js:not(.parked):not(.ready) .must path{transform:scaleY(1)}
+  .js.ready:not(.parked) .must path{animation:taut .55s ease-out .5s backwards}
+
   @keyframes deal{from{opacity:0;transform:translate(-26px,8px) rotate(-14deg)}to{opacity:1;transform:none}}
   .js .rv:not(.in) .sheets i{opacity:0}
   .js .rv.in .sheets i{animation:deal .38s var(--ease) calc(.15s + var(--i)*60ms) backwards}
@@ -834,8 +886,8 @@ html:has(.est-bar:not([hidden])){scroll-padding-bottom:84px}  /* tabbing never l
   .js .thread.rv.in li{animation:bubble .36s var(--ease) calc(var(--i)*.55s) backwards}
   .js .msgs p:not(.msgs-top){animation:bubble .34s var(--ease) calc(.5s + var(--i)*.6s) backwards}
 
-  @keyframes stroke{from{stroke-dashoffset:60}to{stroke-dashoffset:0}}
-  .tally path{stroke-dasharray:60;animation:stroke .22s ease-out calc(var(--i)*.13s) backwards}
+  @keyframes wave{0%{transform:none}30%{transform:skewY(-7deg)}65%{transform:skewY(4deg)}100%{transform:none}}
+  .paid .flag-c,.paid .flag text{transform-origin:568px 93px;animation:wave .6s var(--ease)}
 
   .js .phone.rv:not(.in) .ps>*{opacity:0}
   .js .phone.rv.in .ps>*{animation:rise .5s var(--ease) backwards}

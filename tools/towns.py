@@ -12,13 +12,13 @@ TOWNS = [{'slug': 'elgin',
   'desc': 'Elgin-based web design for local businesses. Mobile-friendly websites from '
           '$1,500, logos and your Google Maps listing set up right. Replies in under an hour.',
   'h1': 'Web design in Elgin, IL',
-  'lead': "I'm Andrew. I build websites, logos and branding for the businesses that keep this city running, "
-          'at flat prices you see before I start.',
+  'lead': 'We build websites, logos and branding for the businesses that keep this city running, '
+          'at flat prices you see before we start.',
   'why_h': "A web designer who's actually from here.",
-  'why': ['Elgin is home base. When you text 312-600-0590 or send the form, you reach me, Andrew Calles. '
-          'I design and build your site myself. No call center, no out-of-state agency.',
+  'why': ['Elgin is home base. When you text 312-600-0590 or send the form, you reach Andrew Calles, '
+          'the person who designs and builds your site. No call center, no out-of-state agency.',
           'Most Elgin customers find a contractor, salon or restaurant on their phone, often by searching '
-          'for something nearby. Every site I build is designed for phones first and set up so Google knows '
+          'for something nearby. Every site we build is designed for phones first and set up so Google knows '
           'what you do and which part of Elgin and the Fox Valley you serve.'],
   'who': ['Contractors, painters and home services',
           'Restaurants, cafes and food trucks',
@@ -27,11 +27,11 @@ TOWNS = [{'slug': 'elgin',
           'Cleaning, landscaping and auto services',
           'Professional offices and new startups'],
   'faq': [['Do you only work with businesses in Elgin?',
-           "Elgin is where I'm based, and I work with businesses across the Fox Valley, the northwest "
+           "Elgin is where we're based, and we work with businesses across the Fox Valley, the northwest "
            'suburbs and Chicago. Elgin businesses get the same flat prices as everyone else.'],
           ['How much does a website cost in Elgin?',
-           'My websites start at $1,500 for a Launch site of up to 3 pages. A Growth site is $2,000 and a '
-           'Premium site, where I write all the words for you, starts at $3,500. You get a flat price in writing, '
+           'Our websites start at $1,500 for a Launch site of up to 3 pages. A Growth site is $2,000 and a '
+           'Premium site, where we write all the words for you, starts at $3,500. You get a flat price in writing, '
            'before any work starts.'],
           ['Can you help my Elgin business show up on Google Maps?',
            'Yes. Growth and Premium include your Google Maps listing, set up right: what you do, the area you cover, your hours and photos, so you can show up when '
@@ -42,13 +42,13 @@ TOWNS = [{'slug': 'elgin',
   'desc': 'Websites, logos and branding for South Elgin businesses from a designer just up the Fox River in '
           'Elgin. Flat prices from $1,500 and replies in under an hour.',
   'h1': 'Web design in South Elgin, IL',
-  'lead': "I'm Andrew, right next door in Elgin. I build clean, phone-ready websites and logos for South Elgin "
-          'businesses, at flat prices you see before I start.',
+  'lead': "We're right next door in Elgin. We build clean, phone-ready websites and logos for South Elgin "
+          'businesses, at flat prices you see before we start.',
   'why_h': "Built for South Elgin's local businesses.",
   'why': ['South Elgin runs on small, owner-operated businesses, and most of them get found by neighbors '
           'searching on their phones. A fast, simple site that clearly says what you do and where you work '
           'makes those searches turn into calls.',
-          "Because I'm just up the river in Elgin, I know the area you serve and can describe it properly "
+          "Because we're just up the river in Elgin, we know the area you serve and can describe it properly "
           'on your site, from South Elgin itself to the surrounding Fox Valley towns.'],
   'who': ['Home services and trades',
           'Landscaping and snow removal',
@@ -60,22 +60,22 @@ TOWNS = [{'slug': 'elgin',
            'Yes. Calles Group is based in Elgin, right next to South Elgin along the Fox River.'],
           ['What does a basic website cost?',
            'A Launch site with up to 3 pages, a contact form and the basics so Google can find you is $1,500 and takes 1 to 2 weeks '
-           'once I have your text, photos and logo.'],
+           'once we have your text, photos and logo.'],
           ['Do I own my website?',
-           "Your domain is in your name. I host the site while you're on a care plan. Leave anytime with your files."]]},
+           "Your domain is in your name. We host the site while you're on a care plan. Leave anytime with your files."]]},
  {'slug': 'bartlett',
   'name': 'Bartlett',
   'title': 'Web Design in Bartlett, IL | Calles Group',
   'desc': 'Phone-ready websites, logos and Google Maps listing setup for Bartlett, IL businesses. '
           'Flat prices from $1,500. Elgin-based, replies in under an hour.',
   'h1': 'Web design in Bartlett, IL',
-  'lead': "Your website should look as professional as the work you do. I'm Andrew, a short drive west in Elgin, "
-          'and I design and build it at a flat price.',
+  'lead': "Your website should look as professional as the work you do. We're a short drive west in Elgin, "
+          'and we design and build it at a flat price.',
   'why_h': 'Built for the way Bartlett picks who to call.',
   'why': ['Your customers in Bartlett, Streamwood and Hanover Park compare a few businesses on their phone '
-          'before they call anyone. I build sites that load fast, show your work clearly and put your phone '
+          'before they call anyone. We build sites that load fast, show your work clearly and put your phone '
           'number and quote button where people can tap them.',
-          'I also set up the parts of Google that send local calls: your Google Maps listing, the area '
+          'We also set up the parts of Google that send local calls: your Google Maps listing, the area '
           'you cover and the page titles that tell Google you serve Bartlett.'],
   'who': ['Contractors and remodelers',
           'Auto repair and detailing',
@@ -84,26 +84,26 @@ TOWNS = [{'slug': 'elgin',
           'Real estate and insurance agents',
           'Retail and specialty shops'],
   'faq': [['Do you work with Bartlett businesses?',
-           "Yes. I'm based in Elgin and work with businesses in Bartlett and the nearby northwest "
+           "Yes. We're based in Elgin and work with businesses in Bartlett and the nearby northwest "
            'suburbs.'],
           ['Can you redesign my existing website?',
-           'Yes. Text me about your current site and I\'ll give you a clear, flat price.'],
+           'Yes. Text us about your current site and we\'ll give you a clear, flat price.'],
           ['How long does a website take?',
            '1 to 2 weeks for a Launch site, 2 to 3 weeks for Growth and 3 to 4 weeks for Premium. Timelines '
-           'start once I have your text, photos and logo.']]},
+           'start once we have your text, photos and logo.']]},
  {'slug': 'schaumburg',
   'name': 'Schaumburg',
   'title': 'Web Design in Schaumburg, IL | Calles Group',
   'desc': 'Web design and branding for Schaumburg small businesses: phone-ready websites from $1,500, logos '
           'and local SEO setup. Replies in under an hour.',
   'h1': 'Web design in Schaumburg, IL',
-  'lead': "Schaumburg is one of the busiest business areas in the suburbs. I'm Andrew, and I help small businesses "
+  'lead': "Schaumburg is one of the busiest business areas in the suburbs. We help small businesses "
           'there stand out with a sharp, fast website.',
   'why_h': 'Stand out in a crowded market.',
   'why': ['In a place with as many businesses as Schaumburg, an outdated or slow website quietly sends '
           'customers to the competitor one search result down. A modern site with clear pricing, real photos '
           'and an easy quote form gives people a reason to pick you.',
-          "I'm a one-person studio based in Elgin, so you work directly with me, and you see flat prices "
+          "We're a small studio based in Elgin, so you work directly with Andrew, and you see flat prices "
           'up front instead of waiting on an agency quote.'],
   'who': ['Professional services and consultants',
           'Restaurants and catering',
@@ -113,7 +113,7 @@ TOWNS = [{'slug': 'elgin',
           'Startups that need a logo and site together'],
   'faq': [['Why hire an Elgin studio instead of a big Schaumburg agency?',
            'You work directly with the person building your site, at flat package prices. Your domain is in your name. '
-           "I host the site while you're on a care plan. Leave anytime with your files."],
+           "We host the site while you're on a care plan. Leave anytime with your files."],
           ['Do you offer branding too?',
            'Yes. A logo is $500, with 3 designs to choose from, 2 rounds of changes and all the files. '
            'Getting a website too? Add the Brand Kit for $900 instead of $1,100.']]},
@@ -123,13 +123,13 @@ TOWNS = [{'slug': 'elgin',
   'desc': 'Websites, logos and branding for St. Charles, IL businesses, from a Fox Valley studio in Elgin. '
           'Flat prices from $1,500 and replies in under an hour.',
   'h1': 'Web design in St. Charles, IL',
-  'lead': "I'm Andrew. I build websites and logos for St. Charles businesses that want to look as polished online as "
+  'lead': "We build websites and logos for St. Charles businesses that want to look as polished online as "
           'they do in person.',
   'why_h': 'A Fox Valley studio for St. Charles businesses.',
   'why': ['St. Charles has a strong mix of downtown shops, restaurants and service businesses, and customers '
           'often look you up before they visit. Your website should match the experience you give in person: '
           'clean, easy to use and clear about what you offer.',
-          'I focus on what turns visits into customers: strong photos, simple menus or service lists, a '
+          'We focus on what turns visits into customers: strong photos, simple menus or service lists, a '
           'quick way to book or request a quote, and setup on Google so people across St. Charles, Geneva '
           'and Batavia can find you.'],
   'who': ['Downtown shops and boutiques',
@@ -139,7 +139,7 @@ TOWNS = [{'slug': 'elgin',
           'Contractors and home services',
           'Professional practices'],
   'faq': [['Do you serve St. Charles and the Tri-Cities?',
-           "Yes. I'm based in Elgin and work with businesses in St. Charles, Geneva, Batavia and the rest "
+           "Yes. We're based in Elgin and work with businesses in St. Charles, Geneva, Batavia and the rest "
            'of the Fox Valley.'],
           ['Can customers request a quote on my site?',
            'Yes. A quote request form is included in the Growth and Premium packages.'],
@@ -152,11 +152,11 @@ TOWNS = [{'slug': 'elgin',
   'desc': 'Phone-ready websites, logos and Google Maps listing setup for Crystal Lake and McHenry County '
           'businesses. Flat prices from $1,500. Replies in under an hour.',
   'h1': 'Web design in Crystal Lake, IL',
-  'lead': "I'm Andrew, in Elgin. I build websites for Crystal Lake businesses that want more calls from local "
+  'lead': "From Elgin, we build websites for Crystal Lake businesses that want more calls from local "
           'searches. Flat prices, no long contracts.',
   'why_h': 'Get found across McHenry County.',
   'why': ['Crystal Lake customers search for businesses across a wide area, from Algonquin and Cary to the '
-          'rest of McHenry County. I set up your site and your Google Maps listing so they clearly list the '
+          'rest of McHenry County. We set up your site and your Google Maps listing so they clearly list the '
           'towns you serve, which helps you show up in more of those searches.',
           'Every site is built for phones first, loads fast and makes it easy to call or text you '
           'in one tap.'],
@@ -167,7 +167,7 @@ TOWNS = [{'slug': 'elgin',
           'Lake, boating and recreation businesses',
           'Local retail'],
   'faq': [['Do you work with businesses in Crystal Lake and Algonquin?',
-           "Yes. I'm based in Elgin and serve Crystal Lake, Algonquin and the surrounding McHenry and Kane "
+           "Yes. We're based in Elgin and serve Crystal Lake, Algonquin and the surrounding McHenry and Kane "
            'County towns.'],
           ['Will my site help me show up in local searches?',
            'Yes. Every site gets the basics so Google can find you. Growth adds your Google Maps listing, set up '

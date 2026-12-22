@@ -36,9 +36,9 @@ LANG = "en"  # the language of the page being built; build_src sets it from the 
 
 # Every interface word that changes with the language. Page copy lives in src/*.html.
 STR = {
-    "en": {"skip": "Skip to content", "ogalt": "A white work van with \u201cYour business\u201d on its side. Your name is on the van. Put it on a website.", "navLabel": "Main", "close": "Close", "menu": "Menu", "home": "/", "homeName": "Home",
+    "en": {"skip": "Skip to content", "ogalt": "A little website in work boots pulls a van loaded with cash. Your website has to pull its weight.", "navLabel": "Main", "close": "Close", "menu": "Menu", "home": "/", "homeName": "Home",
            "book": "Text Andrew", "bookShort": "Text Andrew", "typed": "Your text, already typed",
-           "formBtn": "Contact form", "formHref": "/contact.html#form", "reply": "Or text %s. I reply in under an hour, 7 AM to 9 PM.",
+           "formBtn": "Contact form", "formHref": "/contact.html#form", "reply": "Or text %s. We reply in under an hour, 7 AM to 9 PM.",
            "smsBody": "Hi Andrew, I want a website for my %sbusiness.", "pickBody": "Hi Andrew, I want a website for my business. I'm interested in %s.",
            "adsBody": "Hi Andrew, I want ads for my business. I'm interested in %s.",
            "langHref": "/es.html", "langOther": "es", "langName": "Español", "callText": "Call or text",
@@ -48,7 +48,7 @@ STR = {
            "from": "from", "mo": "/mo",
            "care": ("Care plan", "Keeps your site online and up to date. Cancel anytime."),
            "logo": "3 designs to choose from, 2 rounds of changes and all the files.",
-           "photos": "I come to you. Up to 1 hour and 25 edited photos.",
+           "photos": "We come to you. Up to 1 hour and 25 edited photos.",
            "groups": ("Add-ons", "Monthly care"), "pages": "%s pages",
            "est": {"optional": "Optional", "included": "With every website",
                    "incl": "What's included", "plus": "Everything in %s, plus:", "title": "Your estimate",
@@ -59,9 +59,9 @@ STR = {
                    "site": "%s website", "inKit": "In the Brand Kit", "inPremium": "In Premium", "founding": "Founding client rate: %s for %s.",
                    "sms": "Hi Andrew%s. My estimate from your site: %s. One-time total %s%s. I want a website for my business.",
                    "smsMe": ", it's %s", "smsCare": ", plus the monthly care plan"}},
-    "es": {"skip": "Ir al contenido", "ogalt": "Una camioneta de trabajo blanca con \u201cYour business\u201d (su negocio) escrito al lado.", "navLabel": "Principal", "close": "Cerrar", "menu": "Menú", "home": "/es.html", "homeName": "Inicio",
+    "es": {"skip": "Ir al contenido", "ogalt": "Un sitio web con botas de trabajo jala una camioneta cargada de dinero.", "navLabel": "Principal", "close": "Cerrar", "menu": "Menú", "home": "/es.html", "homeName": "Inicio",
            "book": "Mándele un texto a Andrew", "bookShort": "Mensaje", "typed": "Su mensaje, ya escrito",
-           "formBtn": "Formulario (en inglés)", "formHref": "/contact.html#form", "reply": "O escriba al %s. Le respondo en menos de una hora, de 7 AM a 9 PM, en español.",
+           "formBtn": "Formulario (en inglés)", "formHref": "/contact.html#form", "reply": "O escriba al %s. Le respondemos en menos de una hora, de 7 AM a 9 PM, en español.",
            "smsBody": "Hola Andrew, quiero una página web para mi negocio%s.", "pickBody": "Hola Andrew, quiero una página web para mi negocio. Me interesa %s.",
            "adsBody": "Hola Andrew, quiero anuncios para mi negocio. Me interesa %s.",
            "langHref": "/", "langOther": "en", "langName": "English", "callText": "Llame o escriba al",
@@ -71,12 +71,12 @@ STR = {
            "from": "desde", "mo": "/mes",
            "care": ("Plan de mantenimiento", "Mantiene su sitio en línea y al día. Cancele cuando quiera."),
            "logo": "3 propuestas, 2 rondas de cambios y todos los archivos.",
-           "photos": "Voy a su negocio. Hasta 1 hora y 25 fotos editadas.",
+           "photos": "Vamos a su negocio. Hasta 1 hora y 25 fotos editadas.",
            "groups": ("Extras", "Mantenimiento mensual"), "pages": "%s páginas",
            "est": {"optional": "Opcional", "included": "Con cada sitio web",
                    "incl": "Qué incluye", "plus": "Todo lo de %s, más:", "title": "Su estimado",
                    "total": "Total de un solo pago", "start": "Para empezar", "monthly": "Mantenimiento mensual", "bar": "Su estimado",
-                   "fine": "Es un estimado, no una cotización. Su precio exacto se lo doy por escrito antes de empezar.",
+                   "fine": "Es un estimado, no una cotización. Su precio exacto se lo damos por escrito antes de empezar.",
                    "text": "Mandarle este estimado a Andrew", "kit": "%s.", "alone": "%s por separado.", "withSite": "Con un sitio web",
                    "carePlans": "Cómo funciona el plan (en inglés)",
                    "site": "Sitio web %s", "inKit": "En el Brand Kit", "inPremium": "En Premium", "founding": "Precio de cliente fundador: %s por %s.",
@@ -328,9 +328,8 @@ def t_lineitems():
 
 
 # The visitor's van, with their name and their town on the side. The wheels hang below the drawing's box so they stand on the road under it.
-VAN = (
-    '<svg class="van" viewBox="0 0 900 352" aria-hidden="true">'
-    '<g class="van-body"><g class="van-rack"><path d="M330 56V34M560 56V34M790 56V34"/><path d="M300 34H850M300 20H850M340 20v14M390 20v14M440 20v14M490 20v14M540 20v14M590 20v14M640 20v14M690 20v14M740 20v14M790 20v14"/></g>'
+VAN_ART = (
+    '<g class="van-body"><g class="van-rack"><path d="M330 56V34M560 56V34M790 56V34"/><path d="M300 34H850M300 20H850M340 20v14M390 20v14M440 20v14M490 20v14M540 20v14M590 20v14M640 20v14M690 20v14M740 20v14M790 20v14"/></g>%s'
     '<path class="van-side" d="M40 318 34 262Q34 234 62 224L150 192 236 74Q250 54 280 54H848Q872 54 872 78V316Q872 326 862 326H52Q42 326 40 318Z"/>'
     '<path class="van-stripe" d="M35 270 34 262Q34 250 40 242L872 242V272H35Z"/>'
     '<path class="van-dark" d="M32 296H872V316Q872 330 860 330H50Q34 330 33 314Z"/>'
@@ -338,12 +337,52 @@ VAN = (
     '<path class="van-dark" d="M300 206h26v7h-26zM186 168q-16 0-16 14v12q0 8 9 8h11z"/><path class="van-lamp" d="M40 240 46 232Q56 226 74 224L66 246H38Z"/><path class="van-tail" d="M862 150h10v56h-10z"/>'
     '<text class="van-name" id="vanName" x="606" y="168" text-anchor="middle">%s</text><text class="van-sub" x="606" y="220" text-anchor="middle">%s</text></g>'
     '<g class="wheel" style="transform-origin:180px 324px"><circle class="tire" cx="180" cy="324" r="50"/><circle class="rim" cx="180" cy="324" r="29"/><path class="spokes" d="M180 300v48M156 324h48M163 307l34 34M197 307l-34 34"/></g>'
-    '<g class="wheel" style="transform-origin:690px 324px"><circle class="tire" cx="690" cy="324" r="50"/><circle class="rim" cx="690" cy="324" r="29"/><path class="spokes" d="M690 300v48M666 324h48M673 307l34 34M707 307l-34 34"/></g></svg>')
+    '<g class="wheel" style="transform-origin:690px 324px"><circle class="tire" cx="690" cy="324" r="50"/><circle class="rim" cx="690" cy="324" r="29"/><path class="spokes" d="M690 300v48M666 324h48M673 307l34 34M707 307l-34 34"/></g>')
 
 
-def van_hero(h, text, place="Elgin, IL", crumb="", cta="page", cls=""):
-    """The opening of the home, town and contractor pages: a yellow lot, a road, and the visitor's business name on the van and on the phone beside it.
-    The field on the road letters the van and the phone, and carries the name through the rest of the site (assets/site.js, [data-biz] and #tryBiz)."""
+def van(you, place):
+    return '<svg class="van" viewBox="0 0 900 352" aria-hidden="true">%s</svg>' % (VAN_ART % ("", you, esc(place)))
+
+
+# ---------- the website that pulls its weight ----------
+# The Calles Group logo as a little website in work boots, roped to a load. assets/site.js (puller) walks it; the numbers below are
+# the standing pose it ends in, so with no script, or with motion turned off, the drawing is simply already there.
+# Everything is drawn walking to the left on a road at y = 318.
+BOOT = '<path class="boot-l" d="M-14-20H17V8Q17 14 10 14H-36Q-43 14-43 7Q-43-3-32-5L-14-10Z"/><path class="boot-s" d="M-43 14H17"/>'
+MARK_CG = re.search(r'<path transform="translate\(17\.44 46\.74\)" d="([^"]+)"', open(os.path.join(ROOT, "partials", "mark.html"), encoding="utf-8").read()).group(1)
+SITE = ('<rect class="win-b" x="-107.5" y="-184.3" width="215" height="184.3" rx="34"/><path class="win-l" d="M-104-133H104"/>'
+        '<g class="win-f"><circle cx="-70.6" cy="-158.6" r="8.8"/><circle cx="-43.8" cy="-158.6" r="8.8"/><circle cx="-16.9" cy="-158.6" r="8.8"/>'
+        '<path transform="translate(-55.9 -43.9) scale(3.839)" d="%s"/></g><rect class="belt" x="-113.5" y="-30.4" width="227" height="18.4" rx="6"/>' % MARK_CG)
+# Bundles of cash, four then three then two, on the van's roof rack: x, y and a slight tilt.
+CASH = [(328, -20, 0), (457, -20, 0), (586, -20, 0), (715, -20, 0), (392, -73, -1.5), (521, -73, 1), (650, -73, -1), (456, -126, -3), (586, -126, 2)]
+
+
+def rig(haul, hook, box, cls=""):
+    """The website and whatever it is roped to. hook is where the rope is tied to the load."""
+    rope = "M261.4 188.6Q%g %g %d %d" % (round((261.4 + hook[0]) / 2, 1), round((188.6 + hook[1]) / 2 + 20, 1), hook[0], hook[1])
+    return ('<svg class="rig%s" viewBox="%s" data-hook="%s %s" aria-hidden="true"><g class="rig-g"><g class="haul">%s</g><path class="rope" d="%s"/><path class="rope rope-i" d="%s"/>'
+            '<path class="leg" d="M148.9 230L96.4 259L120 312"/><g class="boot" transform="translate(120 315)">%s</g>'
+            '<path class="leg" d="M164.4 226.4L184.9 282.8L235 312"/><g class="boot" transform="translate(235 315)">%s</g>'
+            '<g class="win" transform="translate(158 234) rotate(-13)">%s</g>'
+            '<path class="sweat" d="M0-9Q7 0 7 5A7 7 0 0 1-7 5Q-7 0 0-9Z"/><path class="sweat" d="M0-9Q7 0 7 5A7 7 0 0 1-7 5Q-7 0 0-9Z"/></g></svg>'
+            % (cls, box, hook[0], hook[1], haul, rope, rope, BOOT, BOOT, SITE))
+
+
+def van_rig(you, place):
+    """The home page: the website pulling the visitor's own van, with the money on the roof."""
+    cash = ('<g class="load"><defs><g id="cash"><rect class="cash" width="124" height="54" rx="6"/><path class="cash-w" d="M42 0H82V54H42Z"/><text class="cash-s" x="62" y="43.5" text-anchor="middle">$</text></g></defs>%s</g>'
+            % "".join('<use href="#cash" transform="translate(%d %d)%s"/>' % (x, y, " rotate(%s 62 27)" % r if r else "") for x, y, r in CASH))
+    return rig('<g transform="translate(306 78) scale(.68)">%s</g>' % (VAN_ART % (cash, you, esc(place))), (329, 282), "0 0 900 318")
+
+
+# The line under the word that matters. It hangs loose like the rope, then snaps tight with it.
+TAUT = '<em class="must">%s<svg viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><path d="M2 5Q50 25 98 5"/></svg></em>'
+
+
+def van_hero(h1, text, place="Elgin, IL", crumb="", cta="page", cls="", pull=False):
+    """The opening with the visitor's van: a yellow lot, a road, and their business name on the van. The field on the road letters the van and
+    carries the name through the rest of the site (assets/site.js, [data-biz] and #tryBiz). On the home pages (pull=True) the website pulls
+    the van in, with the money on its roof. On the town and contractor pages the van drives in and a phone beside it wears the name too."""
     T = {"l": "¿Cómo se llama su negocio?", "ph": "Escriba el nombre", "n": "Es solo una muestra. No se envía nada.", "go": "Ver la muestra completa", "href": "/muestra.html",
          "head": "Trabajo de calidad, bien hecho.", "photo": "Sus fotos van aquí", "call": "Llamar", "rev": "Sus reseñas de Google van aquí"} if LANG == "es" else \
         {"l": "What's your business called?", "ph": "Type it and watch", "n": "Just a preview. Nothing is sent.", "go": "See the full sample site", "href": "/sample.html",
@@ -351,39 +390,44 @@ def van_hero(h, text, place="Elgin, IL", crumb="", cta="page", cls=""):
     you = story_words()["you"]
     # The ad landing page keeps every click on the page, so it leaves out the link to the sample site.
     go = "" if cta == "lp" else '<a href="%s" id="tryGo" hidden>%s</a>' % (T["href"], T["go"])
-    return ('<section class="hero lot" id="top"><div class="wrap lot-top">%s<h1%s><span>%s</span> <span>%s</span></h1><div class="hero-copy"><p class="lede">%s</p>%s</div>'
+    phone = "" if pull else (
+        '<div class="hp" aria-hidden="true"><div class="hp-in"><p class="hp-bar"><b data-biz>%s</b><i></i></p><p class="hp-h">%s</p><p class="hp-call">%s</p><p class="hp-photo">%s</p><p class="hp-li"></p><p class="hp-li s"></p><p class="hp-rev">%s</p></div></div>'
+        % (you, T["head"], T["call"], T["photo"], T["rev"]))
+    return ('<section class="hero lot%s" id="top"><div class="wrap lot-top">%s<h1%s>%s</h1><div class="hero-copy"><p class="lede">%s</p>%s</div>'
             '<div class="lot-van">%s</div></div>'
             '<div class="road"><div class="wrap"><form class="plate" id="tryForm" action="%s" hidden><label for="tryBiz">%s</label>'
             '<input id="tryBiz" type="text" maxlength="40" autocomplete="organization" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="%s">'
-            '<p class="plate-n"><span>%s</span>%s</p></form>'
-            '<div class="hp" aria-hidden="true"><div class="hp-in"><p class="hp-bar"><b data-biz>%s</b><i></i></p><p class="hp-h">%s</p><p class="hp-call">%s</p><p class="hp-photo">%s</p><p class="hp-li"></p><p class="hp-li s"></p><p class="hp-rev">%s</p></div></div>'
-            '</div></div></section>'
-            % (crumb, cls and ' class="%s"' % cls, esc(h[0]), esc(h[1]), text, t_textcta(cta), VAN % (you, esc(place)), T["href"], T["l"], T["ph"], T["n"], go,
-               you, T["head"], T["call"], T["photo"], T["rev"]))
+            '<p class="plate-n"><span>%s</span>%s</p></form>%s</div></div></section>'
+            % (" lot-pull" if pull else "", crumb, cls and ' class="%s"' % cls, h1, text, t_textcta(cta), van_rig(you, place) if pull else van(you, place),
+               T["href"], T["l"], T["ph"], T["n"], go, phone))
+
+
+def lines(a, b):
+    """A headline in two lines on a computer, free to wrap on a phone."""
+    return "<span>%s</span> <span>%s</span>" % (esc(a), esc(b))
 
 
 def t_hero(kind="home"):
     """{{hero}} is the opening of the home pages, {{hero lp}} the one on the ad landing page for contractors. Town pages build theirs in build_towns()."""
     if kind == "lp":
-        return van_hero(("Get a website that", "makes your phone ring."),
+        return van_hero(lines("Get a website that", "makes your phone ring."),
                         "People search for a contractor near them. If they can't find you, they call someone else. Fix that fast.",
                         crumb='<p class="crumbs">Websites for contractors</p>', cta="lp")
+    # Three lines on a phone, two on a computer: .m breaks only on phones, .d only from there up.
     if LANG == "es":
-        return van_hero(("Su nombre está en la camioneta.", "Póngalo en la web."),
-                        "Soy Andrew, de Elgin. Hago sitios web para contratistas y negocios locales, los mantengo en línea y manejo sus anuncios. "
-                        "Precios fijos desde %s." % t_from("websites"))
-    return van_hero(("Your name is on the van.", "Put it on a website."),
-                    "I'm Andrew, in Elgin. I build websites for contractors and local businesses, keep them online and run their ads. "
-                    "Flat prices from %s." % t_from("websites"))
+        return van_hero('Su sitio web <br class="m">%s <br class="d">jalar <br class="m">parejo.' % TAUT % "tiene que",
+                        "Hacemos sitios que sí jalan.<br>Precios fijos desde %s." % t_from("websites"), pull=True)
+    return van_hero('Your website <br class="m">%s to <br class="d">pull <br class="m">its weight.' % TAUT % "has",
+                    "We build websites that do.<br>Flat prices from %s." % t_from("websites"), pull=True)
 
 
 def el(tag, cls, inner, attrs=""):
     return '<%s class="%s"%s>%s</%s>' % (tag, cls, attrs, inner, tag)
 
 
-def t_van():
-    """The van on its own (the page-not-found page)."""
-    return VAN % (story_words()["you"], "Elgin, IL")
+def t_van(how=""):
+    """The van on its own (the page-not-found page), or {{van pull}}, with the website pulling it (the thank-you page)."""
+    return (van_rig if how == "pull" else van)(story_words()["you"], "Elgin, IL")
 
 
 FROM = '<small class="from">%s</small> '  # the small word in front of a price that starts somewhere
@@ -444,9 +488,9 @@ def monthly(price):
 def t_packs():
     """Home pages: the three website packages, then what is monthly, on one sheet."""
     ads = min(D["adPlans"]["plans"], key=lambda x: x["monthly"])
-    T = [("Plan de mantenimiento", "Con cada sitio web", "Lo mantengo en línea, arreglo lo que falle y hago sus cambios. Cancele cuando quiera."),
+    T = [("Plan de mantenimiento", "Con cada sitio web", "Lo mantenemos en línea, arreglamos lo que falle y hacemos sus cambios. Cancele cuando quiera."),
          ("Anuncios", "Opcional", 'Facebook, Instagram y Google, para gente cerca de usted. <a href="#anuncios">Ver anuncios</a>')] if LANG == "es" else \
-        [("Care plan", "With every website", 'I keep it online, fix anything broken and make your changes. Cancel anytime. <a href="/pricing.html#care">See care plans</a>'),
+        [("Care plan", "With every website", 'We keep it online, fix anything broken and make your changes. Cancel anytime. <a href="/pricing.html#care">See care plans</a>'),
          ("Ads", "Optional", 'Facebook, Instagram and Google ads, shown to people nearby. <a href="/pricing.html#ads">See ads</a>')]
     rows = "".join(rate(n, d, monthly(pr), w) for (n, w, d), pr in zip(T, (care_low()["monthly"], ads["monthly"])))
     return t_packcards() + '<div class="rates">%s</div>' % rows
@@ -456,15 +500,15 @@ def t_thread(kind="home"):
     """The close of the home pages: how it goes, told as the text thread it is, ending with the visitor's own first text already typed.
     {{thread lp}} is the middle of the ad landing page: the same thread with no buttons, because the form comes right after it."""
     es, lp = LANG == "es", kind == "lp"
-    T = {"h": "Mándeme un texto. Así funciona.", "p": "Soy Andrew Calles. Calles Group soy yo, aquí en Elgin. Usted trata conmigo desde el primer mensaje hasta el día del lanzamiento, y todo se puede hacer en español.",
-         "s": [("Cuénteme de su negocio.", "Le mando un plan y un precio fijo por escrito."), ("Diseño y construyo su sitio.", "Usted lo ve primero. Nada se publica hasta que usted lo apruebe."),
-               ("Su sitio se publica.", "Su dominio queda a su nombre. Yo lo mantengo mientras tenga su plan.")], "x": ""} if es else \
-        {"h": "You work with me, not a call center." if lp else "Text me. Here's how it goes.",
-         "p": "I'm Andrew Calles. Calles Group is me, based in Elgin. I pick up the phone, I build your site, and I'm here after it launches." if lp else
-              "I'm Andrew Calles. Calles Group is me, based in Elgin. You work with me from the first text to launch day. No call center, no handoffs.",
-         "s": [("Tell me about your business.", "I send you a plan and a flat price in writing."), ("I design and build your site.", "You see it first. Nothing goes live until you approve it."),
+    T = {"h": "Mándenos un texto. De lo pesado nos encargamos.", "p": "Somos Calles Group, de Elgin. Usted trata con Andrew desde el primer mensaje hasta el día del lanzamiento, y todo se puede hacer en español.",
+         "s": [("Cuéntenos de su negocio.", "Le mandamos un plan y un precio fijo por escrito."), ("Diseñamos y construimos su sitio.", "Usted lo ve primero. Nada se publica hasta que usted lo apruebe."),
+               ("Su sitio se publica.", "Su dominio queda a su nombre. Nosotros lo mantenemos mientras tenga su plan.")], "x": ""} if es else \
+        {"h": "You work with Andrew, not a call center." if lp else "Text us. We'll do the heavy lifting.",
+         "p": "We're Calles Group, based in Elgin. Andrew picks up the phone, builds your site and is here after it launches." if lp else
+              "We're Calles Group, based in Elgin. You work with Andrew from the first text to launch day. No call center, no handoffs.",
+         "s": [("Tell us about your business.", "We send you a plan and a flat price in writing."), ("We design and build your site.", "You see it first. Nothing goes live until you approve it."),
                ("Your site goes live.", "Your domain is in your name. Leave anytime with your files.")],
-         "x": '<p class="talk-es">Hablo español.%s</p>' % ("" if lp else ' <a href="/es.html" lang="es" hreflang="es">Ver esta página en español</a>')}
+         "x": '<p class="talk-es">Hablamos español.%s</p>' % ("" if lp else ' <a href="/es.html" lang="es" hreflang="es">Ver esta página en español</a>')}
     steps = "".join('<li style="--i:%d"><b>%s</b> %s</li>' % (i, esc(a), esc(b)) for i, (a, b) in enumerate(T["s"]))
     return ('<section class="sec talk" id="talk" aria-labelledby="talk-h"><div class="wrap"><div class="talk-me"><h2 id="talk-h">%s</h2><p class="muted">%s</p>%s</div>'
             '<div class="talk-main"><ol class="thread rv">%s</ol>%s</div>%s</div></section>'
@@ -478,11 +522,11 @@ def t_watch():
 
 
 def story_words():
-    return {"h": "Un buen sitio web hace tres cosas.", "q": "pintor cerca de mí", "you": "Su negocio", "call": "Llamar", "now": "Llamar ahora", "calling": "Llamando",
+    return {"h": "Así jala parejo.", "q": "pintor cerca de mí", "you": "Su negocio", "call": "Llamar", "now": "Llamar ahora", "calling": "Llamando",
          "s": [("La gente lo encuentra", "Hecho para aparecer cuando alguien de su zona busca su oficio."),
                ("Confían en usted", "Su trabajo, sus servicios y sus reseñas en un solo lugar, limpio y claro."),
                ("Le llaman", "Un toque para llamarle o escribirle, desde el celular.")]} if LANG == "es" else \
-        {"h": "A good website does three things.", "q": "painter near me", "you": "Your business", "call": "Call", "now": "Call now", "calling": "Calling",
+        {"h": "How it pulls its weight.", "q": "painter near me", "you": "Your business", "call": "Call", "now": "Call now", "calling": "Calling",
          "s": [("People find you", "Built to show up when someone nearby searches for your trade."),
                ("They trust you", "Your work, your services and your reviews in one clean place."),
                ("They call you", "One tap to call or text, right from their phone.")]}
@@ -510,7 +554,7 @@ def t_story(kind="home"):
     """The three-step story. A small phone plays search, site, call once (assets/site.js); the three lines beside it say the same in words."""
     T = story_words()
     if kind == "lp":
-        T["q"] = "roofer near me"
+        T.update(h="A good website does three things.", q="roofer near me")
     return ('<section class="sec" id="why" aria-labelledby="why-h"><div class="wrap story" id="story" data-step="2"><h2 id="why-h">%s</h2>%s'
             '<div class="story-side">%s%s</div></div></section>'
             % (esc(T["h"]), story_phone(T), story_steps(T), t_watch() if kind == "home" and LANG == "en" else ""))
@@ -527,15 +571,21 @@ def t_quoteform():
 
 
 def t_payback():
-    """Home pages: "What's one job worth to you?" One tap answers with how many jobs pay for the lowest-priced website.
-    assets/site.js adds the amounts and does the dividing; the price and every word arrive here, from offers.json."""
-    T = {"q": "¿Cuánto le deja un trabajo?", "wait": "Toque uno y vea qué tan rápido se paga un sitio web.", "tpl": "Un sitio de %p se paga solo con %n.",
-         "one": "trabajo", "many": "trabajos", "fine": "Son solo cuentas, no una promesa."} if LANG == "es" else \
-        {"q": "What’s one job worth to you?", "wait": "Tap one to see how fast a website pays for itself.", "tpl": "A %p website pays for itself in %n.",
-         "one": "job", "many": "jobs", "fine": "Just the math, not a promise."}
+    """Home pages: "What's one job worth to you?" One tap answers with how many jobs pay for the lowest-priced website, and the little
+    website pulls that price down the road as a weight: one pull per job. assets/site.js adds the amounts, does the dividing and walks it;
+    the price and every word arrive here, from offers.json. The scene is the home page's rig turned around, so it walks the way you read."""
+    T = {"q": "¿Cuánto le deja un trabajo?", "wait": "Toque uno y vea cuántos trabajos hacen falta para pagarlo.", "tpl": "Un sitio de %p se paga solo con %n.",
+         "one": "trabajo", "many": "trabajos", "paid": "Pagado", "fine": "Son solo cuentas, no una promesa."} if LANG == "es" else \
+        {"q": "What’s one job worth to you?", "wait": "Tap one and watch how many jobs it takes.", "tpl": "A %p website pulls its weight in %n.",
+         "one": "job", "many": "jobs", "paid": "Paid for", "fine": "Just the math, not a promise."}
+    iron = ('<g transform="translate(305 0)"><path class="iron-r" d="M64 190V174Q64 146 94 146T124 174V190"/><path class="iron" d="M34 184H154Q168 184 170 197L187 317Q189 332 174 332H14Q-1 332 1 317L18 197Q20 184 34 184Z"/>'
+            '<text class="iron-t" transform="translate(94 280) scale(-1 1)" text-anchor="middle">%s</text></g>' % t_from("websites"))
+    scene = rig(iron, (314, 292), "0 18 1106 382", " rig-r")
+    scene = scene.replace('<g class="rig-g">', '<path class="ground" d="M4 332H1102"/><g class="marks"></g><g class="flag"><path class="flag-p" d="M568 332V54"/><path class="flag-c" d="M568 56H788L766 93 788 130H568Z"/>'
+                          '<text x="668" y="112" text-anchor="middle">%s</text></g><g class="rig-g" transform="translate(1086 0) scale(-1 1)">' % T["paid"])
     return ('<div class="payback" id="payback" data-price="%s" data-tpl="%s" data-one="%s" data-many="%s" hidden><p class="payback-q" id="pbQ">%s</p>'
-            '<div class="chips-row" id="pbJobs" role="group" aria-labelledby="pbQ"></div><p class="payback-a" id="pbA" aria-live="polite">%s</p><p class="fine">%s</p></div>'
-            % (t_from("websites"), esc(T["tpl"], quote=True), T["one"], T["many"], T["q"], T["wait"], T["fine"]))
+            '<div class="chips-row" id="pbJobs" role="group" aria-labelledby="pbQ"></div><div class="track">%s</div><p class="payback-a" id="pbA" aria-live="polite">%s</p><p class="fine">%s</p></div>'
+            % (t_from("websites"), esc(T["tpl"], quote=True), T["one"], T["many"], T["q"], scene, T["wait"], T["fine"]))
 
 
 # The sample site's color sets. The colors themselves are in assets/styles.css (.ps and .sw share them);
@@ -678,7 +728,7 @@ def t_payment():
         # Paste the pay button or payment link inside this mount.
         return '<div class="card mount" id="wix-payment-mount"></div>'
     how = " or ".join(m.lower() if i else m for i, m in enumerate(pay["methods"]))
-    return ('<h2 class="h3">How to pay today</h2><p><b>%s.</b> Call or text <a href="%s">%s</a> and I\'ll give you the details.</p><p class="small muted">%s %s</p>'
+    return ('<h2 class="h3">How to pay today</h2><p><b>%s.</b> Call or text <a href="%s">%s</a> and we\'ll give you the details.</p><p class="small muted">%s %s</p>'
             % (esc(how), B["phoneHref"], B["phoneDisplay"], esc(pay["soon"]), esc(pay["invoiceDue"])))
 
 
@@ -862,7 +912,7 @@ def render(slug, meta, body, schemas=()):
         title=esc(meta["title"]), description=esc(meta["description"]), url=url,
         robots="index, follow" if meta.get("index", True) else "noindex, follow",
         verify='<meta name="google-site-verification" content="ADdwPb9axnmWCbzpY3gyaaUnq09scu5mJBVPGQg933g">\n' if slug == "index" else "",
-        adstag=ads_tag(), jsonld=jsonld(schemas)))
+        adstag=ads_tag(), jsonld=jsonld(schemas), seen="cgPull" if slug in ("index", "es") else "cgSent" if slug == "thank-you" else "cgVan"))
     # Ad landing pages ("bare": true) get a header and footer with no menu, so every click stays on the page.
     bare = "-bare" if meta.get("bare") else ""
     shared = {**COMMON, **L, "mark": part("mark").strip(), "textHref": sms}
@@ -960,16 +1010,16 @@ def build_towns():
         faq = accordion([("%s-%d" % (t["slug"], i), q, "<p>%s</p>" % esc(a)) for i, (q, a) in enumerate(t["faq"])])
         others = ['<a href="/%s">%s</a>' % (o["page"], esc(o["name"])) for o in linked if o["page"] != page]
         body = (
-            van_hero(("Web design", t["h1"].replace("Web design ", "")), esc(t["lead"]), "%s, IL" % t["name"], crumbs(trail), cls="open-lines") +
-            '<section class="sec" aria-labelledby="why-h"><div class="wrap duo"><div class="prose"><h2 id="why-h">%s</h2>%s</div><div><h3>Who I build for in %s</h3><ul class="plain">%s</ul></div></div></section>'
+            van_hero(lines("Web design", t["h1"].replace("Web design ", "")), esc(t["lead"]), "%s, IL" % t["name"], crumbs(trail), cls="open-lines") +
+            '<section class="sec" aria-labelledby="why-h"><div class="wrap duo"><div class="prose"><h2 id="why-h">%s</h2>%s</div><div><h3>Who we build for in %s</h3><ul class="plain">%s</ul></div></div></section>'
             % (esc(t["why_h"]), "".join("<p>%s</p>" % esc(w) for w in t["why"]), name, "".join("<li>%s</li>" % esc(w) for w in t["who"])) +
             '<section class="sec paper" id="price" aria-labelledby="price-h"><div class="wrap"><div class="sec-head"><h2 id="price-h">Website packages for %s businesses.</h2><p class="muted">Flat prices, the same in %s as everywhere else. Half to start, the rest before it goes live.</p></div>'
             '%s<p class="note-line">Every website comes with a care plan, from %s a month. <a href="/pricing.html#care">See care plans</a></p></div></section>'
             % (name, name, t_packcards(), t_from("care")) +
             '<section class="sec" aria-labelledby="faq-h"><div class="wrap split"><div class="split-h"><h2 id="faq-h">Questions from %s business owners.</h2><p><a href="/faq.html">More answers in the FAQ</a></p></div><div>%s'
-            '<p class="note-line">I also build for businesses in %s. %s</p></div></div></section>'
+            '<p class="note-line">We also build for businesses in %s. %s</p></div></div></section>'
             % (name, faq, ", ".join(others[:-1]) + " and " + others[-1], esc(D["serviceArea"]["note"])) +
-            t_cta("Let's get your %s business more calls." % name, "Tell me about your business and I'll take it from there."))
+            t_cta("Let's get your %s business more calls." % name, "Tell us about your business and we'll take it from there."))
         service = {"@context": "https://schema.org", "@type": "Service", "serviceType": "Web design", "name": t["h1"], "url": url,
                    "description": t["desc"], "provider": {"@id": BASE + "/#business", "@type": "ProfessionalService", "name": B["name"],
                    "telephone": "+1-312-600-0590", "url": BASE + "/"},
@@ -998,11 +1048,11 @@ def llms_txt():
              "> Web design, branding, care plans and Facebook/Instagram/Google ads for local businesses. "
              "Run by %s, based in %s, %s. Serving the Fox Valley, the northwest suburbs and Chicago. "
              "English and Spanish." % (B["owner"], B["city"], B["state"]), "",
-             "Written in Andrew's own words (\"I\" means Andrew).", "",
+             "\"We\" means Calles Group, run by Andrew Calles.", "",
              "Flat prices, shown before any work starts. Every website comes with a monthly care plan "
              "(hosting included). No lead or results guarantees.", "",
              "## Contact", "",
-             "- Text or call Andrew at %s. I reply %s." % (B["phoneDisplay"], B["replyTime"]),
+             "- Text or call Andrew at %s. We reply %s." % (B["phoneDisplay"], B["replyTime"]),
              "- Email: %s" % B["email"],
              "- Contact form: %s/contact.html#form" % BASE, "",
              "## Websites", ""]

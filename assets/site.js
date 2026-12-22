@@ -127,23 +127,107 @@
     } else go(1);
   }
 
-  // How many jobs pay for a website. The price comes from offers.json through data-price.
+  // The website that pulls its weight: the logo in work boots, roped to a load (tools/build.py draws it). Everything follows from q,
+  // how far it has walked. At 0 it stands as the page draws it; below 0 it is still on its way there. The boot on the ground never
+  // slides, the other one swings past it. lean, 0 to 1, is how hard it pulls. sway is the load rocking when it stops.
+  var STRIDE = 115;
+  function puller(svg, strides) {
+    var all = function (c) { return svg.querySelectorAll(c); }, legs = all(".leg"), boots = all(".boot"), ropes = all(".rope"), wheels = all(".wheel"), sweat = all(".sweat"),
+        win = all(".win")[0], haul = all(".haul")[0], body = all(".van-body")[0], load = all(".load")[0], hook = svg.dataset.hook.split(" ").map(Number);
+    var r1 = function (n) { return Math.round(n * 10) / 10; }, pt = function (x, y) { return r1(x) + " " + r1(y); };
+    var move = function (el, x, y, turn) { el.setAttribute("transform", "translate(" + pt(x, y) + ")" + (turn ? " rotate(" + r1(turn) + ")" : "")); };
+    return function (q, lean, sway) {
+      var n = q / STRIDE, k = Math.floor(n + 1e-6), f = Math.max(0, n - k), up = Math.sin(Math.PI * f), odd = (k + strides) & 1;
+      var hx = 158 - q, hy = 234 + 3 * lean - 6 * up, tilt = -13 - 11 * lean, co = Math.cos(tilt * Math.PI / 180), si = Math.sin(tilt * Math.PI / 180);
+      var on = function (x, y) { return [hx + x * co - y * si, hy + x * si + y * co]; };  // a spot on the leaning window
+      for (var i = 0; i < 2; i++) {
+        var swing = i ^ odd, x = hx - 38 + STRIDE * (swing ? 1 - f * f * (3 - 2 * f) : f), y = 312 - (swing ? 22 * up : 0), h = on(i ? 8 : -8, -6);
+        // Two bones, 60 and 58 long, from the hip to the ankle. The knee bends forward.
+        var dx = x - h[0], dy = y - h[1], len = Math.min(Math.sqrt(dx * dx + dy * dy), 117.9), a = Math.atan2(dy, dx) + Math.acos((236 + len * len) / (120 * len));
+        legs[i].setAttribute("d", "M" + pt(h[0], h[1]) + "L" + pt(h[0] + 60 * Math.cos(a), h[1] + 60 * Math.sin(a)) + "L" + pt(x, y));
+        move(boots[i], x, y + 3, swing ? (f < .5 ? -20 : -12) * Math.sin(2 * Math.PI * f) : 0);
+      }
+      move(win, hx, hy, tilt); move(haul, -q, 0);
+      wheels.forEach(function (w) { w.style.transform = "rotate(" + r1(-q / 34 * 180 / Math.PI) + "deg)"; });
+      if (body) body.style.transform = "rotate(" + (.5 * lean - .2 * (sway || 0)).toFixed(2) + "deg)";
+      if (load) load.style.transform = "skewX(" + ((sway || 0) - 1.6 * lean).toFixed(2) + "deg)";
+      var t = on(111, -21), e = [hook[0] - q, hook[1]], d2 = "M" + pt(t[0], t[1]) + "Q" + pt((t[0] + e[0]) / 2, (t[1] + e[1]) / 2 + 20 * (1 - lean)) + " " + pt(e[0], e[1]);
+      ropes.forEach(function (r) { r.setAttribute("d", d2); });
+      sweat.forEach(function (s, j) {  // two drops fly off the back corner with every stride
+        var c = on(94, -178); move(s, c[0] + 14 + 10 * j + f * (34 + 22 * j), c[1] - 8 - 12 * j - f * (26 + 8 * j) + f * f * (52 + 10 * j), 28 + 14 * j);
+        s.style.opacity = f ? r1(Math.min(1, f * 6) * (1 - f * f)) : 0;
+      });
+    };
+  }
+  // One walk: it leans in until the rope is tight, makes its pulls ([how far, how long] each), then stands up and the load settles.
+  function walk(pose, from, pulls, onPull, live) {
+    var t0, done = 0;
+    requestAnimationFrame(function frame(t) {
+      if (live && !live()) return;
+      t0 = t0 || t;
+      var ms = t - t0, q = from, i = 0, f, lean, sway = 0, end = false;
+      if (ms < 460) { f = ms / 460; lean = 1 - Math.pow(1 - f, 3) + .07 * Math.sin(26 * f) * f * (1 - f) * 4; }
+      else {
+        ms -= 460;
+        while (i < pulls.length && ms >= pulls[i][1]) { q += pulls[i][0]; ms -= pulls[i][1]; i++; }
+        if (i < pulls.length) { f = ms / pulls[i][1]; q += pulls[i][0] * (.35 * f + .65 * f * f * (3 - 2 * f)); lean = i ? .62 + .38 * Math.sin(Math.PI * f) : 1 - .38 * f * f * f; }
+        else { f = Math.min(1, ms / 700); lean = .62 * Math.pow(1 - f, 3); sway = 3.4 * Math.exp(-3.5 * f) * Math.sin(11 * f) * (1 - f); end = f === 1; }
+      }
+      while (onPull && done < i) onPull(++done);
+      pose(q, lean, sway);
+      if (!end) requestAnimationFrame(frame);
+    });
+  }
+
+  // The home page: the website pulls the van in from off the screen, once a visit. The stylesheet holds it out there until this runs.
+  var rig = d.querySelector(".lot-van .rig"), tug = function () {};
+  if (rig) {
+    var strides = +getComputedStyle(rig).getPropertyValue("--strides") || 5, draw = puller(rig, strides), calm = true;
+    var pose = function (q, lean, sway) { calm = !q && !lean; draw(q, lean, sway); };
+    if (!reduce && !de.classList.contains("parked") && performance.now() < 3400) {
+      var plan = [], far = -strides * STRIDE;
+      for (var st = 0; st < strides; st++) plan.push([STRIDE, [640, 500][st] || 380]);
+      pose(far, 0);
+      setTimeout(function () { walk(pose, far, plan); }, 200);
+    }
+    // Tapped, or a name typed and entered: one more heave on the rope.
+    tug = function () { if (!reduce && calm) walk(pose, 0, []); };
+    rig.parentNode.addEventListener("click", function () { tug(); });
+  }
+
+  // How many jobs pay for a website: the little website pulls its own price down the road, one pull per job, to the flag.
+  // The price comes from offers.json through data-price.
   var pay = d.getElementById("payback");
   if (pay) {
     var cost = +pay.dataset.price.replace(/\D/g, ""), jobs = d.getElementById("pbJobs"), ans = d.getElementById("pbA");
-    var tally = d.createElement("div"); tally.className = "tally-w"; ans.parentNode.insertBefore(tally, ans);
+    var track = pay.querySelector(".rig"), marks = pay.querySelector(".marks"), LONG = 5 * STRIDE, step = puller(track, 5), at, turn = 0;
+    var put = function (q, lean, sway) { at = q; step(q, lean, sway); };
+    put(-LONG, 0);
     [250, 500, 1000, 2500, 5000, 10000].forEach(function (v, i, all) {
       var b = d.createElement("button"); b.type = "button"; b.className = "pick"; b.setAttribute("aria-pressed", "false");
       b.textContent = "$" + v.toLocaleString("en-US") + (i === all.length - 1 ? "+" : "");
       b.addEventListener("click", function () {
         [].forEach.call(jobs.children, function (c) { c.setAttribute("aria-pressed", c === b); });
-        var n = Math.ceil(cost / v), words = pay.dataset.tpl.split("%n"), b2 = d.createElement("b");
+        var n = Math.ceil(cost / v), words = pay.dataset.tpl.split("%n"), b2 = d.createElement("b"), mine = ++turn, pulls = [], html = "";
         b2.textContent = n + " " + (n === 1 ? pay.dataset.one : pay.dataset.many);
         ans.textContent = words[0].replace("%p", pay.dataset.price); ans.appendChild(b2); ans.appendChild(d.createTextNode(words[1] || ""));
-        // The same number in tally marks, five to a bundle.
-        var marks = "";
-        for (var m = 0; m < n; m++) { var bx = Math.floor(m / 5) * 78, k = m % 5; marks += '<path style="--i:' + m + '" d="' + (k < 4 ? "M" + (bx + 6 + k * 14) + " 3l-2 34" : "M" + (bx - 4) + " 31L" + (bx + 58) + " 9") + '"/>'; }
-        tally.innerHTML = '<svg class="tally" viewBox="-6 0 150 40" aria-hidden="true">' + marks + "</svg>";
+        for (var j = 1; j <= n; j++) {
+          var x = 112 + LONG * j / n;
+          html += '<g><path d="M' + x + ' 338v14"/><text x="' + x + '" y="396" text-anchor="middle">' + j + "</text></g>";
+          pulls.push([LONG / n, 160 + 1500 / n]);
+        }
+        marks.innerHTML = html; track.classList.remove("paid");
+        var hit = function (k) { marks.children[k - 1].setAttribute("class", "on"); if (k === n) track.classList.add("paid"); };
+        var live = function () { return mine === turn; };
+        if (reduce) { put(0, 0); for (j = 1; j <= n; j++) hit(j); return; }
+        // Tapped again: it backs up to the start first.
+        var from = at, t0;
+        requestAnimationFrame(function back(t) {
+          if (!live()) return;
+          t0 = t0 || t; var f = from > -LONG ? Math.min(1, (t - t0) / 260) : 1;
+          put(from + (-LONG - from) * f * f * (3 - 2 * f), 0);
+          if (f < 1) requestAnimationFrame(back); else walk(put, -LONG, pulls, hit, live);
+        });
       });
       jobs.appendChild(b);
     });
@@ -193,7 +277,8 @@
       var wide = Math.max.apply(null, [].map.call(vanName.children, function (ts) { return ts.getComputedTextLength(); }));
       if (wide > 480) vanName.style.fontSize = size * 480 / wide + "px";
     });
-    try { sessionStorage.setItem("cgVan", "1"); } catch (e) {}  // it has driven in: partials/head.html parks it for the rest of the visit
+    // It has arrived: partials/head.html parks it for the rest of the visit. The home page's pull and the other pages' van count separately.
+    try { sessionStorage.setItem(rig ? "cgPull" : "cgVan", "1"); } catch (e) {}
   }
   var shown = "", cgName = window.cgName = function (raw) {
     shown = String(raw || "").replace(/[<>\u0000-\u001f]/g, "").replace(/\s+/g, " ").trim().slice(0, 40);
@@ -212,7 +297,7 @@
       // The van dips on its springs with each letter.
       if (!reduce && body.animate) body.animate([{ transform: "none" }, { transform: "translateY(4px)" }, { transform: "none" }], { duration: 180, easing: "ease-out" });
     });
-    tryF.addEventListener("submit", function (e) { e.preventDefault(); tryIn.blur(); });
+    tryF.addEventListener("submit", function (e) { e.preventDefault(); tryIn.blur(); tug(); });
   }
   // The lettering is measured again once the real typeface is in.
   if (d.fonts) d.fonts.ready.then(function () { if (shown) cgName(shown); });
