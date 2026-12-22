@@ -61,16 +61,16 @@ def _nav():
 
 def _form():
     steps = (
-        ("What can I help with?", [
+        ("What can we help with?", [
             _checks("what_do_you_need_v6ue3a", "What do you need?", ["Website", "Logo or branding", "Care plan", "Ads", "Not sure yet"]),
             _radio("budget_range_hhraqh", "What's your budget?", ["Under $1,500", "$1,500 to $2,000", "$2,000 to $3,500", "$3,500+", "Not sure yet"]), _nav()]),
         ("About your business", [
             _radio("business_type", "What kind of business?", ["Contractor or trades", "Restaurant or food", "Salon, beauty or wellness", "Shop or retail", "Professional services", "Something else"]),
             _radio("current_website", "Do you have a website now?", ["Yes, but it needs work", "Yes, and it's fine", "Not yet"]), _nav()]),
-        ("Where should I reply?", [
+        ("Where should we reply?", [
             _text("name_4vjodq", "Name", "CONTACTS_FIRST_NAME", True), _text("phone_eb93js", "Phone", "CONTACTS_PHONE", True, "PHONE_INPUT", "phoneInputOptions", defaultCountryCode="US"),
             _text("business_name_b86a13", "Business name", "CONTACTS_COMPANY"), _text("email_9vqbbv", "Email", "CONTACTS_EMAIL"),
-            _text("message_ljc5n1", "Anything else I should know?", "TEXT_AREA"), _nav()]))
+            _text("message_ljc5n1", "Anything else we should know?", "TEXT_AREA"), _nav()]))
     layout = lambda fields: {k: {"items": [{"fieldId": f["id"], "row": i, "column": 0, "width": 12} for i, f in enumerate(fields)]} for k in ("large", "medium", "small")}
     return {"form": {"id": FORM, "name": "Quote", "formFields": [f for _, fs in steps for f in fs], "enabled": True, "submitSettings": {},
                      "steps": [{"id": _id(), "name": name, "hidden": False, "layout": layout(fs)} for name, fs in steps]}}
