@@ -416,9 +416,9 @@ def t_hero(kind="home"):
     # Three lines on a phone, two on a computer: .m breaks only on phones, .d only from there up.
     if LANG == "es":
         return van_hero('Su sitio web <br class="m">%s <br class="d">jalar <br class="m">parejo.' % TAUT % "tiene que",
-                        "Hacemos sitios que sí jalan.<br>Precios fijos desde %s." % t_from("websites"), pull=True)
+                        "Hacemos sitios que sí jalan.<br>Precios fijos desde %s." % t_from("websites"), cls="say", pull=True)
     return van_hero('Your website <br class="m">%s to <br class="d">pull <br class="m">its weight.' % TAUT % "has",
-                    "We build websites that do.<br>Flat prices from %s." % t_from("websites"), pull=True)
+                    "We build websites that do.<br>Flat prices from %s." % t_from("websites"), cls="say", pull=True)
 
 
 def el(tag, cls, inner, attrs=""):
@@ -508,7 +508,7 @@ def t_thread(kind="home"):
               "We're Calles Group, based in Elgin. You work with Andrew from the first text to launch day. No call center, no handoffs.",
          "s": [("Tell us about your business.", "We send you a plan and a flat price in writing."), ("We design and build your site.", "You see it first. Nothing goes live until you approve it."),
                ("Your site goes live.", "Your domain is in your name. Leave anytime with your files.")],
-         "x": '<p class="talk-es">Hablamos español.%s</p>' % ("" if lp else ' <a href="/es.html" lang="es" hreflang="es">Ver esta página en español</a>')}
+         "x": '<p class="talk-es">Hablamos español.%s</p>' % ("" if lp else ' <a href="/es.html" lang="es" hreflang="es">Ver en español</a>')}
     steps = "".join('<li style="--i:%d"><b>%s</b> %s</li>' % (i, esc(a), esc(b)) for i, (a, b) in enumerate(T["s"]))
     return ('<section class="sec talk" id="talk" aria-labelledby="talk-h"><div class="wrap"><div class="talk-me"><h2 id="talk-h">%s</h2><p class="muted">%s</p>%s</div>'
             '<div class="talk-main"><ol class="thread rv">%s</ol>%s</div>%s</div></section>'

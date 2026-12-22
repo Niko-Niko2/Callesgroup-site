@@ -224,6 +224,7 @@ html[lang=es] .lot-top h1{font-size:clamp(2.6rem,12.9vw,5.2rem)}
 .road .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:start;padding-block:30px 10px}
 /* A field on the road: the name plate */
 .plate{display:grid;gap:10px;align-content:start;min-width:0}
+.js #tryForm[hidden]{display:grid!important;visibility:hidden}  /* keeps its place until the script shows it, so the page never jumps */
 .plate label,.plate-l{font-weight:700;font-size:1.02rem;line-height:1.3}
 .plate input,.town input{width:100%;min-width:0;min-height:56px;padding:0 14px;border:2px solid #6A655D;border-radius:var(--r-s);background:#0C0C0C;color:#EDEAE6;font:700 1.1rem var(--font)}
 .plate input::placeholder{color:#A8A49E;font-weight:500;opacity:1}
@@ -266,14 +267,13 @@ html[lang=es] .lot-top h1{font-size:clamp(2.6rem,12.9vw,5.2rem)}
    The line under "has" hangs loose like the rope and snaps tight with it. */
 .lot h1 .d{display:none}
 .lot-pull{--strides:5}
-.lot-top h1:has(.must){font-size:min(17.6vw,7rem);line-height:1}
-html[lang=es] .lot-top h1:has(.must){font-size:min(15vw,6rem)}
+.lot-top h1.say{font-size:min(17.6vw,7rem);line-height:1}
+html[lang=es] .lot-top h1.say{font-size:min(15vw,6rem)}
 .must{position:relative;font-style:normal;white-space:nowrap}
 .must svg{position:absolute;left:0;top:.965em;width:100%;height:.3em;overflow:visible}
 .must path{fill:none;stroke:currentColor;stroke-width:.075em;stroke-linecap:round;vector-effect:non-scaling-stroke;transform:scaleY(.12);transform-origin:0 5px}
 .lot-pull .lot-van{margin:34px -6px 0;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.lot-pull .road .wrap{grid-template-columns:minmax(0,1fr);padding-bottom:26px}
-.lot-pull .plate-n{min-height:0;grid-auto-flow:column;justify-content:space-between;gap:16px}
+.lot-pull .road .wrap{grid-template-columns:minmax(0,1fr)}
 .rig{width:100%;height:auto;overflow:visible}
 .rig .van-body{transform-origin:435px 324px}.load{transform-origin:584px 34px}
 .cash{fill:#36955B;stroke:#151515;stroke-width:6}.cash-w{fill:#FBFAF8;stroke:#151515;stroke-width:5}.cash-s{font:800 46px var(--display);fill:#151515}
@@ -284,8 +284,8 @@ html[lang=es] .lot-top h1:has(.must){font-size:min(15vw,6rem)}
 .sweat{fill:#fff;stroke:#151515;stroke-width:4;opacity:0}
 @media (min-width:600px){
   .lot h1 .m{display:none}.lot h1 .d{display:inline}
-  .lot-top h1:has(.must){font-size:min(11vw,8.4rem)}
-  html[lang=es] .lot-top h1:has(.must){font-size:min(9.6vw,7.3rem)}
+  .lot-top h1.say{font-size:min(11vw,8.4rem)}
+  html[lang=es] .lot-top h1.say{font-size:min(9.6vw,7.3rem)}
 }
 @media (min-width:940px){
   .lot-pull{--strides:6}
@@ -293,7 +293,7 @@ html[lang=es] .lot-top h1:has(.must){font-size:min(15vw,6rem)}
   .lot-pull .lot-van{margin:0;width:100%}
   .lot-pull .road .wrap{padding-block:34px 26px}
   .lot-pull .plate{grid-template-columns:auto minmax(0,26rem) 1fr;gap:20px;align-items:center;padding:0}
-  .lot-pull .plate-n{display:block}
+  .lot-pull .plate-n{min-height:0;gap:2px}
 }
 @media (min-width:1300px){.lot-pull{--strides:7}}
 @media (min-width:1500px){.lot-pull{--strides:8}}
@@ -401,8 +401,9 @@ a.pkg:hover .pkg-more{text-decoration-thickness:3px}
 
 /* What one job is worth: one tap, the visitor's own number, and the little website pulls its price to the flag, one pull per job */
 .payback{display:grid;gap:16px;margin-top:52px}
-.payback-q{font-family:var(--display);font-weight:800;font-size:2.1rem;line-height:1}
-.payback-a{font-weight:600;font-size:1.12rem;line-height:1.45;min-height:3em;text-wrap:balance}
+.payback-q{font-family:var(--display);font-weight:800;font-size:2.1rem;line-height:1;text-wrap:balance}
+.payback-a{font-weight:600;font-size:1.12rem;line-height:1.45;text-wrap:balance}
+@media (max-width:559px){.payback-a{min-height:2.9em}}  /* two lines on a phone, so the answer never moves the page */
 .payback-a b{font-weight:800}
 .track{overflow:hidden;overflow:clip visible}
 .rig-r .win-f{transform:scaleX(-1)}
@@ -421,7 +422,7 @@ a.pkg:hover .pkg-more{text-decoration-thickness:3px}
 @media (min-width:940px){
   .payback{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);column-gap:56px;row-gap:14px;align-items:center}
   .payback-q,.payback .chips-row,.payback>.fine{grid-column:1}
-  .payback-a{grid-area:4/2/5/3;min-height:0}
+  .payback-a{grid-area:4/2/5/3}
   .track{grid-area:1/2/4/3;align-self:end}
 }
 
