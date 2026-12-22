@@ -1,7 +1,7 @@
 """Shared by the browser tests.
 
 Pages come out of tools/build.py with curly quotes and non-breaking spaces (typo()). Importing this file makes every text the tests read
-come back with plain ones, so a test can say "I reply in under an hour" the way it is written in src/.
+come back with plain ones, so a test can say "What's one job worth" the way it is written in src/.
 
 wix_form(context) is a stand-in for Wix's form service: the same three steps and fields as the live form, answered on this machine.
 The real form is never loaded and nothing can be submitted. Give it a list, wix_form(context, sent), and Send is answered with a made-up

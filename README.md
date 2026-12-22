@@ -11,24 +11,25 @@ The redesign was built on the `v2-estimate` branch and went live on 2026-11-13. 
 Same four parts, same order, so a visitor learns the site once:
 
 1. **A yellow opening**, on every page. Three kinds:
-   - the van (`van_hero()` in `tools/build.py`): home, town pages, contractors. The page-not-found page shows the van alone.
+   - the van (`van_hero()` in `tools/build.py`): home, town pages, contractors. On the home pages and the thank-you page the website pulls it. The page-not-found page shows the van alone.
    - one object, half on the yellow and half on the road (`.stage`): the search phone on Get found, the text thread on Care plans, the sample phone, the form on Contact.
-   - words only (`.open`): Pricing, FAQ, Pay deposit, Thank you, Privacy.
+   - words only (`.open`): Pricing, FAQ, Pay deposit, Privacy.
 2. **The road**, the graphite strip right under it. It holds the one thing to do or know on that page: the name box, the jump links, one plain line.
 3. **What the page is about.** Every price sits on a bone sheet (`class="paper"`, `paper alt` for a second one). Everything else sits on graphite.
 4. **One closing section** (`{{cta title | text}}`, `partials/cta.html`): a question, the visitor's own text already typed, the two buttons. The home pages end with the text thread instead.
 
 ### The home page is four sections
 
-1. **The van** (`{{hero}}`): the headline, the two contact buttons, and a van and a phone with a business name on them. "What's your business called?" puts the visitor's own name on the van, on the phones (everything marked `data-biz`), in the typed text of every Text Andrew button (`data-hello` shows it), and on the sample page. It stays in their browser (`sessionStorage`, `cg`) and follows them to every page. Nothing is sent. A long name goes on two lines and breaks at a natural place ("Garcia & Sons / Roofing"). The van is an SVG in `VAN` in `tools/build.py`. It drives in once a visit; after that it is already parked (`parked`, set in `partials/head.html`).
+1. **The pull** (`{{hero}}`): "Make your website pull its weight." The logo, as a little website in work boots, pulls the visitor's own van down the road with their money on the roof. Beside it are one short line and the two contact buttons. "What's your business called?" puts the visitor's own name on the van, on the phones (everything marked `data-biz`), in the typed text of every Text Andrew button (`data-hello` shows it), and on the sample page. It stays in their browser (`sessionStorage`, `cg`) and follows them to every page. Nothing is sent. A name stays on one line while its letters are big; a longer one goes on two and breaks at a natural place ("Garcia & Sons / Heating and Cooling"). How it is drawn and moves: "The website that pulls", below.
 2. **The story** (`{{story}}`): found, trusted, called, plus the intro video button.
-3. **Prices** (`{{packs}}` on a bone sheet): the three packages, each a link to its card on `pricing.html`, then the care plan and ads as two monthly rows, then the payback line.
-4. **Text me** (`{{thread}}`): who Andrew is and how it goes, told as text bubbles, ending with the visitor's text already typed and the two contact buttons.
+3. **Prices** (`{{packs}}` on a bone sheet): the three packages, each a link to its card on `pricing.html`, then the care plan and ads as two monthly rows, then "What's one job worth to you?".
+4. **Text us** (`{{thread}}`): who we are and how it goes, told as text bubbles, ending with the visitor's text already typed and the two contact buttons.
 
 `es.html` is the same page in Spanish, plus the founding offer, ads and FAQs, since there is no Spanish pricing page. Before adding a section to the home page, take one away.
 
 - **The story** (words in `story_words()`): a small phone plays three scenes once when it comes into view: a search with "Your business" in the results, the website opening, and the call. `assets/site.js` sets `data-step` (0 waiting, then 1, 2, 3, three seconds each) and the stylesheet does the rest. Tapping a step shows its scene again. It never loops. With less motion asked for it stands still on the first scene; with scripts off the phone shows the website scene and the three steps read as plain text. The scenes are shapes only: no reviews, ratings or numbers.
-- **The payback line** (`{{payback}}`, words in `t_payback()`): "What's one job worth to you?" with six amounts to tap. It answers with how many jobs pay for the lowest-priced website, also drawn in tally marks. Nothing is picked to start with, so the number is always the visitor's own. It keeps its "Just the math, not a promise" line. The bigger tools (sample site, estimate) live on `sample.html` and `muestra.html`.
+- **The website that pulls** (`rig()` and `van_rig()` in `tools/build.py`, `puller()` and `walk()` in `assets/site.js`). The builder writes the standing pose into the page, so with no script, or with less motion asked for, the drawing is simply there. `puller()` draws any moment of the walk from one number, how far it has gone: the boot on the ground never slides, the knees, rope, wheels and load follow. `walk()` plays it: lean in, rope tight, one heave after another, stop. It starts just off the screen (`--strides` in the stylesheet, more on wide screens) and is over in under five seconds. If you change the drawing's numbers, `test_motion.py` checks that the walk still ends in the pose the page is written with.
+- **What's one job worth** (`{{payback}}`, words in `t_payback()`): six amounts to tap. It answers with how many jobs pay for the lowest-priced website, and the little website pulls that price as an iron weight to the "Paid for" flag, one pull per job. Nothing is picked to start with, so the number is always the visitor's own. It keeps its "Just the math, not a promise" line. The bigger tools (sample site, estimate) live on `sample.html` and `muestra.html`.
 
 ## The one rule: prices live in one file
 
@@ -68,14 +69,14 @@ One rule a visitor has to understand: **one price to build the website, one smal
 
 **Text first (since 2026-12-07).** Nothing on the site asks people to book a call. Every call to action is `{{textcta}}` (`t_textcta()` in `tools/build.py`):
 - **Two choices, every page and every width:** "Text Andrew" (an `sms:` link with a hello already typed: "Hi Andrew, I want a website for my business."; town pages say "my Elgin business", a page can name its trade with `"smsFor"` in its meta, e.g. contractors.html "contracting"; the sample pages type the trade and town picked; a page about something else sets its own words with `"hello"`: the FAQ says "I have a question.", the deposit and thank-you pages have theirs; Spanish: "Hola Andrew, quiero una página web para mi negocio.") and "Contact form" (`/contact.html#form`). The header button is "Text Andrew" too, one label.
-- Under them: "Or text 312-600-0590. I reply in under an hour, 7 AM to 9 PM." (the number is there for computers with no texting app).
+- Under them: "Or text 312-600-0590. We reply in under an hour, 7 AM to 9 PM." (the number is there for computers with no texting app).
 - Under the closing question the same words show as a yellow text bubble ("Your text, already typed", `draft()`), so people see what they would send.
 - Package, care plan, founding and ads buttons (`pick_btns()`): on a phone (`.tf-m`), "Text Andrew" with the pick typed in ("I'm interested in Growth."); on a computer (`.tf-d`, 760px and up), "Contact form" to `/contact.html?need=growth#form`, which ticks it in the form.
 - There is no sticky bottom bar on any page. The words live in `STR` (`book`, `formBtn`, `reply`, `smsBody`, `pickBody`, `adsBody`).
 - Stylesheet and script links carry a fingerprint (`/assets/styles.css?v=1a2b3c4d`, `bust()` in `tools/build.py`) so a browser never mixes a new page with an old cached stylesheet. On 2026-12-07 that mix showed "Text Andrew Text 312-600-0590" on one button.
 Don't bring back "Book a free call" or "Get a free quote".
 
-**Plain words.** No trade words in anything a visitor reads: say "Your Google Maps listing", not "Google Business Profile setup"; "I write the words", not "copywriting"; "your web address", not "domain" on its own. The copy says "I", not "we" (the privacy policy is the one exception). The tag on the middle package is "Recommended".
+**Plain words.** No trade words in anything a visitor reads: say "Your Google Maps listing", not "Google Business Profile setup"; "We write the words", not "copywriting"; "your web address", not "domain" on its own. The copy says "we", not "I" (Andrew, 2026-12-22), in Spanish too. Andrew is named where it helps to know who answers: the "Text Andrew" buttons, the closing section, the town pages. The visitor's own typed text keeps its "I" ("Hi Andrew, I want..."). Never "our team": Andrew does the work. The tag on the middle package is "Recommended".
 
 **Price framing, honest only.** Three packages with the middle one recommended, what it takes to start, the monthly price as a daily one, and how many jobs pay for a site. No crossed-out prices, countdowns or made-up scarcity; the founding offer is the only discount.
 
@@ -93,7 +94,7 @@ The sample phone has six color sets (Daylight, Ember, Evergreen, Barn red, Harbo
 2. If the number is also written out in sentences, search for it and update it too. These are the only places it appears in plain text:
    - `faqs`, `policies`, `founding`, `brandingNote` and `photosNote` in `offers.json`, and their Spanish twins (`es` inside packages, FAQs and `founding`, plus `brandingNote_es`). The "What do I pay each month?" answer has the lowest care plan price written out, in both languages
    - page titles and descriptions at the top of each `src/*.html` file, and the town copy in `tools/towns.py`
-   - `tools/og-image.html` ("Websites from $1,500"), then save `og-image.png` again (see The look)
+   - the link preview image: it shows the lowest price, so draw `og-image.png` again (see The look)
    - the founding rate is also the number `founding.price` (it feeds the deposit table), so change both it and the sentence
    Quick check: `grep -rn '\$2,500' src partials tools data`
 3. Run `python3 tools/build.py`, look at the page, then commit and publish.
@@ -128,7 +129,7 @@ They live on `sample.html` and `muestra.html` (Spanish). Both run in the visitor
 
   `b` business name, `t` trade (roofing hvac plumbing remodeling electrical landscaping painting concrete detailing washing other), `c` town, `p` sample colors (0 to 5, in the order of the buttons).
 
-The three-slider missed-calls calculator was retired on 2026-12-02: Andrew found the loss framing too aggressive. The calm version is the payback line on the home pages.
+The three-slider missed-calls calculator was retired on 2026-12-02: Andrew found the loss framing too aggressive. The calm version is "What's one job worth to you?" on the home pages.
 
 ## The intro video
 
@@ -140,7 +141,7 @@ Source is in `tools/video/`: `video.html` (the picture, a `seek(t)` timeline, `?
 
 ## The Spanish pages
 
-`src/es.html` builds `es.html`, the Spanish home page: the same story, prices and payback line as the English one, plus four FAQs, because there are no Spanish contact or FAQ pages. Its buttons text Andrew; the form button goes to the English form (`/contact.html#form`, labeled "en inglés"). `src/muestra.html` builds `muestra.html`, the Spanish sample page. Spanish prices and policy sentences live in `offers.json` next to the English ones (`es` inside each package, `founding.es`, `brandingNote_es`, and `es` inside the FAQs it shows), so a price change is still made in one file. The two home pages point at each other with `hreflang` tags, and so do the two sample pages. Interface words (menu, buttons) for both languages are in `STR` at the top of `tools/build.py`; the story and payback words are in `story_words()` and `t_payback()`.
+`src/es.html` builds `es.html`, the Spanish home page: the same story, prices and job picker as the English one, plus four FAQs, because there are no Spanish contact or FAQ pages. Its buttons text Andrew; the form button goes to the English form (`/contact.html#form`, labeled "en inglés"). `src/muestra.html` builds `muestra.html`, the Spanish sample page. Spanish prices and policy sentences live in `offers.json` next to the English ones (`es` inside each package, `founding.es`, `brandingNote_es`, and `es` inside the FAQs it shows), so a price change is still made in one file. The two home pages point at each other with `hreflang` tags, and so do the two sample pages. Interface words (menu, buttons) for both languages are in `STR` at the top of `tools/build.py`; the story and payback words are in `story_words()` and `t_payback()`.
 
 ## The quote form
 
@@ -178,7 +179,7 @@ Two typefaces, both hosted here (SIL Open Font License): **Big Shoulders** (draw
 
 The sample site inside the phone, and the van and phone on the home page, have their own colors on purpose, because they stand for the visitor's business.
 
-To redraw the link preview image, open `tools/og-image.html` at 1200 by 630 in a headless browser and save a screenshot as `og-image.png`.
+To redraw the link preview image, build, serve the site on port 8765, open http://localhost:8765/tools/og-image.html at 1200 by 630 in a headless browser and save a screenshot as `og-image.png`. It reads the headline, the line under it and the drawing from the home page, so it always matches.
 
 ### Boxes
 
@@ -207,7 +208,7 @@ Wix still runs the quote form and invoices. `js/wix/` holds Wix's form scripts, 
 
 ## Animation rules
 
-These things move on their own, once each and never in a loop: the van drives in and its phone follows (once a visit), the story plays, the little pages are dealt onto each package card while its price rolls, the payment line draws, text bubbles arrive, and the sample site builds itself in its phone. Everything else moves only in answer to the visitor: a question opening, a button press, the van dipping as a name is typed, the tally marks, the pages lifting under the pointer.
+These things move on their own, once each and never in a loop: the website pulls the van in on the home page while the line under "pull" snaps tight (once a visit), the van drives in and its phone follows on the town and contractor pages (once a visit), the story plays, the little pages are dealt onto each package card while its price rolls, the payment line draws, text bubbles arrive, and the sample site builds itself in its phone. Everything else moves only in answer to the visitor: a question opening, a button press, the van dipping as a name is typed, the website heaving when it is tapped, the weight pulled to the flag, the pages and the logo leaning under the pointer.
 
 1. **Things wait until they are on screen.** `site.js` adds `.in` to anything with the class `rv`; part 13 of the stylesheet decides what that looks like. Boxes and blocks of text do not fade or slide in. If the browser never reports what is on screen, everything is shown after 1.5 seconds, so nothing can stay hidden.
 2. **Prices roll like a slot machine.** The first time a price (`.price`, `.item-p`, `.est-n`) is on screen, each digit spins two full turns and lands back on itself, left to right. The real price never leaves the page: the digits only show other numbers while they are visibly spinning, screen readers are given the real price for that second and a half, and the plain text is put back exactly as it was. When it lands, the box around it gets `.lit` for 0.9 seconds.
