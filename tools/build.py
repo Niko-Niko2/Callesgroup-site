@@ -495,7 +495,7 @@ def story_phone(T):
             '<div class="sc-tiles"><i></i><i></i><i></i></div><div class="sc-li"></div><div class="sc-li s"></div><div class="sc-cta">%s</div></div>'
             '<div class="sc sc-3"><div class="sc-ring"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .57 3.6 1 1 0 0 1-.25 1z"/></svg></div>'
             '<p class="sc-calling">%s</p><p class="sc-who" data-biz>%s</p></div>'
-            '</div>' % (T["q"], T["you"], T["call"], row * 3, T["you"], T["now"], T["calling"], T["you"]))
+            '</div>' % (T["q"], T["you"], T["call"], row * 4, T["you"], T["now"], T["calling"], T["you"]))
 
 
 def story_steps(T):

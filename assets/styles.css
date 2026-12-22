@@ -447,7 +447,7 @@ summary::after{content:"";flex:none;width:9px;height:9px;margin-right:5px;border
 .story[data-step="1"] .sc-row{transform:none;transition:transform .5s var(--ease) 1.35s}
 .story[data-step="1"] .sc-row.you{opacity:1;transition:opacity .45s var(--ease) 1.5s,transform .45s var(--ease) 1.5s}
 /* The website scene borrows the sample site's first colors, so it reads as a real page opening. */
-.sc-2{gap:0;padding:0;background:#FFFFFF;color:#0F172A}
+.sc-2{grid-template-rows:repeat(6,auto) 1fr;align-content:stretch;gap:0;padding:0;background:#FFFFFF;color:#0F172A}
 .sc-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px 16px 12px;font-weight:800;font-size:.8rem}
 .sc-bar b{min-width:0;overflow-wrap:anywhere;text-wrap:balance}
 .sc-bar span{flex:none;width:16px;height:11px;border-block:2px solid currentColor}
@@ -457,7 +457,7 @@ summary::after{content:"";flex:none;width:9px;height:9px;margin-right:5px;border
 .sc-tiles i{aspect-ratio:1;border-radius:8px;background:#DCE5F8}
 .sc-li{width:72%;height:7px;margin:14px 16px 0;border-radius:4px;background:#D5DCEC}
 .sc-li.s{width:50%;margin-top:8px}
-.sc-cta{display:grid;place-items:center;height:40px;margin:18px 16px 0;border-radius:9px;background:#1E4FD8;color:#FFFFFF;font-weight:700;font-size:.82rem}
+.sc-cta{align-self:end;display:grid;place-items:center;height:40px;margin:16px;border-radius:9px;background:#1E4FD8;color:#FFFFFF;font-weight:700;font-size:.82rem}
 .sc-3{align-content:center;justify-items:center;gap:4px;text-align:center}
 .sc-ring{position:relative;display:grid;place-items:center;width:76px;height:76px;margin-bottom:16px;border-radius:50%;background:var(--hi);color:var(--on-hi)}
 .sc-ring svg{width:30px;height:30px;fill:currentColor}
@@ -478,13 +478,15 @@ summary::after{content:"";flex:none;width:9px;height:9px;margin-right:5px;border
   .story>h2,.story-side{grid-column:2}
   .story-phone{grid-area:1/1/3/2;align-self:center;width:290px}
 }
+@media (min-width:760px){.sc-tiles i{aspect-ratio:3/4}.solo .story-phone{aspect-ratio:9/10.9}}
+@media (max-width:759px){.sc-row:last-child{display:none}}  /* the small phone has room for four results */
 @media (min-width:940px){
   .story:not(.solo){grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:88px}
   .story:not(.solo) .story-phone{justify-self:center}
 }
 /* On its own in an opening (get found) */
 .story.solo{display:block}
-.solo .story-phone{margin-inline:auto;aspect-ratio:9/10.4}
+.solo .story-phone{margin-inline:auto}
 @media (min-width:940px){.solo .story-phone{width:300px}}
 /* The intro video button beside the steps, and the box it opens */
 .watch{display:flex;align-items:center;gap:16px;width:fit-content;max-width:100%;text-decoration:none;font-size:.92rem;color:var(--muted)}
@@ -521,11 +523,12 @@ summary::after{content:"";flex:none;width:9px;height:9px;margin-right:5px;border
 /* How it goes, as the text thread it is. The visitor's own first text is already typed. */
 .thread{display:grid;gap:8px;justify-items:start;align-content:start}
 .thread li,.draft p,.msgs p:not(.msgs-top){padding:13px 17px;border-radius:20px 20px 20px 5px;background:#2B2926;overflow-wrap:anywhere}
-.thread li{max-width:min(100%,34rem);transform-origin:0 100%}
+.thread li{max-width:min(100%,34rem);transform-origin:0 100%;text-wrap:balance}
+@media (max-width:759px){.thread li{max-width:92%}}  /* a chat leaves room on the other side */
 .thread b{display:block}
-.draft{justify-self:end;display:grid;gap:6px;justify-items:end;max-width:min(94%,29rem)}
+.draft{justify-self:end;display:grid;gap:6px;justify-items:end;max-width:min(94%,17.6rem)}
 .draft span{font-size:.86rem;color:var(--muted);font-weight:600}
-.draft p{border-radius:20px 20px 5px 20px;background:var(--hi);color:var(--on-hi);font-weight:600}
+.draft p{border-radius:20px 20px 5px 20px;background:var(--hi);color:var(--on-hi);font-weight:600;text-wrap:balance}
 .talk .wrap,.close .wrap{display:grid;gap:28px}
 .talk-me,.close-t{display:grid;gap:16px;align-content:start}
 .talk-main{display:grid;gap:18px;min-width:0}
@@ -536,7 +539,7 @@ summary::after{content:"";flex:none;width:9px;height:9px;margin-right:5px;border
   .talk .wrap{grid-template-rows:auto 1fr}
   .talk-main{grid-area:1/2/span 2/3}
   .close .wrap{align-items:start}
-  .close .draft{grid-area:1/2/span 2/3;align-self:center}
+  .close .draft{grid-area:1/2/span 2/3;align-self:center;max-width:21.6rem}
   .close .draft p{padding:18px 24px;border-radius:26px 26px 6px 26px;font-size:1.25rem;line-height:1.4}
 }
 /* A phone with a short text conversation (care plans) */
