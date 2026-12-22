@@ -95,7 +95,7 @@
   if (!trade(S.tk)) S.tk = "roofing";
   S.biz = clean(S.biz, 40); S.town = clean(S.town, 28) || "Elgin"; S.pal = +S.pal >= 0 && +S.pal <= 5 ? Math.floor(+S.pal) : 0;
   function save() { try { sessionStorage.setItem("cg", JSON.stringify(S)); } catch (e) {} }
-  if (linked) save();  // a pitch link's name follows the owner to the booking page
+  if (linked) { save(); if (window.cgName) window.cgName(S.biz); }  // a pitch link's name follows the owner to the other pages
   function view() { var t = trade(S.tk); return { biz: S.biz, trade: t.n[L], town: S.town, other: t.k === "other" }; }
   var listeners = [];
   function changed() { save(); listeners.forEach(function (fn) { fn(); }); }
@@ -126,7 +126,7 @@
       if (animate && !reduce) { ps.classList.remove("swap"); void ps.offsetWidth; ps.classList.add("swap"); clearTimeout(swapT); swapT = setTimeout(function () { ps.classList.remove("swap"); }, 600); }
     };
     bizIn.value = S.biz; townIn.value = S.town;
-    bizIn.addEventListener("input", function () { S.biz = clean(bizIn.value, 40); paint(false); changed(); });
+    bizIn.addEventListener("input", function () { S.biz = clean(bizIn.value, 40); paint(false); changed(); if (window.cgName) window.cgName(S.biz); });
     townIn.addEventListener("input", function () { S.town = clean(townIn.value, 28) || "Elgin"; paint(false); changed(); });
     chips.addEventListener("click", function (e) {
       var b = e.target.closest("button"); if (!b) return;

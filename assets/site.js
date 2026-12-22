@@ -32,92 +32,14 @@
     d.addEventListener("keydown", function (e) { if (e.key === "Escape" && nav.classList.contains("open")) setMenu(false); });
   }
 
-  // Segmented switches: <div class="seg" data-switch="name"> with buttons carrying data-value.
-  // Elements with data-<name>-<value> attributes swap their text; .roll wrappers animate the change.
-  function rollTo(el, text) {
-    if (el.textContent === text) return;
-    if (reduce || !el.classList.contains("roll")) { el.textContent = text; return; }
-    var cur = el.firstElementChild || el;
-    var next = d.createElement("span"); next.textContent = text; next.className = "in";
-    if (cur === el) { el.textContent = ""; cur = d.createElement("span"); el.appendChild(cur); }
-    el.appendChild(next);
-    requestAnimationFrame(function () { cur.className = "out"; next.className = ""; });
-    setTimeout(function () { cur.remove(); }, 360);
-  }
-  function placePill(seg) {
-    var pill = seg.querySelector(".seg-pill"), on = seg.querySelector("[aria-pressed=true]");
-    if (!pill || !on) return;
-    pill.style.width = on.offsetWidth + "px";
-    pill.style.transform = "translateX(" + (on.offsetLeft - 4) + "px)";
-  }
-  function applySwitch(seg, b, animate) {
-    var name = seg.dataset.switch, v = b.dataset.value, attr = "data-" + name + "-" + v;
-    seg.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
-    placePill(seg);
-    d.querySelectorAll("[" + attr + "]").forEach(function (el) {
-      var t = el.getAttribute(attr);
-      animate ? rollTo(el, t) : (el.textContent = t);
-    });
-    d.querySelectorAll("[data-" + name + "-href-" + v + "]").forEach(function (el) { el.href = el.getAttribute("data-" + name + "-href-" + v); });
-    d.querySelectorAll("[data-" + name + "-show]").forEach(function (el) { el.hidden = el.getAttribute("data-" + name + "-show") !== v; });
-  }
-  d.querySelectorAll(".seg").forEach(function (seg) {
-    var pill = d.createElement("span"); pill.className = "seg-pill"; pill.setAttribute("aria-hidden", "true");
-    seg.prepend(pill);
-    // A button with data-hash="bundles" is chosen when the page opens at #bundles.
-    var start = (location.hash && seg.querySelector('[data-hash="' + location.hash.slice(1) + '"]')) || seg.querySelector("[aria-pressed=true]");
-    applySwitch(seg, start, false);
-    seg.addEventListener("click", function (e) {
-      var b = e.target.closest("button"); if (!b || b.getAttribute("aria-pressed") === "true") return;
-      applySwitch(seg, b, true);
-    });
-  });
-  // A link to #book or #details on the same page flips the matching switch.
-  addEventListener("hashchange", function () {
-    var b = location.hash && d.querySelector('.seg [data-hash="' + location.hash.slice(1) + '"]');
-    if (b) applySwitch(b.closest(".seg"), b, true);
-  });
-  addEventListener("resize", function () { d.querySelectorAll(".seg").forEach(placePill); });
-  if (d.fonts) d.fonts.ready.then(function () { d.querySelectorAll(".seg").forEach(placePill); });
-
-  // Before / after slider. A real range input drives it, so keyboards and screen readers work too.
-  d.querySelectorAll(".ba").forEach(function (ba) {
-    var r = ba.querySelector("input");
-    var set = function (v) { ba.style.setProperty("--cut", v + "%"); };
-    r.addEventListener("input", function () { ba.classList.remove("nudge"); set(r.value); });
-    if (reduce) return;
-    // One nudge on load to show it can be dragged.
-    setTimeout(function () {
-      ba.classList.add("nudge"); set(38);
-      setTimeout(function () { set(50); setTimeout(function () { ba.classList.remove("nudge"); }, 460); }, 460);
-    }, 700);
-  });
-
-  // Accordions and See-everything expanders. Inside .open-desktop they start open on wide screens.
-  var wide = matchMedia("(min-width:760px)").matches;
-  d.querySelectorAll(".acc-item").forEach(function (it) {
-    var b = it.querySelector(".acc-btn");
-    if (wide && it.closest(".open-desktop")) { it.classList.add("open"); b.setAttribute("aria-expanded", "true"); }
+  // Questions open and close.
+  d.querySelectorAll(".acc-btn").forEach(function (b) {
     b.addEventListener("click", function () {
-      var o = it.classList.toggle("open"); b.setAttribute("aria-expanded", o);
+      b.setAttribute("aria-expanded", b.closest(".acc-item").classList.toggle("open"));
     });
   });
 
-  // Swipe rows: dots follow the card in view; the active dot grows into a pill.
-  d.querySelectorAll(".swipe").forEach(function (row) {
-    var cards = [].slice.call(row.children), dots = row.nextElementSibling;
-    if (!dots || !dots.classList.contains("dots")) return;
-    var mark = function () {
-      var best = 0, bd = 1e9, left = row.getBoundingClientRect().left;
-      cards.forEach(function (c, i) { var dd = Math.abs(c.getBoundingClientRect().left - left - 16); if (dd < bd) { bd = dd; best = i; } });
-      [].forEach.call(dots.children, function (x, i) { x.classList.toggle("on", i === best); });
-    };
-    row.addEventListener("scroll", function () { requestAnimationFrame(mark); }, { passive: true });
-    row.scrollToCard = function (i) { row.scrollLeft = cards[i].offsetLeft - row.offsetLeft - 16; mark(); };
-    mark();
-  });
-
-  // Mark things .in once as they enter the viewport (the stylesheet decides what that looks like). Siblings stagger by 60ms.
+  // Mark things .in once as they come on screen (the stylesheet decides what that looks like).
   // If the browser never reports back, everything is shown after a moment so nothing can stay hidden.
   var rv = d.querySelectorAll(".rv"), showAll = function () { rv.forEach(function (el) { el.classList.add("in"); }); };
   if (!reduce && "IntersectionObserver" in window) {
@@ -126,11 +48,7 @@
       heard = true;
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
     }, { rootMargin: "0px 0px -8% 0px" });
-    rv.forEach(function (el) {
-      var p = el.parentElement, sib = p ? [].filter.call(p.children, function (c) { return c.classList.contains("rv"); }) : [];
-      if (sib.length > 1) el.style.transitionDelay = (sib.indexOf(el) * 60) + "ms";
-      io.observe(el);
-    });
+    rv.forEach(function (el) { io.observe(el); });
     setTimeout(function () { if (!heard) showAll(); }, 1500);
   } else showAll();
 
@@ -139,7 +57,7 @@
   // When the last digit lands, the box around the price lights up for a moment (.lit in the stylesheet).
   var TURNS = 20;
   function light(el) {
-    var box = el.closest(".box,.card,.total,.prows"); if (!box) return;
+    var box = el.closest(".box,.card,.offer"); if (!box) return;
     box.classList.add("lit"); clearTimeout(box._lit);
     box._lit = setTimeout(function () { box.classList.remove("lit"); }, 900);
   }
@@ -167,7 +85,7 @@
         { duration: 1100 + k * 140, delay: wait, easing: "cubic-bezier(.16,.84,.3,1.07)", fill: "both" }).finished;
     })).then(done, done);
   }
-  var prices = d.querySelectorAll(".item-p,.price,.prow-p,.total-n,.total-s b,.est-n");
+  var prices = d.querySelectorAll(".price,.item-p,.est-n");
   if (prices.length && !reduce && "IntersectionObserver" in window && d.body.animate) {
     var pio = new IntersectionObserver(function (es) {
       var i = 0;
@@ -176,7 +94,8 @@
     prices.forEach(function (el) { pio.observe(el); });
   }
 
-  // Home page story: a small phone plays search, site, call once when it comes into view. Tapping a step shows its scene again.
+  // The story: a small phone plays search, site, call once when it comes into view. Tapping a step shows its scene again.
+  // On the get found page the phone stands alone and plays the search.
   // Visitors who ask for less motion get the first scene, standing still, and can still tap through.
   var story = d.getElementById("story");
   if (story) {
@@ -201,7 +120,7 @@
     } else go(1);
   }
 
-  // Home page: how many jobs pay for a website. The price comes from offers.json through data-price.
+  // How many jobs pay for a website. The price comes from offers.json through data-price.
   var pay = d.getElementById("payback");
   if (pay) {
     var cost = +pay.dataset.price.replace(/\D/g, ""), jobs = d.getElementById("pbJobs"), ans = d.getElementById("pbA");
@@ -224,15 +143,30 @@
     pay.hidden = false;
   }
 
-  // Home page: the visitor's business name. It goes on the van, the phones, the typed text message and the sample page.
-  // It stays in this browser (sessionStorage "cg", the same note the sample page keeps). Nothing is sent.
-  var tryF = d.getElementById("tryForm"), tryIn = d.getElementById("tryBiz");
-  if (tryF && tryIn) {
-    var vanName = d.getElementById("vanName"), you = vanName.textContent, esp = de.lang === "es", go2 = d.getElementById("tryGo");
-    var hello = d.querySelector("[data-hello]"), helloWas = hello ? hello.textContent : "", NS = "http://www.w3.org/2000/svg";
-    var memo = {}; try { memo = JSON.parse(sessionStorage.getItem("cg") || "{}") || {}; } catch (e) {}
+  // The visitor's business name. Typed once, under the van or on the sample page, it goes on the van and the phones and into
+  // every text they could send Andrew, on every page they open after that. It stays in this browser (sessionStorage "cg",
+  // the same note the sample page keeps). Nothing is sent.
+  var note = function () { try { return JSON.parse(sessionStorage.getItem("cg") || "{}") || {}; } catch (e) { return {}; } };
+  var esp = de.lang === "es", hi = esp ? "Hola Andrew, " : "Hi Andrew, ", slots = [];
+  // "Hi Andrew, I want..." becomes "Hi Andrew, it's Rivera Roofing. I want..."
+  var greet = function (t, s, apo) {
+    if (!s || t.indexOf(hi) !== 0) return t;
+    var rest = t.slice(hi.length);
+    return hi + (esp ? "soy de " : "it" + apo + "s ") + s + ". " + rest.charAt(0).toUpperCase() + rest.slice(1);
+  };
+  d.querySelectorAll("[data-biz]").forEach(function (el) { var was = el.textContent; slots.push(function (s) { el.textContent = s || was; }); });
+  d.querySelectorAll("[data-hello]").forEach(function (el) { var was = el.textContent; slots.push(function (s) { el.textContent = greet(was, s, "\u2019"); }); });
+  d.querySelectorAll('a[href^="sms:"]').forEach(function (a) {
+    if (a.id === "estText" || a.closest("[data-demo-text]")) return;  // tools.js words these two itself
+    var to = a.getAttribute("href").split("body="), was = decodeURIComponent(to[1] || "");
+    slots.push(function (s) { a.href = to[0] + "body=" + encodeURIComponent(greet(was, s, "'")); });
+  });
+  var vanName = d.getElementById("vanName");
+  if (vanName) {
+    var you = vanName.textContent, NS = "http://www.w3.org/2000/svg";
     // Letter the van: one line if it fits, two if the name is long, always inside the side panel.
-    var letter = function (s) {
+    slots.push(function (s) {
+      s = s || you;
       var w = s.split(" "), lines = [s];
       if (s.length > 13 && w.length > 1) {
         var best = 1, gap = 1e9;
@@ -247,28 +181,30 @@
       vanName.style.fontSize = size + "px";
       var wide = Math.max.apply(null, [].map.call(vanName.children, function (ts) { return ts.getComputedTextLength(); }));
       if (wide > 480) vanName.style.fontSize = size * 480 / wide + "px";
-    };
-    var setBiz = function (raw) {
-      var s = raw.replace(/[<>\u0000-\u001f]/g, "").replace(/\s+/g, " ").trim().slice(0, 40);
-      letter(s || you);
-      d.querySelectorAll("[data-biz]").forEach(function (el) { el.textContent = s || you; });
-      go2.hidden = !s;
-      var text = s ? helloWas.replace(esp ? "Hola Andrew, " : "Hi Andrew, ", esp ? "Hola Andrew, soy de " + s + ". " : "Hi Andrew, it’s " + s + ". ").replace(". quiero", ". Quiero") : helloWas;
-      if (hello) hello.textContent = text;
-      d.querySelectorAll('a[href^="sms:"]').forEach(function (a) { a.href = a.getAttribute("href").split("body=")[0] + "body=" + encodeURIComponent(text); });
-      memo.biz = s; try { sessionStorage.setItem("cg", JSON.stringify(memo)); } catch (e) {}
-    };
-    tryF.hidden = false;
-    if (memo.biz) { tryIn.value = memo.biz; setBiz(memo.biz); }
-    if (d.fonts) d.fonts.ready.then(function () { if (tryIn.value) setBiz(tryIn.value); });
-    var bodyEl = d.querySelector(".van-body");
+    });
+    try { sessionStorage.setItem("cgVan", "1"); } catch (e) {}  // it has driven in: partials/head.html parks it for the rest of the visit
+  }
+  var shown = "", cgName = window.cgName = function (raw) {
+    shown = String(raw || "").replace(/[<>\u0000-\u001f]/g, "").replace(/\s+/g, " ").trim().slice(0, 40);
+    slots.forEach(function (f) { f(shown); });
+    return shown;
+  };
+  var tryF = d.getElementById("tryForm"), tryIn = d.getElementById("tryBiz"), tryGo = d.getElementById("tryGo"), known = note().biz;
+  if (known) cgName(known);
+  if (tryF && tryIn) {
+    var link = function () { if (tryGo) tryGo.hidden = !shown; };
+    var body = d.querySelector(".van-body");
+    tryF.hidden = false; tryIn.value = shown; link();
     tryIn.addEventListener("input", function () {
-      setBiz(tryIn.value);
+      var m = note(); m.biz = cgName(tryIn.value); link();
+      try { sessionStorage.setItem("cg", JSON.stringify(m)); } catch (e) {}
       // The van dips on its springs with each letter.
-      if (!reduce && bodyEl.animate) bodyEl.animate([{ transform: "none" }, { transform: "translateY(4px)" }, { transform: "none" }], { duration: 180, easing: "ease-out" });
+      if (!reduce && body.animate) body.animate([{ transform: "none" }, { transform: "translateY(4px)" }, { transform: "none" }], { duration: 180, easing: "ease-out" });
     });
     tryF.addEventListener("submit", function (e) { e.preventDefault(); tryIn.blur(); });
   }
+  // The lettering is measured again once the real typeface is in.
+  if (d.fonts) d.fonts.ready.then(function () { if (shown) cgName(shown); });
 
   // Intro video: the button opens it in a box over the page. Phones get the vertical cut.
   var watch = d.getElementById("watch");
@@ -276,7 +212,7 @@
     e.preventDefault();
     var tall = matchMedia("(max-width:759px)").matches, box = d.createElement("dialog"), v = d.createElement("video"), x = d.createElement("button");
     box.className = "vbox" + (tall ? " tall" : ""); box.setAttribute("aria-label", "Calles Group in 41 seconds");
-    v.controls = true; v.playsInline = true; v.src = tall ? watch.dataset.tall : watch.getAttribute("href");
+    v.controls = true; v.playsInline = true; v.src = tall ? watch.dataset.tall : watch.getAttribute("href"); v.poster = v.src.replace(".mp4", ".jpg");
     x.type = "button"; x.className = "btn btn-ghost btn-sm"; x.textContent = "Close";
     box.appendChild(v); box.appendChild(x); d.body.appendChild(box);
     x.addEventListener("click", function () { box.close(); });

@@ -1,569 +1,419 @@
 /* Calles Group. One stylesheet for every page.
-   The look is Graphite, Bone and Hi-vis: Andrew's graphite as the ground, a bone sheet for prices (.paper), and one
-   work-zone yellow (--hi) for the button to tap, the recommended package and the top of the home pages.
-   Big Shoulders (drawn for Chicago) for headings and prices, Montserrat for everything else. Hairlines for lists, one clear outline for every box that holds a price,
-   and room between sections so the eye can rest.
-   Colors live only in the tokens below. */
+
+   The look is Graphite, Bone and Hi-vis.
+     Yellow opens every page, marks the recommended package and fills the main button.
+     Graphite is the ground. The strip of road under an opening holds the one thing to do or know on that page.
+     Bone (.paper) is the price sheet. Every price on the site sits on one.
+   Big Shoulders (drawn for Chicago) for headings and prices, Montserrat for everything else.
+   Boxes are drawn like the van: one solid ink outline. Colors live only in the tokens below.
+
+   1 Tokens and type    5 Openings             9 The close and FAQ
+   2 Base               6 The van opening     10 Sample site and estimate
+   3 Buttons            7 Price sheet         11 Contact form
+   4 Header             8 Story               12 Footer, 13 Motion
+
+   Widths: phones below 760px, tablets from 760px, computers from 940px. The menu folds away below 1100px. */
+
+/* ---------- 1. Tokens and type ---------- */
 :root{
   --bg:#151515;--band:#1A1918;--surface:#1E1E1E;--field:#121212;
   --line:#2E2C29;--line-2:#45413B;
   --ink:#EDEAE6;--muted:#A8A49E;
-  --accent:#EDEAE6;--accent-hover:#FFFFFF;--on-accent:#151515;
+  --accent:#EDEAE6;--on-accent:#151515;
   /* The one color. --cta is the main button: yellow on graphite, graphite on yellow and on paper. */
-  --hi:#FFC629;--on-hi:#151515;--hot:var(--hi);--on-hot:var(--on-hi);
+  --hi:#FFC629;--on-hi:#151515;
   --cta:var(--hi);--cta-hover:#FFD766;--on-cta:#151515;
   --display:"Big Shoulders","Big Shoulders Fallback",Impact,"Arial Narrow",sans-serif;
   --font:"Montserrat","Montserrat Fallback",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
-  --ease:cubic-bezier(.2,.7,.2,1);--hdr:64px;--max:1100px;--gut:20px;--r:12px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --hdr:64px;--max:1100px;--gut:20px;
+  --r:14px;--r-s:10px;  /* boxes, then buttons and fields. Pills are only for tags and chips. */
   color-scheme:dark;
 }
 @font-face{font-family:"Montserrat";src:url(/assets/fonts/montserrat.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:"Montserrat Fallback";src:local("Arial"),local("Helvetica"),local("Liberation Sans");size-adjust:113.4%;ascent-override:85.8%;descent-override:22.3%;line-gap-override:0%}
-
 @font-face{font-family:"Big Shoulders";src:url(/assets/fonts/big-shoulders.woff2) format("woff2");font-weight:700 900;font-display:swap}
 @font-face{font-family:"Big Shoulders Fallback";src:local("Arial Narrow Bold"),local("Liberation Sans Narrow Bold"),local("Arial Narrow"),local("Liberation Sans Narrow");size-adjust:88%}
-/* A bone sheet inside the graphite page. Everything in it reads the same tokens, so cards, lists and buttons turn over with it. */
+/* The bone price sheet. Everything in it reads the same tokens, so cards, lists and buttons turn over with it. */
 .paper{--bg:#EDEAE6;--band:#E4E0DA;--surface:#FFFFFF;--field:#FFFFFF;--line:#DAD5CD;--line-2:#A8A197;--ink:#151515;--muted:#55514B;
-  --accent:#151515;--accent-hover:#000000;--on-accent:#EDEAE6;--cta:#151515;--cta-hover:#34312D;--on-cta:#FFFFFF;background:var(--bg);color:var(--ink);color-scheme:light}
+  --accent:#151515;--on-accent:#EDEAE6;--cta:#151515;--cta-hover:#34312D;--on-cta:#FFFFFF;background:var(--bg);color:var(--ink);color-scheme:light}
+.paper.alt{--bg:#E1DDD6;--line:#CDC7BD}
+/* Anything standing on yellow: the openings and the picked package. */
+.lot,.stage-copy,.pkg.pop,.pkg.on{--ink:#151515;--muted:#3D3516;--line:rgba(21,21,21,.24);--line-2:rgba(21,21,21,.5);
+  --accent:#151515;--on-accent:#FFC629;--cta:#151515;--cta-hover:#34312D;--on-cta:#FFFFFF;color:var(--ink)}
+.lot{background:var(--hi)}
 
+/* ---------- 2. Base ---------- */
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--hdr) + 14px);background:var(--bg)}
-body{margin:0;background:var(--bg);color:var(--ink);font:500 1rem/1.65 var(--font);-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--hdr) + 14px);background:var(--bg);interpolate-size:allow-keywords}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 1rem/1.6 var(--font);-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
 img,svg{display:block;max-width:100%}
 a{color:inherit;text-underline-offset:3px}
-a:not([class]){color:var(--accent);font-weight:600}
-a:not([class]):hover{color:var(--accent-hover)}
-h1,h2,h3{font-weight:700;line-height:1.14;letter-spacing:-.02em;margin:0;text-wrap:balance}
-h1,h2:not(.h3){font-family:var(--display);font-weight:800;line-height:.98;letter-spacing:-.005em}
-h1{font-size:clamp(2.9rem,11.5vw,4.6rem)}
-h2{font-size:clamp(2.2rem,8vw,3.3rem)}
-h3{font-size:1.125rem;letter-spacing:-.01em}
-h1 em,h2 em{font-style:normal}
+a:not([class]){font-weight:600}
+a:not([class]):hover{text-decoration-thickness:2px}
+h1,h2,h3{margin:0;text-wrap:balance}
+h1,h2:not(.h3){font-family:var(--display);font-weight:800;line-height:1;letter-spacing:-.005em}
+html[lang=es] h2:not(.h3){line-height:1.08}  /* room for the ¿ above a capital */
+h1{font-size:clamp(2.9rem,12.4vw,4.6rem)}
+h2{font-size:clamp(2.3rem,8.6vw,3.4rem)}
+h3,.h3{font-size:1.2rem;font-weight:700;line-height:1.25;letter-spacing:-.01em}
 p{margin:0}
+p,.pitch,.item-d,.ticks li{text-wrap:pretty}
 b,strong{font-weight:700}
+ul,ol{margin:0;padding:0;list-style:none}
+::selection{background:var(--hi);color:var(--on-hi)}
+.lot ::selection,.stage-copy ::selection,.pkg.pop ::selection,.pkg.on ::selection{background:#151515;color:var(--hi)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
 .wrap{max-width:calc(var(--max) + var(--gut)*2);margin-inline:auto;padding-inline:var(--gut)}
-.narrow>*{max-width:760px}
-.prose{max-width:60ch}
-.prose>h2+p,.prose p+p{margin-top:14px}
+.prose{display:grid;gap:14px;align-content:start;max-width:62ch}
 .muted{color:var(--muted)}
 .small{font-size:.9rem}
-.h3{font-size:1.2rem;font-weight:700;line-height:1.2;letter-spacing:-.01em}
-.eyebrow{font-size:.9rem;font-weight:600;color:var(--accent)}
-.skip{position:absolute;left:-999px;top:8px;z-index:100;background:var(--accent);color:var(--on-accent);padding:10px 14px;border-radius:8px;font-weight:700}
+.fine{font-size:.86rem;color:var(--muted)}
+.nb{white-space:nowrap}
+.skip{position:absolute;left:-999px;top:8px;z-index:100;background:var(--accent);color:var(--on-accent);padding:10px 14px;border-radius:var(--r-s);font-weight:700}
 .skip:focus{left:8px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 [hidden]{display:none!important}
 
-/* Buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:10px;border:1.5px solid transparent;font-family:inherit;font-weight:700;font-size:1rem;line-height:1.1;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background-color .15s var(--ease),border-color .15s var(--ease),color .15s var(--ease),transform .1s var(--ease)}
+/* Sections */
+.sec{padding-block:clamp(56px,8vw,96px)}
+.band{background:var(--band);border-top:1px solid var(--line)}
+.sec-head{display:grid;gap:12px;margin-bottom:32px}
+.sec-head>p{max-width:56ch}
+.step-k{font-weight:700}
+.sec:not(.paper,.band,[hidden])+.sec:not(.paper,.band){padding-top:0}
+.sec-end{margin-top:28px}
+.note-line{margin-top:24px;font-size:.95rem;color:var(--muted);max-width:74ch}
+.note-line a{color:var(--ink)}
+/* A heading on the left, its answers on the right */
+.split,.split-h{display:grid;gap:14px;align-content:start}
+.split{gap:26px}
+/* Text beside a short list */
+.duo{display:grid;gap:40px}
+.plain{margin-top:12px;border-top:1px solid var(--line-2)}
+.plain li{padding:12px 0;border-bottom:1px solid var(--line)}
+@media (min-width:760px){.duo{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:64px}}
+@media (min-width:940px){
+  .sec-head{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);column-gap:56px;align-items:end;margin-bottom:40px}
+  .sec-head .step-k{grid-column:1/-1;margin-bottom:-2px}
+  .sec-head>h2:only-of-type:last-child{grid-column:1/-1}
+  .split{grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:64px}
+}
+
+/* ---------- 3. Buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:var(--r-s);border:1.5px solid transparent;font-family:inherit;font-weight:700;font-size:1rem;line-height:1.1;text-decoration:none;cursor:pointer;white-space:nowrap;
+  transition:background-color .15s var(--ease),border-color .15s var(--ease),transform .1s var(--ease)}
 .btn-primary{background:var(--cta);color:var(--on-cta)}
 .btn-primary:hover{background:var(--cta-hover)}
-.btn:active{transform:translateY(1px) scale(.985)}
 .btn-ghost{border-color:var(--line-2);color:var(--ink);background:transparent}
-.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
-.btn-wrap{white-space:normal;text-align:center;line-height:1.3;padding-block:12px}
+.btn-ghost:hover{border-color:var(--ink)}
+.btn:active{transform:translateY(1px) scale(.985)}
+.btn-wrap{white-space:normal;text-align:center;text-wrap:balance;line-height:1.3;padding-block:12px}
 .btn-sm{min-height:44px;padding:0 14px;font-size:.9rem}
-.btns{display:flex;flex-wrap:wrap;gap:12px}
-/* Text first: "Text Andrew" and "Contact form". Card buttons: .tf-m shows on phones (text), .tf-d on computers (form). */
-@media (max-width:759px){.tf-d{display:none!important}}
-@media (min-width:760px){.tf-m{display:none!important}}
-.tf{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
-@media (max-width:759px){.tf{flex-direction:column;align-items:stretch;max-width:440px;width:100%}}
-@media (max-width:479px){.btns .btn{flex:1 1 100%}}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+/* "Text Andrew" and "Contact form", side by side when they fit. Card buttons: .tf-m shows on phones (text), .tf-d on computers (form). */
+.tf{display:flex;flex-wrap:wrap;gap:10px}
+.tf .btn{flex:1 1 auto}
+.tf-reply{text-wrap:balance}
+@media (max-width:759px){.tf-d{display:none!important}.tf .btn{padding-inline:14px}}
+@media (min-width:760px){.tf-m{display:none!important}.tf .btn{flex:none}}
 
-/* Header */
-.hdr{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid transparent;transition:border-color .2s var(--ease)}
-.hdr.scrolled{border-bottom-color:var(--line)}
+/* ---------- 4. Header ---------- */
+.hdr{position:sticky;top:0;z-index:50;background:var(--bg);transition:box-shadow .2s var(--ease)}
+.hdr.scrolled{box-shadow:0 1px 0 var(--line)}
 .hdr .wrap{display:flex;align-items:center;gap:12px;height:var(--hdr)}
 .brand{display:flex;align-items:center;gap:.6em;text-decoration:none;min-height:44px;font-weight:300;font-size:1rem;letter-spacing:.12em;white-space:nowrap}
 .brand b{font-weight:800}
 .brand-m{flex:none;width:2.2em;height:2.2em}
 .nav{display:flex;align-items:center;gap:2px;margin-left:auto}
-.nav a{color:var(--muted);display:flex;align-items:center;min-height:44px;padding:0 11px;border-radius:8px;text-decoration:none;font-weight:600;font-size:.92rem}
-.nav a:hover{color:var(--ink)}
-.nav a[aria-current=page]{color:var(--accent)}
-.nav .btn{margin-left:10px;min-height:44px}.nav .btn-primary{color:var(--on-cta)}.nav .btn-primary:hover{color:var(--on-cta)}
+.nav a{display:flex;align-items:center;min-height:44px;padding:0 11px;border-radius:8px;color:var(--muted);text-decoration:none;font-weight:600;font-size:.92rem}
+.nav a:hover,.nav a[aria-current=page]{color:var(--ink)}
+.nav .btn{margin-left:10px}
+.nav .btn-primary,.nav .btn-primary:hover{color:var(--on-cta)}
 .nav .nav-phone,.nav .nav-close{display:none}
 .hdr-m{display:none;margin-left:auto;gap:8px}
+/* The page you are on: a tab that grows out of the yellow opening right under it */
+@media (min-width:1100px){
+  .nav a[aria-current=page]{position:relative}
+  .nav a[aria-current=page]::after{content:"";position:absolute;left:11px;right:11px;bottom:-10px;height:4px;border-radius:3px 3px 0 0;background:var(--hi)}
+}
 @media (max-width:1099px){
   .hdr-m{display:flex}
   .nav{position:fixed;inset:0;z-index:60;margin:0;flex-direction:column;align-items:stretch;gap:0;padding:14px var(--gut) 32px;background:var(--bg);overflow:auto;
     visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .22s var(--ease),transform .22s var(--ease),visibility 0s .22s}
   .nav.open{visibility:visible;opacity:1;transform:none;transition:opacity .22s var(--ease),transform .22s var(--ease)}
   .nav a{color:var(--ink);font-size:1.2rem;font-weight:700;min-height:58px;border-bottom:1px solid var(--line);border-radius:0;padding:0 2px}
-  .nav .btn{margin:24px 0 0;font-size:1rem;min-height:52px;border-bottom:0;border-radius:10px}
+  .nav a[aria-current=page]{box-shadow:inset 4px 0 0 var(--hi);padding-left:16px}
+  .nav .btn{margin:24px 0 0;font-size:1rem;min-height:52px;border-bottom:0;border-radius:var(--r-s)}
   .nav .nav-close{display:flex;align-self:flex-end;margin-bottom:6px;min-height:44px;border:1.5px solid var(--line-2)}
-  .nav .nav-phone{display:flex;color:var(--accent)}
+  .nav .nav-phone{display:flex}
 }
-/* Phones: the wordmark and the two header buttons need about 470px at full size, so anything narrower gets the compact header. */
+/* The wordmark and the two header buttons need about 470px at full size. Anything narrower gets the compact header. */
 @media (max-width:479px){.brand{font-size:.8rem;letter-spacing:.08em;gap:.5em}.hdr-m .btn-sm{padding:0 9px}}
-@media (max-width:374px){.hdr-m{gap:6px}.hdr-m .btn-sm{padding:0 7px;font-size:.88rem}}
-@media (max-width:374px){.brand{font-size:.74rem;letter-spacing:.06em}}
+@media (max-width:374px){.brand{font-size:.74rem;letter-spacing:.06em}.hdr-m{gap:6px}.hdr-m .btn-sm{padding:0 7px;font-size:.88rem}}
 @media (max-width:359px){:root{--gut:14px}.brand{font-size:.68rem;letter-spacing:.04em}.hdr .wrap{gap:8px}.hdr-m .btn-sm{padding:0 6px;font-size:.8rem}}
+/* The ad landing page: no menu, just the phone and one button */
+.hdr-cta{display:flex;align-items:center;gap:14px;margin-left:auto}
+.hdr-tel{display:inline-flex;align-items:center;gap:8px;font-weight:600;text-decoration:none;white-space:nowrap}
+.hdr-tel svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:599px){.hdr-tel{min-width:44px;min-height:44px;justify-content:center;border:1px solid var(--line-2);border-radius:var(--r-s)}.hdr-tel>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
 
-/* Sections: generous space, a hairline, and a slightly lifted band every other one */
-.sec{padding-block:clamp(56px,9vw,96px)}
-.sec-tight{padding-top:12px}
-.sec-mid{padding-block:52px}
-.sec-head{display:grid;gap:12px;margin-bottom:32px;max-width:60ch}
-.sec-end{margin-top:28px}
-.band{background:var(--band);border-block:1px solid var(--line)}
+/* ---------- 5. Openings ---------- */
+/* Every page opens on yellow. .open is words only: the promise on the left, what to do about it on the right.
+   .stage puts the page's one object (a phone, the form) half on the yellow and half on the road.
+   The van opening (home, towns, contractors) is the next part. */
+.hero{overflow-x:clip}
+.hero-copy{display:grid;gap:18px;align-content:start;min-width:0}
+.lede{font-size:1.08rem;line-height:1.55;color:var(--muted);max-width:46ch}
+.hero-copy>.tf+.tf-reply{margin-top:-6px}
+.crumbs{font-size:.88rem;line-height:1.4;font-weight:500;color:var(--muted)}
+.crumbs a{padding-block:12px;color:var(--ink);font-weight:700}
+.open .wrap{display:grid;gap:18px;padding-block:20px 38px}
+.open .hero-copy{max-width:34rem}
+.stage .wrap{display:grid;grid-template-columns:minmax(0,1fr)}
+.stage .wrap::before{content:"";grid-area:1/1/2/-1;margin-inline:calc(50% - 50vw);background:var(--hi)}
+.stage-copy{grid-area:1/1/2/2;position:relative;padding-block:20px 84px}
+.stage-obj{position:relative;z-index:1;margin-top:-52px;min-width:0}
+.stage-road{padding-block:26px 44px}
+.say{font-size:1.15rem;font-weight:600;line-height:1.45;max-width:36ch;text-wrap:balance}
+/* The strip of road with links to the parts of a long page */
+.jump{background:#151515}
+.jump .wrap{display:flex;flex-wrap:wrap;gap:0 22px;padding-block:4px}
+.jump a{display:flex;align-items:center;min-height:46px;font-weight:600;font-size:.95rem;text-decoration:none}
+.jump a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+@media (min-width:760px){.jump .wrap{gap:0 32px}}
+@media (min-width:940px){
+  .open .wrap{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);column-gap:56px;row-gap:26px;align-items:end;padding-block:30px 54px}
+  .open .crumbs{grid-column:1/-1}
+  .open h1{font-size:min(8.4vw,6.2rem);line-height:.9}
+  .stage .wrap{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr;column-gap:72px}
+  .stage-copy{padding-block:30px 58px;gap:20px}
+  .stage-copy h1{font-size:min(7.4vw,5.2rem);line-height:.96}
+  .stage-obj{grid-area:1/2/3/3;align-self:end;margin:44px 0 36px}
+  .stage-road{grid-area:2/1/3/2;padding-block:38px 46px}
+  .say{font-size:1.3rem}
+}
 
-/* Page heroes */
-.hero{padding-block:clamp(28px,5vw,64px) clamp(40px,6vw,72px)}
-.hero .wrap{display:grid;gap:28px}
-.hero-copy{display:grid;gap:20px;align-content:start;min-width:0}
-.hero-copy .lede{font-size:1.1rem;color:var(--muted);max-width:46ch}
-.hero-short{padding-bottom:24px}
-@media (min-width:940px){.hero-split .wrap{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center}}
-.hero-short .hero-copy{max-width:720px}
-@media (min-width:940px){.hero-home .wrap{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center}}
-/* On phones the sample sits right under the form, and the buttons come after it. */
-@media (max-width:939px){.hero-home .wrap{gap:20px}.hero-home .hero-copy{display:contents}.hero-home .demo{order:4;margin-block:8px 4px}.hero-home .btns{order:5}.hero-home .hero-copy>.small{order:6}}
-.hello{font-weight:600;color:var(--accent)}
+/* ---------- 6. The van opening ---------- */
+/* A yellow lot, a road, and the visitor's business name on the van and on the phone. The van drives in once per visit. */
+.lot-top{display:grid;padding-top:20px}
+.lot-top .crumbs{margin-bottom:16px}
+.lot h1{line-height:.9}
+.lot-top h1{font-size:clamp(3.1rem,14.6vw,5.6rem);margin-bottom:20px}
+.lot-top h1.open-lines{line-height:1}
+.lot-van{position:relative;z-index:1;margin:26px -6px 0}
+.van{width:100%;height:auto;overflow:visible}
+.van-side{fill:#FBFAF8;stroke:#151515;stroke-width:5;stroke-linejoin:round}
+.van-stripe{fill:#1E4FD8}.van-dark{fill:#151515}.van-glass{fill:#2B3340;stroke:#151515;stroke-width:5;stroke-linejoin:round}
+.van-line{fill:none;stroke:#151515;stroke-width:3;opacity:.55}.van-rack{fill:none;stroke:#151515;stroke-width:5;stroke-linecap:round}
+.van-lamp{fill:#FFF3C9;stroke:#151515;stroke-width:3}.van-tail{fill:#D8341E}
+.tire{fill:#151515}.rim{fill:#D9D5CE}.spokes{stroke:#151515;stroke-width:4;fill:none}
+.van-name{font:800 92px var(--display);fill:#151515}.van-sub{font:700 24px var(--font);fill:#55514B}
+.road{--ink:#EDEAE6;--muted:#A8A49E;--line-2:#6A655D;--accent:#EDEAE6;background:#151515;color:var(--ink)}
+.road .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:start;padding-block:30px 10px}
+/* A field on the road: the name plate */
+.plate{display:grid;gap:10px;align-content:start;min-width:0}
+.plate label,.plate-l{font-weight:700;font-size:1.02rem;line-height:1.3}
+.plate input,.town input{width:100%;min-width:0;min-height:56px;padding:0 14px;border:2px solid #6A655D;border-radius:var(--r-s);background:#0C0C0C;color:#EDEAE6;font:700 1.1rem var(--font)}
+.plate input::placeholder{color:#A8A49E;font-weight:500;opacity:1}
+.plate input:focus,.town input:focus{outline:none;border-color:var(--hi)}
+.plate-n{display:grid;gap:4px;align-content:start;font-size:.88rem;color:var(--muted);min-height:3.2em}
+.plate-n a{color:var(--hi)}
+/* The phone beside it: what the van's owner gets. It wears the van's blue. Everything in it scales with its width (--pw). */
+.hp,.phone,.story-phone,.msgs{border:8px solid #0B0B0B;border-radius:34px;background:#0B0B0B;box-shadow:0 0 0 1.5px #6A655D,0 24px 40px -22px rgba(0,0,0,.8);overflow:hidden}
+.lot{--pw:136px}
+.hp{position:relative;z-index:2;width:var(--pw);font-size:calc(var(--pw)/14.2);border-width:.55em;border-radius:2.3em}
+.hp-in{display:grid;align-content:start;gap:.75em;padding:1.05em .95em 1.3em;border-radius:1.75em;background:#fff;color:#0F172A;font-weight:600;line-height:1.25}
+.hp-bar{display:flex;justify-content:space-between;align-items:center;gap:.6em}
+.hp-bar b{font-size:1.13em;font-weight:800;line-height:1.15;min-width:0;overflow-wrap:anywhere}
+.hp-bar i{flex:none;width:1.25em;height:.85em;border-block:2px solid #0F172A}
+.hp-h{font-weight:800;font-size:1.57em;line-height:1.12;letter-spacing:-.02em}
+.hp-call{display:grid;place-items:center;min-height:2.5em;border-radius:.6em;background:#1E4FD8;color:#fff;font-weight:700;font-size:1.1em}
+.hp-photo{display:grid;place-items:center;min-height:6em;padding:0 .8em;text-align:center;border:1.5px dashed #7C89A6;border-radius:.75em;background:#EEF2FB;color:#46516B}
+.hp-li{height:.62em;width:86%;border-radius:.3em;background:#D5DCEC}.hp-li.s{width:58%}
+.hp-rev{color:#46516B}
+@media (min-width:940px){
+  .lot{--pw:clamp(156px,16vw,196px)}
+  .lot-top{padding-top:30px;grid-template-columns:minmax(0,37%) minmax(0,1fr);column-gap:44px;align-items:end}
+  .lot-top .crumbs,.lot-top h1{grid-column:1/-1}
+  .lot-top h1{font-size:min(9.5vw,7.7rem);margin-bottom:34px;letter-spacing:-.015em;white-space:nowrap}
+  .lot-top h1 span{display:block}
+  html[lang=es] .lot-top h1{font-size:min(6.7vw,5.35rem)}
+  .lot .lot-top .hero-copy{padding-bottom:54px}
+  /* The phone stands in front of the van's back corner: right of the back wheel (which ends 82% of the way along) and below the lettering,
+     so the name on the side is never covered. Its lower end hangs over the road into the next section's space. */
+  .lot-van{margin:0;width:calc((100% - var(--pw) - 14px)/.822)}
+  .road .wrap{grid-template-columns:minmax(0,37%) auto;justify-content:space-between;padding-block:44px 0}
+  .plate{padding-bottom:22px}
+  .hp{margin:calc(-44px - clamp(70px,7.6vw,86px)) 0 -76px}
+}
+/* The page-not-found page: the same lot, an empty road */
+.lost .road{height:72px}
+@media (min-width:940px){.lost .lot-van{width:100%}}
 
-/* The try-it form: one clear field, then the trade */
-.try{display:grid;gap:10px;margin:4px 0 0;padding:18px;background:var(--surface);border:1px solid var(--line);border-radius:14px;min-width:0}
-.try-l{font-size:.9rem;font-weight:600;color:var(--muted)}
-.try-in{width:100%;min-width:0;min-height:54px;padding:0 14px;border:1.5px solid var(--line-2);border-radius:10px;background:var(--field);color:var(--ink);font:600 1.15rem var(--font)}
-.try-in::placeholder{color:var(--muted);font-weight:500;opacity:1}
-.try-in:focus{outline:none;border-color:var(--accent)}
-.try-in+.try-l{margin-top:8px}
-.chips-row{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.chips-row::-webkit-scrollbar{display:none}
-@media (max-width:939px){.try .chips-row{margin-right:-18px;padding-right:18px;-webkit-mask-image:linear-gradient(90deg,#000 84%,transparent);mask-image:linear-gradient(90deg,#000 84%,transparent)}}
-@media (min-width:940px){.chips-row{flex-wrap:wrap;overflow:visible}}
-.pick{flex:none;min-height:40px;padding:0 13px;border:1.5px solid var(--line-2);border-radius:999px;background:transparent;color:var(--ink);font:600 .9rem var(--font);cursor:pointer;white-space:nowrap;transition:border-color .15s var(--ease),background-color .15s var(--ease),color .15s var(--ease)}
-.pick:hover{border-color:var(--accent)}
-.pick[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
-
-/* The phone and the sample site inside it. The sample has its own colors on purpose: it is the visitor's site, not ours. */
-.demo{display:grid;gap:16px;justify-items:center;min-width:0}
-.phone{width:min(312px,86vw);border:8px solid #0B0B0B;border-radius:38px;overflow:hidden;background:#0B0B0B;box-shadow:0 0 0 1px var(--line-2),0 34px 60px -34px rgba(0,0,0,.9)}
-/* The sample site's color sets. The phone (.ps) and the round color buttons (.sw) read the same values.
-   Names, in order: Daylight, Ember, Evergreen, Barn red, Harbor, Glacier (tools/build.py PALETTES). */
-.ps,.sw{--p-bg:#FFFFFF;--p-sf:#EEF2FB;--p-ink:#0F172A;--p-mu:#55607A;--p-ac:#1F4FE0;--p-ak:#1F4FE0;--p-on:#FFFFFF}
-.ps[data-pal="1"],.sw[data-pal="1"]{--p-bg:#17181A;--p-sf:#232528;--p-ink:#F5F3EF;--p-mu:#A9A7A1;--p-ac:#FF7A1A;--p-ak:#FF9447;--p-on:#17181A}
-.ps[data-pal="2"],.sw[data-pal="2"]{--p-bg:#0E2A20;--p-sf:#17392D;--p-ink:#EEF3EC;--p-mu:#A5B8AC;--p-ac:#B6EE6C;--p-ak:#B6EE6C;--p-on:#0E2A20}
-.ps[data-pal="3"],.sw[data-pal="3"]{--p-bg:#FBF5EC;--p-sf:#F1E7D8;--p-ink:#2A1D17;--p-mu:#6A5A50;--p-ac:#B5362A;--p-ak:#A83024;--p-on:#FFFFFF}
-.ps[data-pal="4"],.sw[data-pal="4"]{--p-bg:#0C1D3A;--p-sf:#16294C;--p-ink:#F4F6FA;--p-mu:#A7B4CB;--p-ac:#FFC83D;--p-ak:#FFC83D;--p-on:#0C1D3A}
-.ps[data-pal="5"],.sw[data-pal="5"]{--p-bg:#F2F8F8;--p-sf:#DFEDED;--p-ink:#0E2326;--p-mu:#4E6468;--p-ac:#097378;--p-ak:#097378;--p-on:#FFFFFF}
-.ps{background:var(--p-bg);color:var(--p-ink);font-family:var(--font);min-height:540px;display:flex;flex-direction:column;transition:background-color .3s var(--ease),color .3s var(--ease)}
-.ps-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 16px 12px}
-.ps-name{font-weight:800;font-size:.92rem;line-height:1.2;min-width:0}
-.ps-menu{flex:none;width:20px;height:14px;border-block:2px solid var(--p-ink);position:relative}
-.ps-menu::after{content:"";position:absolute;left:0;right:0;top:4px;border-top:2px solid var(--p-ink)}
-.ps-hero{padding:12px 16px 18px;display:grid;gap:10px}
-.ps-kicker{font-size:.7rem;font-weight:700;color:var(--p-ak)}
-.ps-h{font-weight:700;font-size:1.42rem;line-height:1.15;letter-spacing:-.02em}
-.ps-cta{display:flex;gap:8px;margin-top:4px}
-.ps-call,.ps-quote{flex:1;display:grid;place-items:center;min-height:40px;border-radius:8px;font-weight:700;font-size:.74rem;text-align:center;padding:0 4px}
-.ps-call{background:var(--p-ac);color:var(--p-on)}
-.ps-quote{border:1.5px solid var(--p-mu);color:var(--p-ink)}
-.ps-photo{margin:0 16px;border-radius:10px;background:var(--p-sf);min-height:100px;display:grid;place-items:center;text-align:center;padding:0 10px;font-size:.7rem;font-weight:600;color:var(--p-mu);border:1.5px dashed var(--p-mu)}
-.ps-svc{list-style:none;margin:14px 16px 0;padding:0;display:grid;gap:6px}
-.ps-svc li{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:8px;background:var(--p-sf);font-size:.76rem;font-weight:600}
-.ps-svc li::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--p-ac)}
-.ps-rev{margin:12px 16px 0;font-size:.68rem;color:var(--p-mu);display:flex;align-items:center;gap:8px}
-.ps-stars{letter-spacing:2px;color:var(--p-ak);font-size:.8rem}
-.ps-foot{margin-top:auto;padding:14px 16px 18px;font-size:.68rem;color:var(--p-mu)}
-.tune{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 22px}
-.swatches{display:grid;gap:10px;justify-items:center}
-.sw-row{display:flex;gap:10px}
-.sw-l,.town span{font-size:.86rem;font-weight:600;color:var(--muted)}
-.sw-l b{color:var(--ink);font-weight:700}
-.sw{width:40px;height:40px;border-radius:50%;border:2px solid var(--line-2);cursor:pointer;padding:0;background:linear-gradient(135deg,var(--p-bg) 50%,var(--p-ac) 50%)}
-.sw[aria-pressed=true]{border-color:var(--bg);outline:2px solid var(--accent)}
-.town{display:flex;align-items:center;gap:8px}
-.town input{width:9.5rem;min-height:40px;padding:0 12px;border:1.5px solid var(--line-2);border-radius:10px;background:var(--field);color:var(--ink);font:600 .92rem var(--font)}
-.town input:focus{outline:none;border-color:var(--accent)}
-.demo-note{text-align:center;max-width:36ch}
-
-/* Calculator */
-
-.lines{list-style:none;margin:0;padding:0;border-top:1px solid var(--line-2);display:grid}
-.line{display:grid;gap:8px;padding:16px 0;border-bottom:1px solid var(--line)}
-
-.line label,.line .lab{font-weight:600;display:flex;align-items:center;gap:10px}
-.line .n{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);font:800 .82rem/1 var(--font);font-style:normal}
-.line output{font-weight:700;font-size:1.3rem;line-height:1;color:var(--accent);white-space:nowrap;font-variant-numeric:tabular-nums}
-.line .hint{font-size:.86rem;color:var(--muted)}
-.money{display:flex;align-items:center;gap:4px;font-weight:700;font-size:1.3rem;color:var(--accent)}
-.money input{width:5.6ch;min-width:0;border:0;border-bottom:1.5px solid var(--line-2);background:transparent;font:inherit;color:inherit;padding:2px;text-align:right;border-radius:0;-moz-appearance:textfield}
-.money input:focus{outline:none;border-bottom-color:var(--accent)}
-.money input::-webkit-outer-spin-button,.money input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
-input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:40px;margin:0;background:transparent;cursor:pointer}
-input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:var(--line-2)}
-input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:var(--line-2)}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-11px;border-radius:50%;background:var(--accent);border:4px solid var(--band)}
-input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--accent);border:4px solid var(--band)}
-.step{display:inline-flex;align-items:center;gap:12px}
-.step button{width:42px;height:42px;border-radius:10px;border:1.5px solid var(--line-2);background:transparent;color:var(--ink);font:700 1.2rem/1 var(--font);cursor:pointer}
-.step button:hover{border-color:var(--accent);color:var(--accent)}
-.total{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px 22px;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
-
-.total-n{font-weight:800;font-size:clamp(2.7rem,12.5vw,4.4rem);line-height:1;letter-spacing:-.03em;color:var(--accent);font-variant-numeric:tabular-nums}
-.total-s{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);margin-top:8px}
-.total-s div{padding:14px 0 0;display:grid;gap:2px}
-.total-s div+div{padding-left:16px;border-left:1px solid var(--line)}
-.total-s b{font-weight:700;font-size:1.3rem;line-height:1.1;font-variant-numeric:tabular-nums}
-.total-s span{font-size:.86rem;color:var(--muted)}
-.total.loss .total-n{color:var(--loss)}
-
-.bars{display:grid;gap:14px}
-
-.bar{grid-column:1/-1;display:block;height:18px;border-radius:9px;background:var(--line);overflow:hidden}
-
-.pay{font-size:1.12rem;font-weight:600}
-.pay b{color:var(--accent);font-weight:800}
-.total .btns{margin-top:6px}
-.fine{font-size:.84rem;color:var(--muted)}
-
-/* Price lists: rows with hairlines (the home page puts them in boxes, see Pricing boxes near the end) */
-.items{display:grid;grid-template-columns:minmax(0,1fr)}
-.items>.item:first-child{border-top:1px solid var(--line-2)}
-.items-h{font-size:.86rem;font-weight:600;letter-spacing:0;color:var(--muted);padding:28px 0 10px;border-bottom:1px solid var(--line-2)}
-.items-h:first-child{padding-top:0}
-.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
-a.item:hover .item-n{color:var(--accent)}
-.item-n{font-weight:700;font-size:1.15rem;line-height:1.2;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;transition:color .15s var(--ease)}
-.item-d{grid-column:1;color:var(--muted);font-size:.95rem;max-width:56ch}
-.item-p{grid-row:1;grid-column:2;font-weight:700;font-size:1.25rem;line-height:1.2;white-space:nowrap;font-variant-numeric:tabular-nums}
-.item-p small{font-weight:500;font-size:.82rem;color:var(--muted)}
-.item-s{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.item-s i{font-style:normal;font-size:.8rem;font-weight:600;color:var(--muted);border:1px solid var(--line-2);border-radius:999px;padding:3px 11px}
-.item.sub .item-n{font-size:1rem;font-weight:600}.item.sub .item-p{font-size:1.05rem;font-weight:600}
-.item.due{border-bottom:0;margin-top:14px;border-top:1px solid var(--line-2)}
-.item.due .item-p{color:var(--accent)}
-.tag{display:inline-block;align-self:flex-start;padding:3px 9px;border-radius:999px;border:1px solid var(--accent);color:var(--accent);font:700 .72rem/1.4 var(--font);letter-spacing:0}
-.stamp{display:grid;gap:6px;max-width:460px;padding:16px 18px;border:1px solid var(--accent);border-radius:14px}
-.stamp b{font-weight:700;font-size:1.02rem}
-.stamp span{font-size:.95rem;color:var(--muted)}
-.stamp i{font-style:normal;font-weight:700;font-size:.9rem;color:var(--accent)}
-.stamp-row{display:flex;flex-wrap:wrap;align-items:center;gap:22px 32px;margin-top:32px}
-
-/* Steps: a real sequence, so it gets numbers */
-.steps{list-style:none;margin:0;padding:0;display:grid;gap:28px}
-.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:16px;row-gap:6px}
-.steps .num{grid-row:span 2;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--accent);color:var(--accent);font-weight:700}
-.steps h3{align-self:end}
-@media (min-width:860px){.steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}.steps li{grid-template-columns:1fr;row-gap:10px}.steps .num{grid-row:auto}}
-.num{font-weight:700;color:var(--accent)}
-
-/* Meet Andrew */
-.me{display:grid;gap:24px;align-items:start}
-.me .prose{display:grid;gap:14px}
-@media (min-width:860px){.me{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px}}
-.facts-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line-2)}
-.facts-list li{padding:14px 0;border-bottom:1px solid var(--line);font-weight:600}
-
-/* Cards on the inner pages. Every package card has the same three rows in the same order, so they compare at a glance. */
-.card{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:14px}
-.card.pop{border-color:var(--accent)}
-.card .btn{margin-top:auto}
-.card h3{font-size:1.3rem}
-.pkg .tag,.plan .tag{position:absolute;top:-12px;left:20px;background:var(--accent);color:var(--on-accent)}
-.price{display:flex;align-items:baseline;gap:6px;font-family:var(--display);font-weight:800;font-size:3.3rem;line-height:.95;font-variant-numeric:tabular-nums}
-.price small{font-family:var(--font);font-size:.92rem;font-weight:500;color:var(--muted);letter-spacing:0}
-
-.plus{font-size:.9rem;font-weight:600;color:var(--muted);margin-bottom:10px}
-.roll{display:inline-grid;overflow:hidden;vertical-align:bottom}
-.roll>span{grid-area:1/1;transition:transform .3s var(--ease),opacity .3s var(--ease)}
-.roll>.out{transform:translateY(-60%);opacity:0}
-.roll>.in{transform:translateY(60%);opacity:0}
-.ticks{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+/* ---------- 7. Price sheet ---------- */
+.price,.est-n{font-family:var(--display);font-weight:800;line-height:.95;font-variant-numeric:tabular-nums;font-kerning:none}
+.price{font-size:3.3rem;white-space:nowrap}
+.price small{font-family:var(--font);font-size:.92rem;font-weight:500;color:var(--muted)}
+.price small:not(.from){margin-left:3px}
+/* Every box that holds a price: one solid outline. Ordinary 1x screens round 1.5px down to 1px, so they get 2px. */
+.card,.box,.offer{position:relative;background:var(--surface);border:1.5px solid var(--ink);border-radius:var(--r)}
+@media (max-resolution:1.49dppx){.card,.box,.offer{border-width:2px}}
+.card,.box{transition:box-shadow .3s var(--ease)}
+.lit{box-shadow:0 0 0 4px var(--line-2)}
+.tag{display:inline-block;padding:4px 11px;border-radius:999px;background:#151515;color:var(--hi);font:700 .76rem/1.4 var(--font)}
+.ticks{display:grid;gap:9px;align-content:start}
 .ticks li{position:relative;padding-left:26px}
-.ticks li::before{content:"";position:absolute;left:2px;top:.5em;width:11px;height:6px;border-left:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(-45deg)}
-.row{display:grid;gap:18px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.ticks li::before,.does li::before{content:"";position:absolute;left:2px;top:.5em;width:12px;height:6px;border-left:2.5px solid var(--accent);border-bottom:2.5px solid var(--accent);transform:rotate(-45deg)}
 
-.plan>.btn{margin-top:auto}
-.pkg .pitch{min-height:3.3em}
-.dots{display:none}
+/* Packages. The little pages are the pages you get: 3, 5 or 8. Name, price and facts sit on the same lines across all three cards. */
+.pkgs{display:grid;grid-template-columns:minmax(0,1fr);gap:26px}
+.pkg{padding:20px}
+.pkg>.tag,.pk>label>.tag{position:absolute;top:-14px;left:18px}
+.pkg.pop,.pkg.on{background:var(--hi)}
+.pkg-n{font-size:1.4rem;font-weight:700;line-height:1.2;letter-spacing:-.01em}
+.pkg-start{font-weight:700;font-size:.95rem}
+.item-s i{display:block;padding:8px 0;border-top:1px solid var(--line);font-style:normal;font-weight:600;font-size:.95rem}
+.pkg-list{padding-top:16px;border-top:1px solid var(--line)}
+.plus{margin-bottom:10px;font-size:.92rem;font-weight:700}
+a.pkg{text-decoration:none}
+.pkg-more{padding-top:14px;font-weight:700;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
+a.pkg:hover .pkg-more{text-decoration-thickness:3px}
+.sheets{display:flex;gap:5px;height:46px}
+.sheets i{flex:0 1 30px;border:1.5px solid var(--ink);border-radius:3px;background:linear-gradient(var(--ink),var(--ink)) 0 0/100% 7px no-repeat,linear-gradient(var(--line-2),var(--line-2)) 4px 14px/55% 3px no-repeat,linear-gradient(var(--line-2),var(--line-2)) 4px 21px/70% 3px no-repeat,linear-gradient(var(--line-2),var(--line-2)) 4px 28px/40% 3px no-repeat,#fff}
+.sheets i:first-child{background:linear-gradient(var(--ink),var(--ink)) 0 0/100% 7px no-repeat,linear-gradient(var(--ink),var(--ink)) 4px 13px/calc(100% - 8px) 13px no-repeat,linear-gradient(var(--line-2),var(--line-2)) 4px 32px/60% 3px no-repeat,#fff}
+/* A phone: name and price on one line, facts side by side */
 @media (max-width:759px){
-  .swipe{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-inline:calc(var(--gut)*-1);padding:18px var(--gut) 12px;scroll-padding-inline:var(--gut);scrollbar-width:none}
-  .swipe::-webkit-scrollbar{display:none}
-  .swipe>*{flex:0 0 86%;scroll-snap-align:start}
-  
-  .js .dots{display:flex;justify-content:center;gap:6px;margin-top:10px}
-  .dots i{width:8px;height:8px;border-radius:999px;background:var(--line-2);transition:width .3s var(--ease),background-color .3s var(--ease)}
-  .dots i.on{width:22px;background:var(--accent)}
-  .pkg .pitch{min-height:0}
+  .pkg:not(.pk),.pk>label,.plan-a{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:14px;align-content:start}
+  .pkg:not(.pk)>*,.pk>label>*,.plan-a>*{grid-column:1/-1}
+  .pkg .pkg-n,.plan-a h3{grid-column:1;align-self:end;font-size:1.55rem}
+  .pkg .price,.plan .price{grid-column:2;font-size:2.8rem;margin:12px 0 0}
+  .pkg .from{display:block;margin-bottom:2px;text-align:right;line-height:1}
+  .pkg-start{text-align:right}
+  .pitch{margin:8px 0 12px}
+  .mini .item-s,.pk .item-s{display:grid;grid-template-columns:1fr 1fr;column-gap:16px}
+  .pkg>.btn{margin-top:18px}
+  .ads .pkg>.price,.plan .price{margin-top:0}
 }
-@media (min-width:760px) and (max-width:959px){.row:not(.swipe){grid-template-columns:1fr 1fr}}
-.xp{margin-top:-14px}
-.pkg .xp{border-bottom:0}
-.xp-btn{min-height:48px;font-size:.92rem;color:var(--accent)}
-.xp .acc-in{color:var(--ink);padding-bottom:8px}
-.xp .ticks{font-size:.94rem}
-.plan .xp{border-top:1px solid var(--line);margin-top:2px;border-bottom:0}
-.note-line{font-size:.92rem;color:var(--muted);margin-top:20px}
-.teaser{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:22px 24px}
-.teaser p{font-weight:600;font-size:1.02rem}
-.teaser>div{flex:1 1 280px;display:grid;gap:10px;justify-items:start}
-.founding{border-color:var(--accent);margin-bottom:32px}
-.founding p{font-weight:500;color:var(--muted)}
-.founding p b{color:var(--ink)}
-.save-tag{font-size:.78rem;font-weight:700;color:var(--accent);border:1px solid var(--accent);padding:3px 10px;border-radius:999px}
-.benefits{list-style:none;margin:0;padding:0;display:grid;gap:24px}
-.benefits li{display:grid;grid-template-columns:36px minmax(0,1fr);column-gap:16px;row-gap:6px}
-.benefits svg{grid-row:span 2;width:32px;height:32px;fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-@media (min-width:860px){.benefits{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}.benefits.b2{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.plan .bill{font-size:.9rem;min-height:1.5em}
-.care-bold{margin-top:10px;font-size:1.05rem;color:var(--ink)}
-.plan .ticks li.spot{background:color-mix(in srgb,var(--accent) 12%,transparent);border-radius:8px;padding:8px 10px 8px 32px;margin:0 -4px}
-.plan .ticks li.spot::before{left:10px;top:calc(8px + .5em)}
-
-/* Segmented switch */
-.switch-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:24px}
-.seg{position:relative;display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;padding:4px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
-.seg button{position:relative;z-index:1;min-height:44px;padding:0 18px;border:0;background:none;font-family:inherit;font-weight:700;font-size:.95rem;line-height:1.2;color:var(--muted);cursor:pointer;border-radius:9px;white-space:nowrap;transition:color .2s var(--ease)}
-.seg button[aria-pressed=true]{color:var(--on-accent)}
-.seg-pill{position:absolute;z-index:0;top:4px;bottom:4px;left:4px;border-radius:9px;background:var(--accent);transition:transform .25s var(--ease),width .25s var(--ease)}
-.seg-wide{display:grid;width:100%;max-width:460px}
-@media (max-width:479px){.switch-row .seg{width:100%}.seg button{padding:0 10px;font-size:.9rem}}
-
-/* Accordions: smooth height via grid rows. With JS off everything stays open. */
-.acc{border-top:1px solid var(--line-2)}
-.acc-item{border-bottom:1px solid var(--line)}
-.acc h3{margin:0;font-size:1rem;letter-spacing:0}
-.acc-btn{display:flex;width:100%;align-items:center;justify-content:space-between;gap:16px;min-height:60px;padding:14px 0;border:0;background:none;color:var(--ink);font-family:inherit;font-size:1rem;font-weight:600;line-height:1.35;text-align:left;cursor:pointer}
-.chev{flex:none;width:22px;height:22px;fill:none;stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s var(--ease)}
-.acc-body{display:grid;grid-template-rows:1fr;transition:grid-template-rows .3s var(--ease)}
-.acc-body>div{overflow:hidden}
-.acc-in{padding:0 0 18px;color:var(--muted);max-width:60ch}
-.acc-in p+p{margin-top:8px}
-.js .acc-item:not(.open) .acc-body{grid-template-rows:0fr}
-.js .acc-item.open .chev{transform:rotate(180deg)}
-
-/* Chips */
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{display:inline-flex;align-items:center;min-height:42px;padding:0 15px;border-radius:999px;border:1px solid var(--line-2);font-size:.9rem;font-weight:500;color:var(--muted);text-decoration:none}
-a.chip{border-color:var(--accent);color:var(--accent);font-weight:600}
-a.chip:hover{background:var(--accent);color:var(--on-accent)}
-
-/* Closing band */
-.cta-band{background:var(--band);border-top:1px solid var(--line)}
-.cta-band .wrap{display:grid;gap:18px;justify-items:start}
-.cta-band .muted{font-size:1.05rem}
-
-/* Footer */
-.ftr{border-top:1px solid var(--line);padding:48px 0 26px;font-size:.92rem}
-.ftr .wrap:first-child{display:grid;gap:32px;grid-template-columns:1.4fr 1fr 1fr}
-.ftr-main{display:grid;gap:10px;align-content:start}
-.ftr-main a:not(.brand){font-weight:600;display:inline-block;min-height:44px;line-height:44px}
-.ftr-main p{color:var(--muted)}
-.ftr-col{display:flex;flex-direction:column}
-.ftr-col b{margin-bottom:6px}
-.ftr-col a{font-weight:500;display:flex;align-items:center;min-height:40px;text-decoration:none;color:var(--muted)}
-.ftr-col a:hover{color:var(--accent)}
-.ftr-base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:32px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted)}
-.ftr-base a{color:var(--muted);font-weight:500}
-@media (max-width:759px){.ftr .wrap:first-child{grid-template-columns:1fr 1fr}.ftr-main{grid-column:1/-1}}
-
-/* Before JS finishes, hide the non-default side of a switch so nothing flashes. With JS off, both sides show. */
-.js:not(.ready) [data-pre-hide]{display:none}
-
-.mode:not([hidden]){animation:fadein .25s var(--ease)}
-@keyframes fadein{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-.ps.swap .ps-name,.ps.swap .ps-h,.ps.swap .ps-svc li,.ps.swap .ps-kicker{animation:fadein .3s var(--ease) both}
-
-/* Contact and booking */
-.ct{padding-block:clamp(28px,5vw,60px) clamp(52px,9vw,92px)}
-.ct-grid{display:grid;gap:30px;align-items:start}
-.ct-intro{display:grid;gap:20px;min-width:0}
-
-.ct-main{min-width:0}
-.ct-fine{margin-top:12px}
-@media (min-width:960px){.ct-grid{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:60px}.ct-intro{position:sticky;top:calc(var(--hdr) + 30px)}}
-.trust{list-style:none;margin:0;padding:0;display:grid;gap:12px;font-weight:600}
-.trust li{display:flex;align-items:center;gap:12px}
-.trust .num{display:grid;place-items:center;width:30px;height:30px;flex:none;border-radius:50%;border:1.5px solid var(--accent);font-size:.85rem}
-.fast{display:flex;align-items:center;gap:12px;color:var(--muted)}
-.fast b{color:var(--ink)}
-.fast svg{width:26px;height:26px;flex:none;fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round}
-.need-line{font-weight:600;border:1px solid var(--accent);padding:12px 14px;border-radius:12px;max-width:52ch}
-.placeholder{gap:12px}
-.other-ways{display:grid;gap:12px;margin-top:36px;padding-top:26px;border-top:1px solid var(--line)}
-.ways{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:460px}
-.ways .btn{width:100%;padding:0 10px}
-.ways-num{color:var(--muted)}
-.form-card{padding:24px;gap:0;overflow:hidden}
-.ct-bar{height:3px;margin:-24px -24px 22px;background:var(--line)}
-.ct-bar i{display:block;height:100%;width:8%;background:var(--accent);transition:width .4s var(--ease)}
-/* Wix form renderer classes (form-*) inside #quote */
-#quote{min-height:280px}
-#quote .form{display:flex;flex-direction:column;gap:22px}
-#quote .form-step{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-#quote .form-step-title{font-size:1.2rem;font-weight:700;margin:0}
-#quote .form-step-count{color:var(--muted);font-size:.86rem;white-space:nowrap}
-#quote .form-fields{border:0;margin:0;padding:0;min-width:0;display:flex;flex-direction:column;gap:22px}
-#quote .form-field{display:flex;flex-direction:column;gap:10px}
-#quote .form-label{font-weight:600}
-#quote .form-control{width:100%;min-height:52px;padding:12px 14px;border-radius:10px;border:1.5px solid var(--line-2);background:var(--field);color:var(--ink);font:inherit;transition:border-color .2s var(--ease)}
-#quote textarea.form-control{min-height:96px;resize:vertical}
-#quote .form-control:focus{outline:none;border-color:var(--accent)}
-#quote .form-choices{display:flex;flex-wrap:wrap;gap:8px}
-#quote .form-choice{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 14px;border:1.5px solid var(--line-2);border-radius:999px;cursor:pointer;font-weight:600;transition:border-color .2s var(--ease)}
-#quote .form-choice:hover{border-color:var(--accent)}
-#quote .form-choice input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
-#quote .form-choice:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
-#quote .form-choice::before{content:"";width:16px;height:16px;flex:none;border-radius:50%;border:1.5px solid var(--muted)}
-#quote .form-field--checkboxGroup .form-choice::before{border-radius:4px}
-#quote .form-choice--selected{border-color:var(--accent)}
-#quote .form-choice--selected::before{border-color:var(--accent);background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%23151515' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
-#quote .form-actions{display:flex;gap:12px;padding-top:4px}
-#quote .form-submit,#quote .form-next,#quote .form-back{min-height:52px;border-radius:10px;font:inherit;font-weight:700;cursor:pointer;border:1.5px solid transparent}
-#quote .form-submit,#quote .form-next{flex:1;background:var(--cta);color:var(--on-cta)}
-#quote .form-submit:hover,#quote .form-next:hover{background:var(--cta-hover)}
-#quote .form-back{background:none;border-color:var(--line-2);color:var(--ink);padding:0 20px}
-#quote .form-required{color:var(--accent)}
-#quote .form-help{color:var(--muted);font-size:.9rem}
-#quote .form-error,#quote .form-form-error{color:#F29B8B;font-size:.9rem;font-weight:600}
-#quote .form-control[aria-invalid="true"]{border-color:#F29B8B}
-#quote .form-loading,#quote .form-closed{color:var(--muted);padding:24px 0}
-#quote .form-submit[disabled]{opacity:.7;cursor:progress}
-#quote .form-success{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:32px 12px}
-@media (max-width:479px){#quote .form-choice{flex:1 1 auto}}
-
-/* Simple pages */
-
-.facts{list-style:none;margin:0;padding:0;display:grid;gap:0;border-top:1px solid var(--line-2)}
-.facts li{padding:16px 0;border-bottom:1px solid var(--line);color:var(--muted)}
-.facts li b{color:var(--ink)}
-.legal h2{font-size:1.7rem;margin:32px 0 8px}
-.legal p,.legal ul{margin:0 0 10px;color:var(--muted)}
-.crumbs{font-size:.86rem;color:var(--muted);margin-bottom:2px}
-.crumbs a{color:var(--ink);font-weight:600}
-.faq-jump{margin-bottom:12px}
-.faq-group{margin-top:40px}
-.faq-group h2{font-size:1.9rem;margin-bottom:10px;scroll-margin-top:calc(var(--hdr) + 16px)}
-.prows{display:grid;gap:0;border-top:1px solid var(--line-2)}
-.prow{display:grid;grid-template-columns:130px 1fr auto;align-items:baseline;gap:16px;padding:18px 0;border-bottom:1px solid var(--line);text-decoration:none}
-.prow b{font-weight:700;font-size:1.1rem;transition:color .15s var(--ease)}
-.prow:hover b{color:var(--accent)}
-.prow-p{font-weight:700;font-size:1.2rem;font-variant-numeric:tabular-nums}
-@media (max-width:559px){.prow{grid-template-columns:1fr auto;gap:4px 12px}.prow .muted{grid-column:1/-1;grid-row:2;font-size:.92rem}}
-
-/* Pricing boxes. Every box that holds a price shares one outline: clear at rest, the accent color on the
-   popular one, and lit for a moment when the price inside finishes rolling (.lit, set by site.js). */
-.box,.card.pkg,.card.plan,.total,.prows{border:1.5px solid var(--line-2);transition:border-color .3s var(--ease),box-shadow .3s var(--ease)}
-@supports (color:color-mix(in srgb,red,blue)){
-  .box,.card.pkg,.card.plan,.total,.prows{border-color:color-mix(in srgb,var(--ink) 36%,var(--bg));--glow:color-mix(in srgb,var(--accent) 26%,transparent)}
+/* Three across: every row of a card lines up with the same row in the next one */
+@media (min-width:760px){
+  .pkgs{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 14px;margin-top:14px}
+  .pkg:not(.pk),.pk>label{display:flex;flex-direction:column}
+  .pkg.pop{margin-block:-12px;padding-block:32px}
+  .sheets{margin-bottom:18px}
+  .pkg .price{margin:8px 0 6px}
+  .pitch{margin:10px 0 16px}
+  .pkg-list{padding-bottom:20px}
+  .pkg-more,.pkg>.btn{margin-top:auto}
+  @supports (grid-template-rows:subgrid){
+    .pkgs{grid-template-rows:repeat(var(--rows),auto)}
+    .pkg:not(.pk),.pkg.pk{display:grid;grid-row:span var(--rows);grid-template-rows:subgrid;row-gap:0}
+    .pk>label{display:grid;grid-row:span 6;grid-template-rows:subgrid;row-gap:0}
+    .pkg>*{min-width:0}
+    .pkg-more,.pkg>.btn{align-self:end}
+  }
 }
-.box,.prows{background:var(--surface);border-radius:16px}
-a.box{text-decoration:none;color:inherit}
-a.box:hover{border-color:var(--accent)}
-.box.pop,.card.pop{border-color:var(--hot);box-shadow:0 0 0 1.5px var(--hot)}
-.pop .tag{background:var(--hot);border-color:var(--hot);color:var(--on-hot);font-weight:800}
-.card.pkg.pop{--ink:#151515;--muted:#3D3516;--accent:#151515;--accent-hover:#000;--line:rgba(21,21,21,.2);--line-2:rgba(21,21,21,.45);--cta:#151515;--cta-hover:#34312D;--on-cta:#FFFFFF;background:var(--hi);color:var(--ink);border-color:var(--hi);box-shadow:none}
-.card.pkg.pop .tag{position:absolute;top:-13px;left:20px;background:#151515;border-color:#151515;color:var(--hi)}
-.box.lit,.card.lit,.total.lit,.prows.lit{border-color:var(--accent);box-shadow:0 0 0 4px var(--glow,transparent)}
-.box.pop.lit,.card.pop.lit{box-shadow:0 0 0 1.5px var(--accent),0 0 0 5px var(--glow,transparent)}
-.box.pk.on{border-color:var(--accent);box-shadow:0 0 0 1.5px var(--accent)}
-.founding,.stamp,.need-line{border-width:1.5px}
-/* Ordinary desktop screens round 1.5px down to 1px, so they get 2px. */
-@media (max-resolution:1.49dppx){.box,.card.pkg,.card.plan,.total,.prows,.founding,.stamp,.need-line{border-width:2px}}
-/* Home page prices are an estimate builder: tap a website box to pick it, tick add-ons and care, and the last box adds it up.
-   The radio and checkboxes are real inputs kept out of sight; .mark is the circle or square that shows their state. */
-.est-hint{color:var(--muted);margin-bottom:4px}
-.boxed .est-hint+.items-h{padding-top:14px}
-.items-h span{margin-left:6px;padding:2px 8px;border-radius:999px;border:1px solid var(--line-2);font-size:.74rem;font-weight:600}
-.box.pk{display:grid;align-content:start}
-.pk>.item,.box.group .item{cursor:pointer}
-.pk>.item{padding:18px;border-bottom:0;align-content:start}
-.pk-in{position:absolute;opacity:0;width:1px;height:1px;margin:0}
-.mark{display:none}
-.js .mark{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:2px solid var(--line-2);transition:background-color .15s var(--ease),border-color .15s var(--ease)}
-.js .mark.sq{border-radius:7px}
-.pk-in:checked~.item-n .mark{background:var(--accent);border-color:var(--accent)}
-.pk-in:checked~.item-n .mark::after{content:"";width:11px;height:6px;margin-top:-3px;border-left:2.5px solid var(--on-accent);border-bottom:2.5px solid var(--on-accent);transform:rotate(-45deg)}
-.pk-in:focus-visible~.item-n .mark{outline:2px solid var(--accent);outline-offset:3px}
-.item.covered{cursor:default}
-.item.covered .item-n,.item.covered .item-d{opacity:.6}
-.more{margin:0 18px;border-top:1px solid var(--line)}
-.more summary{list-style:none;cursor:pointer;min-height:46px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:600;font-size:.92rem;color:var(--accent)}
-.more summary::-webkit-details-marker{display:none}
-.more summary::after{content:"";flex:none;width:9px;height:9px;margin-right:4px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s var(--ease)}
-.more[open] summary::after{transform:rotate(-135deg) translate(-2px,-2px)}
-.more .plus{font-size:.86rem;font-weight:600;color:var(--muted);margin-bottom:8px}
-.more .ticks{padding-bottom:16px;font-size:.94rem}
-/* The estimate: what was picked, the one-time total, the deposit, and what is due today (nothing). */
-.box.sum{display:grid;gap:10px;margin-top:22px;padding:22px;border-color:var(--accent)}
-.sum-h{font-size:1.2rem}
-.sum-lines{list-style:none;margin:0;padding:0;display:grid;gap:6px;color:var(--muted)}
-.sum-lines li,.sum-row{display:flex;justify-content:space-between;align-items:baseline;gap:14px}
-.sum-lines b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
-.sum-row{font-weight:600}
-.sum-row b{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
-.sum-row small{font-weight:500;font-size:.82rem;color:var(--muted)}
-.sum-total{border-top:1.5px solid var(--line-2);padding-top:14px;margin-top:4px}
-.sum-total b{font-size:2.1rem;font-weight:800;letter-spacing:-.02em;line-height:1;font-kerning:none}
-.sum-due b{color:var(--accent)}
-.box.sum .btns{margin-top:8px}
-/* On a phone the total is far below the first choice, so a slim bar rides the bottom of the screen with the running total. */
-.est-stick{position:sticky;bottom:0;height:0;z-index:20}
-.est-bar{position:absolute;right:0;bottom:12px;width:100%;max-width:420px;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:0 18px;border-radius:14px;background:var(--accent);color:var(--on-accent);text-decoration:none;font-weight:700;box-shadow:0 12px 30px -12px rgba(0,0,0,.6);transition:opacity .2s var(--ease),transform .2s var(--ease)}
-.est-bar b{font-size:1.25rem;font-weight:800;font-variant-numeric:tabular-nums}
-.est-bar.off{opacity:0;pointer-events:none;transform:translateY(8px)}
-.est-bar[hidden]{display:none}
-.more-link{font-weight:600}
-.est .item-d{grid-column:1/-1;max-width:none}
-.est .item.sub .item-n{flex-wrap:nowrap;align-items:flex-start}
-.est .item.sub .item-p{white-space:nowrap}
-.boxed .items-h{border-bottom:0;padding:26px 0 10px}
-.boxed>.items-h:first-child{padding-top:0}
-.boxes{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
-.pair{display:grid;grid-template-columns:minmax(0,1fr);gap:0 18px}
-.box.group{padding:2px 18px}
-.box.group .item:last-child{border-bottom:0}
-.boxes .item-p{font-size:1.5rem;font-weight:800;letter-spacing:-.02em;line-height:1.1}
-.boxes .item-d{grid-column:1/-1;max-width:none}
-.boxed .item.due{margin-top:22px}
-@media (min-width:900px){
-  .boxes{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-  .boxes{align-items:start}
-  .pk>.item{grid-template-columns:minmax(0,1fr);gap:6px;padding:22px 22px 18px}
-  .more{margin:0 22px}
-  .boxes .item-n{min-height:30px}
-  .boxes .item-d{min-height:3.3em}
-  .boxes .item-p{grid-row:auto;grid-column:1;font-size:2.3rem;line-height:1;margin:4px 0 6px}
-  .boxes .item-s{margin-top:10px}
-  .pair{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:start}
+@media (min-width:940px){.pkgs{column-gap:18px}.pkg{padding:24px}.pkg.pop{padding-block:36px}.pkg>.tag,.pk>label>.tag{left:22px}}
+/* Arriving from a package card on another page: the card you tapped is outlined for a moment */
+.pkg:target{scroll-margin-top:calc(var(--hdr) + 34px)}
+
+/* One line of the sheet: what it is, a line about it, the price. Care plans, ads, extras and deposits all read this way. */
+.rates{margin-top:30px;border-top:2px solid var(--ink)}
+.sec-head+.rates{margin-top:0}
+.rate{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 18px;padding:20px 0;border-bottom:1px solid var(--line-2);scroll-margin-top:calc(var(--hdr) + 14px)}
+.rate h3{font-size:1.35rem}
+.rate-w{margin-top:2px;font-weight:700;font-size:.95rem}
+.rate-d{grid-column:1/-1;grid-row:2}
+.rate-d a,.item-d a,.note-line a{white-space:nowrap}
+.rate-d a{color:var(--ink)}
+.rate .price{font-size:2.6rem;text-align:right}
+@media (min-width:760px){
+  .pkgs+.rates{margin-top:44px}
+  .rate{grid-template-columns:minmax(0,1fr) minmax(0,1.7fr) auto;column-gap:32px;align-items:center;padding:22px 0}
+  .rate-d{grid-column:2;grid-row:1;max-width:56ch}
+  .rate .price{min-width:150px}
 }
-/* Town pages: the three package rows sit in one box */
-.prows{padding:2px 18px}
-.prows .prow:last-child{border-bottom:0}
+@media (min-width:940px){.rate{column-gap:44px}.rate .price{min-width:190px}}
 
-/* Motion. Three things move, and only once each: boxes that hold a price rise as they come into view,
-   the price rolls like a slot machine, and the sample site builds itself inside the phone.
-   site.js adds .in when an element is on screen. Visitors who ask for less motion get none of it. */
-.js .card.rv:not(.in),.js .box.rv:not(.in),.js .prows.rv:not(.in),.js .total.rv:not(.in){opacity:0;transform:translateY(16px)}
+/* The founding client offer: a coupon */
+.offer{display:grid;gap:14px 26px;margin-top:34px;padding:20px 22px;border-style:dashed}
+.offer-p{display:grid;gap:2px;align-content:start;font-weight:600;font-size:.95rem}
+.offer-p .price{font-size:3rem}
+.offer-t{display:grid;gap:5px;font-size:.98rem}
+@media (max-width:759px){.offer-p{grid-template-columns:minmax(0,1fr) auto;align-items:end;padding-bottom:14px;border-bottom:1.5px dashed var(--line-2)}.offer-p .price{grid-area:1/2/3/3}.offer-p p:first-child{font-size:1.55rem;font-weight:700;line-height:1.2}}
+@media (min-width:760px){.offer{grid-template-columns:auto minmax(0,1fr) auto;align-items:center;padding:22px 26px}.offer-p{padding-right:26px;border-right:1.5px dashed var(--line-2)}.offer-p p:first-child{font-weight:700}}
 
-@keyframes pop{0%{transform:scale(.5);opacity:0}70%{transform:scale(1.14);opacity:1}100%{transform:scale(1)}}
-.js .rv.in.pop .tag{animation:pop .45s var(--ease) .3s both}
-.js .card.rv.in,.js .box.rv.in,.js .prows.rv.in,.js .total.rv.in{transition:opacity .5s var(--ease),transform .5s var(--ease),border-color .3s var(--ease),box-shadow .3s var(--ease)}
-@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.js .phone.rv:not(.in) .ps>*{opacity:0}
-.js .phone.rv.in .ps>*{animation:rise .5s var(--ease) both}
-.js .phone.rv.in .ps>:nth-child(2){animation-delay:.08s}
-.js .phone.rv.in .ps>:nth-child(3){animation-delay:.16s}
-.js .phone.rv.in .ps>:nth-child(4){animation-delay:.24s}
-.js .phone.rv.in .ps>:nth-child(5){animation-delay:.32s}
-.js .phone.rv.in .ps>:nth-child(6){animation-delay:.4s}
-/* The rolling price. site.js builds these for about a second and a half, then puts the plain text back. */
-.item-p,.price,.prow-p,.total-n,.total-s b,.est-n{font-kerning:none;font-variant-numeric:tabular-nums}
-.reel-c{display:inline-block;position:relative;clip-path:inset(0 -.25em)}
-.reel-g{visibility:hidden}
-.reel-s{position:absolute;left:0;top:0;will-change:transform}
-.reel-s i{display:block;font-style:normal}
+/* What one job is worth: one tap, the visitor's own number, counted out in tally marks */
+.payback{display:grid;gap:16px;margin-top:52px}
+.payback-q{font-family:var(--display);font-weight:800;font-size:2.1rem;line-height:1}
+.payback-a{font-weight:600;font-size:1.12rem;line-height:1.45;min-height:3em;text-wrap:balance}
+.payback-a b{font-weight:800}
+.tally{height:40px;width:auto;overflow:visible;fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round}
+.chips-row{display:flex;flex-wrap:wrap;gap:8px}
+.pick{flex:none;min-height:44px;padding:0 15px;border:1.5px solid var(--line-2);border-radius:999px;background:transparent;color:var(--ink);font:600 .95rem var(--font);cursor:pointer;white-space:nowrap;transition:border-color .15s var(--ease),background-color .15s var(--ease),color .15s var(--ease)}
+.pick:hover{border-color:var(--ink)}
+.pick[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+@media (min-width:940px){
+  .payback{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);column-gap:56px;row-gap:14px;align-items:center}
+  .payback-q,.payback .chips-row,.payback>.fine{grid-column:1}
+  .payback-a{grid-area:2/2/3/3;min-height:0}
+  .tally-w{grid-area:1/2/2/3;align-self:end;min-height:40px}
+}
 
-/* Home page: the three-step story. A small phone plays search, site, call once when it comes into view (site.js sets data-step).
-   Tapping a step shows its scene again. Nothing loops. With scripts off the phone shows the website scene and all three steps read as text. */
-.story{display:grid;gap:22px;justify-items:center}
-@media (min-width:860px){.story{grid-template-columns:auto minmax(0,1fr);gap:72px;align-items:center;justify-items:start}.story-phone{width:290px}}
-.story-phone{position:relative;width:min(236px,66vw);aspect-ratio:9/11.5;border:8px solid #0B0B0B;border-radius:34px;overflow:hidden;background:var(--field);box-shadow:0 0 0 1px var(--line-2),0 34px 60px -34px rgba(0,0,0,.9)}
-.sc{position:absolute;inset:0;display:grid;align-content:start;gap:9px;padding:18px 14px;opacity:0;transform:translateY(10px);transition:opacity .4s var(--ease),transform .4s var(--ease)}
+/* The care plan: one plan up front, the bigger ones behind a tap */
+.plan{display:grid;gap:18px;align-content:start;padding:22px}
+.plan h3{font-size:1.4rem}
+.plan .price{margin:8px 0 6px}
+.plan>.btn{align-self:end}
+.plan .spot{padding:9px 12px 9px 34px;border-radius:8px;background:var(--bg)}
+.plan .spot::before{left:11px;top:calc(9px + .5em)}
+.more-plans{margin-top:18px;border-block:1px solid var(--line-2)}
+.more-plans summary{min-height:58px;font-weight:700}
+.more-grid{display:grid;gap:16px;padding:6px 0 24px}
+summary{display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:9px;height:9px;margin-right:5px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s var(--ease)}
+[open]>summary::after{transform:rotate(-135deg) translate(-2px,-2px)}
+@media (min-width:760px){
+  .plan-main{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);column-gap:40px;align-items:center;padding:30px 32px}
+  .plan-main .ticks{grid-area:1/2/span 2/3;font-size:1.05rem;gap:13px;align-self:center}
+  .plan-main>.btn{grid-column:1;justify-self:start}
+  .more-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* When you pay: four stops on a line. It draws itself once, when it comes into view. */
+.payline li{--i:0;position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:baseline;padding:0 0 30px 34px}
+.payline li:nth-child(2){--i:1}.payline li:nth-child(3){--i:2}.payline li:nth-child(4){--i:3}
+.payline li:last-child{padding-bottom:0}
+.payline li::before{content:"";position:absolute;left:0;top:7px;width:16px;height:16px;border-radius:50%;border:2px solid var(--ink);background:var(--bg)}
+.payline li::after{content:"";position:absolute;left:7px;top:27px;bottom:-3px;width:2px;background:var(--line-2);transform-origin:top}
+.payline li:last-child::after{display:none}
+.payline h3{grid-area:1/1}
+.payline .price{grid-area:1/2;font-size:1.9rem}
+.payline .price small{font-size:.86rem}
+.payline p{grid-column:1/-1}
+@media (min-width:760px){
+  .payline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+  .payline li{grid-template-columns:minmax(0,1fr);padding:34px 0 0;align-content:start}
+  .payline li::before{top:0}
+  .payline li::after{left:22px;top:7px;bottom:auto;right:-18px;width:auto;height:2px;transform-origin:left}
+  .payline .price{grid-area:auto;order:-1;font-size:2.4rem;margin-bottom:4px}
+  .payline h3{grid-area:auto}
+}
+
+/* Ads: how the budget works stands where a third card would */
+.ads .pkg .price{margin-top:4px}
+.ad-note{display:grid;gap:14px;align-content:start}
+.ad-note h3{font-size:1.4rem}
+@media (min-width:760px){.ad-note{grid-row:1/-1;padding:22px 18px 0 0}}
+
+/* ---------- 8. Story ---------- */
+/* A small phone plays search, site, call once when it comes into view (site.js sets data-step). Tapping a step shows its scene again.
+   Nothing loops. With scripts off the phone shows the website scene and all three steps read as text. */
+.story{display:grid;gap:30px;justify-items:center}
+.story-side{display:grid;gap:26px;width:100%;max-width:560px}
+.story-phone{position:relative;width:min(236px,66vw);aspect-ratio:9/11.5}
+.sc{position:absolute;inset:0;display:grid;align-content:start;gap:9px;padding:18px 14px;border-radius:26px;background:var(--field);opacity:0;transform:translateY(10px);transition:opacity .4s var(--ease),transform .4s var(--ease)}
 .story[data-step="0"] .sc-1,.story[data-step="1"] .sc-1,.story[data-step="2"] .sc-2,.story[data-step="3"] .sc-3{opacity:1;transform:none}
 .sc-search{display:flex;align-items:center;gap:8px;height:38px;margin-bottom:4px;padding:0 13px;border:1.5px solid var(--line-2);border-radius:999px;font-weight:600;font-size:.84rem}
 .sc-search svg{flex:none;width:15px;height:15px;fill:none;stroke:var(--muted);stroke-width:2.2;stroke-linecap:round}
@@ -577,7 +427,7 @@ a.box:hover{border-color:var(--accent)}
 .story[data-step="1"] .sc-type{max-width:11em;transition:max-width .9s steps(15) .35s}
 .story[data-step="1"] .sc-row{transform:none;transition:transform .5s var(--ease) 1.35s}
 .story[data-step="1"] .sc-row.you{opacity:1;transition:opacity .45s var(--ease) 1.5s,transform .45s var(--ease) 1.5s}
-/* The website scene borrows the sample site's Daylight colors, so it reads as a real page opening. */
+/* The website scene borrows the sample site's first colors, so it reads as a real page opening. */
 .sc-2{gap:0;padding:0;background:#FFFFFF;color:#0F172A}
 .sc-bar{display:flex;align-items:center;justify-content:space-between;padding:15px 16px 12px;font-weight:800;font-size:.8rem}
 .sc-bar span{width:16px;height:11px;border-block:2px solid currentColor}
@@ -587,273 +437,380 @@ a.box:hover{border-color:var(--accent)}
 .sc-tiles i{aspect-ratio:1;border-radius:8px;background:#DCE5F8}
 .sc-li{width:72%;height:7px;margin:14px 16px 0;border-radius:4px;background:#D5DCEC}
 .sc-li.s{width:50%;margin-top:8px}
-.sc-cta{display:grid;place-items:center;height:40px;margin:18px 16px 0;border-radius:9px;background:#1F4FE0;color:#FFFFFF;font-weight:700;font-size:.82rem}
-@keyframes wipe{from{transform:scaleX(0)}to{transform:none}}
-@keyframes tap{0%{transform:none;box-shadow:0 0 0 0 rgba(31,79,224,.55)}35%{transform:scale(.95)}100%{transform:none;box-shadow:0 0 0 14px rgba(31,79,224,0)}}
-.story[data-step="2"] .sc-2>*{animation:rise .45s var(--ease) both}
-.story[data-step="2"] .sc-h{animation:wipe .5s var(--ease) .25s both}
-.story[data-step="2"] .sc-h.s{animation-delay:.35s}
-.story[data-step="2"] .sc-tiles{animation-delay:.55s}
-.story[data-step="2"] .sc-li{animation-delay:.75s}
-.story[data-step="2"] .sc-li.s{animation-delay:.85s}
-.story[data-step="2"] .sc-cta{animation:rise .45s var(--ease) 1.05s both,tap .6s var(--ease) 2.1s}
+.sc-cta{display:grid;place-items:center;height:40px;margin:18px 16px 0;border-radius:9px;background:#1E4FD8;color:#FFFFFF;font-weight:700;font-size:.82rem}
 .sc-3{align-content:center;justify-items:center;gap:4px;text-align:center}
 .sc-ring{position:relative;display:grid;place-items:center;width:76px;height:76px;margin-bottom:16px;border-radius:50%;background:var(--hi);color:var(--on-hi)}
 .sc-ring svg{width:30px;height:30px;fill:currentColor}
 .sc-ring::before,.sc-ring::after{content:"";position:absolute;inset:0;border-radius:50%;border:1.5px solid var(--hi);opacity:0}
-@keyframes ring{from{opacity:.75;transform:none}to{opacity:0;transform:scale(1.9)}}
-.story[data-step="3"] .sc-ring::before{animation:ring 1.5s ease-out .25s 2}
-.story[data-step="3"] .sc-ring::after{animation:ring 1.5s ease-out .75s 2}
 .sc-calling{font-size:.8rem;font-weight:600;color:var(--muted)}
-.sc-who{font-weight:800;font-size:1.08rem}
-.story-steps{list-style:none;margin:0;padding:0;display:grid;width:100%;max-width:540px}
-.story-steps li{position:relative;display:grid;gap:2px;padding:12px 0 12px 20px;border-left:2px solid var(--line-2)}
+.sc-who{font-weight:800;font-size:1.08rem;overflow-wrap:anywhere}
+.story-steps{display:grid}
+.story-steps li{position:relative;display:grid;gap:2px;padding:13px 0 13px 20px;border-left:2px solid var(--line-2)}
 .story-steps li::before{content:"";position:absolute;left:-2px;top:0;width:2px;height:0;background:var(--hi)}
 .story-steps h3{transition:color .3s var(--ease)}
 .js .story-steps li{cursor:pointer}
-.js .story-steps li:not(.on) h3{color:var(--muted)}
-.js .story-steps li:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.js .story-steps li:not(.on):not(:hover) h3{color:var(--muted)}
 .story-steps li.on::before{height:100%}
 .story.play .story-steps li.on::before{transition:height 3s linear}
-
-/* Pricing and care plan pages. Step 1 is the website (three cards, stacked on a phone), step 2 is the care plan (one plan up front,
-   the bigger ones behind a tap), then when you pay, then the extras as one short list. One button name everywhere: Book a free call. */
-.step-k{font:700 .78rem/1.4 var(--font);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.pkgs{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;padding-top:14px}
-@media (min-width:900px){.pkgs{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
-.pkg-start,.item-st{font-weight:700;font-size:.95rem}
-.pkg-start{margin-top:-4px}
-.item-st{grid-column:1/-1}
-/* The facts every package shares, one per line, so three cards read across like a table. */
-.pkg .item-s{display:grid;gap:0;margin:0}
-.pkg .item-s i{border:0;border-top:1px solid var(--line);border-radius:0;padding:8px 0;font-size:.95rem;color:var(--ink)}
-.pkg-list{border-top:1px solid var(--line);padding-top:16px;margin-bottom:6px}
-.pkg .ticks,.plan .ticks{font-size:.97rem}
-#packages .founding{margin:28px 0 0}
-.care1{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
-.plan-main{max-width:560px}
-
-.more-plans{border-block:1px solid var(--line-2)}
-.more-plans summary{list-style:none;cursor:pointer;min-height:58px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:700;color:var(--accent)}
-.more-plans summary::-webkit-details-marker{display:none}
-.more-plans summary::after{content:"";flex:none;width:10px;height:10px;margin-right:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s var(--ease)}
-.more-plans[open] summary::after{transform:rotate(-135deg) translate(-2px,-2px)}
-.more-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;padding:6px 0 22px}
-@media (min-width:760px){.more-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.extras .item-d{grid-column:1/-1;max-width:none}
-/* When you pay: four stops on a line. The line draws itself and the stops arrive one after another, once, when it comes into view. */
-.payline{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr)}
-.payline li{--i:0;position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:baseline;padding:0 0 28px 34px}
-.payline li:nth-child(2){--i:1}.payline li:nth-child(3){--i:2}.payline li:nth-child(4){--i:3}
-.payline li:last-child{padding-bottom:0}
-.payline li::before{content:"";position:absolute;left:0;top:5px;width:16px;height:16px;border-radius:50%;border:2px solid var(--accent);background:var(--bg)}
-.payline li::after{content:"";position:absolute;left:7px;top:25px;bottom:-1px;width:2px;background:var(--line-2);transform-origin:top}
-.payline li:last-child::after{display:none}
-.payline h3{grid-column:1;grid-row:1}
-.payline .pl-amt{grid-column:2;grid-row:1;font-weight:800;font-size:1.2rem;font-variant-numeric:tabular-nums}
-.payline .pl-amt small{font-weight:500;font-size:.8rem;color:var(--muted)}
-.payline p{grid-column:1/-1}
-@media (min-width:860px){
-  .payline{grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
-  .payline li{grid-template-columns:minmax(0,1fr);padding:34px 0 0;align-content:start}
-  .payline li::before{top:0}
-  .payline li::after{left:22px;top:7px;bottom:auto;right:-22px;width:auto;height:2px;transform-origin:left}
-  .payline .pl-amt{grid-column:1;grid-row:auto;font-size:1.5rem;order:-1}
-  .payline h3{grid-row:auto}
+@media (min-width:760px){
+  .story{grid-template-columns:auto minmax(0,1fr);gap:clamp(40px,8vw,100px);align-items:center;justify-items:start}
+  .story-phone{width:290px}
 }
-.js .payline.rv:not(.in) li{opacity:0;transform:translateY(10px)}
-.js .payline.rv:not(.in) li::after{transform:scale(0)}
-.js .payline.rv.in li{transition:opacity .5s var(--ease) calc(var(--i)*.3s),transform .5s var(--ease) calc(var(--i)*.3s)}
-.js .payline.rv.in li::after{transition:transform .45s var(--ease) calc(var(--i)*.3s + .25s)}
-
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
-}
-
-/* Ad landing pages (contractors.html): no menu, just the phone and one button.
-   The hero is the story: the words on the left, the phone playing search, site, call on the right, the three steps under the words. */
-.hdr-cta{display:flex;align-items:center;gap:14px;margin-left:auto}
-.hdr-tel{display:inline-flex;align-items:center;gap:8px;color:var(--accent);font-weight:600;text-decoration:none;white-space:nowrap}
-.hdr-tel svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-@media (max-width:599px){.hdr-tel span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.hdr-tel{min-width:44px;min-height:44px;justify-content:center;border:1px solid var(--line-2);border-radius:999px}}
-.ftr-bare .ftr-base{margin-top:0}
-.lp-story{gap:32px;justify-items:stretch}
-.lp-story .story-phone{justify-self:center}
-.lp-how{display:grid;gap:14px;min-width:0}
-@media (min-width:860px){
-  .lp-story{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"copy phone" "how phone";column-gap:clamp(48px,7vw,96px);row-gap:36px;align-items:center}
-  .lp-story .hero-copy{grid-area:copy;align-self:end}
-  .lp-story .story-phone{grid-area:phone;width:300px}
-  .lp-how{grid-area:how;align-self:start}
-}
-.lp-book{scroll-margin-top:var(--hdr)}
-.lp-book #details{display:block;scroll-margin-top:calc(var(--hdr) + 120px)}
-/* Motion: the hero words rise once on load, and each part below fades up as it scrolls in. None of it runs for visitors who ask for less motion. */
-@media (prefers-reduced-motion:no-preference){
-  .js .lp-story .hero-copy>*{animation:rise .6s var(--ease) both}
-  .js .lp-story .hero-copy>:nth-child(2){animation-delay:.08s}
-  .js .lp-story .hero-copy>:nth-child(3){animation-delay:.16s}
-  .js .lp-story .hero-copy>:nth-child(4){animation-delay:.24s}
-  .js .lp-story .hero-copy>:nth-child(5){animation-delay:.32s}
-  .js .lp-story .story-phone{animation:rise .7s var(--ease) .2s both}
-  .js .sec-head.rv:not(.in),.js .steps .rv:not(.in),.js .me .rv:not(.in){opacity:0;transform:translateY(16px)}
-  .js .sec-head.rv,.js .steps .rv,.js .me .rv{transition:opacity .5s var(--ease),transform .5s var(--ease)}
-  .js .steps .rv.in .num{animation:pop .45s var(--ease) .15s both}
-}
-/* Ads (pricing page and es.html): two cards, then the ad-budget box */
-.wix-box{margin-top:24px;padding:20px 22px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
-.wix-box p{margin:0}
-@media (min-width:900px){.pkgs.two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:760px}}
-.ad-budget{max-width:760px;margin-top:24px}
-.pkgs.two~.note-line{max-width:760px}
-.price-jump{margin-top:22px}
-.ads-faq{margin-top:32px}
-/* Contact page: the text button, then the form right under it */
-.ct-main .tf-reply{margin-top:12px}
-.ct-or{margin:30px 0 14px;padding-top:24px;border-top:1px solid var(--line)}
-@media (min-width:760px){.ct-or{margin-top:22px}}
-.tf-wrap{display:grid;gap:12px;min-width:0}
-@media (max-width:939px){.hero-home .tf-wrap{order:5}}
-
-/* ---------- Home pages ---------- */
-/* The opening: a yellow lot, a road, and the visitor's name on the van and on the phone. The van drives in once on load. */
-.lot{padding:0;overflow-x:clip;--ink:#151515;--muted:#3D3516;--line-2:rgba(21,21,21,.5);--accent:#151515;--cta:#151515;--cta-hover:#34312D;--on-cta:#FFFFFF;background:var(--hi);color:var(--ink)}
-.lot .wrap{gap:0}
-.lot-top{padding-top:clamp(26px,4.4vw,60px)}
-.lot h1{font-size:clamp(3.1rem,15.4vw,5.6rem);line-height:.9;margin-bottom:20px}
-.tf-reply{text-wrap:balance}
-.lot .hero-copy .lede{font-size:1.06rem;max-width:44ch}
-.van{display:block;width:100%;height:auto;overflow:visible}
-.lot-van{margin:26px -6px 0;position:relative;z-index:1}
-.van-side{fill:#FBFAF8;stroke:#151515;stroke-width:5;stroke-linejoin:round}
-.van-stripe{fill:#1E4FD8}.van-dark{fill:#151515}.van-glass{fill:#2B3340;stroke:#151515;stroke-width:5;stroke-linejoin:round}
-.van-line{fill:none;stroke:#151515;stroke-width:3;opacity:.55}.van-rack{fill:none;stroke:#151515;stroke-width:5;stroke-linecap:round}
-.van-lamp{fill:#FFF3C9;stroke:#151515;stroke-width:3}.van-tail{fill:#D8341E}.van-shadow{fill:#151515;opacity:.55}
-.tire{fill:#151515}.rim{fill:#D9D5CE}.spokes{stroke:#151515;stroke-width:4;fill:none}
-.van-name{font:800 92px var(--display);fill:#151515}.van-sub{font:700 24px var(--font);fill:#55514B}
-.road{background:#151515;color:#EDEAE6;margin-top:-22px}
-.road .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:end;padding-block:0 8px}
-.js .plate[hidden]{display:none!important}
-.plate{--ink:#EDEAE6;--muted:#A8A49E;display:grid;gap:10px;align-self:center;min-width:0;padding-top:34px}
-.plate label{font-weight:700;font-size:1.02rem;line-height:1.3}
-.plate input{width:100%;min-width:0;min-height:56px;padding:0 14px;border:2px solid #6A655D;border-radius:10px;background:#0C0C0C;color:#EDEAE6;font:700 1.1rem var(--font)}
-.plate input::placeholder{color:#A8A49E;font-weight:500}
-.plate input:focus{outline:none;border-color:var(--hi)}
-.plate-n{display:grid;gap:4px;font-size:.88rem;color:var(--muted);min-height:3.2em;align-content:start}
-.plate-n a{color:var(--hi)!important;min-height:28px}
-/* The phone in the opening: what the van's owner gets. It wears the van's blue. */
-.hp{position:relative;z-index:2;width:136px;margin-top:-34px;border:5px solid #0B0B0B;border-radius:22px;background:#0B0B0B;box-shadow:0 0 0 1.5px #6A655D,0 18px 30px -12px rgba(0,0,0,.65);overflow:hidden}
-.hp-in{display:grid;align-content:start;gap:7px;padding:10px 9px 12px;border-radius:17px;background:#fff;color:#0F172A;font-size:.6rem;font-weight:600;line-height:1.25}
-.hp-bar{display:flex;justify-content:space-between;align-items:center;gap:6px}
-.hp-bar b{font-size:.68rem;font-weight:800;line-height:1.15;min-width:0;overflow-wrap:anywhere}
-.hp-bar i{flex:none;width:12px;height:8px;border-block:2px solid #0F172A}
-.hp-h{font-weight:800;font-size:.94rem;line-height:1.12;letter-spacing:-.02em}
-.hp-call{display:grid;place-items:center;min-height:26px;border-radius:6px;background:#1E4FD8;color:#fff;font-weight:700;font-size:.66rem}
-.hp-photo{display:grid;place-items:center;min-height:58px;padding:0 8px;text-align:center;border:1.5px dashed #7C89A6;border-radius:7px;background:#EEF2FB;color:#46516B}
-.hp-li{height:6px;width:86%;border-radius:3px;background:#D5DCEC}.hp-li.s{width:58%}
-.hp-rev{color:#46516B}
 @media (min-width:940px){
-  .lot h1{grid-column:1/-1;font-size:min(9.5vw,7.7rem);line-height:.9;margin-bottom:34px;white-space:nowrap;letter-spacing:-.015em}
-  .lot h1 span{display:block}
-  html[lang=es] .lot h1{font-size:min(6.7vw,5.35rem)}
-  .lot-top{padding-top:34px;grid-template-columns:minmax(0,430px) minmax(0,1fr)!important;column-gap:44px;align-items:end}
-  .lot .hero-copy{padding-bottom:58px}
-  .lot-van{margin:0 96px 0 0}
-  .road .wrap{grid-template-columns:minmax(0,440px) auto;justify-content:space-between;padding-bottom:0}
-  .plate{padding-top:46px;padding-bottom:18px}
-  .hp{width:196px;margin:-176px 0 -30px 0;border-width:7px;border-radius:30px}
-  .hp-in{padding:15px 13px 18px;gap:10px;font-size:.76rem;border-radius:23px}
-  .hp-bar b{font-size:.88rem}.hp-h{font-size:1.24rem}.hp-call{min-height:36px;font-size:.86rem;border-radius:8px}.hp-photo{min-height:84px}
+  .story:not(.solo){grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:88px}
+  .story:not(.solo) .story-phone{justify-self:center}
 }
+/* On its own in an opening (get found) */
+.story.solo{display:block}
+.solo .story-phone{margin-inline:auto}
+.solo .story-phone{aspect-ratio:9/10.4}
+@media (min-width:940px){.solo .story-phone{width:300px}}
+/* The intro video button beside the steps, and the box it opens */
+.watch{display:flex;align-items:center;gap:16px;width:fit-content;max-width:100%;text-decoration:none;font-size:.92rem;color:var(--muted)}
+.watch-p{position:relative;flex:none;border-radius:var(--r-s);overflow:hidden}
+.watch-p img{width:152px;height:86px;object-fit:cover}
+.watch-p::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1.5px var(--line-2);transition:box-shadow .15s var(--ease)}
+.watch:hover .watch-p::after{box-shadow:inset 0 0 0 3px var(--hi)}
+.watch-t{display:grid}
+.watch b{color:var(--ink);font-size:1.05rem}
+.watch:hover b{text-decoration:underline;text-underline-offset:4px}
+.vbox{border:0;padding:0;margin:auto;background:transparent;max-width:none;max-height:none;overflow:visible}
+.vbox::backdrop{background:rgba(8,8,8,.88)}
+.vbox video{display:block;width:min(92vw,1100px,calc(82vh*16/9));aspect-ratio:16/9;border-radius:var(--r);background:#151515}
+.vbox.tall video{width:min(92vw,calc(80svh*9/16));aspect-ratio:9/16}
+.vbox .btn{display:flex;margin:12px 0 0 auto;color:#EDEAE6;border-color:#A8A49E;background:#151515}
+
+/* What I do on Google: two checklists side by side */
+.does{display:grid;gap:48px}
+.does h2{font-size:clamp(2rem,7vw,2.6rem)}
+.does ul{margin-top:18px;border-top:1px solid var(--line-2)}
+.does li{position:relative;display:grid;gap:3px;padding:16px 0 16px 32px;border-bottom:1px solid var(--line)}
+.does li::before{top:1.5em}
+.does .sec-end{margin-top:-12px}
+@media (min-width:760px){
+  .does{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px}
+  .does>div{display:grid;grid-row:span 2;grid-template-rows:subgrid;align-content:start}
+  .does h2{align-self:end}
+  .does .sec-end{grid-column:1/-1;margin-top:30px}
+}
+
+/* ---------- 9. The close and FAQ ---------- */
+/* How it goes, as the text thread it is. The visitor's own first text is already typed. */
+.thread{display:grid;gap:8px;justify-items:start}
+.thread li,.draft p,.msgs p:not(.msgs-top){padding:13px 17px;border-radius:20px 20px 20px 5px;background:#2B2926;overflow-wrap:anywhere}
+.thread li{max-width:min(100%,34rem);transform-origin:0 100%}
+.thread b{display:block}
+.draft{justify-self:end;display:grid;gap:6px;justify-items:end;max-width:min(94%,29rem)}
+.draft span{font-size:.86rem;color:var(--muted);font-weight:600}
+.draft p{border-radius:20px 20px 5px 20px;background:var(--hi);color:var(--on-hi);font-weight:600}
+.talk .wrap,.close .wrap{display:grid;gap:28px}
+.talk-me,.close-t{display:grid;gap:16px;align-content:start}
+.talk-main{display:grid;gap:18px;min-width:0}
+.talk-do,.close-do{display:grid;gap:12px;align-content:start}
+.close-t .muted{font-size:1.05rem;max-width:46ch}
+@media (min-width:940px){
+  .talk .wrap,.close .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:88px}
+  .talk .wrap{grid-template-rows:auto 1fr}
+  .talk-main{grid-area:1/2/span 2/3}
+  .close .wrap{align-items:start}
+  .close .draft{grid-area:1/2/span 2/3;align-self:center}
+  .close .draft p{padding:18px 24px;border-radius:26px 26px 6px 26px;font-size:1.25rem;line-height:1.4}
+}
+/* A phone with a short text conversation (care plans) */
+.msgs{display:grid;gap:7px;align-content:start;width:min(290px,78vw);margin-inline:auto;padding:12px 10px 20px;font-size:.88rem;font-weight:500;line-height:1.4}
+.msgs-top{padding:4px 0 10px;margin-bottom:5px;border-bottom:1px solid var(--line);text-align:center;font-weight:700}
+.msgs p:not(.msgs-top){justify-self:start;max-width:84%;padding:9px 13px;border-radius:17px 17px 17px 5px;transform-origin:0 100%}
+.msgs p.me{justify-self:end;border-radius:17px 17px 5px 17px;background:var(--hi);color:var(--on-hi);font-weight:600;transform-origin:100% 100%}
+.msgs p.pics{display:grid;grid-template-columns:repeat(3,52px);gap:5px;padding:0;background:none}
+.pics i{aspect-ratio:1;border-radius:9px;background:linear-gradient(#8FB7D9 0 56%,#5E7F4E 56%)}
+.pics i:nth-child(2){background:linear-gradient(#C9C3B8 0 62%,#8C8478 62%)}
+.pics i:nth-child(3){background:linear-gradient(#8FB7D9 0 38%,#A65B3F 38% 78%,#5E7F4E 78%)}
+
+/* Questions: smooth height through grid rows. With scripts off everything stays open. */
+.acc{border-top:1px solid var(--line-2)}
+.acc-item{border-bottom:1px solid var(--line)}
+.acc h3{font-size:1rem;letter-spacing:0}
+.acc-btn{display:flex;width:100%;align-items:center;justify-content:space-between;gap:16px;min-height:60px;padding:14px 0;border:0;background:none;color:var(--ink);font:600 1.02rem/1.35 var(--font);text-align:left;cursor:pointer}
+.acc-btn:hover{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
+.chev{flex:none;width:22px;height:22px;fill:none;stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s var(--ease)}
+.acc-body{display:grid;grid-template-rows:1fr;transition:grid-template-rows .3s var(--ease),visibility 0s}
+.acc-body>div{overflow:hidden}
+.acc-in{padding:0 34px 20px 0;color:var(--muted);max-width:64ch}
+.js .acc-item:not(.open) .acc-body{grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .3s var(--ease),visibility 0s .3s}
+.js .acc-item.open .chev{transform:rotate(180deg)}
+.acc-h{margin:38px 0 12px}
+.faq-group+.faq-group{margin-top:clamp(48px,7vw,76px)}
+.faq-group>h2{font-size:clamp(2rem,7vw,2.6rem)}
+.faq-group{scroll-margin-top:calc(var(--hdr) + 30px)}
+
+/* Privacy policy */
+.legal{display:grid;gap:12px}
+.legal>*{max-width:70ch}
+.legal h2{margin-top:26px;font-size:1.9rem}
+.legal h2:first-child{margin-top:0}
+.legal p,.legal ul{color:var(--muted)}
+.legal a{color:var(--ink)}
+.legal ul{display:grid;gap:6px;padding-left:20px;list-style:disc}
+.pay-how{margin-top:40px}
+@media (min-width:760px){.pay-how{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ---------- 10. Sample site and estimate ---------- */
+/* The phone. The sample has its own colors on purpose: it is the visitor's site, not ours. */
+.demo{display:grid;justify-items:center}
+.phone{width:min(312px,86vw);border-radius:38px}
+/* The sample site's color sets. The phone (.ps) and the round color buttons (.sw) read the same values.
+   Names, in order: Daylight, Ember, Evergreen, Barn red, Harbor, Glacier (tools/build.py PALETTES). */
+.ps,.sw{--p-bg:#FFFFFF;--p-sf:#EEF2FB;--p-ink:#0F172A;--p-mu:#55607A;--p-ac:#1F4FE0;--p-ak:#1F4FE0;--p-on:#FFFFFF}
+.ps[data-pal="1"],.sw[data-pal="1"]{--p-bg:#17181A;--p-sf:#232528;--p-ink:#F5F3EF;--p-mu:#A9A7A1;--p-ac:#FF7A1A;--p-ak:#FF9447;--p-on:#17181A}
+.ps[data-pal="2"],.sw[data-pal="2"]{--p-bg:#0E2A20;--p-sf:#17392D;--p-ink:#EEF3EC;--p-mu:#A5B8AC;--p-ac:#B6EE6C;--p-ak:#B6EE6C;--p-on:#0E2A20}
+.ps[data-pal="3"],.sw[data-pal="3"]{--p-bg:#FBF5EC;--p-sf:#F1E7D8;--p-ink:#2A1D17;--p-mu:#6A5A50;--p-ac:#B5362A;--p-ak:#A83024;--p-on:#FFFFFF}
+.ps[data-pal="4"],.sw[data-pal="4"]{--p-bg:#0C1D3A;--p-sf:#16294C;--p-ink:#F4F6FA;--p-mu:#A7B4CB;--p-ac:#FFC83D;--p-ak:#FFC83D;--p-on:#0C1D3A}
+.ps[data-pal="5"],.sw[data-pal="5"]{--p-bg:#F2F8F8;--p-sf:#DFEDED;--p-ink:#0E2326;--p-mu:#4E6468;--p-ac:#097378;--p-ak:#097378;--p-on:#FFFFFF}
+.ps{display:flex;flex-direction:column;min-height:540px;border-radius:30px;overflow:hidden;background:var(--p-bg);color:var(--p-ink);transition:background-color .3s var(--ease),color .3s var(--ease)}
+.ps-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 16px 12px}
+.ps-name{font-weight:800;font-size:.92rem;line-height:1.2;min-width:0;overflow-wrap:anywhere}
+.ps-menu{flex:none;width:20px;height:14px;border-block:2px solid var(--p-ink);position:relative}
+.ps-menu::after{content:"";position:absolute;left:0;right:0;top:4px;border-top:2px solid var(--p-ink)}
+.ps-hero{padding:12px 16px 18px;display:grid;gap:10px}
+.ps-kicker{font-size:.7rem;font-weight:700;color:var(--p-ak)}
+.ps-h{font-weight:700;font-size:1.42rem;line-height:1.15;letter-spacing:-.02em}
+.ps-cta{display:flex;gap:8px;margin-top:4px}
+.ps-call,.ps-quote{flex:1;display:grid;place-items:center;min-height:40px;border-radius:8px;font-weight:700;font-size:.74rem;text-align:center;padding:0 4px}
+.ps-call{background:var(--p-ac);color:var(--p-on)}
+.ps-quote{border:1.5px solid var(--p-mu)}
+.ps-photo{margin:0 16px;border-radius:10px;background:var(--p-sf);min-height:100px;display:grid;place-items:center;text-align:center;padding:0 10px;font-size:.7rem;font-weight:600;color:var(--p-mu);border:1.5px dashed var(--p-mu)}
+.ps-svc{margin:14px 16px 0;display:grid;gap:6px}
+.ps-svc li{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:8px;background:var(--p-sf);font-size:.76rem;font-weight:600}
+.ps-svc li::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--p-ac)}
+.ps-rev{margin:12px 16px 0;font-size:.68rem;color:var(--p-mu);display:flex;align-items:center;gap:8px}
+.ps-stars{letter-spacing:2px;color:var(--p-ak);font-size:.8rem}
+.ps-foot{margin-top:auto;padding:14px 16px 18px;font-size:.68rem;color:var(--p-mu)}
+.hello{font-weight:700;font-size:1.1rem}
+.demo-top .stage-copy{padding-bottom:34px}
+.demo-top .plate{padding-top:28px}
+.demo-top .plate-l{margin-top:10px}
+.demo-top .stage-obj{margin-top:30px}
+.demo-top .chips-row{flex-wrap:nowrap;overflow-x:auto;margin-right:calc(var(--gut)*-1);padding-right:36px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 84%,transparent);mask-image:linear-gradient(90deg,#000 84%,transparent)}
+.demo-top .chips-row::-webkit-scrollbar{display:none}
+.tune{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:18px 28px;padding-top:28px}
+.swatches{display:grid;gap:10px}
+.sw-row{display:flex;gap:10px}
+.sw-l,.town span{font-size:.92rem;font-weight:600;color:var(--muted)}
+.sw-l b{color:var(--ink)}
+.sw{width:40px;height:40px;border-radius:50%;border:2px solid var(--line-2);cursor:pointer;padding:0;background:linear-gradient(135deg,var(--p-bg) 50%,var(--p-ac) 50%)}
+.sw[aria-pressed=true]{border-color:var(--bg);outline:2px solid var(--accent)}
+.town{display:grid;gap:10px}
+.town input{width:9.5rem;min-height:44px;font-size:1rem}
+.demo-note{flex-basis:100%}
+.tf-wrap{display:grid;gap:12px;padding-block:28px 48px}
+@media (min-width:940px){
+  .demo-top .wrap{grid-template-rows:auto auto auto 1fr}
+  .demo-top .stage-copy{padding-bottom:44px}
+  .demo-top .plate{padding-top:34px}
+  .demo-top .stage-obj{grid-area:1/2/5/3;align-self:start;margin:44px 0 56px}
+  .demo-top .chips-row{flex-wrap:wrap;overflow:visible;margin-right:0;padding-right:0;-webkit-mask-image:none;mask-image:none}
+}
+/* The estimate. The radio and checkboxes are real inputs kept out of sight; .mark is the circle or square that shows their state. */
+.est{display:grid;gap:26px;min-width:0}
+.est-main{min-width:0}
+.pk>label,.box.group label{cursor:pointer}
+.pk-in{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.pk .pkg-n{display:flex;align-items:center;gap:10px}
+.mark{display:none}
+.js .mark{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:2px solid var(--line-2);background:var(--surface);transition:background-color .15s var(--ease),border-color .15s var(--ease)}
+.js .mark.sq{border-radius:7px}
+.pk-in:checked~.pkg-n .mark,.pk-in:checked~.mark{background:var(--accent);border-color:var(--accent)}
+.pk-in:checked~.pkg-n .mark::after,.pk-in:checked~.mark::after{content:"";width:11px;height:6px;margin-top:-3px;border-left:2.5px solid var(--on-accent);border-bottom:2.5px solid var(--on-accent);transform:rotate(-45deg)}
+.pk-in:focus-visible~.pkg-n .mark,.pk-in:focus-visible~.mark{outline:2px solid var(--accent);outline-offset:3px}
+.more{border-top:1px solid var(--line)}
+.more summary{min-height:46px;font-weight:700;font-size:.92rem}
+.more .ticks{padding-bottom:8px;font-size:.95rem}
+.grp-h{margin:34px 0 12px}
+.grp-h span{margin-left:6px;font-weight:500;font-size:.95rem;color:var(--muted)}
+.box.group{padding:2px 20px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:16px 0}
+.js label.item{grid-template-columns:auto minmax(0,1fr) auto;column-gap:14px}
+.item+.item{border-top:1px solid var(--line)}
+.item-n{font-weight:700;font-size:1.1rem;line-height:1.25}
+.item-n small{display:block;margin-top:2px;font-size:.88rem}
+.item-p{font-family:var(--display);font-weight:800;font-size:1.9rem;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums;font-kerning:none}
+.item-p small{font-family:var(--font);font-weight:500;font-size:.86rem;color:var(--muted)}
+.item-d{grid-column:1/-1;color:var(--muted);font-size:.95rem}
+.js label.item .item-d{grid-column:2/-1}
+.item.covered{cursor:default}
+.item.covered .item-n,.item.covered .item-d,.item.covered .mark{opacity:.55}
+.box.sum{display:grid;gap:11px;padding:22px}
+.sum-lines{display:grid;gap:6px;color:var(--muted)}
+.sum-lines li,.sum-row{display:flex;justify-content:space-between;align-items:baseline;gap:14px}
+.sum-lines b{font-weight:600;color:var(--ink)}
+.sum-lines b,.sum-row b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.sum-row{font-weight:600}
+.sum-row small{font-weight:500;font-size:.86rem;color:var(--muted)}
+.sum-total{padding-top:14px;margin-top:4px;border-top:1.5px solid var(--ink)}
+.sum-total b{font-size:2.8rem}
+.box.sum .btns{margin-top:6px}
+.box.sum .btn{flex:1 1 100%}
+/* On a phone the total is far below the first choice, so a slim bar rides the bottom of the screen with the running total. */
+.est-stick{position:sticky;bottom:0;height:0;z-index:20}
+.est-bar{position:absolute;right:0;bottom:12px;width:100%;max-width:420px;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:0 18px;border-radius:var(--r);background:var(--accent);color:var(--on-accent);text-decoration:none;font-weight:700;box-shadow:0 12px 30px -12px rgba(0,0,0,.6);transition:opacity .2s var(--ease),transform .2s var(--ease)}
+.est-bar b{font-family:var(--display);font-size:1.7rem;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.est-bar.off{opacity:0;pointer-events:none;transform:translateY(8px)}
+@media (min-width:1000px){
+  .est{grid-template-columns:minmax(0,1fr) 320px;gap:28px;align-items:start}
+  .est-side{position:sticky;top:calc(var(--hdr) + 20px);margin-top:14px}
+  .est-stick{display:none}
+  .est .pkgs{column-gap:14px}.est .pkg{padding:20px}
+}
+
+/* ---------- 11. Contact form ---------- */
+.ct .stage-obj{width:100%}
+.ct-after{display:grid;gap:14px;align-content:start}
+.ct-after ul+h3,.ct-after ol+h2,.ct-after p+h3{margin-top:16px}
+.next{display:grid;gap:9px;counter-reset:n}
+.next li{position:relative;padding-left:34px;color:var(--muted)}
+.next li::before{counter-increment:n;content:counter(n);position:absolute;left:0;top:-.08em;font:800 1.5rem/1.15 var(--display);color:var(--ink)}
+.ways{display:grid;gap:4px}
+.ways li{display:grid;grid-template-columns:4.2rem minmax(0,1fr);align-items:center;min-height:40px}
+.ways li>span{color:var(--muted)}
+.form-card{display:grid;gap:18px;padding:22px 20px;border-color:#151515}
+.form-card>*{min-width:0}
+.form-card h2{scroll-margin-top:calc(var(--hdr) + 40px)}
+.need-line{padding:11px 14px;border-radius:var(--r-s);background:var(--hi);color:var(--on-hi);font-weight:600;font-size:.95rem}
+.ct-bar{height:4px;border-radius:2px;background:var(--line);overflow:hidden}
+.ct-bar i{display:block;height:100%;width:8%;background:var(--ink);transition:width .4s var(--ease)}
+.form-down{padding:6px 0 4px}
+@media (min-width:940px){
+  .ct .wrap{grid-template-columns:minmax(0,1fr) minmax(0,520px);column-gap:64px}
+  .ct .stage-obj{align-self:start;margin-bottom:56px}
+  .form-card{padding:28px}
+}
+.lp-form h2:not(.h3){font-size:clamp(2.6rem,10vw,4rem)}
+/* Wix form renderer classes (form-*) inside #quote */
+#quote{min-height:300px}
+#quote .form,#quote .form-fields{display:flex;flex-direction:column;gap:20px}
+#quote .form-step{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+#quote .form-step-title{font-size:1.2rem;font-weight:700;margin:0}
+#quote .form-step-count{color:var(--muted);font-size:.88rem;white-space:nowrap}
+#quote .form-fields{border:0;margin:0;padding:0;min-width:0}
+#quote .form-field{display:flex;flex-direction:column;gap:10px}
+#quote .form-label{font-weight:600}
+#quote .form-control{width:100%;min-height:52px;padding:12px 14px;border-radius:var(--r-s);border:1.5px solid var(--line-2);background:var(--field);color:var(--ink);font:inherit;transition:border-color .2s var(--ease)}
+#quote textarea.form-control{min-height:96px;resize:vertical}
+#quote .form-control:focus{outline:2px solid var(--ink);outline-offset:-1px;border-color:var(--ink)}
+#quote .form-choices{display:flex;flex-wrap:wrap;gap:8px}
+#quote .form-choice{position:relative;display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:0 15px 0 13px;border:1.5px solid var(--line-2);border-radius:999px;background:var(--surface);cursor:pointer;font-weight:600;font-size:.97rem;transition:border-color .15s var(--ease),background-color .15s var(--ease)}
+#quote .form-choice:hover{border-color:var(--ink)}
+#quote .form-choice input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+#quote .form-choice:has(input:focus-visible){outline:2px solid var(--ink);outline-offset:2px}
+#quote .form-choice::before{content:"";width:18px;height:18px;flex:none;border-radius:50%;border:1.5px solid var(--muted);background:var(--field)}
+#quote .form-field--checkboxGroup .form-choice::before{border-radius:5px}
+#quote .form-choice--selected{border-color:var(--ink);background:var(--hi)}
+#quote .form-choice--selected::before{border-color:var(--ink);background:var(--ink)}
+#quote .form-choice--selected::after{content:"";position:absolute;left:18px;top:50%;width:9px;height:5px;margin-top:-4.5px;border-left:2px solid var(--hi);border-bottom:2px solid var(--hi);transform:rotate(-45deg)}
+#quote .form-actions{display:flex;gap:10px;padding-top:4px}
+#quote .form-submit,#quote .form-next,#quote .form-back{min-height:52px;border-radius:var(--r-s);font:inherit;font-weight:700;cursor:pointer;border:1.5px solid transparent}
+#quote .form-submit,#quote .form-next{flex:1;background:var(--cta);color:var(--on-cta)}
+#quote .form-submit:hover,#quote .form-next:hover{background:var(--cta-hover)}
+#quote .form-back{background:none;border-color:var(--line-2);color:var(--ink);padding:0 20px}
+#quote .form-help{color:var(--muted);font-size:.9rem}
+#quote .form-error,#quote .form-form-error{color:#A3271B;font-size:.92rem;font-weight:600}
+#quote .form-control[aria-invalid="true"]{border-color:#A3271B}
+#quote .form-loading,#quote .form-closed{color:var(--muted);padding:24px 0}
+#quote .form-submit[disabled]{opacity:.7;cursor:progress}
+#quote .form-success{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:32px 12px}
+@media (max-width:479px){#quote .form-choice{flex:1 1 auto}}
+
+/* ---------- 12. Footer ---------- */
+.ftr{padding:52px 0 26px;border-top:1px solid var(--line);font-size:.92rem}
+.ftr-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px 20px}
+.ftr-main{display:grid;gap:8px;align-content:start}
+.ftr-main p{color:var(--muted)}
+.ftr-col b{display:block;margin-bottom:6px}
+.ftr-col a{display:flex;align-items:center;min-height:40px;padding-block:4px;line-height:1.3;font-weight:500;text-decoration:none;color:var(--muted)}
+.ftr-col a:hover{color:var(--ink);text-decoration:underline}
+.ftr-base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;margin-top:36px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted)}
+.ftr-base a{font-weight:500}
+.ftr-bare{padding-top:26px;border-top:0}
+.ftr-bare .ftr-base{margin-top:0}
+/* A phone: contact first, across both columns, then pages beside towns */
+@media (max-width:759px){
+  .ftr-main,.ftr-contact{order:-1;grid-column:1/-1}
+  .ftr-contact{display:grid;grid-template-columns:subgrid;grid-auto-flow:dense}
+  .ftr-contact b,.ftr-contact a[href^=mailto]{grid-column:1/-1}
+}
+@media (max-width:379px){.ftr{font-size:.86rem}.ftr-grid{column-gap:14px}}
+@media (min-width:760px){.ftr-grid{grid-template-columns:repeat(3,auto);justify-content:space-between;gap:36px}.ftr-main{grid-column:1/-1}}
+@media (min-width:940px){.ftr-grid{grid-template-columns:repeat(4,auto)}.ftr-main{grid-column:auto}}
+
+/* ---------- 13. Motion ---------- */
+/* Everything plays once and never loops: the van and its phone arrive, the story plays, the pages are dealt out, prices roll,
+   the pay line draws, the text thread comes in. site.js adds .in when something is on screen. Visitors who ask for less motion get none of it. */
+.reel-c{display:inline-block;position:relative;clip-path:inset(0 -.25em)}
+.reel-g{visibility:hidden}
+.reel-s{position:absolute;left:0;top:0;will-change:transform}
+.reel-s i{display:block;padding:0;border:0;font:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 @media (prefers-reduced-motion:no-preference){
+  html:focus-within{scroll-behavior:smooth}
+  /* Going from page to page is a short fade, with the header staying put. */
+  @view-transition{navigation:auto}
+  .hdr{view-transition-name:hdr}
+  ::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}
+
   @keyframes drive{from{transform:translateX(115%)}to{transform:none}}
   @keyframes spin{from{transform:rotate(1100deg)}to{transform:none}}
   @keyframes brake{0%,72%{transform:none}84%{transform:rotate(-1.1deg) translateY(3px)}94%{transform:rotate(.35deg)}100%{transform:none}}
   @keyframes phonein{from{transform:translateY(105%)}to{transform:none}}
-  .js .van{animation:drive 1.25s cubic-bezier(.12,.72,.2,1) .1s both}
-  .js .wheel{animation:spin 1.25s cubic-bezier(.12,.72,.2,1) .1s both}
-  .js .van-body{transform-box:fill-box;transform-origin:18% 100%;animation:brake 1.7s ease-in-out .1s both}
-  .js .hp{animation:phonein .6s var(--ease) 1.15s both}
-}
+  .js:not(.parked) .van{animation:drive 1.25s cubic-bezier(.12,.72,.2,1) .1s backwards}
+  .js:not(.parked) .wheel{animation:spin 1.25s cubic-bezier(.12,.72,.2,1) .1s backwards}
+  .js:not(.parked) .van-body{transform-box:fill-box;transform-origin:18% 100%;animation:brake 1.7s ease-in-out .1s backwards}
+  .js:not(.parked) .hp{animation:phonein .6s var(--ease) 1.15s backwards}
 
-/* The story and the video button beside it */
-.story-side{display:grid;gap:26px;width:100%;max-width:540px}
-.watch{display:flex;align-items:center;gap:14px;width:fit-content;padding:6px 18px 6px 6px;border:1.5px solid var(--line-2);border-radius:12px;text-decoration:none;font-size:.9rem;color:var(--muted);transition:border-color .15s var(--ease)}
-.watch:hover{border-color:var(--hi)}
-.watch img{width:104px;height:59px;object-fit:cover;border-radius:7px}
-.watch span{display:grid}.watch b{color:var(--ink);font-size:1rem}
-.vbox{border:0;padding:0;margin:auto;background:transparent;max-width:none;max-height:none;overflow:visible}
-.vbox::backdrop{background:rgba(8,8,8,.88)}
-.vbox video{display:block;width:min(92vw,1100px,calc(82vh*16/9));aspect-ratio:16/9;border-radius:12px;background:#151515}
-.vbox.tall video{width:min(92vw,calc(80svh*9/16));aspect-ratio:9/16}
-.vbox .btn{display:flex;margin:12px 0 0 auto;color:#EDEAE6;border-color:#A8A49E;background:#151515}
-
-/* Packages. The little pages in the tray are the pages you get: 3, 5 or 8. They are dealt out once, when the card comes into view. */
-.pkgs{padding-top:0}
-.card.pkg{border-radius:14px}
-.sheets{display:flex;gap:5px;height:46px;margin-bottom:6px}
-.sheets i{flex:0 1 30px;border:1.5px solid var(--ink);border-radius:3px;background:linear-gradient(var(--ink),var(--ink)) 0 0/100% 7px no-repeat,linear-gradient(var(--line-2),var(--line-2)) 4px 14px/55% 3px no-repeat,linear-gradient(var(--line-2),var(--line-2)) 4px 21px/70% 3px no-repeat,linear-gradient(var(--line-2),var(--line-2)) 4px 28px/40% 3px no-repeat,var(--surface)}
-.pop .sheets i{background-color:#FFE9A8}
-.sheets i:first-child{background:linear-gradient(var(--ink),var(--ink)) 0 0/100% 7px no-repeat,linear-gradient(var(--ink),var(--ink)) 4px 13px/calc(100% - 8px) 13px no-repeat,linear-gradient(var(--line-2),var(--line-2)) 4px 32px/60% 3px no-repeat,var(--surface)}
-.pkg h3{font-size:1.35rem}
-a.pkg{text-decoration:none;color:var(--ink);transition:transform .2s var(--ease),border-color .2s var(--ease)}
-.pkg-more{margin-top:auto;padding-top:6px;font-weight:700;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
-a.pkg:hover .pkg-more{text-decoration-thickness:3px}
-@media (prefers-reduced-motion:no-preference){
   @keyframes deal{from{opacity:0;transform:translate(-26px,8px) rotate(-14deg)}to{opacity:1;transform:none}}
   .js .rv:not(.in) .sheets i{opacity:0}
-  .js .rv.in .sheets i{animation:deal .38s var(--ease) calc(.25s + var(--i)*70ms) both}
-}
-/* Home page cards on a phone: name and price on one line, facts side by side, so three fit in about two screens. */
-@media (max-width:759px){
-  .mini{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:20px}
-  .mini>*{grid-column:1/-1}
-  .mini h3{grid-column:1;font-size:1.5rem;align-self:end}.mini .price{grid-column:2;grid-row:2;font-size:2.7rem}
-  .mini .pkg-start{grid-column:1/-1;margin:0;text-align:right}
-  .mini .pitch{margin:2px 0 8px}
-  .mini .item-s{grid-template-columns:1fr 1fr;column-gap:16px}
-}
-.mo{margin-top:26px;border-top:2px solid var(--ink)}
-.mo-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;padding:20px 0;border-bottom:1px solid var(--line-2);align-items:baseline}
-.mo-row h3{font-size:1.35rem}
-.mo-when{grid-column:1;font-weight:700;font-size:.95rem}
-.mo-d{grid-column:1/-1}
-.mo-row .price{grid-column:2;grid-row:1/3;font-size:2.5rem;align-self:start}
-@media (min-width:900px){
-  .mo-row{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) 190px;column-gap:40px}
-  .mo-d{grid-column:2;grid-row:1/3;align-self:center;max-width:52ch}.mo-row .price{grid-column:3;align-self:center;justify-content:flex-end}
-}
-/* What one job is worth: one tap, the visitor's own number, counted out in tally marks. */
-.payback{display:grid;gap:14px;margin-top:40px}
-.payback-q{font-family:var(--display);font-weight:800;font-size:1.9rem;line-height:1}
-.payback .chips-row{flex-wrap:wrap;overflow:visible}
-.payback .pick{min-height:46px;padding:0 16px;font-size:.98rem}
-.payback-a{font-weight:600;font-size:1.12rem;min-height:3.3em}
-.payback-a b{font-weight:800}
-.tally{height:40px;width:auto;overflow:visible;fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round}
-.tally path{stroke-dasharray:60;stroke-dashoffset:0;animation:stroke .22s ease-out calc(var(--i)*.13s) both}
-@keyframes stroke{from{stroke-dashoffset:60}to{stroke-dashoffset:0}}
-@media (min-width:900px){
-  .payback{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);column-gap:48px;align-items:center}
-  .payback-q,.payback .chips-row,.payback>.fine{grid-column:1}
-  .tally-w{grid-column:2;grid-row:1/2;align-self:end;min-height:40px}.payback-a{grid-column:2;grid-row:2/4;min-height:3.3em;align-self:start}
-}
-.paper .stamp{margin-top:36px;background:var(--surface)}
+  .js .rv.in .sheets i{animation:deal .38s var(--ease) calc(.15s + var(--i)*60ms) backwards}
+  .sheets i{transition:transform .22s var(--ease) calc(var(--i)*30ms)}
+  .pkg:hover .sheets i{transform:translateY(-5px)}
+  @keyframes arrive{0%,60%{box-shadow:0 0 0 6px var(--ink)}100%{box-shadow:0 0 0 0 var(--ink)}}
+  .pkg:target{animation:arrive 1.8s ease-out .3s backwards}
 
-/* The close: how it goes, as the text thread it is */
-.talk .wrap{display:grid;gap:34px}
-.talk-me{display:grid;gap:16px;align-content:start}
-.talk-main{display:grid;gap:18px;min-width:0}
-.thread{list-style:none;margin:0;padding:0;display:grid;gap:8px;justify-items:start}
-.thread li{max-width:min(100%,31rem);padding:13px 17px;border-radius:20px 20px 20px 5px;background:#2B2926;transform-origin:0 100%}
-.thread b{display:block}
-.draft{justify-self:end;display:grid;gap:6px;justify-items:end;max-width:min(92%,29rem);margin-top:6px}
-.draft span{font-size:.84rem;color:var(--muted);font-weight:600}
-.draft p{padding:13px 17px;border-radius:20px 20px 5px 20px;background:var(--hi);color:var(--on-hi);font-weight:600;overflow-wrap:anywhere}
-.talk-main .tf{margin-top:8px}
-@media (min-width:900px){.talk .wrap{grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:80px}}
-@media (prefers-reduced-motion:no-preference){
+  @keyframes wipe{from{transform:scaleX(0)}to{transform:none}}
+  @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @keyframes tap{0%{transform:none;box-shadow:0 0 0 0 rgba(30,79,216,.55)}35%{transform:scale(.95)}100%{transform:none;box-shadow:0 0 0 14px rgba(30,79,216,0)}}
+  @keyframes ring{from{opacity:.75;transform:none}to{opacity:0;transform:scale(1.9)}}
+  .story[data-step="2"] .sc-2>*{animation:rise .45s var(--ease) both}
+  .story[data-step="2"] .sc-h{animation:wipe .5s var(--ease) .25s both}
+  .story[data-step="2"] .sc-h.s{animation-delay:.35s}
+  .story[data-step="2"] .sc-tiles{animation-delay:.55s}
+  .story[data-step="2"] .sc-li{animation-delay:.75s}
+  .story[data-step="2"] .sc-li.s{animation-delay:.85s}
+  .story[data-step="2"] .sc-cta{animation:rise .45s var(--ease) 1.05s both,tap .6s var(--ease) 2.1s}
+  .story[data-step="3"] .sc-ring::before{animation:ring 1.5s ease-out .25s 2}
+  .story[data-step="3"] .sc-ring::after{animation:ring 1.5s ease-out .75s 2}
+
+  .js .payline.rv:not(.in) li{opacity:0;transform:translateY(10px)}
+  .js .payline.rv:not(.in) li::after{transform:scale(0)}
+  .js .payline.rv.in li{transition:opacity .5s var(--ease) calc(var(--i)*.3s),transform .5s var(--ease) calc(var(--i)*.3s)}
+  .js .payline.rv.in li::after{transition:transform .45s var(--ease) calc(var(--i)*.3s + .25s)}
+
   @keyframes bubble{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
   .js .thread.rv:not(.in) li{opacity:0}
-  .js .thread.rv.in li{animation:bubble .36s var(--ease) calc(var(--i)*.55s) both}
+  .js .thread.rv.in li{animation:bubble .36s var(--ease) calc(var(--i)*.55s) backwards}
+  .js .msgs p:not(.msgs-top){animation:bubble .34s var(--ease) calc(.5s + var(--i)*.6s) backwards}
+
+  @keyframes stroke{from{stroke-dashoffset:60}to{stroke-dashoffset:0}}
+  .tally path{stroke-dasharray:60;animation:stroke .22s ease-out calc(var(--i)*.13s) backwards}
+
+  .js .phone.rv:not(.in) .ps>*{opacity:0}
+  .js .phone.rv.in .ps>*{animation:rise .5s var(--ease) backwards}
+  .js .phone.rv.in .ps>:nth-child(2){animation-delay:.08s}
+  .js .phone.rv.in .ps>:nth-child(3){animation-delay:.16s}
+  .js .phone.rv.in .ps>:nth-child(4){animation-delay:.24s}
+  .js .phone.rv.in .ps>:nth-child(5){animation-delay:.32s}
+  .js .phone.rv.in .ps>:nth-child(6){animation-delay:.4s}
+  .ps.swap .ps-h,.ps.swap .ps-svc li,.ps.swap .ps-kicker,#quote .form-fields.enter{animation:rise .3s var(--ease)}
+
+  /* "What's included" and "Need more done each month?" open smoothly where the browser can. */
+  details::details-content{height:0;overflow:clip;transition:height .28s var(--ease),content-visibility .28s allow-discrete}
+  details[open]::details-content{height:auto}
 }

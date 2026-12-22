@@ -4,62 +4,27 @@
 
 <!-- AD LANDING PAGE for Google Search ads. No menu on purpose: every button texts Andrew or goes to the form.
      Kept out of the sitemap and search (noindex) so it never competes with the town pages.
-     Five parts only: the promise, how a site gets calls, how working together goes, who Andrew is, text or send the form. -->
+     Four parts only: the promise, how a site gets calls, who Andrew is and how it goes, text or send the form. -->
 
-<section class="hero lp-hero"><div class="wrap story lp-story" id="story" data-step="2">
-  <div class="hero-copy">
-    <p class="eyebrow">Websites for contractors</p>
-    <h1>Get a website that makes your phone ring.</h1>
-    <p class="lede">People search for a contractor near them. If they can’t find you, they call someone else. Fix that fast.</p>
-    {{textcta lp}}
-  </div>
-  {{lpphone}}
-  <div class="lp-how">
-    <h2 class="h3">How a good website gets you jobs</h2>
-    {{lpsteps}}
-  </div>
-</div></section>
+{{hero lp}}
 
-<section class="sec band" aria-labelledby="how-h"><div class="wrap">
-  <div class="sec-head rv"><h2 id="how-h">Three steps. That’s it.</h2><p class="muted">For roofers, plumbers, HVAC, electricians, landscapers, remodelers, painters and concrete crews.</p></div>
-  <ol class="steps">
-    <li class="rv"><span class="num">1</span><h3>We talk</h3><p class="muted">Text me about your business. I give you a plan and a flat price.</p></li>
-    <li class="rv"><span class="num">2</span><h3>I build it</h3><p class="muted">You see your site first. Nothing goes live until you say yes.</p></li>
-    <li class="rv"><span class="num">3</span><h3>Your phone rings</h3><p class="muted">Your site goes live. It’s in your name, and it’s yours.</p></li>
-  </ol>
-</div></section>
+{{story lp}}
 
-<section class="sec" aria-labelledby="me-h"><div class="wrap me">
-  <div class="prose rv">
-    <h2 id="me-h">You work with me, not a call center.</h2>
-    <p class="muted">I’m Andrew Calles. Calles Group is me, based in Elgin. I pick up the phone, I build your site, and I’m here after it launches.</p>
-  </div>
-  <ul class="facts-list rv">
-    <li>I reply in under an hour, 7 AM to 9 PM</li>
-    <li>A flat price in writing before any work starts</li>
-    <li>Your website stays in your name</li>
-    <li>Local: Elgin, the Fox Valley and Chicagoland</li>
-    <li>Hablo español</li>
-  </ul>
-</div></section>
+{{thread lp}}
 
-<section class="sec band lp-book" id="book" aria-labelledby="book-h"><div class="wrap narrow">
-  <div class="sec-head"><h2 id="book-h">Text me about your business.</h2><p class="muted">Or send the form and I’ll text you back. No pressure.</p></div>
-  <div class="ct-main">
+<section class="hero stage ct lp-form" id="book" aria-labelledby="book-h"><div class="wrap">
+  <div class="stage-copy hero-copy ct-intro">
+    <h2 id="book-h">Text me about your business.</h2>
+    <p class="lede">Or send the form and I'll text you back. No pressure.</p>
     <span id="details"></span>
     {{textcta here}}
-    <h3 class="h3 ct-or" id="form">Or use the contact form</h3>
-    <div class="card form-card" id="formCard">
-      <div class="ct-bar" aria-hidden="true"><i id="ctBar"></i></div>
-      <!-- WIX FORM MOUNT: the same quote form as contact.html. Do not rebuild it. -->
-      <div id="quote"></div>
-      <noscript><p>The form needs JavaScript. Call or text {{phone}}. I reply in under an hour, 7 AM to 9 PM.</p></noscript>
-    </div>
-    <p class="small muted ct-fine">By sending, you agree Andrew can text you about your request. Reply STOP anytime. See the <a href="/privacy-policy.html">privacy policy</a>.</p>
-    <div class="other-ways">
-      <h3 class="h3">Rather call or email?</h3>
-      {{ways}}
-    </div>
+  </div>
+  <div class="stage-obj ct-main">{{quotecard}}</div>
+  <div class="stage-road ct-after">
+    <h3>Who I build for</h3>
+    <p class="muted">Roofers, plumbers, HVAC, electricians, landscapers, remodelers, painters and concrete crews in Elgin, the Fox Valley and Chicagoland.</p>
+    <h3>Rather call or email?</h3>
+    {{ways}}
   </div>
 </div></section>
 

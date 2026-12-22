@@ -2,20 +2,20 @@
  "description": "Type your business name and see a sample website for your trade. Then add up a flat-price estimate. Text Andrew, reply in under an hour.",
  "nav": "", "crumb": "Sample site", "scripts": "<script src=\"/assets/tools.js\" defer></script>\n"} -->
 
-<section class="hero hero-home" id="top"><div class="wrap">
-  <div class="hero-copy">
+<section class="hero stage demo-top" id="top"><div class="wrap">
+  <div class="stage-copy hero-copy">
+    {{crumbs}}
     <p class="hello" id="hello" hidden></p>
     <h1>See a sample site with your business name.</h1>
-    <p class="lede">Type your business name and pick your trade. The phone shows a sample home page. Then add up what a website costs.</p>
-    <form class="try" id="demoForm" action="/contact.html" autocomplete="off">
-      <label class="try-l" for="dBiz">Your business name</label>
-      <input class="try-in" id="dBiz" name="biz" type="text" maxlength="40" placeholder="Type your business name" enterkeyhint="done" autocapitalize="words" spellcheck="false">
-      <span class="try-l" id="dTradeL">Your trade</span>
-      <div class="chips-row" id="dTrades" role="group" aria-labelledby="dTradeL"><noscript>Turn on JavaScript to try the sample.</noscript></div>
-    </form>
-    <div class="tf-wrap" data-demo-text>{{textcta}}</div>
+    <p class="lede">Type your name, pick your trade and watch the phone. Then add up what it costs.</p>
   </div>
-  <div class="demo" id="demo">
+  <form class="plate" id="demoForm" action="/contact.html" autocomplete="off">
+    <label for="dBiz">Your business name</label>
+    <input id="dBiz" name="biz" type="text" maxlength="40" placeholder="Type your business name" enterkeyhint="done" autocapitalize="words" spellcheck="false">
+    <span class="plate-l" id="dTradeL">Your trade</span>
+    <div class="chips-row" id="dTrades" role="group" aria-labelledby="dTradeL"><noscript>Turn on JavaScript to try the sample.</noscript></div>
+  </form>
+  <div class="stage-obj demo" id="demo">
     <div class="phone rv"><div class="ps" id="ps" data-pal="0" aria-label="Sample website">
       <div class="ps-bar"><b class="ps-name" id="psName">Your Business Name</b><span class="ps-menu" aria-hidden="true"></span></div>
       <div class="ps-hero">
@@ -28,18 +28,20 @@
       <p class="ps-rev"><span class="ps-stars" aria-hidden="true">&#9734;&#9734;&#9734;&#9734;&#9734;</span><span id="psRev">Your Google reviews show here</span></p>
       <p class="ps-foot" id="psFoot">Serving Elgin and nearby towns</p>
     </div></div>
-    <div class="tune">
-      {{swatches}}
-      <label class="town"><span>Town</span><input id="dTown" name="town" type="text" maxlength="28" value="Elgin" autocapitalize="words" spellcheck="false" form="demoForm"></label>
-    </div>
+  </div>
+  <div class="tune">
+    {{swatches}}
+    <label class="town"><span>Town</span><input id="dTown" name="town" type="text" maxlength="28" value="Elgin" autocapitalize="words" spellcheck="false" form="demoForm"></label>
     <p class="small muted demo-note">This is a sample. Your real site is designed around your own photos, services and colors.</p>
   </div>
+  <div class="tf-wrap" data-demo-text>{{textcta}}</div>
 </div></section>
 
-<section class="sec band" id="price" aria-labelledby="price-h"><div class="wrap">
-  <div class="sec-head"><h2 id="price-h">What it costs.</h2><p class="muted">Flat prices. You get your exact price in writing before any work starts.</p></div>
+<section class="sec paper" id="price" aria-labelledby="price-h"><div class="wrap">
+  <div class="sec-head"><h2 id="price-h">What it costs.</h2><p class="muted">Tap a website and any extras. Your total adds up as you go.</p></div>
   {{lineitems}}
-  <div class="stamp-row">{{stamp}}<a class="more-link" href="/pricing.html">Compare the packages side by side</a></div>
+  {{offer}}
+  <p class="sec-end"><a href="/pricing.html">Compare the packages</a></p>
 </div></section>
 
-{{cta Like what you see? Let's build the real one. | Tell me about your business. I reply {{reply}}.}}
+{{cta Like what you see? Let's build the real one. | Tell me about your business and I'll take it from there.}}

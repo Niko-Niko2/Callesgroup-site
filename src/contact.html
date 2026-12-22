@@ -2,39 +2,21 @@
  "description": "Text Andrew at 312-600-0590 about a website, Brand Kit, care plan or ads in Elgin, IL, or send the form. I reply in under an hour, 7 AM to 9 PM.",
  "nav": "contact", "crumb": "Contact"} -->
 
-<section class="ct" aria-label="Text Andrew or send a message"><div class="wrap ct-grid">
-  <div class="ct-intro">
-    <p class="eyebrow">Contact</p>
-    <h1>Let's talk about your business.</h1>
-    <p class="need-line" id="needLine" hidden></p>
-    <ol class="trust">
-      <li><span class="num">1</span>Text me or send the form</li>
-      <li><span class="num">2</span>Get a plan and a price</li>
-      <li><span class="num">3</span>You decide, no pressure</li>
-    </ol>
-    <p class="fast"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12"/><path d="M16 9v7l5 3"/></svg><span><b>I reply in under an hour, 7 AM to 9 PM.</b> From Andrew, not a bot.</span></p>
-  </div>
-
-  <div class="ct-main">
-    <!-- TEXT FIRST: the "Text Andrew" button, then the contact form right under it.
-         #book and #details are old link targets; they land here too. -->
-    <span id="book"></span><span id="details"></span>
-    <h2 class="sr">Text Andrew</h2>
+<!-- TEXT FIRST: the "Text Andrew" button, then the contact form right beside it (under it on a phone). -->
+<section class="hero stage ct" aria-label="Text Andrew or send the form"><div class="wrap">
+  <div class="stage-copy hero-copy ct-intro">
+    {{crumbs}}
+    <!-- #book and #details are old link targets. -->
+    <h1 id="book">Let's talk about your business.</h1>
+    <p class="lede" id="details">Text me or send the form. You get a plan and a flat price in writing.</p>
     {{textcta here}}
-
-    <h2 class="h3 ct-or" id="form">Or use the contact form</h2>
-    <div class="card form-card" id="formCard">
-      <div class="ct-bar" aria-hidden="true"><i id="ctBar"></i></div>
-      <!-- WIX FORM MOUNT: Wix installs the quote form (ID 8b564ebe-a6cc-4e87-8255-c3ebdfde4c20) here. Do not rebuild it. -->
-      <div id="quote"></div>
-      <noscript><p>The quote form needs JavaScript. Call or text {{phone}}, or email {{email}}. I reply {{reply}}.</p></noscript>
-    </div>
-    <p class="small muted ct-fine">By sending, you agree Andrew can text you about your request. Reply STOP anytime. See the <a href="/privacy-policy.html">privacy policy</a>.</p>
-
-    <div class="other-ways">
-      <h2 class="h3">Rather call or email?</h2>
-      {{ways}}
-    </div>
+  </div>
+  <div class="stage-obj ct-main">{{quotecard}}</div>
+  <div class="stage-road ct-after">
+    <h2 class="h3">What happens next</h2>
+    <ol class="next"><li>I read it and reply with any questions.</li><li>You get a plan and a flat price.</li><li>You decide. No pressure.</li></ol>
+    <h2 class="h3">Rather call or email?</h2>
+    {{ways}}
   </div>
 </div></section>
 
