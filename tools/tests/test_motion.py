@@ -131,6 +131,7 @@ def every_page(br, pages):
         check("nothing left rolling on " + page, cells() == 0, str(cells()))
         check("nothing hidden on " + page, pg.evaluate("[...document.querySelectorAll('.rv')].filter(e=>e.offsetParent&&!e.closest('details:not([open])')&&e.getBoundingClientRect().left<innerWidth-8&&getComputedStyle(e).opacity!=='1').length") == 0)  # plans inside a closed "Need more?" wait for the tap
         check("no sideways scroll on " + page, pg.evaluate("document.documentElement.scrollWidth-document.documentElement.clientWidth") == 0)
+        check("no word loses the space beside it on " + page, pg.evaluate("[...document.querySelectorAll('.nb')].filter(e=>/flex|grid/.test(getComputedStyle(e.parentElement).display)&&[...e.parentElement.childNodes].some(n=>n.nodeType===3&&n.nodeValue.trim())).map(e=>e.parentElement.textContent.trim().slice(0,60))") == [])
         check("curly quotes in the text on " + page, pg.evaluate("(()=>{const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n,b=[];while(n=w.nextNode())if(/['\"]/.test(n.nodeValue)&&!n.parentElement.closest('script,style,#quote,noscript'))b.push(n.nodeValue.trim());return b})()") == [])
     check("no page errors on " + pages[0] + " and on", not errs, str(errs[:4]))
 

@@ -108,10 +108,10 @@
       });
       if (auto && n < steps.length) stTimer = setTimeout(function () { go(n + 1, true); }, 3000);
     };
-    steps.forEach(function (li) {
-      li.tabIndex = 0;
+    steps.forEach(function (li) {  // the whole step can be tapped; its heading becomes a real button for keyboards and screen readers
+      var h = li.querySelector("h3"), b = d.createElement("button");
+      b.type = "button"; b.textContent = h.textContent; h.textContent = ""; h.appendChild(b);
       li.addEventListener("click", function () { go(+li.dataset.s); });
-      li.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(+li.dataset.s); } });
     });
     if (!reduce && "IntersectionObserver" in window) {
       go(0);

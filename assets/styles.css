@@ -59,7 +59,8 @@ h2{font-size:clamp(2.3rem,8.6vw,3.4rem)}
 h3,.h3{font-size:1.2rem;font-weight:700;line-height:1.25;letter-spacing:-.01em}
 p{margin:0}
 p,.item-d,.thread li{text-wrap:pretty}
-.lede,.pitch,.ticks li,.payline p,.sec-head p,.close-t p,.ftr-main p{text-wrap:balance}
+.lede,.pitch,.ticks li,.payline p,.sec-head p,.close-t p,.talk-me p,.story-steps p,.plain li,.ftr-main p,.small,.fine,.note-line,.item-d,.rate-d,.ad-note p,.offer p,.stage-road p,.plate-n,.need-line{text-wrap:balance}
+@media (min-width:760px){.acc-in p,.duo p{text-wrap:balance}}
 b,strong{font-weight:700}
 ul,ol{margin:0;padding:0;list-style:none}
 ::selection{background:var(--hi);color:var(--on-hi)}
@@ -173,13 +174,15 @@ ul,ol{margin:0;padding:0;list-style:none}
 .open .hero-copy{max-width:34rem}
 .stage .wrap{display:grid;grid-template-columns:minmax(0,1fr)}
 .stage .wrap::before{content:"";grid-area:1/1/2/-1;margin-inline:calc(50% - 50vw);background:var(--hi)}
-.stage-copy{grid-area:1/1/2/2;position:relative;padding-block:20px 84px}
+.stage-copy{grid-area:1/1/2/2;position:relative;padding-block:20px 84px;background:var(--hi)}  /* its own yellow, so contrast checkers can see it */
 .stage-obj{position:relative;z-index:1;margin-top:-52px;min-width:0}
 .stage-road{padding-block:26px 44px}
 .say{font-size:1.15rem;font-weight:600;line-height:1.45;max-width:36ch;text-wrap:balance}
 /* The strip of road with links to the parts of a long page */
 /* When the next section is graphite too, the road simply runs on */
 .stage+.sec:not(.paper,.band){padding-top:clamp(20px,3vw,36px)}
+/* The same yellow block further down a page (contractors) needs its own headroom */
+.sec+.stage .stage-copy{padding-top:46px}
 .jump{background:#151515}
 .jump .wrap{display:flex;flex-wrap:wrap;gap:0 22px;padding-block:4px}
 .jump a{display:flex;align-items:center;min-height:46px;font-weight:600;font-size:.95rem;text-decoration:none}
@@ -194,6 +197,8 @@ ul,ol{margin:0;padding:0;list-style:none}
   .stage-copy h1{font-size:min(7.4vw,5.2rem);line-height:.96}
   .stage-obj{grid-area:1/2/3/3;align-self:end;margin:44px 0 36px}
   .stage-road{grid-area:2/1/3/2;padding-block:38px 46px}
+  .sec+.stage .stage-copy{padding-top:64px}
+  .sec+.stage .stage-obj{margin-top:68px}
   .say{font-size:1.3rem}
 }
 
@@ -203,6 +208,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .lot-top .crumbs{margin-bottom:16px}
 .lot h1{line-height:.9}
 .lot-top h1{font-size:clamp(3.1rem,14.6vw,5.6rem);margin-bottom:20px}
+html[lang=es] .lot-top h1{font-size:clamp(2.6rem,12.9vw,5.2rem)}
 .lot-top h1.open-lines{line-height:1}
 .lot-van{position:relative;z-index:1;margin:26px -6px 0}
 .van{width:100%;height:auto;overflow:visible}
@@ -291,17 +297,20 @@ a.pkg:hover .pkg-more{text-decoration-thickness:3px}
 .sheets i:first-child{background:linear-gradient(var(--ink),var(--ink)) 0 0/100% 7px no-repeat,linear-gradient(var(--ink),var(--ink)) 4px 13px/calc(100% - 8px) 13px no-repeat,linear-gradient(var(--line-2),var(--line-2)) 4px 32px/60% 3px no-repeat,#fff}
 /* A phone: name and price on one line, facts side by side */
 @media (max-width:759px){
-  .pkg:not(.pk),.pk>label,.plan-a{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:14px;align-content:start}
+  .pkg:not(.pk),.pk>label,.plan-a{display:grid;grid-template-columns:minmax(min-content,1fr) auto;column-gap:14px;align-content:start}
   .pkg:not(.pk)>*,.pk>label>*,.plan-a>*{grid-column:1/-1}
-  .pkg .pkg-n,.plan-a h3{grid-column:1;align-self:end;font-size:1.55rem}
-  .pkg .price,.plan .price{grid-column:2;font-size:2.8rem;margin:12px 0 0}
-  .pkg .from{display:block;margin-bottom:2px;text-align:right;line-height:1}
+  .pkg:not(.pk)>.tag{grid-column:auto}
+  .pkg .pkg-n,.plan-a h3{grid-column:1;align-self:end;align-self:last baseline;font-size:1.55rem}
+  .pkg .price,.plan .price{grid-column:2;align-self:last baseline;font-size:2.8rem;margin:12px 0 0}
+  .pkg .price{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:baseline;column-gap:.17em}  /* "from" steps up a line where there is no room beside the price */
+  .pkg .from{line-height:1.1}
   .pkg-start{text-align:right}
   .pitch{margin:8px 0 12px}
   .mini .item-s,.pk .item-s{display:grid;grid-template-columns:1fr 1fr;column-gap:16px}
   .pkg>.btn{margin-top:18px}
-  .ads .pkg>.price,.plan .price{margin-top:0}
+  .ads .pkg>.price,.plan .price{margin-top:0;column-gap:0}
 }
+@media (max-width:359px){.pkg .pkg-n,.plan-a h3{font-size:1.3rem}.pkg .price,.plan .price{font-size:2.4rem}}
 /* Three across: every row of a card lines up with the same row in the next one */
 @media (min-width:760px){
   .pkgs{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 14px;margin-top:14px}
@@ -419,9 +428,10 @@ summary::after{content:"";flex:none;width:9px;height:9px;margin-right:5px;border
 /* ---------- 8. Story ---------- */
 /* A small phone plays search, site, call once when it comes into view (site.js sets data-step). Tapping a step shows its scene again.
    Nothing loops. With scripts off the phone shows the website scene and all three steps read as text. */
-.story{display:grid;gap:30px;justify-items:center}
-.story-side{display:grid;gap:26px;width:100%;max-width:560px}
-.story-phone{position:relative;width:min(236px,66vw);aspect-ratio:9/11.5}
+.story{display:grid;gap:28px;justify-items:center}
+.story>h2,.story-side{width:100%;max-width:560px}
+.story-side{display:grid;gap:26px}
+.story-phone{position:relative;width:min(236px,66vw);min-height:301px;aspect-ratio:9/11.5}
 .sc{position:absolute;inset:0;display:grid;align-content:start;gap:9px;padding:18px 14px;border-radius:26px;background:var(--field);opacity:0;transform:translateY(10px);transition:opacity .4s var(--ease),transform .4s var(--ease)}
 .story[data-step="0"] .sc-1,.story[data-step="1"] .sc-1,.story[data-step="2"] .sc-2,.story[data-step="3"] .sc-3{opacity:1;transform:none}
 .sc-search{display:flex;align-items:center;gap:8px;height:38px;margin-bottom:4px;padding:0 13px;border:1.5px solid var(--line-2);border-radius:999px;font-weight:600;font-size:.84rem}
@@ -457,29 +467,30 @@ summary::after{content:"";flex:none;width:9px;height:9px;margin-right:5px;border
 .story-steps li{position:relative;display:grid;gap:2px;padding:13px 0 13px 20px;border-left:2px solid var(--line-2)}
 .story-steps li::before{content:"";position:absolute;left:-2px;top:0;width:2px;height:0;background:var(--hi)}
 .story-steps h3{transition:color .3s var(--ease)}
+.story-steps button{padding:0;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-align:left;cursor:pointer}
 .js .story-steps li{cursor:pointer}
 .js .story-steps li:not(.on):not(:hover) h3{color:var(--muted)}
 .story-steps li.on::before{height:100%}
 .story.play .story-steps li.on::before{transition:height 3s linear}
 @media (min-width:760px){
-  .story{grid-template-columns:auto minmax(0,1fr);gap:clamp(40px,8vw,100px);align-items:center;justify-items:start}
-  .story-phone{width:290px}
+  .story{grid-template:auto 1fr/auto minmax(0,1fr);gap:26px clamp(40px,8vw,100px);justify-items:start}
+  .story>h2,.story-side{grid-column:2}
+  .story-phone{grid-area:1/1/3/2;align-self:center;width:290px}
 }
 @media (min-width:940px){
-  .story:not(.solo){grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:88px}
+  .story:not(.solo){grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:88px}
   .story:not(.solo) .story-phone{justify-self:center}
 }
 /* On its own in an opening (get found) */
 .story.solo{display:block}
-.solo .story-phone{margin-inline:auto}
-.solo .story-phone{aspect-ratio:9/10.4}
+.solo .story-phone{margin-inline:auto;aspect-ratio:9/10.4}
 @media (min-width:940px){.solo .story-phone{width:300px}}
 /* The intro video button beside the steps, and the box it opens */
 .watch{display:flex;align-items:center;gap:16px;width:fit-content;max-width:100%;text-decoration:none;font-size:.92rem;color:var(--muted)}
 .watch-p{position:relative;flex:none;border-radius:var(--r-s);overflow:hidden}
 .watch-p img{width:152px;height:86px;object-fit:cover}
 .watch-p::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1.5px var(--line-2);transition:box-shadow .15s var(--ease)}
-.watch-p::before{content:"";position:absolute;left:50%;top:50%;width:36px;height:36px;margin:-18px;border-radius:50%;background:#151515 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23EDEAE6' d='M9.5 7v10l8-5z'/%3E%3C/svg%3E") center/28px;transition:transform .18s var(--ease)}
+.watch-p::before{content:"";position:absolute;left:30%;top:50%;width:36px;height:36px;margin:-18px;border-radius:50%;background:#151515 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23EDEAE6' d='M9.5 7v10l8-5z'/%3E%3C/svg%3E") center/28px;transition:transform .18s var(--ease)}
 .watch:hover .watch-p::before{transform:scale(1.12)}
 .watch:hover .watch-p::after{box-shadow:inset 0 0 0 3px var(--hi)}
 .watch-t{display:grid}
@@ -507,7 +518,7 @@ summary::after{content:"";flex:none;width:9px;height:9px;margin-right:5px;border
 
 /* ---------- 9. The close and FAQ ---------- */
 /* How it goes, as the text thread it is. The visitor's own first text is already typed. */
-.thread{display:grid;gap:8px;justify-items:start}
+.thread{display:grid;gap:8px;justify-items:start;align-content:start}
 .thread li,.draft p,.msgs p:not(.msgs-top){padding:13px 17px;border-radius:20px 20px 20px 5px;background:#2B2926;overflow-wrap:anywhere}
 .thread li{max-width:min(100%,34rem);transform-origin:0 100%}
 .thread b{display:block}
@@ -698,7 +709,12 @@ summary::after{content:"";flex:none;width:9px;height:9px;margin-right:5px;border
 }
 .lp-form h2:not(.h3){font-size:clamp(2.6rem,10vw,4rem)}
 /* Wix form renderer classes (form-*) inside #quote */
-#quote{min-height:300px}
+/* The space the first step takes, held while the form loads, so nothing under it jumps */
+#quote{min-height:625px}
+@media (min-width:430px){#quote{min-height:570px}}
+@media (min-width:600px){#quote{min-height:410px}}
+@media (min-width:940px){#quote{min-height:465px}}
+.js #quote:empty::before{content:"Loading the form.";color:var(--muted)}
 #quote .form,#quote .form-fields{display:flex;flex-direction:column;gap:20px}
 #quote .form-step{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 #quote .form-step-title{font-size:1.2rem;font-weight:700;margin:0}

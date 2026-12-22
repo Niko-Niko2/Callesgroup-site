@@ -11,4 +11,4 @@ for F in wide tall; do
   ffmpeg -y -loglevel error -i $S/$F.mp4 -i $S/mix.wav -map 0:v -map 1:a -c:v libx264 -preset slow -crf 23 -maxrate 3M -bufsize 6M -pix_fmt yuv420p -c:a aac -b:a 160k -shortest -movflags +faststart $A/home-$F.mp4
   ffmpeg -y -loglevel error -ss 2.8 -i $A/home-$F.mp4 -frames:v 1 -q:v 3 $A/home-$F.jpg
 done
-ffmpeg -y -loglevel error -ss 17 -i $A/home-wide.mp4 -frames:v 1 -vf scale=456:-2 -q:v 5 $A/thumb.jpg  # the picture on the "Watch the video" button
+node render.js $S/thumb.png thumb && ffmpeg -y -loglevel error -i $S/thumb.png -vf scale=456:-2 -q:v 4 $A/thumb.jpg  # the picture on the "Watch the video" button

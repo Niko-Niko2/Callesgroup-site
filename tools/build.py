@@ -73,7 +73,7 @@ STR = {
            "logo": "3 propuestas, 2 rondas de cambios y todos los archivos.",
            "photos": "Voy a su negocio. Hasta 1 hora y 25 fotos editadas.",
            "groups": ("Extras", "Mantenimiento mensual"), "pages": "%s páginas",
-           "est": {"optional": "Opcional", "included": "Con todo sitio",
+           "est": {"optional": "Opcional", "included": "Con cada sitio web",
                    "incl": "Qué incluye", "plus": "Todo lo de %s, más:", "title": "Su estimado",
                    "total": "Total de un solo pago", "start": "Para empezar", "monthly": "Mantenimiento mensual", "bar": "Su estimado",
                    "fine": "Es un estimado, no una cotización. Su precio exacto se lo doy por escrito antes de empezar.",
@@ -194,7 +194,7 @@ def accordion(items, cls=""):
     out = ['<div class="acc %s">' % cls]
     for i, q, a in items:
         out.append(
-            '<div class="acc-item"><h3><button type="button" class="acc-btn" aria-expanded="false" aria-controls="a-%s" id="q-%s">%s%s</button></h3>'
+            '<div class="acc-item"><h3><button type="button" class="acc-btn" aria-expanded="false" aria-controls="a-%s" id="q-%s"><span>%s</span>%s</button></h3>'
             '<div class="acc-body" id="a-%s" role="region" aria-labelledby="q-%s"><div><div class="acc-in">%s</div></div></div></div>'
             % (i, i, esc(q), chev(), i, i, a))
     out.append("</div>")
@@ -366,11 +366,11 @@ def t_hero(kind="home"):
                         "People search for a contractor near them. If they can't find you, they call someone else. Fix that fast.",
                         crumb='<p class="crumbs">Websites for contractors</p>', cta="lp")
     if LANG == "es":
-        return van_hero(("Su nombre ya está en la camioneta.", "Póngalo en un sitio web."),
-                        "Soy Andrew, de Elgin. Hago sitios web para contratistas y negocios locales, los mantengo funcionando y, si quiere más llamadas, manejo sus anuncios. "
+        return van_hero(("Su nombre está en la camioneta.", "Póngalo en la web."),
+                        "Soy Andrew, de Elgin. Hago sitios web para contratistas y negocios locales, los mantengo en línea y manejo sus anuncios. "
                         "Precios fijos desde %s." % t_from("websites"))
     return van_hero(("Your name is on the van.", "Put it on a website."),
-                    "I'm Andrew, in Elgin. I build websites for contractors and local businesses, keep them running and, if you want more calls, run your ads. "
+                    "I'm Andrew, in Elgin. I build websites for contractors and local businesses, keep them online and run their ads. "
                     "Flat prices from %s." % t_from("websites"))
 
 
@@ -441,7 +441,7 @@ def monthly(price):
 def t_packs():
     """Home pages: the three website packages, then what is monthly, on one sheet."""
     ads = min(D["adPlans"]["plans"], key=lambda x: x["monthly"])
-    T = [("Plan de mantenimiento", "Con todo sitio", "Lo mantengo en línea, arreglo lo que falle y hago sus cambios. Cancele cuando quiera."),
+    T = [("Plan de mantenimiento", "Con cada sitio web", "Lo mantengo en línea, arreglo lo que falle y hago sus cambios. Cancele cuando quiera."),
          ("Anuncios", "Opcional", 'Facebook, Instagram y Google, para gente cerca de usted. <a href="#anuncios">Ver anuncios</a>')] if LANG == "es" else \
         [("Care plan", "With every website", 'I keep it online, fix anything broken and make your changes. Cancel anytime. <a href="/pricing.html#care">See care plans</a>'),
          ("Ads", "Optional", 'Facebook, Instagram and Google ads, shown to people nearby. <a href="/pricing.html#ads">See ads</a>')]
@@ -471,7 +471,7 @@ def t_thread(kind="home"):
 def t_watch():
     """The intro video as a small button. It opens in a box over the page (assets/site.js); without scripts it is a plain link to the file."""
     return ('<a class="watch" id="watch" href="/assets/video/home-wide.mp4" data-tall="/assets/video/home-tall.mp4"><span class="watch-p"><img src="/assets/video/thumb.jpg" width="152" height="86" alt="" loading="lazy"></span>'
-            '<span class="watch-t"><b>Watch the video</b>41 seconds, with sound</span></a>')
+            '<span class="watch-t"><b>Watch the video</b> 41 seconds, with sound</span></a>')
 
 
 def story_words():
@@ -508,9 +508,9 @@ def t_story(kind="home"):
     T = story_words()
     if kind == "lp":
         T["q"] = "roofer near me"
-    return ('<section class="sec" id="why" aria-labelledby="why-h"><div class="wrap story" id="story" data-step="2">%s'
-            '<div class="story-side"><h2 id="why-h">%s</h2>%s%s</div></div></section>'
-            % (story_phone(T), esc(T["h"]), story_steps(T), t_watch() if kind == "home" and LANG == "en" else ""))
+    return ('<section class="sec" id="why" aria-labelledby="why-h"><div class="wrap story" id="story" data-step="2"><h2 id="why-h">%s</h2>%s'
+            '<div class="story-side">%s%s</div></div></section>'
+            % (esc(T["h"]), story_phone(T), story_steps(T), t_watch() if kind == "home" and LANG == "en" else ""))
 
 
 def t_searchphone():
@@ -870,9 +870,10 @@ def render(slug, meta, body, schemas=()):
 
 
 def typo(page):
-    """Typography for the finished page: curly quotes and apostrophes, phone numbers and hours that never break across two lines,
+    """Typography for the finished page: curly quotes and apostrophes, phone numbers, hours and hyphenated words that never break across two lines,
     and one-letter words ("I", "a", Spanish "y", "o") that never get left behind at the end of a line.
-    Only the words between tags are touched, never a tag, a comment or a script. Text messages keep plain apostrophes, because they live in links."""
+    Only the words between tags are touched, never a tag, a comment or a script. Text messages keep plain apostrophes, because they live in links.
+    The no-break words sit in their own <span>, so in a flex row (a menu link, a question) wrap the whole text in a <span> or its spaces are lost."""
     out = []
     for bit in re.split(r"(<!--[\s\S]*?-->|<script\b[\s\S]*?</script>|<title>[^<]*</title>|<[^>]*>)", page):
         if not bit.startswith("<"):
@@ -880,6 +881,7 @@ def typo(page):
             bit = re.sub(r'(^|[\s(])"', "\\1\u201c", bit).replace('"', "\u201d")
             bit = re.sub(r"(\d{3}-\d{3}-\d{4}|\d+ AM (?:to|a) \d+ PM)", r'<span class="nb">\1</span>', bit)
             bit = re.sub(r"(?<![\w\u2019])([IAaYyOoEeUu]) (?=[\w$\u00bf])", "\\1\u00a0", bit)
+            bit = re.sub(r"(?<![\w/@.-])(\w+(?:-[A-Za-z]+)+)(?![\w/@-])", r'<span class="nb">\1</span>', bit)
         out.append(bit)
     return "".join(out)
 
