@@ -3,7 +3,10 @@
 (function () {
   var NEEDS = {{needs}};
   var need = window.CG_NEED = NEEDS[new URLSearchParams(location.search).get("need")];
-  if (need && need.label) { var l = document.getElementById("needLine"); l.textContent = "You're asking about " + need.label + ". You can change it in the form."; l.hidden = false; }
+  if (need && need.label) { var l = document.getElementById("needLine"); l.textContent = "You\u2019re asking about " + need.label + ". You can change it below."; l.hidden = false; }
+  // If the form can't load (Wix is down, or the connection drops), the card says what to do instead.
+  window.cgFormDown = function (down) { document.getElementById("formDown").hidden = !down; document.getElementById("quote").hidden = down; document.getElementById("formCard").classList.toggle("down", down); };
+  setTimeout(function () { if (!document.querySelector("#quote .form-field, #quote .form-success")) window.cgFormDown(true); }, 12000);
 })();
 </script>
 <script type="module">
@@ -28,6 +31,17 @@ store.setValue = (target, value) => {
   const field = store.getState().form?.fields?.find((f) => f.target === target);
   return setValue.call(store, target, field && field.control === "phone" ? toUSPhone(value) : value);
 };
+// Loading failed for good: no form, only an error. Loaded after all: back to the form.
+store.subscribe(() => { const s = store.getState(); if (s.form) window.cgFormDown(false); else if (s.errors?.["@form"]) window.cgFormDown(true); });
+// The business name they typed on the home or sample page is already filled in. They can change it.
+let named = false;
+store.subscribe(() => {
+  const f = named ? null : store.getState().form?.fields?.find((x) => /^business_name/i.test(x.target));
+  if (!f) return;
+  named = true;
+  let biz = ""; try { biz = String(JSON.parse(sessionStorage.getItem("cg") || "{}").biz || "").slice(0, 40); } catch (e) {}
+  if (biz && !store.getState().values?.[f.target]) store.setValue(f.target, biz);
+});
 // Progress bar, a soft entrance for each new step, then the thank-you page when sent.
 const bar = document.getElementById("ctBar"), card = document.getElementById("formCard");
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
@@ -59,8 +73,8 @@ if (need) {
     if (!fields || !document.querySelector("#quote .form-field")) return;
     done = true;
     document.querySelectorAll("#quote .form-field").forEach((f) => {
-      const lab = f.querySelector(".form-label");
-      if (!lab || !/what do you need/i.test(lab.textContent)) return;
+      // The field is named after its question in Wix ("What do you need?").
+      if (!/^what_do_you_need/i.test(f.dataset.target || "") && !/what do you need/i.test(f.querySelector(".form-label")?.textContent || "")) return;
       f.querySelectorAll("label").forEach((l) => {
         if (!need.checks.includes(l.textContent.trim())) return;
         const inp = l.querySelector("input") || document.getElementById(l.htmlFor);

@@ -1,5 +1,5 @@
-/* Calles Group selling tools: the live sample site, the estimate, pitch links and the call request.
-   Everything runs in the visitor's browser. Nothing typed here is sent anywhere unless they tap a text or call button.
+/* Calles Group selling tools: the live sample site, the estimate and pitch links.
+   Everything runs in the visitor's browser. Nothing typed here is sent anywhere unless they tap the text button.
 
    Pitch links: add these to the sample page address (sample.html, or muestra.html in Spanish) to open it already filled in for one owner.
      ?b=Business+Name   &t=roofing   &c=Elgin   &p=0..5 (sample colors, in the order of the buttons: Daylight, Ember, Evergreen, Barn red, Harbor, Glacier)
@@ -95,7 +95,7 @@
   if (!trade(S.tk)) S.tk = "roofing";
   S.biz = clean(S.biz, 40); S.town = clean(S.town, 28) || "Elgin"; S.pal = +S.pal >= 0 && +S.pal <= 5 ? Math.floor(+S.pal) : 0;
   function save() { try { sessionStorage.setItem("cg", JSON.stringify(S)); } catch (e) {} }
-  if (linked) save();  // a pitch link's name follows the owner to the booking page
+  if (linked) { save(); if (window.cgName) window.cgName(S.biz); }  // a pitch link's name follows the owner to the other pages
   function view() { var t = trade(S.tk); return { biz: S.biz, trade: t.n[L], town: S.town, other: t.k === "other" }; }
   var listeners = [];
   function changed() { save(); listeners.forEach(function (fn) { fn(); }); }
@@ -110,7 +110,7 @@
     });
     var paint = function (animate) {
       var t = trade(S.tk);
-      $("psName").textContent = S.biz || T.biz;
+      $("psName").textContent = (window.cgCurl ? window.cgCurl(S.biz) : S.biz) || T.biz;
       $("psKick").textContent = T.kick(t.n[L], S.town + ", IL");
       $("psHead").textContent = t.h[L];
       $("psS1").textContent = t.s[L][0]; $("psS2").textContent = t.s[L][1]; $("psS3").textContent = t.s[L][2];
@@ -126,12 +126,20 @@
       if (animate && !reduce) { ps.classList.remove("swap"); void ps.offsetWidth; ps.classList.add("swap"); clearTimeout(swapT); swapT = setTimeout(function () { ps.classList.remove("swap"); }, 600); }
     };
     bizIn.value = S.biz; townIn.value = S.town;
-    bizIn.addEventListener("input", function () { S.biz = clean(bizIn.value, 40); paint(false); changed(); });
+    bizIn.addEventListener("input", function () { S.biz = clean(bizIn.value, 40); paint(false); changed(); if (window.cgName) window.cgName(S.biz); });
     townIn.addEventListener("input", function () { S.town = clean(townIn.value, 28) || "Elgin"; paint(false); changed(); });
     chips.addEventListener("click", function (e) {
       var b = e.target.closest("button"); if (!b) return;
       S.tk = b.dataset.k; press(chips, b); paint(true); changed();
     });
+    // On a phone the trades are a row to swipe: the one tapped, reached with the Tab key or named in a pitch link slides to the middle.
+    var slide = function (b, how) {
+      if (!b || chips.scrollWidth <= chips.clientWidth) return;
+      var r = b.getBoundingClientRect(), q = chips.getBoundingClientRect();
+      chips.scrollTo({ left: chips.scrollLeft + r.left - q.left - (q.width - r.width) / 2, behavior: reduce ? "auto" : how });
+    };
+    ["click", "focusin"].forEach(function (ev) { chips.addEventListener(ev, function (e) { slide(e.target.closest("button"), "smooth"); }); });
+    slide(chips.querySelector("[aria-pressed=true]"), "auto");
     d.querySelector(".swatches").addEventListener("click", function (e) {
       var b = e.target.closest(".sw"); if (!b) return; S.pal = +b.dataset.pal; paint(false); save();
     });
@@ -145,7 +153,7 @@
     if (on) chips.scrollLeft = Math.max(0, on.getBoundingClientRect().left - chips.getBoundingClientRect().left + chips.scrollLeft - 40);
     // Opened from a pitch link: greet the owner by name.
     var hello = $("hello");
-    if (hello && linked) { hello.textContent = T.hello(S.biz); hello.hidden = false; }
+    if (hello && linked) { hello.textContent = T.hello(window.cgCurl ? window.cgCurl(S.biz) : S.biz); hello.hidden = false; }
   }
 
   /* ---------- 2. The estimate on the price list ---------- */

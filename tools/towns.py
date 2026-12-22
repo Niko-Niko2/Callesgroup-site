@@ -10,13 +10,13 @@ TOWNS = [{'slug': 'elgin',
   'name': 'Elgin',
   'title': 'Web Design in Elgin, IL | Website Developer | Calles Group',
   'desc': 'Elgin-based web design for local businesses. Mobile-friendly websites from '
-          '$1,500, logos and Google Business Profile setup. Replies in under an hour.',
+          '$1,500, logos and your Google Maps listing set up right. Replies in under an hour.',
   'h1': 'Web design in Elgin, IL',
-  'lead': 'Calles Group is an Elgin web design studio. I build websites that work great on phones, plus logos and branding '
-          'for the businesses that keep this city running, at flat prices you see before I start.',
-  'why_h': "A web designer who's actually from here",
-  'why': ['Elgin is home base. When you text 312-600-0590 or send the form, you reach Andrew Calles, '
-          'the person who designs and builds your site, not a call center or an out-of-state agency.',
+  'lead': "I'm Andrew. I build websites, logos and branding for the businesses that keep this city running, "
+          'at flat prices you see before I start.',
+  'why_h': "A web designer who's actually from here.",
+  'why': ['Elgin is home base. When you text 312-600-0590 or send the form, you reach me, Andrew Calles. '
+          'I design and build your site myself. No call center, no out-of-state agency.',
           'Most Elgin customers find a contractor, salon or restaurant on their phone, often by searching '
           'for something nearby. Every site I build is designed for phones first and set up so Google knows '
           'what you do and which part of Elgin and the Fox Valley you serve.'],
@@ -42,9 +42,9 @@ TOWNS = [{'slug': 'elgin',
   'desc': 'Websites, logos and branding for South Elgin businesses from a designer just up the Fox River in '
           'Elgin. Flat prices from $1,500 and replies in under an hour.',
   'h1': 'Web design in South Elgin, IL',
-  'lead': "I'm right next door in Elgin, building clean, phone-ready websites and logos for South Elgin "
-          'businesses, with prices you see before I start.',
-  'why_h': "Built for South Elgin's local businesses",
+  'lead': "I'm Andrew, right next door in Elgin. I build clean, phone-ready websites and logos for South Elgin "
+          'businesses, at flat prices you see before I start.',
+  'why_h': "Built for South Elgin's local businesses.",
   'why': ['South Elgin runs on small, owner-operated businesses, and most of them get found by neighbors '
           'searching on their phones. A fast, simple site that clearly says what you do and where you work '
           'makes those searches turn into calls.',
@@ -66,12 +66,12 @@ TOWNS = [{'slug': 'elgin',
  {'slug': 'bartlett',
   'name': 'Bartlett',
   'title': 'Web Design in Bartlett, IL | Calles Group',
-  'desc': 'Mobile-friendly websites, logos and Google Business Profile setup for Bartlett, IL businesses. '
+  'desc': 'Phone-ready websites, logos and Google Maps listing setup for Bartlett, IL businesses. '
           'Flat prices from $1,500. Elgin-based, replies in under an hour.',
   'h1': 'Web design in Bartlett, IL',
-  'lead': 'Bartlett businesses deserve a website that looks as professional as the work they do. I design '
-          'and build them from Elgin, a short drive west, at flat prices.',
-  'why_h': 'Websites that bring in Bartlett customers',
+  'lead': "Your website should look as professional as the work you do. I'm Andrew, a short drive west in Elgin, "
+          'and I design and build it at a flat price.',
+  'why_h': 'Built for the way Bartlett picks who to call.',
   'why': ['Your customers in Bartlett, Streamwood and Hanover Park compare a few businesses on their phone '
           'before they call anyone. I build sites that load fast, show your work clearly and put your phone '
           'number and quote button where people can tap them.',
@@ -97,14 +97,14 @@ TOWNS = [{'slug': 'elgin',
   'desc': 'Web design and branding for Schaumburg small businesses: phone-ready websites from $1,500, logos '
           'and local SEO setup. Replies in under an hour.',
   'h1': 'Web design in Schaumburg, IL',
-  'lead': 'Schaumburg is one of the busiest business areas in the suburbs. I help small businesses there '
-          'stand out with a sharp, fast website and branding that looks established from day one.',
-  'why_h': 'Stand out in a crowded market',
+  'lead': "Schaumburg is one of the busiest business areas in the suburbs. I'm Andrew, and I help small businesses "
+          'there stand out with a sharp, fast website.',
+  'why_h': 'Stand out in a crowded market.',
   'why': ['In a place with as many businesses as Schaumburg, an outdated or slow website quietly sends '
           'customers to the competitor one search result down. A modern site with clear pricing, real photos '
           'and an easy quote form gives people a reason to pick you.',
-          "I'm a one-person studio based in Elgin, so you work directly with me, get flat prices "
-          'instead of agency monthly fees, and own your site and web address outright.'],
+          "I'm a one-person studio based in Elgin, so you work directly with me, and you see flat prices "
+          'up front instead of waiting on an agency quote.'],
   'who': ['Professional services and consultants',
           'Restaurants and catering',
           'Salons, spas and med-spas',
@@ -112,10 +112,10 @@ TOWNS = [{'slug': 'elgin',
           'Retail and e-commerce shops',
           'Startups that need a logo and site together'],
   'faq': [['Why hire an Elgin studio instead of a big Schaumburg agency?',
-           'You work directly with the person building your site, you get flat package prices with no '
-           'agency fees every month, and your site and web address are in your name.'],
+           'You work directly with the person building your site, at flat package prices. Your domain is in your name. '
+           "I host the site while you're on a care plan. Leave anytime with your files."],
           ['Do you offer branding too?',
-           'Yes. A logo is $500 with 3 concepts, 2 rounds of changes and a full file pack. '
+           'Yes. A logo is $500, with 3 designs to choose from, 2 rounds of changes and all the files. '
            'Getting a website too? Add the Brand Kit for $900 instead of $1,100.']]},
  {'slug': 'st-charles',
   'name': 'St. Charles',
@@ -123,9 +123,9 @@ TOWNS = [{'slug': 'elgin',
   'desc': 'Websites, logos and branding for St. Charles, IL businesses, from a Fox Valley studio in Elgin. '
           'Flat prices from $1,500 and replies in under an hour.',
   'h1': 'Web design in St. Charles, IL',
-  'lead': 'I build websites and brands for St. Charles businesses that want to look as polished online as '
-          'they do in person, from a fellow Fox Valley studio in Elgin.',
-  'why_h': 'A Fox Valley studio for St. Charles businesses',
+  'lead': "I'm Andrew. I build websites and logos for St. Charles businesses that want to look as polished online as "
+          'they do in person.',
+  'why_h': 'A Fox Valley studio for St. Charles businesses.',
   'why': ['St. Charles has a strong mix of downtown shops, restaurants and service businesses, and customers '
           'often look you up before they visit. Your website should match the experience you give in person: '
           'clean, easy to use and clear about what you offer.',
@@ -149,16 +149,16 @@ TOWNS = [{'slug': 'elgin',
  {'slug': 'crystal-lake',
   'name': 'Crystal Lake',
   'title': 'Web Design in Crystal Lake, IL | Calles Group',
-  'desc': 'Phone-ready websites, logos and Google Business Profile setup for Crystal Lake and McHenry County '
+  'desc': 'Phone-ready websites, logos and Google Maps listing setup for Crystal Lake and McHenry County '
           'businesses. Flat prices from $1,500. Replies in under an hour.',
   'h1': 'Web design in Crystal Lake, IL',
-  'lead': 'From my base in Elgin, I design websites and branding for Crystal Lake businesses that want '
-          'more calls from local searches, with flat prices and no long contracts.',
-  'why_h': 'Get found across McHenry County',
+  'lead': "I'm Andrew, in Elgin. I build websites for Crystal Lake businesses that want more calls from local "
+          'searches. Flat prices, no long contracts.',
+  'why_h': 'Get found across McHenry County.',
   'why': ['Crystal Lake customers search for businesses across a wide area, from Algonquin and Cary to the '
           'rest of McHenry County. I set up your site and your Google Maps listing so they clearly list the '
           'towns you serve, which helps you show up in more of those searches.',
-          'Every site is built mobile-first, loads fast and makes it easy to call, text or request a quote '
+          'Every site is built for phones first, loads fast and makes it easy to call or text you '
           'in one tap.'],
   'who': ['Trades, roofing and remodeling',
           'Landscaping and outdoor services',

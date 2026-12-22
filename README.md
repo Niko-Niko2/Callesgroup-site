@@ -4,14 +4,31 @@ The live site is https://www.callesgroup.com, hosted on GitHub Pages from `main`
 
 The pages are plain HTML, one stylesheet (`assets/styles.css`) and two small scripts (`assets/site.js` for menus and switches, `assets/tools.js` for the selling tools). There's no framework and nothing builds at runtime. Every page reads fine with JavaScript off.
 
-The redesign was built on the `v2-estimate` branch and went live on 2026-11-13. Work on a branch, preview, then merge into `main`.
+The redesign was built on the `v2-estimate` branch and went live on 2026-11-13. The yellow openings, the van and the bone price sheets came with the `home-redesign` branch in December 2026. Work on a branch, preview, then merge into `main`.
 
-## The home page is six sections
+## How every page is put together
 
-Hero (headline, the Text Andrew button with the form button under it, the intro video), "What I do." (three boxes: Website from the lowest package price, paid once; Care plan, monthly with every site; Ads, monthly and optional; `{{services}}` / `t_services()`, each linking to its part of `pricing.html`, plus the payback line), the three-step story (found, trusted, called), the three steps of working together, who Andrew is, and the closing call band. The founding offer is on `pricing.html` and `es.html`, not the English home page. `es.html` keeps the three package boxes, since there is no Spanish pricing page. Nothing on it needs explaining: no forms, sliders or things to tick. The one optional tap is the payback line under the prices.
+Same four parts, same order, so a visitor learns the site once:
 
-- **The story** (`{{story}}`, words in `t_story()` in `tools/build.py`): a small phone plays three scenes once when it comes into view: a search with "Your business" in the results, the website opening, and the call. `assets/site.js` sets `data-step` (0 waiting, then 1, 2, 3, three seconds each) and the stylesheet does the rest. Tapping a step shows its scene again. It never loops. With less motion asked for it stands still on the first scene; with scripts off the phone shows the website scene and the three steps read as plain text. The scenes are shapes only: no reviews, ratings or numbers.
-- **The payback line** (`{{payback}}`): "What's one job worth to you?" with six amounts to tap. It answers with how many jobs pay for the lowest-priced website (the price comes from `offers.json`; the words are in `t_payback()`). Nothing is picked to start with, so the number is always the visitor's own. It keeps its "Just the math, not a promise" line. The interactive selling tools (sample site, missed-calls calculator, estimate builder) live on `sample.html`, which the home page links to once and which pitch links open (the Spanish twin is `muestra.html`). Before adding a section to the home page, take one away.
+1. **A yellow opening**, on every page. Three kinds:
+   - the van (`van_hero()` in `tools/build.py`): home, town pages, contractors. The page-not-found page shows the van alone.
+   - one object, half on the yellow and half on the road (`.stage`): the search phone on Get found, the text thread on Care plans, the sample phone, the form on Contact.
+   - words only (`.open`): Pricing, FAQ, Pay deposit, Thank you, Privacy.
+2. **The road**, the graphite strip right under it. It holds the one thing to do or know on that page: the name box, the jump links, one plain line.
+3. **What the page is about.** Every price sits on a bone sheet (`class="paper"`, `paper alt` for a second one). Everything else sits on graphite.
+4. **One closing section** (`{{cta title | text}}`, `partials/cta.html`): a question, the visitor's own text already typed, the two buttons. The home pages end with the text thread instead.
+
+### The home page is four sections
+
+1. **The van** (`{{hero}}`): the headline, the two contact buttons, and a van and a phone with a business name on them. "What's your business called?" puts the visitor's own name on the van, on the phones (everything marked `data-biz`), in the typed text of every Text Andrew button (`data-hello` shows it), and on the sample page. It stays in their browser (`sessionStorage`, `cg`) and follows them to every page. Nothing is sent. A long name goes on two lines and breaks at a natural place ("Garcia & Sons / Roofing"). The van is an SVG in `VAN` in `tools/build.py`. It drives in once a visit; after that it is already parked (`parked`, set in `partials/head.html`).
+2. **The story** (`{{story}}`): found, trusted, called, plus the intro video button.
+3. **Prices** (`{{packs}}` on a bone sheet): the three packages, each a link to its card on `pricing.html`, then the care plan and ads as two monthly rows, then the payback line.
+4. **Text me** (`{{thread}}`): who Andrew is and how it goes, told as text bubbles, ending with the visitor's text already typed and the two contact buttons.
+
+`es.html` is the same page in Spanish, plus the founding offer, ads and FAQs, since there is no Spanish pricing page. Before adding a section to the home page, take one away.
+
+- **The story** (words in `story_words()`): a small phone plays three scenes once when it comes into view: a search with "Your business" in the results, the website opening, and the call. `assets/site.js` sets `data-step` (0 waiting, then 1, 2, 3, three seconds each) and the stylesheet does the rest. Tapping a step shows its scene again. It never loops. With less motion asked for it stands still on the first scene; with scripts off the phone shows the website scene and the three steps read as plain text. The scenes are shapes only: no reviews, ratings or numbers.
+- **The payback line** (`{{payback}}`, words in `t_payback()`): "What's one job worth to you?" with six amounts to tap. It answers with how many jobs pay for the lowest-priced website, also drawn in tally marks. Nothing is picked to start with, so the number is always the visitor's own. It keeps its "Just the math, not a promise" line. The bigger tools (sample site, estimate) live on `sample.html` and `muestra.html`.
 
 ## The one rule: prices live in one file
 
@@ -20,14 +37,14 @@ Every price, package, feature, care plan, extra, policy and FAQ answer lives in 
 ```
 data/offers.json     prices, packages, care plans, extras, policies, FAQs, service area, on/off flags
 src/*.html           the words on each page, with {{tokens}} that pull from offers.json (src/es.html and src/muestra.html are the Spanish pages)
-partials/*.html      header, footer, page head, closing call-to-action band, before/after slider
+partials/*.html      page head, header, footer (plus a no-menu pair for the ad landing page), closing section, the form card, the logo mark
 tools/build.py       builds all pages + sitemap.xml + site-pages.xml
 tools/towns.py       the local copy for each town page
 tools/og-image.html  source for og-image.png (the link preview image)
 assets/styles.css    all styles; colors are tokens at the top of the file
-assets/site.js       menu, switches, accordions, swipe dots
+assets/site.js       menu, accordions, motion, the visitor's business name, the video box, Google Ads conversions
 assets/tools.js      the sample site in the phone, the estimate and pitch links
-assets/fonts/        the typeface (Montserrat, SIL Open Font License), hosted here
+assets/fonts/        the typefaces (Big Shoulders and Montserrat, SIL Open Font License), hosted here
 ```
 
 Build (needs Python 3, nothing to install):
@@ -36,18 +53,23 @@ Build (needs Python 3, nothing to install):
 python3 tools/build.py
 ```
 
+`typo()` in the build sets the type on the finished page: curly quotes, phone numbers and hyphenated words that never split across two lines, and no "I" or "a" left alone at the end of a line. Write plain quotes in `src/` and `offers.json`. In a flex row (a menu link, a question) wrap the whole text in one `<span>`, or the space next to such a word is lost; `test_motion.py` checks for that.
+
+`404.html` is the page GitHub Pages shows for a wrong address. It is built from `src/404.html` and kept out of the sitemap.
+
 ## How the offer is organized
 
 One rule a visitor has to understand: **one price to build the website, one small monthly price to keep it running.** Every website comes with a care plan (the lowest-priced plan), so the site never talks about a website without its monthly cost.
 
 - **Websites** (`packages` in `offers.json`): every package carries the same facts in the same order: `pages`, `timeline`, `rounds` (of changes), then `includes` (what it adds, in plain words) and `buildsOn` (the package below it). The cards on `pricing.html` are stacked on a phone and three across on a desktop, with the list always open. Under each price is what starts it ("$750 to start": half the price, from the payment policy).
-- **Care plan** (`carePlans`): one plan is shown up front, the lowest-priced one. The bigger plans sit behind "Need more done each month?" (`careMore`). Each price also shows as a daily price (12 months over 365 days). The $479 plan is named Pro; its key is still `care-growth`, so old `?need=` links keep working. `careNote` / `careNote_es` is the one-sentence version shown under the prices on the home pages.
-- **Extras** (logo, Brand Kit, photo shoot): one short list on `pricing.html` (`{{extras}}`), no cards and no buttons. They are added when we talk.
+- **Care plan** (`carePlans`): one plan is shown up front, the lowest-priced one. The bigger plans sit behind "Need more done each month?" (`careMore`). Each price also shows as a daily price (12 months over 365 days). The $479 plan is named Pro; its key is still `care-growth`, so old `?need=` links keep working.
+- **Extras** (logo, Brand Kit, photo shoot): three rows on `pricing.html` (`{{extras}}`), no cards and no buttons. They are added when we talk. Care plan, ads, extras and deposits all use the same row, `rate()`: what it is, one line about it, the price on the right.
 - **When you pay** (`#pay` on `pricing.html`): four stops on a line that draws itself once (we talk, half to start, the rest before launch, the care plan monthly).
 
 **Text first (since 2026-12-07).** Nothing on the site asks people to book a call. Every call to action is `{{textcta}}` (`t_textcta()` in `tools/build.py`):
-- **Two choices, every page and every width:** "Text Andrew" (an `sms:` link with a hello already typed: "Hi Andrew, I want a website for my business."; town pages say "my Elgin business", a page can name its trade with `"smsFor"` in its meta, e.g. contractors.html "contracting"; the sample pages type the trade and town picked; Spanish: "Hola Andrew, quiero una página web para mi negocio.") and "Contact form" (`/contact.html#form`). The header button is "Text Andrew" too, one label.
+- **Two choices, every page and every width:** "Text Andrew" (an `sms:` link with a hello already typed: "Hi Andrew, I want a website for my business."; town pages say "my Elgin business", a page can name its trade with `"smsFor"` in its meta, e.g. contractors.html "contracting"; the sample pages type the trade and town picked; a page about something else sets its own words with `"hello"`: the FAQ says "I have a question.", the deposit and thank-you pages have theirs; Spanish: "Hola Andrew, quiero una página web para mi negocio.") and "Contact form" (`/contact.html#form`). The header button is "Text Andrew" too, one label.
 - Under them: "Or text 312-600-0590. I reply in under an hour, 7 AM to 9 PM." (the number is there for computers with no texting app).
+- Under the closing question the same words show as a yellow text bubble ("Your text, already typed", `draft()`), so people see what they would send.
 - Package, care plan, founding and ads buttons (`pick_btns()`): on a phone (`.tf-m`), "Text Andrew" with the pick typed in ("I'm interested in Growth."); on a computer (`.tf-d`, 760px and up), "Contact form" to `/contact.html?need=growth#form`, which ticks it in the form.
 - There is no sticky bottom bar on any page. The words live in `STR` (`book`, `formBtn`, `reply`, `smsBody`, `pickBody`, `adsBody`).
 - Stylesheet and script links carry a fingerprint (`/assets/styles.css?v=1a2b3c4d`, `bust()` in `tools/build.py`) so a browser never mixes a new page with an old cached stylesheet. On 2026-12-07 that mix showed "Text Andrew Text 312-600-0590" on one button.
@@ -57,7 +79,7 @@ Don't bring back "Book a free call" or "Get a free quote".
 
 **Price framing, honest only.** Three packages with the middle one recommended, what it takes to start, the monthly price as a daily one, and how many jobs pay for a site. No crossed-out prices, countdowns or made-up scarcity; the founding offer is the only discount.
 
-The home pages show each website package as a plain outlined box (`{{pricecards}}`: name, price, what starts it, one line, pages, timeline). The sample pages show the same three boxes as an estimate builder.
+Every package card, on every page, says the same things in the same order (`pkg_face()`): a row of little pages, one for each page the package can have (3, 5, 8, read from `pages` in `offers.json`), the name, the price, what starts it, one line about it, then pages and weeks. The recommended card is filled yellow. The sample pages show the same cards as an estimate builder.
 
 ## The estimate on the sample pages
 
@@ -71,7 +93,7 @@ The sample phone has six color sets (Daylight, Ember, Evergreen, Barn red, Harbo
 2. If the number is also written out in sentences, search for it and update it too. These are the only places it appears in plain text:
    - `faqs`, `policies`, `founding`, `brandingNote` and `photosNote` in `offers.json`, and their Spanish twins (`es` inside packages, FAQs and `founding`, plus `brandingNote_es`). The "What do I pay each month?" answer has the lowest care plan price written out, in both languages
    - page titles and descriptions at the top of each `src/*.html` file, and the town copy in `tools/towns.py`
-   - `tools/og-image.html` ("Websites from $1,500")
+   - `tools/og-image.html` ("Websites from $1,500"), then save `og-image.png` again (see The look)
    - the founding rate is also the number `founding.price` (it feeds the deposit table), so change both it and the sentence
    Quick check: `grep -rn '\$2,500' src partials tools data`
 3. Run `python3 tools/build.py`, look at the page, then commit and publish.
@@ -80,15 +102,15 @@ The cards, care plan cards, "from" prices, quote form pre-fill and structured da
 
 ## Ads
 
-Ad management (Facebook, Instagram and Google) lives in `adPlans` in `data/offers.json`: the two plans (`monthly`, `setup`, `pitch`, `features`, plus `es`), the heading line `sub`, the ad-budget box `budget`, the fine print `fine` and the home page line `homeLine`, each with a Spanish twin under `adPlans.es`. The ads FAQs are the `"group": "Ads"` entries in `faqs`. `{{ads}}` draws the two cards, budget box and fine print (`#ads` on `pricing.html`, `#anuncios` on `es.html`), `{{adsline}}` the one line under the home prices, `{{adsfaq}}` the Spanish FAQs. Ads buttons text Andrew with the plan typed in (phones) or go to `/contact.html?need=ads#form` (computers), which ticks the form's "Ads" box once that option exists in the Wix form and writes the plans into the message box. Ad prices are not in the intro video or og-image, so changing them needs only a rebuild. The client always pays the ad budget to Facebook or Google directly: never word it otherwise.
+Ad management (Facebook, Instagram and Google) lives in `adPlans` in `data/offers.json`: the two plans (`monthly`, `setup`, `pitch`, `features`, plus `es`), the heading line `sub`, the ad-budget box `budget`, and the fine print `fine`, each with a Spanish twin under `adPlans.es`. The ads FAQs are the `"group": "Ads"` entries in `faqs`. `{{ads}}` draws the two cards and, in the third column, how the ad budget works (`#ads` on `pricing.html`, `#anuncios` on `es.html`), `{{adsfaq}}` the Spanish FAQs. Ads buttons text Andrew with the plan typed in (phones) or go to `/contact.html?need=ads#form` (computers), which ticks the form's "Ads" box and writes the plans into the message box. Ad prices are not in the intro video or og-image, so changing them needs only a rebuild. The client always pays the ad budget to Facebook or Google directly: never word it otherwise.
 
 ## Care plans
 
-Care plans show monthly prices only (no yearly prices, no switch). Each plan's `features` in `offers.json` is a list of `{"t": text, "bold": true, "spotlight": true}`; the spotlight line is highlighted. The words above and below the card are `careHead` and `careFine`. Every website comes with a plan, and the plan keeps the site online (hosting): say it that way, and never name the hosting company on the site. Wix is mentioned only in the "Do I need Wix?" answer.
+Care plans show monthly prices only (no yearly prices, no switch). Each plan's `features` in `offers.json` is a list of `{"t": text, "bold": true, "spotlight": true}`; the spotlight line is highlighted. The words above the card are `careHead`. Every website comes with a plan, and the plan keeps the site online (hosting): say it that way, and never name the hosting company on the site. Wix is mentioned only in the "Do I need Wix?" answer.
 
 ## Contact and payments
 
-- **Contact** (`contact.html`): the Text Andrew button, then the quote form right under it, then the consent line ("By sending, you agree Andrew can text you about your request. Reply STOP anytime."), then call / text / email. The call-time picker was removed on 2026-12-07; old `#book` and `#details` links still land at the top of the form side, and `/es.html#llamada` lands on the Spanish closing band.
+- **Contact** (`contact.html`): the Text Andrew button, then the quote form right under it (`partials/quote-card.html`, shared with `contractors.html`), then the consent line ("By sending, you agree Andrew can text you about your request. Reply STOP anytime."), then call / text / email. The call-time picker was removed on 2026-12-07; old `#book` and `#details` links still land at the top of the form side, and `/es.html#llamada` lands on the Spanish closing band.
 - **Payments**: `policies.payment.methods` lists what Andrew takes today (Zelle, cash) and `policies.payment.soon` is the card-payments line. The same facts are written out in the `pay-how` FAQ answer, in English and Spanish. Online payment is switched off (`"flags": { "paymentsLive": false }`). Once there's a pay button or payment link, set it to `true` and rebuild. `pay-deposit.html` then shows `<div id="wix-payment-mount">` in place of the card / Zelle / check instructions. Put the button or link inside it (edit `t_payment()` in `tools/build.py` if it's a plain link).
 
 ## The selling tools on the sample pages
@@ -110,15 +132,15 @@ The three-slider missed-calls calculator was retired on 2026-12-02: Andrew found
 
 ## The intro video
 
-The home page has a 41-second video in the hero, beside the headline on a desktop and under the Text Andrew button on a phone (`#watch` in `src/index.html`): someone needs what you do, can't find you, calls the next guy; a site builds piece by piece; now they find you and call; you see it first; your web address is in your name; Andrew's based in Elgin; Text Andrew 312-600-0590, reply in under an hour, 7 AM to 9 PM. No prices, so a price change never needs a new video. A narrator (third person: "Andrew builds...", never "I'm Andrew") reads it; the on-screen words match what he says.
+The home page has a 41-second video behind the "Watch the video" button in the story section (`{{watch}}`; it opens in a box over the page): someone needs what you do, can't find you, calls the next guy; a site builds piece by piece; now they find you and call; you see it first; your web address is in your name; Andrew's based in Elgin; Text Andrew 312-600-0590, reply in under an hour, 7 AM to 9 PM. No prices, so a price change never needs a new video. A narrator (third person: "Andrew builds...", never "I'm Andrew") reads it; the on-screen words match what he says.
 
-Two cuts: `assets/video/home-wide.mp4` (16:9, computers) and `home-tall.mp4` (9:16, phones under 760px, picked by `<source media>`), each with a poster `.jpg`. `assets/site.js` swaps in the tall poster on phones and adds the play button; without JavaScript the video's own controls show. `preload="none"`, so it costs nothing until played. English only, not on `es.html`.
+Two cuts: `assets/video/home-wide.mp4` (16:9, computers) and `home-tall.mp4` (9:16, phones under 760px). `assets/site.js` picks one and builds the box when the button is tapped, so the video costs nothing until then; without JavaScript the button is a plain link to the file. The two poster `.jpg` files show in the box while the video loads. `thumb.jpg` is the small picture on the button. English only, not on `es.html`.
 
-Source is in `tools/video/`: `video.html` (the picture, a `seek(t)` timeline, `?fmt=wide|tall`), `timeline.js` (every time, shared by picture and sound, plus where each narrator line starts), `sound.py` + `synth.py` (the music and sound effects, made by code so nothing is licensed), `vo/*.wav` (narrator lines; `vo_split.py take.mp3` cuts a new one-take recording into them), `render.js` (Playwright frame capture). Make it again with `bash tools/video/build.sh` (needs node + playwright, python3 + numpy + scipy, ffmpeg; about 4 minutes).
+Source is in `tools/video/`: `video.html` (the picture, a `seek(t)` timeline, `?fmt=wide|tall`), `timeline.js` (every time, shared by picture and sound, plus where each narrator line starts), `sound.py` + `synth.py` (the music and sound effects, made by code so nothing is licensed), `vo/*.wav` (narrator lines; `vo_split.py take.mp3` cuts a new one-take recording into them), `render.js` (Playwright frame capture; `render.js out.png thumb` draws the picture on the button). The picture uses the site's colors, typeface, van and phone, so if the look changes, change `video.html` too. Make it again with `bash tools/video/build.sh` (needs node + playwright, python3 + numpy + scipy, ffmpeg; about 4 minutes).
 
 ## The Spanish pages
 
-`src/es.html` builds `es.html`, the Spanish home page: the same story, prices and payback line as the English one, plus four FAQs, because there are no Spanish contact or FAQ pages. Its buttons text Andrew; the form button goes to the English form (`/contact.html#form`, labeled "en inglés"). `src/muestra.html` builds `muestra.html`, the Spanish sample page. Spanish prices and policy sentences live in `offers.json` next to the English ones (`es` inside each package, `founding.es`, `brandingNote_es`, `careNote_es`, and `es` inside the FAQs it shows), so a price change is still made in one file. The two home pages point at each other with `hreflang` tags, and so do the two sample pages. Interface words (menu, buttons) for both languages are in `STR` at the top of `tools/build.py`; the story and payback words are in `t_story()` and `t_payback()`.
+`src/es.html` builds `es.html`, the Spanish home page: the same story, prices and payback line as the English one, plus four FAQs, because there are no Spanish contact or FAQ pages. Its buttons text Andrew; the form button goes to the English form (`/contact.html#form`, labeled "en inglés"). `src/muestra.html` builds `muestra.html`, the Spanish sample page. Spanish prices and policy sentences live in `offers.json` next to the English ones (`es` inside each package, `founding.es`, `brandingNote_es`, and `es` inside the FAQs it shows), so a price change is still made in one file. The two home pages point at each other with `hreflang` tags, and so do the two sample pages. Interface words (menu, buttons) for both languages are in `STR` at the top of `tools/build.py`; the story and payback words are in `story_words()` and `t_payback()`.
 
 ## The quote form
 
@@ -128,11 +150,13 @@ Links like `/contact.html?need=growth` pre-tick the form's "What do you need?" b
 
 After sending, the visitor goes to `/thank-you.html`.
 
+The card keeps its space while the form loads, so nothing on the page jumps. If the form isn't there after 12 seconds, or Wix reports an error, the card says so and gives the phone number and email (`cgFormDown` in `partials/quote-form.html`).
+
 ## How to add a town page
 
 1. In `tools/towns.py`, copy one town entry and rewrite **every** line for the new town: title, description, H1, lead, the two reasons, the business list and 3 FAQs. Google treats pages that just swap the town name as doorway pages, so the copy has to be about that town.
 2. In `data/offers.json`, under `serviceArea.towns`, add `"page": "web-design-<slug>.html"` to the town (or add the town).
-3. Run `python3 tools/build.py`. The page, footer links, "Also serving nearby" chips, home page chips and both sitemaps all update.
+3. Run `python3 tools/build.py`. The page, footer links, links to the towns nearby and both sitemaps all update.
 
 ## Google Ads tracking
 
@@ -144,21 +168,21 @@ The Google tag is on every page (`ads_tag()` in `tools/build.py`, `{{adstag}}` i
 
 `googleTag` is the ID from the tag Google Ads hands out. Empty it and rebuild, and no page loads anything from Google. `bookEvent` and `callEvent` come from the event snippet Google Ads shows for a conversion: paste the event name (`conversion_event_...`) or, for an older account, the `AW-123/AbCd` value. `assets/site.js` sends them: `bookEvent` fires on a tap on any "text Andrew" link and once on `thank-you.html` after the quote form is sent (the form leaves a `cgLead` note in the browser, so opening the thank-you page directly counts nothing). `test_tools.py` checks all three: a text tap, a call tap, and the thank-you page. `callEvent` is optional and fires on a tap on the phone number; without it, phone taps count as a booked call. The cookies paragraph in the privacy policy (`t_cookies()`) uses the tracking wording while a tag is set.
 
-## The look: Graphite & Bone
+## The look: Graphite, Bone and Hi-vis
 
-Andrew's graphite background, off-white text, and no brand color: buttons and the things you can tap are bone white (`--accent`). The color on the page comes from the sample site in the phone, plus one signal color (orange for the Recommended tag; the red that marked missed money went away with the old calculator). Everything else stays neutral, with hairlines for lists, one clear outline for every box that holds a price, and plenty of room between sections. If a page starts to feel busy, take something away before adding a color.
+Andrew's graphite is the ground, bone is the sheet prices sit on, and one work-zone yellow (`--hi`, #FFC629) is the only brand color. Yellow means one of three things: the button to tap, the recommended package, or the top of a page. If a page starts to feel busy, take something away before adding a color.
 
-All colors are the tokens at the top of `assets/styles.css`: `--bg` (#151515), `--band`, `--surface`, `--field`, `--line`, `--line-2`, `--ink`, `--muted`, `--accent` (#EDEAE6), `--accent-hover`, `--on-accent`. Keep body text at 4.5:1 contrast or better. If the graphite or the accent changes, also update `theme-color` in `partials/head.html`, `favicon.svg` and `tools/og-image.html`.
+All colors are the tokens at the top of `assets/styles.css`. `--cta` is the main button (yellow on graphite; graphite on yellow and on paper). The top of that file has a table of contents. `class="paper"` on a section turns it into a bone sheet: it redefines the same tokens, so cards, lists and buttons inside turn over by themselves. Keep body text at 4.5:1 contrast or better. If the graphite changes, also update `theme-color` in `partials/head.html`, `favicon.svg`, `apple-touch-icon.png` (the mark on graphite, 180 by 180) and `tools/og-image.html`.
 
-One typeface, Montserrat, hosted on the site (`assets/fonts/montserrat.woff2`). No script or handwriting faces: everything a visitor types or reads is set in the same plain face. Headings are set as one piece, with no accented last phrase.
+Two typefaces, both hosted here (SIL Open Font License): **Big Shoulders** (drawn for Chicago; one weight, 9 KB, Latin with Spanish accents) for headings, prices and the lettering on the van, and **Montserrat** for everything else.
 
-The sample site inside the phone has its own colors on purpose, because it stands for the visitor's site. Its four palettes are in `styles.css` under `.ps`.
+The sample site inside the phone, and the van and phone on the home page, have their own colors on purpose, because they stand for the visitor's business.
 
 To redraw the link preview image, open `tools/og-image.html` at 1200 by 630 in a headless browser and save a screenshot as `og-image.png`.
 
-### Pricing boxes
+### Boxes
 
-Every box that holds a price shares one outline, set in one place near the end of `assets/styles.css` ("Pricing boxes"): the home page package boxes (`.box`), the package and care plan cards (`.card.pkg`, `.card.plan`) and the package rows on town pages (`.prows`). The outline is 1.5px in a strong neutral (text color mixed into the page color), 2px on ordinary 1x desktop screens, which would otherwise round it down to 1px. The popular package gets the accent color and a second ring. `.lit` is the short moment the outline turns to the accent color after a price finishes rolling (see Animation rules).
+Every box is drawn like the van: one solid ink outline, 1.5px, or 2px on ordinary 1x desktop screens, which would otherwise round it down to 1px (`.card,.box,.offer` in `assets/styles.css`, part 7). The founding offer is the only dashed one. The recommended package is filled yellow (`.pkg.pop`). Boxes are 14px round, buttons and fields 10px, and only tags and chips are pills.
 
 ## Publishing
 
@@ -183,23 +207,24 @@ Wix still runs the quote form and invoices. `js/wix/` holds Wix's form scripts, 
 
 ## Animation rules
 
-Three things move on their own, once each, as they come into view (on the home page the third is the story in the small phone; on the sample page it is the sample site). Everything else moves only in answer to the visitor (a switch, an accordion, a button press, the sample changing trade).
+These things move on their own, once each and never in a loop: the van drives in and its phone follows (once a visit), the story plays, the little pages are dealt onto each package card while its price rolls, the payment line draws, text bubbles arrive, and the sample site builds itself in its phone. Everything else moves only in answer to the visitor: a question opening, a button press, the van dipping as a name is typed, the tally marks, the pages lifting under the pointer.
 
-1. **Boxes that hold a price rise in.** `site.js` adds `.in` to anything with the class `rv` when it is on screen; the stylesheet gives that a look only for `.card.rv`, `.box.rv` and `.prows.rv`. Text sections do not fade in. If the browser never reports what is on screen, everything is shown after 1.5 seconds, so nothing can stay hidden.
-2. **Prices roll like a slot machine.** The first time a price (`.item-p`, `.price`, `.prow-p`, `.total-n`, `.total-s b`) is on screen, each digit spins two full turns and lands back on itself, left to right. The real price never leaves the page: the digits only show other numbers while they are visibly spinning, screen readers are given the real price for that second and a half, and the plain text is put back exactly as it was. When it lands, the box around it gets `.lit` for 0.9 seconds. Changing a calculator number mid-roll simply wins.
-3. **The sample site builds itself inside the phone** when the phone comes into view.
+1. **Things wait until they are on screen.** `site.js` adds `.in` to anything with the class `rv`; part 13 of the stylesheet decides what that looks like. Boxes and blocks of text do not fade or slide in. If the browser never reports what is on screen, everything is shown after 1.5 seconds, so nothing can stay hidden.
+2. **Prices roll like a slot machine.** The first time a price (`.price`, `.item-p`, `.est-n`) is on screen, each digit spins two full turns and lands back on itself, left to right. The real price never leaves the page: the digits only show other numbers while they are visibly spinning, screen readers are given the real price for that second and a half, and the plain text is put back exactly as it was. When it lands, the box around it gets `.lit` for 0.9 seconds.
 
-All of it uses one easing, `cubic-bezier(.2,.7,.2,1)` (`--ease`), and with "reduce motion" turned on nothing rolls or rises: everything is simply there. Before adding a fourth moving thing, take one away. The first version of this design had too much going on and was hard on the eyes.
+All of it uses one easing, `cubic-bezier(.2,.7,.2,1)` (`--ease`), and with "reduce motion" turned on nothing moves: everything is simply there. Before adding another moving thing, take one away. The first version of this design had too much going on and was hard on the eyes.
 
 ## Checking the work
 
 Serve the site on port 8765 (`python3 -m http.server 8765` in this folder), then:
 
     python3 tools/tests/check.py         # links, anchors, titles, structured data, prices against offers.json
-    python3 tools/tests/test_tools.py    # the selling tools on the sample page, the home page, the Spanish page, text-first contact and the Google Ads conversions
-    python3 tools/tests/test_motion.py   # pricing boxes, the price roll, reveals, scripts off, reduce motion,
-                                         # and sideways scroll at 320, 344, 360, 390, 430, 900 and 1280px
+    python3 tools/tests/test_tools.py    # home, sample and Spanish pages, menu, typed names, text-first contact, Google Ads conversions
+    python3 tools/tests/test_motion.py   # price sheets, the price roll, everything that moves, scripts off, less motion,
+                                         # and sideways scroll at twelve widths, 280 to 1920px
 
-The browser tests need Playwright for Python and Chrome at `/usr/bin/google-chrome`. The Wix quote form cannot load from a test machine, so its network error is ignored.
+`test_motion.py` runs its parts side by side (about a minute). Name one to run only that: `python3 tools/tests/test_motion.py widths`. The parts are home, pages_a, pages_b, rest and widths.
 
-Test on a true 2x screen (start Chrome with `--force-device-scale-factor=2`). Plain device emulation rounds a 1.5px line down to 1px, which real phones do not do, and that once hid a header that ran 2px off a 390px screen. The wordmark and the two header buttons need 412px at full size, so anything narrower gets the compact header (`max-width:419px` in the stylesheet).
+The browser tests need Playwright for Python and Chrome at `/usr/bin/google-chrome`. `util.py` gives them a stand-in for the Wix form, so the real form is never loaded and nothing can be sent.
+
+Test on a true 2x screen too (start Chrome with `--force-device-scale-factor=2`). Plain device emulation rounds a 1.5px line down to 1px, which real phones do not do, and that once hid a header that ran 2px off a 390px screen. The wordmark and the two header buttons need about 470px at full size, so narrower phones get a compact header in three steps (479, 389 and 359px, part 4 of the stylesheet).

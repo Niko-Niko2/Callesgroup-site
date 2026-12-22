@@ -1,25 +1,20 @@
-<!--meta {"title": "Pay Your Deposit | Calles Group", "description": "Pay the deposit for your agreed Calles Group quote by Zelle or cash.", "nav": "", "index": false} -->
+<!--meta {"title": "Pay Your Deposit | Calles Group", "description": "Pay the deposit for your agreed Calles Group quote by Zelle or cash.", "nav": "", "crumb": "Pay your deposit", "hello": "I have a question about my deposit.", "index": false} -->
 
-<section class="hero hero-short"><div class="wrap">
+<section class="hero lot open"><div class="wrap">
+  {{crumbs}}
+  <h1>Pay your deposit.</h1>
   <div class="hero-copy">
-    <p class="eyebrow">For clients with an agreed quote</p>
-    <h1>Pay your deposit.</h1>
-    <p class="lede">Your deposit starts the work on your agreed quote.</p>
+    <p class="lede">For clients with an agreed quote. Your deposit starts the work.</p>
+    <p>No price yet? <a href="{{sms website}}">Text Andrew first</a></p>
   </div>
 </div></section>
 
-<section class="sec sec-tight"><div class="wrap narrow">
-  <ul class="facts rv">
-    <li><b>How much:</b> {{policy payment deposit}} {{policy payment over2500}}</li>
-    <li><b>When work starts:</b> at our first planning call or the first design, whichever comes first.</li>
-    <li><b>Refunds:</b> the deposit is non-refundable once work starts.</li>
-  </ul>
-  <h2 class="h3" style="margin:32px 0 10px">Your deposit</h2>
+<section class="sec paper" aria-labelledby="dep-h"><div class="wrap">
+  <div class="sec-head"><h2 id="dep-h">Half starts the work.</h2><p class="muted">{{policy payment deposit}} {{policy payment over2500}}</p></div>
   {{deposits}}
-  <div class="rv" style="margin-top:24px">
-    <!-- PAYMENT: shows the Wix Payments button when "paymentsLive" is true in data/offers.json, otherwise the placeholder. -->
-    {{payment}}
+  <div class="duo pay-how">
+    <!-- PAYMENT: shows the Wix Payments button when "paymentsLive" is true in data/offers.json, otherwise how to pay by hand. -->
+    <div class="prose">{{payment}}</div>
+    <div class="prose"><h2 class="h3">When work starts</h2><p>At our first planning call or the first design, whichever comes first. The deposit is non-refundable once work starts.</p></div>
   </div>
-  <p class="sec-end rv"><b>Questions? Call or text {{phone}}.</b></p>
-  <p class="small muted rv">No price yet? <a href="{{sms}}">Text Andrew first</a>.</p>
 </div></section>

@@ -86,7 +86,7 @@
       "key": "premium",
       "name": "Premium",
       "price": 3500,
-      "pitch": "I write the words, take the photos and build it all. Priced to fit your project.",
+      "pitch": "I write the words, take the photos and build it all.",
       "pages": "Up to 8 (bigger sites quoted for you)",
       "timeline": "3 to 4 weeks",
       "rounds": 3,
@@ -99,7 +99,7 @@
         "A 1-hour call to show you how it all works"
       ],
       "es": {
-        "pitch": "Yo escribo los textos, tomo las fotos y hago todo el sitio. El precio depende de su proyecto.",
+        "pitch": "Yo escribo los textos, tomo las fotos y hago todo el sitio.",
         "pages": "Hasta 8 (sitios más grandes se cotizan aparte)",
         "timeline": "De 3 a 4 semanas",
         "includes": [
@@ -117,12 +117,14 @@
     "key": "founding",
     "title": "Founding client offer",
     "text": "Launch for $1,200 (normally $1,500). First 3 clients only, in return for a case study (showing the site as an example).",
+    "terms": "For my first 3 clients, in return for a case study (showing the site as an example).",
     "spotsLeft": 3,
     "spotsTotal": 3,
     "ends": "2027-01-31",
     "es": {
       "title": "Oferta para clientes fundadores",
-      "text": "Launch por $1,200 (normalmente $1,500). Solo los primeros 3 clientes, a cambio de un caso de estudio (mostrar el sitio como ejemplo)."
+      "text": "Launch por $1,200 (normalmente $1,500). Solo los primeros 3 clientes, a cambio de un caso de estudio (mostrar el sitio como ejemplo).",
+      "terms": "Para mis primeros 3 clientes, a cambio de un caso de estudio (mostrar el sitio como ejemplo)."
     },
     "price": 1200
   },
@@ -183,7 +185,7 @@
     ]
   },
   "photosNote": "Outside 25 miles, including Chicago, there's a $75 travel fee.",
-  "customBand": "Need something that's not on the menu? Off-menu work is $100 an hour. Just text me.",
+  "customBand": "Need something that's not on the menu? Off-menu work is $100 an hour.",
   "carePlans": [
     {
       "key": "care-essentials",
@@ -248,11 +250,9 @@
     }
   ],
   "adPlans": {
-    "head": "Ads",
-    "sub": "I run Facebook, Instagram and Google ads that bring you customers. You set your ad budget. I do the work.",
+    "sub": "I run your Facebook, Instagram and Google ads. You set the ad budget. I do the work.",
     "budget": "Your ad budget is separate. You pay Facebook or Google directly, on your own card, in your own account. Most local businesses start at $500 to $1,000 a month. Spending over $3,000 a month on ads? I'll quote you.",
     "fine": "3-month minimum, then month to month. Setup and first month paid upfront. You own your ad accounts and everything in them.",
-    "homeLine": "Facebook, Instagram and Google ads, from $349/mo.",
     "plans": [
       {
         "key": "ads-starter",
@@ -261,7 +261,7 @@
         "setup": 500,
         "pitch": "Your business in front of people nearby, every day.",
         "features": [
-          "Facebook + Instagram ads (or Google)",
+          "Facebook and Instagram ads (or Google)",
           "$500 one-time setup",
           "I check your ads every week",
           "2 new ad designs a month",
@@ -270,7 +270,7 @@
         "es": {
           "pitch": "Su negocio frente a la gente de su zona, todos los días.",
           "features": [
-            "Anuncios en Facebook + Instagram (o Google)",
+            "Anuncios en Facebook e Instagram (o Google)",
             "$500 de configuración, una sola vez",
             "Reviso sus anuncios cada semana",
             "2 diseños de anuncio nuevos al mes",
@@ -285,7 +285,7 @@
         "setup": 750,
         "pitch": "Facebook, Instagram and Google, working together.",
         "features": [
-          "Facebook + Instagram AND Google ads",
+          "Facebook, Instagram and Google ads",
           "$750 one-time setup",
           "Everything in Starter, on both",
           "4 new ad designs a month",
@@ -295,7 +295,7 @@
         "es": {
           "pitch": "Facebook, Instagram y Google, trabajando juntos.",
           "features": [
-            "Anuncios en Facebook + Instagram Y Google",
+            "Anuncios en Facebook, Instagram y Google",
             "$750 de configuración, una sola vez",
             "Todo lo de Starter, en los dos",
             "4 diseños de anuncio nuevos al mes",
@@ -306,11 +306,9 @@
       }
     ],
     "es": {
-      "head": "Anuncios",
-      "sub": "Manejo sus anuncios en Facebook, Instagram y Google para traerle clientes. Usted decide cuánto invertir en anuncios. Yo hago el trabajo.",
+      "sub": "Manejo sus anuncios en Facebook, Instagram y Google. Usted decide cuánto invertir. Yo hago el trabajo.",
       "budget": "Su presupuesto de anuncios va aparte. Usted le paga directo a Facebook o Google, con su propia tarjeta, en su propia cuenta. La mayoría de los negocios locales empiezan con $500 a $1,000 al mes. ¿Invierte más de $3,000 al mes en anuncios? Le doy una cotización.",
-      "fine": "Mínimo de 3 meses, después mes a mes. La configuración y el primer mes se pagan por adelantado. Usted es dueño de sus cuentas de anuncios y de todo lo que hay en ellas.",
-      "homeLine": "Anuncios en Facebook, Instagram y Google, desde $349/mes."
+      "fine": "Mínimo de 3 meses, después mes a mes. La configuración y el primer mes se pagan por adelantado. Usted es dueño de sus cuentas de anuncios y de todo lo que hay en ellas."
     }
   },
   "policies": {
@@ -544,11 +542,7 @@
   "brandingNote_es": "¿También quiere sitio web? Agregue el Brand Kit por $900 en lugar de $1,100.",
   "careHead": {
     "title": "One plan keeps it running.",
-    "sub": "Every website I build comes with a care plan. It keeps your site online, working and up to date.",
-    "bold": "Cancel anytime. Leave anytime with your files."
+    "sub": "It comes with every website. Cancel anytime, and leave with your files."
   },
-  "careFine": "Billed monthly. Cancel anytime.",
-  "careMore": "Need more done each month?",
-  "careNote": "Every website comes with a care plan that keeps it online and up to date. Cancel anytime.",
-  "careNote_es": "Todo sitio incluye un plan de mantenimiento que lo mantiene en línea y al día. Cancele cuando quiera."
+  "careMore": "Need more done each month?"
 }

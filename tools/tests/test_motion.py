@@ -1,69 +1,79 @@
 #!/usr/bin/env python3
-"""Browser tests for the pricing boxes and the motion (price roll, box reveal, sample build-in).
-Run with the site served on :8765 (python3 -m http.server 8765 in the repo)."""
+"""Browser tests for the price sheet and the motion (the van, the price roll, the dealt pages, the story, the sample).
+Run with the site served on :8765 (python3 -m http.server 8765 in the repo). The parts at the bottom run side by side, about a minute in all;
+name one or more to run only those: python3 test_motion.py home widths"""
 import json
+import os
 import re
 import sys
+from concurrent.futures import ProcessPoolExecutor
 from playwright.sync_api import sync_playwright
+import util  # noqa: F401  (plain quotes and spaces in every text the tests read)
 
 B = "http://localhost:8765"
-import os
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 D = json.load(open(os.path.join(ROOT, "data", "offers.json"), encoding="utf-8"))
 money = lambda n: "${:,}".format(n)
 PK = [("from " if p.get("priceFrom") else "") + money(p["price"]) for p in D["packages"]]
-# the home page shows what I do: website from the lowest price, the care plan, ads from the lowest plan
+# the home page shows the three packages, then the care plan and ads by the month
 _lo = lambda xs, k: min(x[k] for x in xs)
-HOME = ["from ${:,}".format(_lo(D["packages"], "price")), "${:,}/mo".format(_lo(D["carePlans"], "monthly")), "from ${:,}/mo".format(_lo(D["adPlans"]["plans"], "monthly"))]
+HOME = PK + ["from ${:,} /mo".format(_lo(D["carePlans"], "monthly")), "from ${:,} /mo".format(_lo(D["adPlans"]["plans"], "monthly"))]
+norm = lambda xs: [re.sub(r"\s*/mo", " /mo", x) for x in xs]
 ok = 0; bad = []
 def check(name, cond, detail=""):
     global ok
     if cond: ok += 1
     else: bad.append("%s %s" % (name, detail))
+def fresh(c):
+    """A page in this context that never leaves this machine."""
+    c.route("**/*", lambda r: r.continue_() if r.request.url.startswith((B, "data:")) else r.abort())
+    return c.new_page()
 
 TXT = "(sel)=>[...document.querySelectorAll(sel)].map(e=>e.textContent.replace(/\\s+/g,' ').trim())"
 WID = "(sel)=>[...document.querySelectorAll(sel)].map(e=>e.getBoundingClientRect().width)"
-PRICES = ".item-p,.price,.prow-p,.total-n,.total-s b"
+PRICES = ".item-p,.price"
+PAGES = ["index.html", "sample.html", "es.html", "muestra.html", "pricing.html", "care-plans.html", "contact.html", "faq.html", "get-found.html", "contractors.html", "pay-deposit.html", "thank-you.html",
+         "privacy-policy.html", "404.html", "web-design-elgin.html", "web-design-bartlett.html", "web-design-st-charles.html"]
 
-with sync_playwright() as p:
-    # A true 2x screen, like a phone. (Plain emulation rounds a 1.5px outline down to 1px, which real phones do not.)
-    br = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox", "--force-device-scale-factor=2"])
-    br1 = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])  # an ordinary 1x desktop screen
 
-    # ---------- home page, phone, normal motion ----------
+def phone(br):
     c = br.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2, has_touch=True)
-    pg = c.new_page(); errs = []
+    pg = fresh(c); errs = []
     pg.on("pageerror", lambda e: errs.append(str(e)))
-    pg.on("console", lambda m: errs.append(m.text) if m.type == "error" and "Failed to load resource" not in m.text else None)  # the Wix form cannot load in this sandbox
+    pg.on("console", lambda m: errs.append(m.text) if m.type == "error" and "Failed to load resource" not in m.text else None)  # the form's own service is out of reach here
+    return pg, errs, lambda: pg.evaluate("document.querySelectorAll('.reel-c').length")
+
+
+def home(br, br1):
+    """The home page on a phone with normal motion, then the sample page, care plans and pricing: every price rolls once and lands as it was."""
+    pg, errs, cells = phone(br)
     pg.goto(B + "/index.html", wait_until="load"); pg.wait_for_timeout(500)
-    cells = lambda: pg.evaluate("document.querySelectorAll('.reel-c').length")
-    before_t, before_w = pg.evaluate(TXT, "#price .item-p"), pg.evaluate(WID, "#price .item-p")
-    check("home shows what I do: website, care plan, ads", before_t[:3] == HOME, str(before_t[:3]))
-    check("nothing rolls before the prices are on screen", pg.evaluate("document.querySelectorAll('#price .reel-c').length") == 0)
-    check("three boxes", pg.locator("#price .boxes .box").count() == 3)
-    check("home keeps it simple: no estimate, calculator or sample phone", pg.locator("#est,#calc,#ps,#price .box.group,#price input").count() == 0)
-    check("each box opens its part of the pricing page", pg.evaluate("[...document.querySelectorAll('#price .boxes .box')].map(a=>a.getAttribute('href'))") == ["/pricing.html#packages", "/pricing.html#care", "/pricing.html#ads"])
-    bw = pg.evaluate("getComputedStyle(document.querySelector('#price .box')).borderTopWidth")
-    check("box outline is 1.5px", bw == "1.5px", bw)
-    pg.evaluate("document.querySelector('#price').scrollIntoView()"); pg.wait_for_timeout(560)
-    check("prices roll once on screen", pg.evaluate("document.querySelectorAll('#price .reel-c').length") >= 8, str(cells()))
+    before_t, before_w = pg.evaluate(TXT, "#price .price"), pg.evaluate(WID, "#price .price")
+    check("home shows the packages, the care plan and ads", norm(before_t) == HOME, str(before_t))
+    check("nothing rolls before the prices are on screen", cells() == 0)
+    check("three package cards", pg.locator("#price .pkgs .card").count() == 3)
+    check("one little page per page you can have", pg.evaluate("[...document.querySelectorAll('#price .sheets')].map(s=>s.children.length)") == [int(re.search(r"\d+", x["pages"]).group()) for x in D["packages"]])
+    check("home keeps it simple: no estimate, calculator or sample phone", pg.locator("#est,#calc,#ps,#price input").count() == 0)
+    check("each card opens its place on the pricing page", pg.evaluate("[...document.querySelectorAll('#price .pkgs .card')].map(a=>a.getAttribute('href'))") == ["/pricing.html#p-" + x["key"] for x in D["packages"]])
+    check("the van is parked after it drives in", (pg.wait_for_timeout(1700), pg.evaluate("Math.round(document.querySelector('.van').getBoundingClientRect().left)"))[1] in range(0, 40))
+    pg.evaluate("document.querySelector('#price .pkgs').scrollIntoView()"); pg.wait_for_timeout(560)
+    check("the little pages are dealt out", pg.evaluate("[...document.querySelectorAll('#price .sheets i')].some(e=>e.getAnimations().length)"))
+    check("prices roll once on screen", cells() >= 4, str(cells()))
     sr = pg.evaluate(TXT, "#price .sr")
-    check("screen readers still get the real price while it rolls", len(sr) >= 2 and all(x in h for x, h in zip(sr, HOME)), str(sr[:3]))
+    check("screen readers still get the real price while it rolls", len(sr) >= 1 and all(x in " ".join(HOME) for x in sr), str(sr[:3]))
     check("the rolling digits are hidden from screen readers", pg.evaluate("[...document.querySelectorAll('#price .reel-c')].every(c=>c.closest('[aria-hidden=true]'))"))
-    mid_w = pg.evaluate(WID, "#price .item-p")
+    mid_w = pg.evaluate(WID, "#price .price")
     check("no width jump while rolling", all(abs(a - b) < 0.6 for a, b in zip(before_w, mid_w)), str([round(a - b, 2) for a, b in zip(before_w, mid_w)]))
     pg.wait_for_timeout(1500)
-    check("box lights when the price lands", pg.locator("#price .box.lit").count() >= 1)
+    check("card lights when the price lands", pg.locator("#price .card.lit").count() >= 1)
     pg.wait_for_timeout(1900)
-    after_t, after_w = pg.evaluate(TXT, "#price .item-p"), pg.evaluate(WID, "#price .item-p")
+    after_t, after_w = pg.evaluate(TXT, "#price .price"), pg.evaluate(WID, "#price .price")
     check("prices are exactly as before after the roll", after_t == before_t, str(after_t))
     check("widths are exactly as before after the roll", all(abs(a - b) < 0.05 for a, b in zip(before_w, after_w)))
     check("roll parts are removed", pg.evaluate("document.querySelectorAll('#price .reel-c,#price .sr').length") == 0)
-    check("light goes off again", pg.locator("#price .box.lit").count() == 0)
-    check("boxes on screen are revealed", pg.evaluate("[...document.querySelectorAll('#price .boxes .box.rv')].slice(0,2).every(b=>b.classList.contains('in')&&getComputedStyle(b).opacity==='1')"))
-    # scrolling back does not roll again
-    pg.evaluate("scrollTo(0,0)"); pg.wait_for_timeout(200); pg.evaluate("document.querySelector('#price').scrollIntoView()"); pg.wait_for_timeout(400)
-    check("rolls only once", pg.evaluate("document.querySelectorAll('#price .reel-c').length") == 0)
+    check("light goes off again", pg.locator("#price .card.lit").count() == 0)
+    pg.evaluate("scrollTo(0,0)"); pg.wait_for_timeout(200); pg.evaluate("document.querySelector('#price .pkgs').scrollIntoView()"); pg.wait_for_timeout(400)
+    check("rolls only once", cells() == 0)
 
     # ---------- sample page: the estimate ----------
     pg.goto(B + "/sample.html", wait_until="load"); pg.wait_for_timeout(400)
@@ -99,11 +109,14 @@ with sync_playwright() as p:
     check("opening Need more shows the two bigger plans", pg.evaluate("['care-plus','care-growth'].every(i=>getComputedStyle(document.getElementById(i)).opacity==='1')"))
     check("package prices right after rolling", pg.evaluate(TXT, ".pkg .price")[:3] == PK, str(pg.evaluate(TXT, ".pkg .price")[:3]))
     check("package cards have the strong outline", pg.evaluate("getComputedStyle(document.querySelector('#p-launch')).borderTopWidth") == "1.5px")
-    check("popular card uses the orange outline", pg.evaluate("getComputedStyle(document.querySelector('#p-growth')).borderTopColor") == "rgb(255, 138, 31)")
+    check("recommended card is filled yellow", pg.evaluate("getComputedStyle(document.querySelector('#p-growth')).backgroundColor") == "rgb(255, 198, 41)")
 
-    # ---------- every page: scroll through, nothing left behind, no errors, text unchanged ----------
-    pages = ["index.html", "sample.html", "es.html", "muestra.html", "pricing.html", "care-plans.html", "contact.html", "faq.html", "pay-deposit.html", "thank-you.html",
-             "privacy-policy.html", "web-design-elgin.html", "web-design-bartlett.html", "web-design-st-charles.html"]
+    check("no page errors", not errs, str(errs[:4]))
+
+
+def every_page(br, pages):
+    """Scroll through each page: nothing left behind, no errors, text unchanged."""
+    pg, errs, cells = phone(br)
     for page in pages:
         pg.goto(B + "/" + page, wait_until="load"); pg.wait_for_timeout(2700)  # let anything on the first screen finish rolling
         t0 = pg.evaluate(TXT, PRICES)
@@ -114,26 +127,40 @@ with sync_playwright() as p:
             pg.evaluate("scrollTo(0,%d)" % y); pg.wait_for_timeout(120); y += 500
         pg.wait_for_timeout(2900)
         t1 = pg.evaluate(TXT, PRICES)
-        check("prices unchanged after scrolling " + page, t0 == t1 and all(re.search(r"\d", t) for t in t1), str([(a, b) for a, b in zip(t0, t1) if a != b][:3]))
+        check("prices unchanged after scrolling " + page, t0 == t1 and all(re.search(r"\d", t) or t in ("Half", "The rest") for t in t1), str([(a, b) for a, b in zip(t0, t1) if a != b][:3] or [t for t in t1 if not re.search(r"\d", t)]))
         check("nothing left rolling on " + page, cells() == 0, str(cells()))
         check("nothing hidden on " + page, pg.evaluate("[...document.querySelectorAll('.rv')].filter(e=>e.offsetParent&&!e.closest('details:not([open])')&&e.getBoundingClientRect().left<innerWidth-8&&getComputedStyle(e).opacity!=='1').length") == 0)  # plans inside a closed "Need more?" wait for the tap
         check("no sideways scroll on " + page, pg.evaluate("document.documentElement.scrollWidth-document.documentElement.clientWidth") == 0)
-    es = pg.goto(B + "/es.html", wait_until="load"); pg.wait_for_timeout(300)
-    check("Spanish prices intact", pg.evaluate(TXT, "#price .item-p")[:2] == PK[:2] and "Desde $79 al mes." in pg.inner_text("#price .care-note"))
+        check("no word loses the space beside it on " + page, pg.evaluate("[...document.querySelectorAll('.nb')].filter(e=>/flex|grid/.test(getComputedStyle(e.parentElement).display)&&[...e.parentElement.childNodes].some(n=>n.nodeType===3&&n.nodeValue.trim())).map(e=>e.parentElement.textContent.trim().slice(0,60))") == [])
+        check("curly quotes in the text on " + page, pg.evaluate("(()=>{const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n,b=[];while(n=w.nextNode())if(/['\"]/.test(n.nodeValue)&&!n.parentElement.closest('script,style,#quote,noscript'))b.push(n.nodeValue.trim());return b})()") == [])
+    check("no page errors on " + pages[0] + " and on", not errs, str(errs[:4]))
+
+
+def pages_a(br, br1): every_page(br, PAGES[0::2])
+def pages_b(br, br1): every_page(br, PAGES[1::2])
+
+
+def rest(br, br1):
+    """Desktop, the second page of a visit, less motion, scripts off, and a browser that never reports what is on screen."""
+    pg, errs, cells = phone(br)
+    pg.goto(B + "/es.html", wait_until="load"); pg.wait_for_timeout(300)
+    check("Spanish prices intact", pg.evaluate(TXT, "#price .price")[:2] == PK[:2] and "$79" in pg.inner_text("#price .rates"))
     pg.goto(B + "/muestra.html", wait_until="load"); pg.wait_for_timeout(300)
     check("Spanish sample: care price intact", "desde $79/mes" in " ".join(pg.evaluate(TXT, "#price .item-p")))
-    check("town page rows sit in a box", (pg.goto(B + "/web-design-elgin.html"), pg.evaluate("getComputedStyle(document.querySelector('.prows')).borderTopWidth"))[1] == "1.5px")
-    check("no page errors", not errs, str(errs[:4]))
-    c.close()
+    # the van drives in once per visit: on the next page with a van it is already parked, and a reload plays it again
+    check("the van stands parked on the second page of a visit", pg.goto(B + "/web-design-elgin.html") and pg.evaluate("document.querySelector('.van').getAnimations().length") == 0)
+    pg.reload(); check("a reload plays it again", pg.evaluate("document.querySelector('.van').getAnimations().length") == 1)
+    check("a town page shows the same three packages as the home page", pg.locator("#price .card.pkg").count() == 3 and pg.locator(".prows").count() == 0)
 
     # ---------- desktop ----------
     c = br1.new_context(viewport={"width": 1280, "height": 800})
-    pg = c.new_page(); pg.goto(B + "/sample.html", wait_until="load"); pg.wait_for_timeout(1300)
+    pg = fresh(c); pg.goto(B + "/sample.html", wait_until="load"); pg.wait_for_timeout(1300)
     check("sample phone is marked in", pg.evaluate("document.querySelector('.phone').classList.contains('in')"))
     check("sample content fully visible after build-in", pg.evaluate("[...document.querySelectorAll('.ps>*')].every(e=>getComputedStyle(e).opacity==='1')"))
     pg.goto(B + "/index.html", wait_until="load"); pg.wait_for_timeout(1300)
-    hero = pg.evaluate("[document.querySelector('.hero h1').getBoundingClientRect(), document.querySelector('.hero .vid').getBoundingClientRect()].map(r=>[Math.round(r.left),Math.round(r.top),Math.round(r.right)])")
-    check("desktop: hero words on the left, video on the right", hero[0][2] <= hero[1][0], str(hero))
+    hero = pg.evaluate("[document.querySelector('.hero .tf').getBoundingClientRect(), document.querySelector('.lot-van').getBoundingClientRect()].map(r=>[Math.round(r.left),Math.round(r.right),Math.round(r.bottom)])")
+    check("desktop: buttons on the left, van on the right", hero[0][1] <= hero[1][0] + 1, str(hero))
+    check("desktop: buttons are on the first screen", hero[0][2] <= 800, str(hero))
     check("story waits until it is on screen", pg.get_attribute("#story", "data-step") == "0")
     pg.evaluate("document.querySelector('#why').scrollIntoView()"); pg.wait_for_timeout(1000)
     check("story starts on the search scene", pg.get_attribute("#story", "data-step") == "1" and pg.locator(".story.play").count() == 1)
@@ -142,30 +169,28 @@ with sync_playwright() as p:
     pg.wait_for_timeout(3600)
     check("story does not loop", pg.get_attribute("#story", "data-step") == "3")
     pg.evaluate("scrollTo(0,0)"); pg.wait_for_timeout(300)
-    tops = pg.evaluate("[...document.querySelectorAll('#price .boxes .item-p')].map(e=>Math.round(e.getBoundingClientRect().top))")
+    tops = pg.evaluate("[...document.querySelectorAll('#price .pkgs .price')].map(e=>Math.round(e.getBoundingClientRect().top))")
     check("desktop: three prices on one line", len(set(tops)) == 1, str(tops))
-    chips = pg.evaluate("[...document.querySelectorAll('#price .boxes .item-s')].map(e=>Math.round(e.getBoundingClientRect().top))")
-    check("desktop: chips line up", len(set(chips)) == 1, str(chips))
     check("desktop no sideways scroll", pg.evaluate("document.documentElement.scrollWidth-document.documentElement.clientWidth") == 0)
-    check("ordinary desktop screens get a 2px outline", pg.evaluate("getComputedStyle(document.querySelector('#price .box')).borderTopWidth") == "2px")
+    check("ordinary desktop screens get a 2px outline", pg.evaluate("getComputedStyle(document.querySelector('#price .card')).borderTopWidth") == "2px")
     c.close()
 
     # ---------- reduced motion: nothing moves, everything is there ----------
     c = br.new_context(viewport={"width": 390, "height": 844}, reduced_motion="reduce")
-    pg = c.new_page(); pg.goto(B + "/index.html", wait_until="load"); pg.wait_for_timeout(300)
-    check("reduced motion: boxes visible at once", pg.evaluate("[...document.querySelectorAll('.box.rv')].every(b=>getComputedStyle(b).opacity==='1')"))
+    pg = fresh(c); pg.goto(B + "/index.html", wait_until="load"); pg.wait_for_timeout(300)
+    check("reduced motion: cards, van and thread visible at once", pg.evaluate("[...document.querySelectorAll('.card.rv,.van,.hp,.thread li,.sheets i')].every(b=>getComputedStyle(b).opacity==='1')"))
     pg.evaluate("document.querySelector('#price').scrollIntoView()"); pg.wait_for_timeout(450)
     check("reduced motion: prices do not roll", pg.evaluate("document.querySelectorAll('.reel-c').length") == 0)
-    check("reduced motion: prices shown", pg.evaluate(TXT, "#price .item-p")[:3] == HOME)
+    check("reduced motion: prices shown", norm(pg.evaluate(TXT, "#price .price")) == HOME)
     pg.goto(B + "/sample.html", wait_until="load"); pg.wait_for_timeout(300)
     check("reduced motion: sample visible at once", pg.locator(".ps>*").count() > 3 and pg.evaluate("[...document.querySelectorAll('.ps>*')].every(e=>getComputedStyle(e).opacity==='1')"))
     c.close()
 
     # ---------- scripts off ----------
     c = br.new_context(viewport={"width": 390, "height": 844}, java_script_enabled=False)
-    pg = c.new_page(); pg.goto(B + "/index.html", wait_until="load")
-    check("scripts off: boxes and prices visible", pg.is_visible("#price .box") and pg.inner_text("#price .box >> nth=0 >> .item-p") == HOME[0])
-    check("scripts off: the call button and the video show", pg.is_visible(".hero .btn-primary") and pg.is_visible("#introVid"))
+    pg = fresh(c); pg.goto(B + "/index.html", wait_until="load")
+    check("scripts off: cards and prices visible", pg.is_visible("#price .card") and pg.inner_text("#price .card >> nth=0 >> .price") == HOME[0])
+    check("scripts off: the text button, van and video link show, the name field does not", pg.is_visible(".hero .btn-primary") and pg.is_visible(".van") and pg.is_visible("#watch") and not pg.is_visible("#tryForm"))
     pg.goto(B + "/sample.html", wait_until="load")
     check("scripts off: sample visible", pg.is_visible("#psName"))
     pg.goto(B + "/pricing.html", wait_until="load")
@@ -175,25 +200,46 @@ with sync_playwright() as p:
     # ---------- a browser that never reports what is on screen: everything still shows ----------
     c = br.new_context(viewport={"width": 390, "height": 844})
     c.add_init_script("window.IntersectionObserver=function(){this.observe=function(){};this.unobserve=function(){};this.disconnect=function(){}};")
-    pg = c.new_page(); pg.goto(B + "/pricing.html", wait_until="load"); pg.wait_for_timeout(2700)
+    pg = fresh(c); pg.goto(B + "/pricing.html", wait_until="load"); pg.wait_for_timeout(2700)
     check("safety net shows the boxes", pg.evaluate("[...document.querySelectorAll('.card.rv')].every(b=>getComputedStyle(b).opacity==='1')"))
     c.close()
 
-    # ---------- no sideways scroll, at seven widths, on a true 2x screen ----------
-    for w in (320, 344, 360, 390, 430, 900, 1280):
-        c = br.new_context(viewport={"width": w, "height": 844}, device_scale_factor=2, has_touch=True, reduced_motion="reduce")
-        pg = c.new_page(); over = []
-        for page in ("index.html", "sample.html", "es.html", "muestra.html", "pricing.html", "care-plans.html", "contact.html", "pay-deposit.html", "faq.html", "web-design-elgin.html", "thank-you.html", "privacy-policy.html"):
-            pg.goto(B + "/" + page, wait_until="load"); pg.wait_for_timeout(100)
-            o = pg.evaluate("document.documentElement.scrollWidth-document.documentElement.clientWidth")
-            if o: over.append("%s:%d" % (page, o))
-        check("no sideways scroll at %dpx" % w, not over, str(over))
-        if w <= 430:
-            m = pg.goto(B + "/index.html") and pg.evaluate("innerWidth-document.querySelector('.hdr-m').getBoundingClientRect().right")
-            check("header buttons keep a margin at %dpx" % w, m >= 13.5, str(m))
-        c.close()
-    br.close(); br1.close()
 
-print("passed", ok, "failed", len(bad))
-for b in bad: print("  FAIL", b)
-sys.exit(1 if bad else 0)
+def widths(br, br1):
+    """No sideways scroll on any page, at eleven widths, on a true 2x screen."""
+    c = br.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2, has_touch=True, reduced_motion="reduce")
+    pg = fresh(c); over = {}; margins = {}
+    for page in PAGES:
+        pg.goto(B + "/" + page, wait_until="load"); pg.wait_for_timeout(100)
+        for w in (280, 320, 344, 360, 375, 390, 430, 768, 940, 1100, 1280, 1920):
+            pg.set_viewport_size({"width": w, "height": 844}); pg.wait_for_timeout(40)
+            o = pg.evaluate("document.documentElement.scrollWidth-document.documentElement.clientWidth")
+            over.setdefault(w, []); margins.setdefault(w, [])
+            if o: over[w].append("%s:%d" % (page, o))
+            if w <= 430: margins[w].append((pg.evaluate("innerWidth-document.querySelector('.hdr-m,.hdr-cta').getBoundingClientRect().right"), page))
+    for w in over:
+        check("no sideways scroll at %dpx" % w, not over[w], str(over[w]))
+        if margins[w]: check("header buttons keep a margin at %dpx" % w, min(margins[w])[0] >= 13.5, str(min(margins[w])))
+
+
+PARTS = {"home": home, "pages_a": pages_a, "pages_b": pages_b, "rest": rest, "widths": widths}
+
+
+def run(name):
+    with sync_playwright() as p:
+        # A true 2x screen, like a phone. (Plain emulation rounds a 1.5px outline down to 1px, which real phones do not.)
+        br = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox", "--force-device-scale-factor=2"])
+        br1 = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])  # an ordinary 1x desktop screen
+        try: PARTS[name](br, br1)
+        except Exception as e: bad.append("%s stopped: %s" % (name, str(e)[:300]))
+        br.close(); br1.close()
+    return ok, bad
+
+
+if __name__ == "__main__":
+    names = [n for n in sys.argv[1:] if n in PARTS] or list(PARTS)
+    with ProcessPoolExecutor(len(names)) as ex: results = list(ex.map(run, names))
+    print("passed", sum(r[0] for r in results), "failed", sum(len(r[1]) for r in results))
+    for r in results:
+        for b in r[1]: print("  FAIL", b)
+    sys.exit(1 if any(r[1] for r in results) else 0)

@@ -2,18 +2,17 @@
 
 ## Backlog
 
-- 2026-12-03, contact.html: add an option named exactly "Ads" to the Wix quote form's "What do you need?" field (Wix dashboard, Forms). `?need=ads` already ticks it once it exists; until then the ad plans go into the message box.
-
-
 - 2026-12-02, privacy-policy.html: still says "we" (left alone on purpose, it is a legal page).
-
 - 2026-11-15, pricing.html: add the 50% deposit links under Launch ($750) and Growth ($1,000) once the payment links exist.
 - 2026-11-15, es.html: the care plans page has no Spanish version; the Spanish page only shows "desde $79/mes".
-
 - 2026-12-01, index.html: `VideoObject` structured data for the intro video, once it has been live a while.
 - 2026-12-01, es.html: a Spanish cut of the intro video.
 
 ## Done
+
+- 2026-12-22, every page (EN + ES), second pass: audit and polish. One system on every page: a yellow opening, a strip of road with the one thing to do, prices on bone, one closing section with the visitor's text already typed. Care plan, ads, extras and deposits share one price row; package cards say the same things in the same order everywhere. Shorter openings and fewer repeated lines. Long business names now fit the van and every phone and break at a natural place. New: page-not-found page, link-preview image, home screen icon, and the intro video redrawn in the new look (same words, voice and music). The contact card holds its space while the form loads and gives the phone number if it can't. The phone menu keeps the Tab key and never stays open after Back. Checked at 26 widths, by keyboard, and with scripts off. Why: Andrew loved the new home page and asked for the rest to be audited and polished to match, without more words or noise.
+
+- 2026-12-22, home (EN + ES), package cards, sitewide color and headings: redesign. Home went from six sections to four. The hero is now a van and a phone that take the visitor's own business name, which also goes into the typed text message and the sample page. The three packages are on the home page as cards with one little page per page you get; the recommended one is filled yellow. The steps, the about section and the closing band became one text thread. The video moved from the hero to a button. Yellow for the main button and Big Shoulders for headings on every page. Fixed: reply time promised twice in the closing band, two gray sections in a row, the payback box sitting alone at half width, "Pricing" written twice at the top of the pricing page, the first payment step out of line, Care Plans / Get Found capitals. Why: Niko asked for a full redesign with less to read, better package cards and motion.
 
 - 2026-12-07: Intro video, version 3. Slow, one idea per screen, narrator voice, new code-made music (dark minor key into a warm build with rising notes). Text-first ending (Text Andrew 312-600-0590, under an hour, 7 AM to 9 PM), contractors first, no prices, no roofer ("someone needs what you do"). Phones now get a vertical cut. Source rewritten in `tools/video/`. Why: the old one said Book a free call and 24 hours, and Niko wanted it slower with new music.
 
