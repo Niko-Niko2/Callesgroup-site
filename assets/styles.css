@@ -156,6 +156,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 @media (max-width:479px){.brand{font-size:.8rem;letter-spacing:.08em;gap:.5em}.hdr-m{gap:6px}.hdr .btn-sm{padding:0 9px}}
 @media (max-width:389px){.brand{font-size:.74rem;letter-spacing:.06em}.hdr .wrap{gap:10px}.hdr-m,.hdr-cta{gap:6px}.hdr .btn-sm{padding:0 7px;font-size:.88rem}}
 @media (max-width:359px){:root{--gut:14px}.brand{font-size:.68rem;letter-spacing:.04em}.hdr .wrap{gap:8px}.hdr .btn-sm{padding:0 6px;font-size:.8rem}}
+@media (max-width:319px){.brand>span{display:none}}  /* folded phones, or a page zoomed in: just the mark */
 .hdr-tel{display:inline-flex;align-items:center;gap:8px;font-weight:600;text-decoration:none;white-space:nowrap}
 .hdr-tel svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media (max-width:599px){.hdr-tel{min-width:44px;min-height:44px;justify-content:center;border:1px solid var(--line-2);border-radius:var(--r-s)}.hdr-tel>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
@@ -164,7 +165,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 /* Every page opens on yellow. .open is words only: the promise on the left, what to do about it on the right.
    .stage puts the page's one object (a phone, the form) half on the yellow and half on the road.
    The van opening (home, towns, contractors) is the next part. */
-.hero{overflow-x:clip}
+.hero{overflow:hidden;overflow:clip visible}  /* the first one is for browsers that don't know clip */
 .hero-copy{display:grid;gap:18px;align-content:start;min-width:0}
 .lede{font-size:1.08rem;line-height:1.55;color:var(--muted);max-width:46ch}
 .hero-copy>.tf+.tf-reply{margin-top:-6px}
@@ -311,6 +312,7 @@ a.pkg:hover .pkg-more{text-decoration-thickness:3px}
   .ads .pkg>.price,.plan .price{margin-top:0;column-gap:0}
 }
 @media (max-width:359px){.pkg .pkg-n,.plan-a h3{font-size:1.3rem}.pkg .price,.plan .price{font-size:2.4rem}}
+@media (max-width:319px){.pkg .pkg-n,.plan-a h3{font-size:1.1rem}.pkg .price,.plan .price{font-size:1.9rem}}
 /* Three across: every row of a card lines up with the same row in the next one */
 @media (min-width:760px){
   .pkgs{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 14px;margin-top:14px}
@@ -637,7 +639,7 @@ summary::after{content:"";flex:none;width:9px;height:9px;margin-right:5px;border
   .demo-top .chips-row{flex-wrap:wrap;overflow:visible;margin-right:0;padding-right:0;-webkit-mask-image:none;mask-image:none}
 }
 /* The estimate. The radio and checkboxes are real inputs kept out of sight; .mark is the circle or square that shows their state. */
-.est{display:grid;gap:26px;min-width:0}
+.est{display:grid;grid-template-columns:minmax(0,1fr);gap:26px;min-width:0}
 .est-main{min-width:0}
 .pk>label,.box.group label{cursor:pointer}
 .pk-in{position:absolute;opacity:0;width:1px;height:1px;margin:0}
@@ -670,12 +672,13 @@ summary::after{content:"";flex:none;width:9px;height:9px;margin-right:5px;border
 .sum-lines li,.sum-row{display:flex;justify-content:space-between;align-items:baseline;gap:14px}
 .sum-lines b{font-weight:600;color:var(--ink)}
 .sum-lines b,.sum-row b{white-space:nowrap;font-variant-numeric:tabular-nums}
+@media (max-width:319px){.sum-row b{white-space:normal;text-align:right}}
 .sum-row{font-weight:600}
 .sum-row small{font-weight:500;font-size:.86rem;color:var(--muted)}
 .sum-total{padding-top:14px;margin-top:4px;border-top:1.5px solid var(--ink)}
 .sum-total b{font-size:2.8rem}
 .box.sum .btns{margin-top:6px}
-.box.sum .btn{flex:1 1 100%}
+.box.sum .btn{flex:1 1 100%;white-space:normal;text-align:center}
 /* On a phone the total is far below the first choice, so a slim bar rides the bottom of the screen with the running total. */
 .est-stick{position:sticky;bottom:0;height:0;z-index:20}
 .est-bar{position:absolute;right:0;bottom:12px;width:100%;max-width:420px;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:0 18px;border-radius:var(--r);background:var(--accent);color:var(--on-accent);text-decoration:none;font-weight:700;box-shadow:0 12px 30px -12px rgba(0,0,0,.6);transition:opacity .2s var(--ease),transform .2s var(--ease)}

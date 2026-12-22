@@ -221,7 +221,7 @@ Serve the site on port 8765 (`python3 -m http.server 8765` in this folder), then
     python3 tools/tests/check.py         # links, anchors, titles, structured data, prices against offers.json
     python3 tools/tests/test_tools.py    # home, sample and Spanish pages, menu, typed names, text-first contact, Google Ads conversions
     python3 tools/tests/test_motion.py   # price sheets, the price roll, everything that moves, scripts off, less motion,
-                                         # and sideways scroll at 320, 344, 360, 390, 430, 900 and 1280px
+                                         # and sideways scroll at twelve widths, 280 to 1920px
 
 `test_motion.py` runs its parts side by side (about a minute). Name one to run only that: `python3 tools/tests/test_motion.py widths`. The parts are home, pages_a, pages_b, rest and widths.
 

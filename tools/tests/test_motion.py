@@ -211,7 +211,7 @@ def widths(br, br1):
     pg = fresh(c); over = {}; margins = {}
     for page in PAGES:
         pg.goto(B + "/" + page, wait_until="load"); pg.wait_for_timeout(100)
-        for w in (320, 344, 360, 375, 390, 430, 768, 940, 1100, 1280, 1920):
+        for w in (280, 320, 344, 360, 375, 390, 430, 768, 940, 1100, 1280, 1920):
             pg.set_viewport_size({"width": w, "height": 844}); pg.wait_for_timeout(40)
             o = pg.evaluate("document.documentElement.scrollWidth-document.documentElement.clientWidth")
             over.setdefault(w, []); margins.setdefault(w, [])
