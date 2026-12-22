@@ -141,20 +141,20 @@ ul,ol{margin:0;padding:0;list-style:none}
 }
 @media (max-width:1099px){
   .hdr-m{display:flex}
-  .nav{position:fixed;inset:0;z-index:60;margin:0;flex-direction:column;align-items:stretch;gap:0;padding:14px var(--gut) 32px;background:var(--bg);overflow:auto;
+  .nav{position:fixed;inset:0;z-index:60;margin:0;flex-direction:column;align-items:stretch;gap:0;padding:calc((var(--hdr) - 44px)/2) var(--gut) 32px;background:var(--bg);overflow:auto;
     visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .22s var(--ease),transform .22s var(--ease),visibility 0s .22s}
   .nav.open{visibility:visible;opacity:1;transform:none;transition:opacity .22s var(--ease),transform .22s var(--ease)}
   .nav a{color:var(--ink);font-size:1.2rem;font-weight:700;min-height:58px;border-bottom:1px solid var(--line);border-radius:0;padding:0 2px}
   .nav a[aria-current=page]{box-shadow:inset 4px 0 0 var(--hi);padding-left:16px}
   .nav .btn{margin:24px 0 0;font-size:1rem;min-height:52px;border-bottom:0;border-radius:var(--r-s)}
-  .nav .nav-close{display:flex;align-self:flex-end;margin-bottom:6px;min-height:44px;border:1.5px solid var(--line-2)}
+  .nav .nav-close{display:flex;align-self:flex-end;margin:0 0 6px;min-height:44px;border:1.5px solid var(--line-2)}
   .nav .nav-phone{display:flex}
 }
 /* The ad landing page: no menu, just the phone and one button */
 .hdr-cta{display:flex;align-items:center;gap:14px;margin-left:auto}
 /* The wordmark and the two header buttons need about 470px at full size. Anything narrower gets the compact header. */
 @media (max-width:479px){.brand{font-size:.8rem;letter-spacing:.08em;gap:.5em}.hdr-m{gap:6px}.hdr .btn-sm{padding:0 9px}}
-@media (max-width:389px){.brand{font-size:.74rem;letter-spacing:.06em}.hdr-m,.hdr-cta{gap:6px}.hdr .btn-sm{padding:0 7px;font-size:.88rem}}
+@media (max-width:389px){.brand{font-size:.74rem;letter-spacing:.06em}.hdr .wrap{gap:10px}.hdr-m,.hdr-cta{gap:6px}.hdr .btn-sm{padding:0 7px;font-size:.88rem}}
 @media (max-width:359px){:root{--gut:14px}.brand{font-size:.68rem;letter-spacing:.04em}.hdr .wrap{gap:8px}.hdr .btn-sm{padding:0 6px;font-size:.8rem}}
 .hdr-tel{display:inline-flex;align-items:center;gap:8px;font-weight:600;text-decoration:none;white-space:nowrap}
 .hdr-tel svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -235,7 +235,7 @@ html[lang=es] .lot-top h1{font-size:clamp(2.6rem,12.9vw,5.2rem)}
 .hp{position:relative;z-index:2;width:var(--pw);font-size:calc(var(--pw)/14.2);border-width:.55em;border-radius:2.3em}
 .hp-in{display:grid;align-content:start;gap:.75em;padding:1.05em .95em 1.3em;border-radius:1.75em;background:#fff;color:#0F172A;font-weight:600;line-height:1.25}
 .hp-bar{display:flex;justify-content:space-between;align-items:center;gap:.6em}
-.hp-bar b{font-size:1.13em;font-weight:800;line-height:1.15;min-width:0;overflow-wrap:anywhere}
+.hp-bar b{font-size:1.13em;font-weight:800;line-height:1.15;min-width:0;overflow-wrap:anywhere;text-wrap:balance}
 .hp-bar i{flex:none;width:1.25em;height:.85em;border-block:2px solid #0F172A}
 .hp-h{font-weight:800;font-size:1.57em;line-height:1.12;letter-spacing:-.02em}
 .hp-call{display:grid;place-items:center;min-height:2.5em;border-radius:.6em;background:#1E4FD8;color:#fff;font-weight:700;font-size:1.1em}
@@ -432,7 +432,7 @@ summary::after{content:"";flex:none;width:9px;height:9px;margin-right:5px;border
 .story>h2,.story-side{width:100%;max-width:560px}
 .story-side{display:grid;gap:26px}
 .story-phone{position:relative;width:min(236px,66vw);min-height:301px;aspect-ratio:9/11.5}
-.sc{position:absolute;inset:0;display:grid;align-content:start;gap:9px;padding:18px 14px;border-radius:26px;background:var(--field);opacity:0;transform:translateY(10px);transition:opacity .4s var(--ease),transform .4s var(--ease)}
+.sc{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:9px;padding:18px 14px;border-radius:26px;background:var(--field);opacity:0;transform:translateY(10px);transition:opacity .4s var(--ease),transform .4s var(--ease)}
 .story[data-step="0"] .sc-1,.story[data-step="1"] .sc-1,.story[data-step="2"] .sc-2,.story[data-step="3"] .sc-3{opacity:1;transform:none}
 .sc-search{display:flex;align-items:center;gap:8px;height:38px;margin-bottom:4px;padding:0 13px;border:1.5px solid var(--line-2);border-radius:999px;font-weight:600;font-size:.84rem}
 .sc-search svg{flex:none;width:15px;height:15px;fill:none;stroke:var(--muted);stroke-width:2.2;stroke-linecap:round}
@@ -441,15 +441,16 @@ summary::after{content:"";flex:none;width:9px;height:9px;margin-right:5px;border
 .sc-row span{width:55%;height:7px;border-radius:4px;background:var(--line-2)}
 .sc-row i{font-style:normal;font-weight:700;font-size:.72rem;line-height:1;padding:7px 10px;border-radius:7px;border:1px solid var(--line-2);color:var(--muted)}
 .sc-row.you{border-color:var(--hi);opacity:0;transform:scale(.94)}
-.sc-row.you b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sc-row.you b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;min-width:0;overflow:hidden;overflow-wrap:anywhere;line-height:1.2}
 .sc-row.you i{background:var(--hi);border-color:var(--hi);color:var(--on-hi)}
 .story[data-step="1"] .sc-type{max-width:11em;transition:max-width .9s steps(15) .35s}
 .story[data-step="1"] .sc-row{transform:none;transition:transform .5s var(--ease) 1.35s}
 .story[data-step="1"] .sc-row.you{opacity:1;transition:opacity .45s var(--ease) 1.5s,transform .45s var(--ease) 1.5s}
 /* The website scene borrows the sample site's first colors, so it reads as a real page opening. */
 .sc-2{gap:0;padding:0;background:#FFFFFF;color:#0F172A}
-.sc-bar{display:flex;align-items:center;justify-content:space-between;padding:15px 16px 12px;font-weight:800;font-size:.8rem}
-.sc-bar span{width:16px;height:11px;border-block:2px solid currentColor}
+.sc-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px 16px 12px;font-weight:800;font-size:.8rem}
+.sc-bar b{min-width:0;overflow-wrap:anywhere;text-wrap:balance}
+.sc-bar span{flex:none;width:16px;height:11px;border-block:2px solid currentColor}
 .sc-h{width:80%;height:13px;margin:4px 16px 0;border-radius:4px;background:#0F172A;transform-origin:left}
 .sc-h.s{width:54%;margin-top:7px}
 .sc-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:16px 16px 0}
@@ -462,7 +463,7 @@ summary::after{content:"";flex:none;width:9px;height:9px;margin-right:5px;border
 .sc-ring svg{width:30px;height:30px;fill:currentColor}
 .sc-ring::before,.sc-ring::after{content:"";position:absolute;inset:0;border-radius:50%;border:1.5px solid var(--hi);opacity:0}
 .sc-calling{font-size:.8rem;font-weight:600;color:var(--muted)}
-.sc-who{font-weight:800;font-size:1.08rem;overflow-wrap:anywhere}
+.sc-who{font-weight:800;font-size:1.08rem;overflow-wrap:anywhere;text-wrap:balance}
 .story-steps{display:grid}
 .story-steps li{position:relative;display:grid;gap:2px;padding:13px 0 13px 20px;border-left:2px solid var(--line-2)}
 .story-steps li::before{content:"";position:absolute;left:-2px;top:0;width:2px;height:0;background:var(--hi)}
@@ -590,7 +591,7 @@ summary::after{content:"";flex:none;width:9px;height:9px;margin-right:5px;border
 .ps[data-pal="5"],.sw[data-pal="5"]{--p-bg:#F2F8F8;--p-sf:#DFEDED;--p-ink:#0E2326;--p-mu:#4E6468;--p-ac:#097378;--p-ak:#097378;--p-on:#FFFFFF}
 .ps{display:flex;flex-direction:column;min-height:540px;border-radius:30px;overflow:hidden;background:var(--p-bg);color:var(--p-ink);transition:background-color .3s var(--ease),color .3s var(--ease)}
 .ps-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 16px 12px}
-.ps-name{font-weight:800;font-size:.92rem;line-height:1.2;min-width:0;overflow-wrap:anywhere}
+.ps-name{font-weight:800;font-size:.92rem;line-height:1.2;min-width:0;overflow-wrap:anywhere;text-wrap:balance}
 .ps-menu{flex:none;width:20px;height:14px;border-block:2px solid var(--p-ink);position:relative}
 .ps-menu::after{content:"";position:absolute;left:0;right:0;top:4px;border-top:2px solid var(--p-ink)}
 .ps-hero{padding:12px 16px 18px;display:grid;gap:10px}

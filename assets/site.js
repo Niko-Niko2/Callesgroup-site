@@ -154,8 +154,11 @@
     var rest = t.slice(hi.length);
     return hi + (esp ? "soy de " : "it" + apo + "s ") + s + ". " + rest.charAt(0).toUpperCase() + rest.slice(1);
   };
-  d.querySelectorAll("[data-biz]").forEach(function (el) { var was = el.textContent; slots.push(function (s) { el.textContent = s || was; }); });
-  d.querySelectorAll("[data-hello]").forEach(function (el) { var was = el.textContent; slots.push(function (s) { el.textContent = greet(was, s, "\u2019"); }); });
+  // On the page a typed name gets a curly apostrophe, and "&" stays with the word after it, so a long one breaks as
+  // "Garcia & Sons / Roofing". In a real text it stays as typed.
+  var curl = window.cgCurl = function (s) { return s.replace(/'/g, "\u2019").replace(/(^| )(&|and|of|the|y|de|del|la|el) /gi, "$1$2\u00a0"); };
+  d.querySelectorAll("[data-biz]").forEach(function (el) { var was = el.textContent; slots.push(function (s) { el.textContent = curl(s) || was; }); });
+  d.querySelectorAll("[data-hello]").forEach(function (el) { var was = el.textContent; slots.push(function (s) { el.textContent = greet(was, curl(s), "\u2019"); }); });
   d.querySelectorAll('a[href^="sms:"]').forEach(function (a) {
     if (a.id === "estText" || a.closest("[data-demo-text]")) return;  // tools.js words these two itself
     var to = a.getAttribute("href").split("body="), was = decodeURIComponent(to[1] || "");
@@ -163,21 +166,22 @@
   });
   var vanName = d.getElementById("vanName");
   if (vanName) {
-    var you = vanName.textContent, NS = "http://www.w3.org/2000/svg";
-    // Letter the van: one line if it fits, two if the name is long, always inside the side panel.
+    var you = vanName.textContent, town = vanName.nextElementSibling, NS = "http://www.w3.org/2000/svg";
+    // Letter the van: one line if it fits, two smaller ones if the name is long, always inside the side panel and clear of the town.
     slots.push(function (s) {
-      s = s || you;
+      s = curl(s) || you;
       var w = s.split(" "), lines = [s];
       if (s.length > 13 && w.length > 1) {
         var best = 1, gap = 1e9;
         for (var i = 1; i < w.length; i++) { var g = Math.abs(w.slice(0, i).join(" ").length - w.slice(i).join(" ").length); if (g < gap) { gap = g; best = i; } }
         lines = [w.slice(0, best).join(" "), w.slice(best).join(" ")];
       }
-      var size = lines.length > 1 ? 74 : 92;
+      var two = lines.length > 1, size = two ? 62 : 92;
       vanName.textContent = "";
       lines.forEach(function (l, i) {
-        var ts = d.createElementNS(NS, "tspan"); ts.setAttribute("x", 606); ts.setAttribute("y", lines.length > 1 ? 124 + i * 66 : 168); ts.textContent = l; vanName.appendChild(ts);
+        var ts = d.createElementNS(NS, "tspan"); ts.setAttribute("x", 606); ts.setAttribute("y", two ? 122 + i * 63 : 168); ts.textContent = l; vanName.appendChild(ts);
       });
+      if (town) town.setAttribute("y", two ? 224 : 220);
       vanName.style.fontSize = size + "px";
       var wide = Math.max.apply(null, [].map.call(vanName.children, function (ts) { return ts.getComputedTextLength(); }));
       if (wide > 480) vanName.style.fontSize = size * 480 / wide + "px";

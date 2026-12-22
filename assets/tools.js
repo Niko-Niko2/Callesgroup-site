@@ -110,7 +110,7 @@
     });
     var paint = function (animate) {
       var t = trade(S.tk);
-      $("psName").textContent = S.biz || T.biz;
+      $("psName").textContent = (window.cgCurl ? window.cgCurl(S.biz) : S.biz) || T.biz;
       $("psKick").textContent = T.kick(t.n[L], S.town + ", IL");
       $("psHead").textContent = t.h[L];
       $("psS1").textContent = t.s[L][0]; $("psS2").textContent = t.s[L][1]; $("psS3").textContent = t.s[L][2];
@@ -145,7 +145,7 @@
     if (on) chips.scrollLeft = Math.max(0, on.getBoundingClientRect().left - chips.getBoundingClientRect().left + chips.scrollLeft - 40);
     // Opened from a pitch link: greet the owner by name.
     var hello = $("hello");
-    if (hello && linked) { hello.textContent = T.hello(S.biz); hello.hidden = false; }
+    if (hello && linked) { hello.textContent = T.hello(window.cgCurl ? window.cgCurl(S.biz) : S.biz); hello.hidden = false; }
   }
 
   /* ---------- 2. The estimate on the price list ---------- */
