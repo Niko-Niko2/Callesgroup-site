@@ -4,7 +4,8 @@ Pages come out of tools/build.py with curly quotes and non-breaking spaces (typo
 come back with plain ones, so a test can say "I reply in under an hour" the way it is written in src/.
 
 wix_form(context) is a stand-in for Wix's form service: the same three steps and fields as the live form, answered on this machine.
-The real form is never loaded and nothing can be submitted."""
+The real form is never loaded and nothing can be submitted. Give it a list, wix_form(context, sent), and Send is answered with a made-up
+"received" and what would have gone out is added to the list."""
 import json
 from playwright.sync_api import Locator, Page
 
@@ -75,7 +76,7 @@ def _form():
                      "steps": [{"id": _id(), "name": name, "hidden": False, "layout": layout(fs)} for name, fs in steps]}}
 
 
-def wix_form(context):
+def wix_form(context, sent=None):
     head = {"access-control-allow-origin": "*", "access-control-allow-headers": "*", "access-control-allow-methods": "*", "content-type": "application/json"}
     form = json.dumps(_form())
 
@@ -84,5 +85,8 @@ def wix_form(context):
         if route.request.method == "OPTIONS": return route.fulfill(status=200, headers=head, body="")
         if "oauth2/token" in url: return route.fulfill(status=200, headers=head, body=json.dumps({"access_token": "t", "refresh_token": "r", "expires_in": 14400, "token_type": "Bearer"}))
         if "/v4/forms/" in url: return route.fulfill(status=200, headers=head, body=form)
+        if sent is not None and url.endswith("/v4/submissions"):
+            sent.append(json.loads(route.request.post_data)["submission"]["submissions"])
+            return route.fulfill(status=200, headers=head, body=json.dumps({"submission": {"id": _id(), "status": "CONFIRMED"}}))
         return route.abort()  # a submission would come through here
     context.route("**/www.wixapis.com/**", answer)

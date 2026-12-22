@@ -10,10 +10,10 @@ def ok(name, cond, got=""):
 def body(href): return unquote(href.split("body=")[1])
 with sync_playwright() as p:
     br = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
-    def page(w=390, h=844, form=False):
-        c = br.new_context(viewport={"width": w, "height": h}, reduced_motion="reduce")
+    def page(w=390, h=844, form=False, sent=None, touch=False):
+        c = br.new_context(viewport={"width": w, "height": h}, reduced_motion="reduce", has_touch=touch, is_mobile=touch)
         c.route("**/*", lambda r: r.continue_() if r.request.url.startswith((B, "data:")) else r.abort())  # nothing leaves this machine
-        if form: wix_form(c)
+        if form: wix_form(c, sent)
         pg = c.new_page(); errs = []
         pg.on("pageerror", lambda e: errs.append(str(e))); pg.errs = errs; return pg
     # 1. sample site follows the form
@@ -65,6 +65,16 @@ with sync_playwright() as p:
     pg.evaluate("sessionStorage.clear()"); pg.goto(B + "/contact.html?need=care-growth#form"); pg.wait_for_timeout(400)
     ok("the top care plan is called Pro", "the Pro care plan ($479/mo)" in pg.inner_text("#needLine"), pg.inner_text("#needLine"))
     ok("no script errors with the form", not pg.errs, pg.errs)
+    # all the way through on a phone: miss two fields, fix them, send, land on the thank-you page. Send is made up, see util.py
+    sent = []; go = page(form=True, sent=sent, touch=True); go.goto(B + "/contact.html?need=growth#form"); go.wait_for_selector("#quote .form-choice--selected")
+    go.tap("#quote .form-next"); go.wait_for_timeout(150); go.tap("#quote .form-next"); go.tap("#quote .form-submit"); go.wait_for_timeout(200)
+    ok("Send with empty fields says what is missing and sends nothing", go.locator("#quote .form-error:visible").count() == 2 and not sent, go.inner_text("#quote"))
+    go.tap("#quote [name^=name_]"); go.fill("#quote [name^=name_]", "Test Person"); go.tap("#quote [name^=phone_]"); go.locator("#quote [name^=phone_]").press_sequentially("847 555 1234")
+    go.tap("#quote .form-submit"); go.wait_for_timeout(300)
+    ok("the first tap on Send works after fixing an error", len(sent) == 1, len(sent))
+    go.wait_for_url("**/thank-you.html", timeout=4000) if sent else None; go.wait_for_timeout(300)
+    ok("what they typed is what goes out", sent and sent[0].get("phone_eb93js") == "+18475551234" and sent[0].get("name_4vjodq") == "Test Person" and sent[0].get("what_do_you_need_v6ue3a") == ["Website"] and "Growth" in sent[0].get("message_ljc5n1", ""), sent)
+    ok("then the thank-you page, counted once", go.url.endswith("/thank-you.html") and go.evaluate("dataLayer.filter(a => a[0] === 'event' && a[1] === 'conversion').length") == 1 and not go.errs, go.url)
     off = page(); off.goto(B + "/contact.html"); off.wait_for_selector("#formDown", state="visible", timeout=14000)
     ok("if the form can't load, the card says what to do instead", "312-600-0590" in off.inner_text("#formDown") and not off.is_visible(".ct-bar") and not off.is_visible(".ct-fine"), off.inner_text("#formCard"))
     dk = page(1280, 900, form=True); dk.goto(B + "/contact.html"); dk.wait_for_selector("#quote .form-field")

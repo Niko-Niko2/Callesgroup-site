@@ -104,6 +104,9 @@ store.setValue = (target, value) => {
   const field = store.getState().form?.fields?.find((f) => f.target === target);
   return setValue.call(store, target, field && field.control === "phone" ? toUSPhone(value) : value);
 };
+// A field checks itself when you leave it, and its error line folds away. That moved Send out from under the finger, so the first tap
+// did nothing. Now a press on the buttons leaves the field alone until the tap is done.
+document.querySelector("#quote").addEventListener("mousedown", (e) => { if (e.target.closest(".form-actions")) e.preventDefault(); });
 // Loading failed for good: no form, only an error. Loaded after all: back to the form.
 store.subscribe(() => { const s = store.getState(); if (s.form) window.cgFormDown(false); else if (s.errors?.["@form"]) window.cgFormDown(true); });
 // The business name they typed on the home or sample page is already filled in. They can change it.
