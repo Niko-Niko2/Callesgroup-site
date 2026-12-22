@@ -131,6 +131,7 @@ COMMON = {"phone": B["phoneDisplay"], "phoneHref": B["phoneHref"], "email": B["e
 # Two choices on every page: "Text Andrew" opens the visitor's messages app with a hello already typed, "Contact form" is the second way in.
 # On package, plan and ads cards, phones get the text button and computers get the form (760px, .tf-m / .tf-d in assets/styles.css).
 PAGE_FOR = ""  # what the page is about, for the typed hello: "contracting", "Elgin". Set from a page's "smsFor" meta, and per town.
+HELLO = ""     # a page about something else types its own words after "Hi Andrew, ": a page's "hello" meta (FAQ, pay deposit, thank you).
 CRUMB = ""     # the page's own name in the "Home / Pricing" line at the top. Set from a page's "crumb" meta.
 
 
@@ -139,13 +140,15 @@ def sms_href(body):
     return B["smsHref"] + "?&body=" + urlquote(body, safe="")
 
 
-def page_hello():
-    """The text message this page types for the visitor."""
+def page_hello(website=False):
+    """The text message this page types for the visitor. website=True asks for the usual one on a page that has its own."""
+    if HELLO and not website:
+        return "Hi Andrew, " + HELLO
     return STR[LANG]["smsBody"] % ("" if LANG == "es" or not PAGE_FOR else PAGE_FOR + " ")
 
 
-def page_sms():
-    return sms_href(page_hello())
+def page_sms(website=False):
+    return sms_href(page_hello(website))
 
 
 def t_textcta(where="page"):
@@ -757,7 +760,7 @@ TOKENS = {
     "phone": lambda: '<a href="%s">%s</a>' % (B["phoneHref"], B["phoneDisplay"]),
     "reply": lambda: B["replyTime"],
     "email": lambda: '<a href="mailto:%s">%s</a>' % (B["email"], B["email"]),
-    "sms": lambda: esc(page_sms()),  # sms: link with this page's typed hello
+    "sms": lambda kind="": esc(page_sms(kind == "website")),  # sms: link with this page's typed hello; {{sms website}} is always the usual one
     # openings, story and close
     "hero": t_hero,          # {{hero}}, {{hero lp}}: the van, the field and the phone
     "van": t_van,            # the van on its own
@@ -904,8 +907,8 @@ def build_src():
         raw = open(os.path.join(ROOT, "src", fn), encoding="utf-8").read()
         m = re.match(r"\s*<!--meta (.+?)-->", raw, re.S)
         meta = json.loads(m.group(1))
-        global LANG, PAGE_FOR, CRUMB
-        LANG, PAGE_FOR, CRUMB = meta.get("lang", "en"), meta.get("smsFor", ""), meta.get("crumb", "")
+        global LANG, PAGE_FOR, HELLO, CRUMB
+        LANG, PAGE_FOR, HELLO, CRUMB = meta.get("lang", "en"), meta.get("smsFor", ""), meta.get("hello", ""), meta.get("crumb", "")
         body = expand(raw[m.end():])
         schemas = []
         for s in meta.get("schema", []):
@@ -918,7 +921,7 @@ def build_src():
             L = STR[LANG]
             schemas.append(schema_crumbs([(L["homeName"], L["home"]), (CRUMB, "/%s.html" % slug)]))
         u = render(slug, meta, body, schemas)
-        LANG, PAGE_FOR, CRUMB = "en", "", ""
+        LANG, PAGE_FOR, HELLO, CRUMB = "en", "", "", ""
         if u:
             urls.append(u)
         print("built", slug + ".html")

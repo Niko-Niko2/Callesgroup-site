@@ -76,6 +76,10 @@ with sync_playwright() as p:
                     ("es.html", "Hola Andrew, quiero una página web para mi negocio.")):
         pg.goto(B + "/" + f); pg.evaluate("sessionStorage.clear()"); pg.reload(); pg.wait_for_timeout(200)  # the name typed on the sample page would carry over
         ok("main text button on " + f, body(pg.get_attribute(".hero .tf .btn-primary", "href")) == want, body(pg.get_attribute(".hero .tf .btn-primary", "href")))
+    for f, want in (("faq.html", "Hi Andrew, I have a question."), ("thank-you.html", "Hi Andrew, I just sent the contact form."), ("pay-deposit.html", "Hi Andrew, I have a question about my deposit.")):
+        pg.goto(B + "/" + f); got = body(pg.get_attribute(".hdr-m .btn-primary", "href"))
+        ok("the typed text fits the page on " + f, got == want, got)
+    ok("someone with no price yet still asks for a website", body(pg.get_attribute(".hero-copy a[href^='sms:']", "href")) == "Hi Andrew, I want a website for my business.")
     ok("no sticky bar on contractors", pg.goto(B + "/contractors.html") and pg.locator("[data-stick],.lp-stick").count() == 0)
     # Google Ads conversions: a text tap, a call tap, and the thank-you page after the form (never on a direct visit)
     tr = page(); tr.route("**/googletagmanager.com/**", lambda r: r.abort())

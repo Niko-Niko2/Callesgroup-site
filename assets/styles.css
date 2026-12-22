@@ -541,7 +541,7 @@ summary::after{content:"";flex:none;width:9px;height:9px;margin-right:5px;border
   .talk .wrap{grid-template-rows:auto 1fr}
   .talk-main{grid-area:1/2/span 2/3}
   .close .wrap{align-items:start}
-  .close .draft{grid-area:1/2/span 2/3;align-self:center;max-width:21.6rem}
+  .close .draft{grid-area:1/2/span 2/3;align-self:center;max-width:22.6rem}
   .close .draft p{padding:18px 24px;border-radius:26px 26px 6px 26px;font-size:1.25rem;line-height:1.4}
 }
 /* A phone with a short text conversation (care plans) */
