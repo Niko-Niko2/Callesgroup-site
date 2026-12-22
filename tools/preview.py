@@ -15,7 +15,7 @@ import shutil
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "_preview")
 BAR = '<div style="background:#EDEAE6;color:#151515;padding:7px 16px;font:600 13px/1.4 Montserrat,Arial,sans-serif">Preview. Not live.</div>'
-NOTE = ('<script>document.getElementById("quote").innerHTML=\'<p style="padding:8px 0 24px"><b>The quote form loads here on the real site.</b> '
+NOTE = ('<script>window.cgFormDown=function(){};document.getElementById("quote").innerHTML=\'<p style="padding:8px 0 24px"><b>The quote form loads here on the real site.</b> '
         'It is the same Wix form that is live today, so leads keep landing in Wix.</p>\';</script>')
 
 
@@ -40,6 +40,7 @@ def main():
         t = re.sub(r'<meta name="robots" content="[^"]*">', '<meta name="robots" content="noindex, nofollow">', t)
         t = re.sub(r'<script async src="https://www.googletagmanager.com[\s\S]*?</script>\n<script>[\s\S]*?</script>\n', "", t)
         t = re.sub(r'<link rel="(canonical|alternate)"[^>]*>\n', "", t)
+        t = re.sub(r'<script type="speculationrules">[\s\S]*?</script>\n', "", t)
         t = t.replace('location.assign("/thank-you.html")', 'location.assign("thank-you.html")')
         t = t.replace('location.replace("/sample.html"', 'location.replace("sample.html"').replace('location.replace("/muestra.html"', 'location.replace("muestra.html"')
         t = re.sub(r'<script type="module">[\s\S]*?</script>', NOTE, t)
