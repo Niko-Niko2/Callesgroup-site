@@ -156,7 +156,7 @@ def t_textcta(where="page"):
     h = esc(page_sms())
     form = "" if where == "here" else '<a class="btn btn-ghost" href="%s">%s</a>' % ("#form" if where == "lp" else L["formHref"], esc(L["formBtn"]))
     return ('<div class="tf"><a class="btn btn-primary" href="%s">%s</a>%s</div><p class="small muted tf-reply">%s</p>'
-            % (h, esc(L["book"]), form, esc((L["reply"] % B["phoneDisplay"]).split(". ")[0] + "." if where == "here" else L["reply"] % B["phoneDisplay"])))
+            % (h, esc(L["book"]), form, esc((L["reply"] % B["phoneDisplay"]).split(". ")[0] + "." if where in ("here", "once") else L["reply"] % B["phoneDisplay"])))
 
 
 def pick_btns(key, name, cls="primary", body="pickBody"):
@@ -171,7 +171,7 @@ def pick_btns(key, name, cls="primary", body="pickBody"):
 
 
 NAV = [("home", "/", "Home"), ("pricing", "/pricing.html", "Pricing"),
-       ("care", "/care-plans.html", "Care Plans"), ("faq", "/faq.html", "FAQ"), ("found", "/get-found.html", "Get Found")]
+       ("care", "/care-plans.html", "Care plans"), ("faq", "/faq.html", "FAQ"), ("found", "/get-found.html", "Get found")]
 NAV_ES = [("home", "/es.html", "Inicio"), ("pricing", "/pricing.html", "Paquetes (en inglés)")]
 
 
@@ -248,7 +248,7 @@ def t_towns():
 def t_cta(title, text):
     L = STR[LANG]
     fine = L["ctaFine"] % ('<a href="%s">%s</a>' % (B["phoneHref"], B["phoneDisplay"]))
-    return fill(part("cta"), dict(COMMON, cta_title=title, cta_text=text, textcta=t_textcta(), ctaFine=fine))
+    return fill(part("cta"), dict(COMMON, cta_title=title, cta_text=text, textcta=t_textcta("once" if B["replyTime"] in text else "page"), ctaFine=fine))
 
 
 def spots_text():
@@ -345,21 +345,97 @@ def t_lineitems():
                head(addons, E["optional"]), subs, head(care, E["included"]), carerow, summary))
 
 
-def t_pricecards():
-    """Home pages: the three website packages as plain boxes (name, price, what starts it, one line, pages, timeline).
-    On the English page each box links to its card on the pricing page. The estimate builder (t_lineitems) lives on the sample pages."""
+VAN = (
+    '<svg class="van" viewBox="0 0 900 400" aria-hidden="true"><ellipse class="van-shadow" cx="470" cy="376" rx="420" ry="9"/>'
+    '<g class="van-body"><g class="van-rack"><path d="M330 56V34M560 56V34M790 56V34"/><path d="M300 34H850M300 20H850M340 20v14M390 20v14M440 20v14M490 20v14M540 20v14M590 20v14M640 20v14M690 20v14M740 20v14M790 20v14"/></g>'
+    '<path class="van-side" d="M40 318 34 262Q34 234 62 224L150 192 236 74Q250 54 280 54H848Q872 54 872 78V316Q872 326 862 326H52Q42 326 40 318Z"/>'
+    '<path class="van-stripe" d="M35 270 34 262Q34 250 40 242L872 242V272H35Z"/>'
+    '<path class="van-dark" d="M32 296H872V316Q872 330 860 330H50Q34 330 33 314Z"/>'
+    '<path class="van-glass" d="M178 190 249 92Q255 84 266 84H326V190Z"/><path class="van-line" d="M262 84V190M340 78V296"/>'
+    '<path class="van-dark" d="M300 206h26v7h-26zM186 168q-16 0-16 14v12q0 8 9 8h11z"/><path class="van-lamp" d="M40 240 46 232Q56 226 74 224L66 246H38Z"/><path class="van-tail" d="M862 150h10v56h-10z"/>'
+    '<text class="van-name" id="vanName" x="606" y="168" text-anchor="middle">%s</text><text class="van-sub" x="606" y="220" text-anchor="middle">Elgin, IL</text></g>'
+    '<g class="wheel" style="transform-origin:180px 324px"><circle class="tire" cx="180" cy="324" r="50"/><circle class="rim" cx="180" cy="324" r="29"/><path class="spokes" d="M180 300v48M156 324h48M163 307l34 34M197 307l-34 34"/></g>'
+    '<g class="wheel" style="transform-origin:690px 324px"><circle class="tire" cx="690" cy="324" r="50"/><circle class="rim" cx="690" cy="324" r="29"/><path class="spokes" d="M690 300v48M666 324h48M673 307l34 34M707 307l-34 34"/></g></svg>')
+
+
+def t_hero():
+    """Home pages: the opening. The visitor's business name goes on the van and on the phone beside it.
+    Typing in the field also fills the story, the text message and the sample page (assets/site.js, [data-biz] and #tryBiz)."""
+    es = LANG == "es"
+    T = {"h": ("Su nombre ya está en la camioneta.", "Póngalo en un sitio web."),
+         "p": "Soy Andrew, de Elgin. Hago sitios web para contratistas y negocios locales, los mantengo funcionando y, si quiere más llamadas, manejo sus anuncios. Precios fijos desde %s.",
+         "l": "¿Cómo se llama su negocio?", "ph": "Escríbalo y véalo en su sitio", "n": "Es solo una muestra. No se envía nada.", "go": "Ver la muestra completa", "href": "/muestra.html",
+         "head": "Trabajo de calidad, bien hecho.", "photo": "Sus fotos van aquí", "call": "Llamar", "rev": "Sus reseñas de Google van aquí"} if es else \
+        {"h": ("Your name is on the van.", "Put it on a website."),
+         "p": "I’m Andrew, in Elgin. I build websites for contractors and local businesses, keep them running and, if you want more calls, run your ads. Flat prices from %s.",
+         "l": "What’s your business called?", "ph": "Type it and watch", "n": "Just a preview. Nothing is sent.", "go": "See the full sample site", "href": "/sample.html",
+         "head": "Quality work, done right.", "photo": "Your job photos go here", "call": "Call now", "rev": "Your Google reviews go here"}
+    you = story_words()["you"]
+    return ('<section class="hero lot" id="top"><div class="wrap lot-top"><h1><span>%s</span> <span>%s</span></h1><div class="hero-copy"><p class="lede">%s</p>%s</div>'
+            '<div class="lot-van">%s</div></div>'
+            '<div class="road"><div class="wrap"><form class="plate" id="tryForm" action="%s" hidden><label for="tryBiz">%s</label>'
+            '<input id="tryBiz" type="text" maxlength="40" autocomplete="organization" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="%s">'
+            '<p class="plate-n"><span>%s</span><a href="%s" id="tryGo" hidden>%s</a></p></form>'
+            '<div class="hp" aria-hidden="true"><div class="hp-in"><p class="hp-bar"><b data-biz>%s</b><i></i></p><p class="hp-h">%s</p><p class="hp-call">%s</p><p class="hp-photo">%s</p><p class="hp-li"></p><p class="hp-li s"></p><p class="hp-rev">%s</p></div></div>'
+            '</div></div></section>'
+            % (T["h"] + (T["p"] % t_from("websites"), t_textcta(), VAN % you, T["href"], T["l"], T["ph"], T["n"], T["href"], T["go"], you, T["head"], T["call"], T["photo"], T["rev"])))
+
+
+def page_count(p):
+    return int(re.search(r"\d+", p["pages"]).group())
+
+
+def sheets(p):
+    """One little page per page the package can have (3, 5, 8), so the sizes compare at a glance."""
+    n = page_count(p)
+    return '<div class="sheets" aria-hidden="true">%s</div>' % "".join('<i style="--i:%d"></i>' % i for i in range(n))
+
+
+def t_packs():
+    """Home pages: the three website packages, then what is monthly, on one sheet. On the English page each card opens its full list on the pricing page."""
     L, es = STR[LANG], LANG == "es"
     out = []
     for p in D["packages"]:
-        pitch, pages, time = (p["es"]["pitch"], p["es"]["pages"], p["es"]["timeline"]) if es else (p["pitch"], p["pages"], p["timeline"].capitalize())
-        pages = re.sub(r"\s*\(.*?\)", "", pages)  # the long note stays on the pricing page
-        tag = '<span class="tag">%s</span>' % L["popular"] if p.get("popular") else ""
-        inner = ('<span class="item"><span class="item-n">%s%s</span><span class="item-p">%s</span><span class="item-st">%s</span>'
-                 '<span class="item-d">%s</span><span class="item-s"><i>%s</i><i>%s</i></span></span>'
-                 % (esc(p["name"]), tag, pmoney(p), esc(start_text(p)), esc(pitch), esc(L["pages"] % pages), esc(time)))
-        cls = "box pk rv%s" % (" pop" if p.get("popular") else "")
-        out.append('<div class="%s">%s</div>' % (cls, inner) if es else '<a class="%s" href="/pricing.html#p-%s">%s</a>' % (cls, p["key"], inner))
-    return '<div class="items boxed"><div class="boxes">%s</div></div>' % "".join(out)
+        w = p["es"] if es else p
+        pages = re.sub(r"\s*\(.*?\)", "", w["pages"])
+        inner = (('<span class="tag">%s</span>' % L["popular"] if p.get("popular") else "") + sheets(p) +
+                 '<h3>%s</h3><div class="price">%s%s</div><p class="pkg-start">%s</p><p class="muted pitch">%s</p><p class="item-s"><i>%s</i><i>%s</i></p>'
+                 % (esc(p["name"]), "<small>%s</small> " % L["from"] if p.get("priceFrom") else "", money(p["price"]), esc(start_text(p)),
+                    esc(w["pitch"]), esc(L["pages"] % pages), esc(w["timeline"][0].upper() + w["timeline"][1:])))
+        cls = "card pkg mini rv%s" % (" pop" if p.get("popular") else "")
+        out.append('<article class="%s">%s</article>' % (cls, inner) if es else
+                   '<a class="%s" href="/pricing.html#p-%s">%s<span class="pkg-more">See what’s included</span></a>' % (cls, p["key"], inner))
+    ads = min(D["adPlans"]["plans"], key=lambda x: x["monthly"])
+    T = [("Plan de mantenimiento", "Con todo sitio, cada mes", "Lo mantengo en línea, arreglo lo que falle y hago sus cambios. Cancele cuando quiera.", "", ""),
+         ("Anuncios", "Opcional, cada mes", "Facebook, Instagram y Google, para gente cerca de usted.", "#anuncios", "Ver anuncios")] if es else \
+        [("Care plan", "With every website, monthly", "I keep it online, fix anything broken and make your changes. Cancel anytime.", "/pricing.html#care", "See care plans"),
+         ("Ads", "Optional, monthly", "Facebook, Instagram and Google ads, shown to people nearby.", "/pricing.html#ads", "See ads")]
+    pr = [money(care_low()["monthly"]), money(ads["monthly"])]
+    rows = "".join('<div class="mo-row"><h3>%s</h3><p class="mo-when">%s</p><p class="mo-d muted">%s%s</p><p class="price"><small>%s</small> %s<small>%s</small></p></div>'
+                   % (n, w, d, ' <a href="%s">%s</a>' % (h, a) if h else "", L["from"], price, L["mo"]) for (n, w, d, h, a), price in zip(T, pr))
+    return '<div class="pkgs">%s</div><div class="mo">%s</div>' % ("".join(out), rows)
+
+
+def t_thread():
+    """Home pages: the close. How it goes, told as the text thread it is, ending with the visitor's own first text already typed."""
+    es = LANG == "es"
+    T = {"h": "Mándeme un texto. Así funciona.", "p": "Soy Andrew Calles. Calles Group soy yo, aquí en Elgin. Usted trata conmigo desde el primer mensaje hasta el día del lanzamiento, y todo se puede hacer en español.",
+         "s": [("Cuénteme de su negocio.", "Le mando un plan y un precio fijo por escrito."), ("Diseño y construyo su sitio.", "Usted lo ve primero. Nada se publica hasta que usted lo apruebe."),
+               ("Su sitio se publica.", "Su dominio queda a su nombre. Yo lo mantengo mientras tenga su plan.")], "t": "Su mensaje, ya escrito", "x": ""} if es else \
+        {"h": "Text me. Here’s how it goes.", "p": "I’m Andrew Calles. Calles Group is me, based in Elgin. You work with me from the first text to launch day. No call center, no handoffs.",
+         "s": [("Tell me about your business.", "I send you a plan and a flat price in writing."), ("I design and build your site.", "You see it first. Nothing goes live until you approve it."),
+               ("Your site goes live.", "Your domain is in your name. Leave anytime with your files.")], "t": "Your text, already typed",
+         "x": '<p>Hablo español. <a href="/es.html" lang="es" hreflang="es">Ver esta página en español</a></p>'}
+    hello = STR[LANG]["smsBody"] % ""
+    return ('<section class="sec talk" id="talk" aria-labelledby="talk-h"><div class="wrap"><div class="talk-me"><h2 id="talk-h">%s</h2><p class="muted">%s</p>%s</div>'
+            '<div class="talk-main"><ol class="thread rv">%s</ol><div class="draft"><span>%s</span><p data-hello>%s</p></div>%s</div></div></section>'
+            % (T["h"], T["p"], T["x"], "".join('<li style="--i:%d"><b>%s</b> %s</li>' % (i, a, b) for i, (a, b) in enumerate(T["s"])), T["t"], esc(hello), t_textcta()))
+
+
+def t_watch():
+    """The intro video as a small button. It opens in a box over the page (assets/site.js); without scripts it is a plain link to the file."""
+    return ('<a class="watch" id="watch" href="/assets/video/home-wide.mp4" data-tall="/assets/video/home-tall.mp4"><img src="/assets/video/thumb.jpg" width="120" height="68" alt="" loading="lazy">'
+            '<span><b>Watch the video</b>41 seconds, with sound</span></a>')
 
 
 def story_words():
@@ -378,11 +454,11 @@ def story_phone(T):
     row = '<div class="sc-row"><span></span><i>%s</i></div>' % T["call"]
     return ('<div class="story-phone" aria-hidden="true">'
             '<div class="sc sc-1"><div class="sc-search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span class="sc-type">%s</span></div>'
-            '<div class="sc-row you"><b>%s</b><i>%s</i></div>%s</div>'
-            '<div class="sc sc-2"><div class="sc-bar"><b>%s</b><span></span></div><div class="sc-h"></div><div class="sc-h s"></div>'
+            '<div class="sc-row you"><b data-biz>%s</b><i>%s</i></div>%s</div>'
+            '<div class="sc sc-2"><div class="sc-bar"><b data-biz>%s</b><span></span></div><div class="sc-h"></div><div class="sc-h s"></div>'
             '<div class="sc-tiles"><i></i><i></i><i></i></div><div class="sc-li"></div><div class="sc-li s"></div><div class="sc-cta">%s</div></div>'
             '<div class="sc sc-3"><div class="sc-ring"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .57 3.6 1 1 0 0 1-.25 1z"/></svg></div>'
-            '<p class="sc-calling">%s</p><p class="sc-who">%s</p></div>'
+            '<p class="sc-calling">%s</p><p class="sc-who" data-biz>%s</p></div>'
             '</div>' % (T["q"], T["you"], T["call"], row * 3, T["you"], T["now"], T["calling"], T["you"]))
 
 
@@ -394,10 +470,10 @@ def story_steps(T):
 def t_story():
     """Home pages: the three-step story. A small phone plays search, site, call once (assets/site.js); the three lines beside it say the same in words."""
     T = story_words()
-    return ('<section class="sec band" id="why" aria-labelledby="why-h"><div class="wrap">'
+    return ('<section class="sec" id="why" aria-labelledby="why-h"><div class="wrap">'
             '<div class="sec-head"><h2 id="why-h">%s</h2></div>'
-            '<div class="story" id="story" data-step="2">%s%s</div></div></section>'
-            % (T["h"], story_phone(T), story_steps(T)))
+            '<div class="story" id="story" data-step="2">%s<div class="story-side">%s%s</div></div></div></section>'
+            % (T["h"], story_phone(T), story_steps(T), "" if LANG == "es" else t_watch()))
 
 
 def t_lpphone():
@@ -427,15 +503,6 @@ def t_payback():
     return ('<div class="payback" id="payback" data-price="%s" data-tpl="%s" data-one="%s" data-many="%s" hidden><p class="payback-q" id="pbQ">%s</p>'
             '<div class="chips-row" id="pbJobs" role="group" aria-labelledby="pbQ"></div><p class="payback-a" id="pbA" aria-live="polite">%s</p><p class="fine">%s</p></div>'
             % (t_from("websites"), esc(T["tpl"], quote=True), T["one"], T["many"], T["q"], T["wait"], T["fine"]))
-
-
-def t_carenote():
-    """One sentence, wherever a price is shown: every website comes with a care plan, and what it starts at."""
-    c, es = care_low(), LANG == "es"
-    note = D["careNote_es"] if es else D["careNote"]
-    price = "Desde %s al mes." % money(c["monthly"]) if es else "It starts at %s a month." % money(c["monthly"])
-    link = "" if es else ' <a href="/care-plans.html">How the care plan works</a>'
-    return '<p class="note-line care-note">%s %s%s</p>' % (esc(note), price, link)
 
 
 # The sample site's color sets. The colors themselves are in assets/styles.css (.ps and .sw share them);
@@ -480,7 +547,7 @@ def t_packages():
         plus = '<p class="plus">Everything in %s, plus:</p>' % esc(p["buildsOn"]) if p.get("buildsOn") else ""
         cards.append(
             '<article class="card pkg rv%s" id="p-%s">' % (" pop" if p.get("popular") else "", p["key"]) +
-            ('<span class="tag">%s</span>' % L["popular"] if p.get("popular") else "") +
+            ('<span class="tag">%s</span>' % L["popular"] if p.get("popular") else "") + sheets(p) +
             '<h3>%s</h3>' % esc(p["name"]) +
             ('<div class="price"><small>from</small> %s</div>' % money(p["price"]) if p.get("priceFrom") else '<div class="price">%s</div>' % money(p["price"])) +
             '<p class="pkg-start">%s</p>' % esc(start_text(p)) +
@@ -553,35 +620,6 @@ def t_ads():
                pick_btns("ads", p["name"], body="adsBody")))
     return ('<div class="pkgs two">%s</div><div class="wix-box ad-budget rv"><p>%s</p></div><p class="note-line">%s</p>'
             % ("".join(cards), esc(W["budget"]), esc(W["fine"])))
-
-
-def t_services():
-    """Home page: what I do, as three boxes (website, care plan, ads). Each says when you pay it and links to its part of the pricing page.
-    Prices come from offers.json."""
-    low = min(D["packages"], key=lambda p: p["price"])
-    ads = min(D["adPlans"]["plans"], key=lambda p: p["monthly"])
-    items = [("Website", "<small>from</small> " + money(low["price"]), "Paid once", "I design and build it. Your web address stays in your name.",
-              "/pricing.html#packages", "3 packages"),
-             ("Care plan", money(care_low()["monthly"]) + "<small>/mo</small>", "Monthly, with every site", "I keep it online, fix anything broken and make your changes.",
-              "/pricing.html#care", "Cancel anytime"),
-             ("Ads", "<small>from</small> " + money(ads["monthly"]) + "<small>/mo</small>", "Monthly, optional", "Facebook, Instagram and Google ads, shown to people nearby.",
-              "/pricing.html#ads", "2 plans")]
-    out = []
-    for name, price, when, line, href, chip in items:
-        out.append('<a class="box pk svc rv" href="%s"><span class="item"><span class="item-n">%s</span><span class="item-p">%s</span>'
-                   '<span class="item-st">%s</span><span class="item-d">%s</span><span class="item-s"><i>%s</i></span></span></a>'
-                   % (href, esc(name), price, esc(when), esc(line), esc(chip)))
-    return '<div class="items boxed"><div class="boxes">%s</div></div>' % "".join(out)
-
-
-def t_adsline():
-    """Home pages: one line under the website prices that points to the Ads section."""
-    es = LANG == "es"
-    W = D["adPlans"]["es"] if es else D["adPlans"]
-    head = W["head"]
-    href = "#anuncios" if es else "/pricing.html#ads"
-    more = "Ver anuncios" if es else "See ads"
-    return '<p class="note-line ads-line"><b>%s:</b> %s <a href="%s">%s</a></p>' % (esc(head), esc(W["homeLine"]), href, more)
 
 
 def t_adsfaq():
@@ -731,7 +769,6 @@ TOKENS = {
     "packages": t_packages,  # the 3 website cards
     "story": t_story,        # home: the three-step story with the small phone
     "payback": t_payback,    # home: how many jobs pay for a website
-    "carenote": t_carenote,  # "Every website comes with a care plan..." and what it starts at
     "extras": t_extras,      # logo, Brand Kit and photo shoot as one short list
     "founding": t_founding,  # founding client banner
     "brandnote": lambda: esc(D["brandingNote"]),
@@ -751,10 +788,11 @@ TOKENS = {
     "ways": contact_ways,    # call / text / email buttons
     "cookies": t_cookies,    # privacy policy: the cookies paragraph
     "policy": t_policy,      # {{policy payment deposit}}
-    "pricecards": t_pricecards,  # home: the three website prices as plain boxes
+    "hero": t_hero,          # home: the van, the field and the phone
+    "packs": t_packs,        # home: the three packages, then the monthly rows
+    "thread": t_thread,      # home: how it goes, as a text thread, with the closing buttons
+    "watch": t_watch,        # home: the intro video button
     "ads": t_ads,              # pricing / Spanish page: the two ads cards, budget box and fine print
-    "adsline": t_adsline,
-    "services": t_services,    # home: what I do, as three boxes      # home pages: one line pointing to the ads
     "adsfaq": t_adsfaq,
     "adsub": lambda: esc((D["adPlans"]["es"] if LANG == "es" else D["adPlans"])["sub"]),        # Spanish page: the ads FAQs
     "lineitems": t_lineitems,  # sample pages: packages and extras as estimate line items

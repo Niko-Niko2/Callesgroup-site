@@ -5,48 +5,15 @@
 <!-- Los enlaces con datos (?b=Nombre+del+Negocio&t=oficio&c=Ciudad) antes abrían aquí. Ahora abren la página de muestra. -->
 <script>if(/[?&]b=/.test(location.search))location.replace("/muestra.html"+location.search+location.hash)</script>
 
-<section class="hero hero-short" id="top"><div class="wrap">
-  <div class="hero-copy">
-    <h1>Sitios web que le traen llamadas a su negocio.</h1>
-    <p class="lede">Hago su sitio web, lo mantengo funcionando y, si quiere más llamadas, manejo sus anuncios. Una sola persona, precios fijos. Soy Andrew, de Elgin.</p>
-    {{textcta}}
-  </div>
-</div></section>
+{{hero}}
 
 {{story}}
 
-<section class="sec" id="price" aria-labelledby="price-h"><div class="wrap">
-  <div class="sec-head"><h2 id="price-h">Lo que cuesta.</h2><p class="muted">Precios fijos. Usted recibe su precio exacto por escrito antes de empezar.</p></div>
-  {{pricecards}}
-  {{carenote}}
-  {{adsline}}
-  <div class="price-more">
-    {{payback}}
-    {{stamp}}
-  </div>
-</div></section>
-
-<section class="sec band" aria-labelledby="how-h"><div class="wrap">
-  <div class="sec-head"><h2 id="how-h">Así funciona.</h2></div>
-  <ol class="steps">
-    <li><span class="num">1</span><h3>Mándeme un texto</h3><p class="muted">Cuénteme de su negocio por texto o con el formulario. Yo le doy un plan y un precio fijo.</p></li>
-    <li><span class="num">2</span><h3>Usted lo ve primero</h3><p class="muted">Diseño y construyo su sitio. Nada se publica hasta que usted lo apruebe.</p></li>
-    <li><span class="num">3</span><h3>Lanzamiento</h3><p class="muted">Su sitio se publica en un dominio a su nombre. Es suyo.</p></li>
-  </ol>
-  <p class="sec-end"><a href="/muestra.html">Vea una muestra con el nombre de su negocio</a></p>
-</div></section>
-
-<section class="sec" aria-labelledby="me-h"><div class="wrap me">
-  <div class="prose">
-    <h2 id="me-h">Usted trata directamente conmigo.</h2>
-    <p class="muted">Soy Andrew Calles. Calles Group soy yo, aquí en Elgin. Usted trata conmigo desde el primer mensaje hasta el día del lanzamiento, y todo el proyecto se puede hacer en español.</p>
-  </div>
-  <ul class="facts-list">
-    <li>Le respondo en menos de una hora, de 7 AM a 9 PM</li>
-    <li>Precio fijo por escrito antes de empezar</li>
-    <li>Su dominio queda a su nombre</li>
-    <li>Todo el proyecto en español</li>
-  </ul>
+<section class="sec paper" id="price" aria-labelledby="price-h"><div class="wrap">
+  <div class="sec-head"><h2 id="price-h">Elija un tamaño. Pague una vez.</h2><p class="muted">La mitad para empezar y el resto antes de publicarlo. Usted recibe su precio exacto por escrito antes de empezar.</p></div>
+  {{packs}}
+  {{payback}}
+  {{stamp}}
 </div></section>
 
 <section class="sec" id="anuncios" aria-labelledby="ads-h"><div class="wrap">
@@ -61,6 +28,6 @@
   <p class="sec-end"><a href="/faq.html">Más respuestas (en inglés)</a></p>
 </div></section>
 
-<!-- #llamada: old links to the call picker land on the closing band now. -->
+<!-- #llamada: old links to the call picker land on the closing section now. -->
 <span id="llamada"></span>
-{{cta Su negocio es bueno. Que se vea así. | Mándeme un texto y cuénteme de su negocio.}}
+{{thread}}

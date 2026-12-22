@@ -205,6 +205,7 @@
   var pay = d.getElementById("payback");
   if (pay) {
     var cost = +pay.dataset.price.replace(/\D/g, ""), jobs = d.getElementById("pbJobs"), ans = d.getElementById("pbA");
+    var tally = d.createElement("div"); tally.className = "tally-w"; ans.parentNode.insertBefore(tally, ans);
     [250, 500, 1000, 2500, 5000, 10000].forEach(function (v, i, all) {
       var b = d.createElement("button"); b.type = "button"; b.className = "pick"; b.setAttribute("aria-pressed", "false");
       b.textContent = "$" + v.toLocaleString("en-US") + (i === all.length - 1 ? "+" : "");
@@ -213,22 +214,76 @@
         var n = Math.ceil(cost / v), words = pay.dataset.tpl.split("%n"), b2 = d.createElement("b");
         b2.textContent = n + " " + (n === 1 ? pay.dataset.one : pay.dataset.many);
         ans.textContent = words[0].replace("%p", pay.dataset.price); ans.appendChild(b2); ans.appendChild(d.createTextNode(words[1] || ""));
+        // The same number in tally marks, five to a bundle.
+        var marks = "";
+        for (var m = 0; m < n; m++) { var bx = Math.floor(m / 5) * 78, k = m % 5; marks += '<path style="--i:' + m + '" d="' + (k < 4 ? "M" + (bx + 6 + k * 14) + " 3l-2 34" : "M" + (bx - 4) + " 31L" + (bx + 58) + " 9") + '"/>'; }
+        tally.innerHTML = '<svg class="tally" viewBox="-6 0 150 40" aria-hidden="true">' + marks + "</svg>";
       });
       jobs.appendChild(b);
     });
     pay.hidden = false;
   }
 
-  // Intro video: a play button over the poster (the whole poster is the button). Without this script the video's own controls work.
-  var vid = d.getElementById("introVid");
-  if (vid) {
-    // Phones get the vertical cut (picked by the <source media> in index.html); show its poster too.
-    if (vid.dataset.posterTall && window.matchMedia("(max-width: 759px)").matches) vid.poster = vid.dataset.posterTall;
-    var pb = d.createElement("button"); pb.type = "button"; pb.className = "vid-play";
-    pb.innerHTML = '<span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>Play video &middot; 0:41</span>';
-    vid.controls = false; vid.parentNode.appendChild(pb);
-    pb.addEventListener("click", function () { pb.remove(); vid.controls = true; vid.play(); vid.focus(); });
+  // Home page: the visitor's business name. It goes on the van, the phones, the typed text message and the sample page.
+  // It stays in this browser (sessionStorage "cg", the same note the sample page keeps). Nothing is sent.
+  var tryF = d.getElementById("tryForm"), tryIn = d.getElementById("tryBiz");
+  if (tryF && tryIn) {
+    var vanName = d.getElementById("vanName"), you = vanName.textContent, esp = de.lang === "es", go2 = d.getElementById("tryGo");
+    var hello = d.querySelector("[data-hello]"), helloWas = hello ? hello.textContent : "", NS = "http://www.w3.org/2000/svg";
+    var memo = {}; try { memo = JSON.parse(sessionStorage.getItem("cg") || "{}") || {}; } catch (e) {}
+    // Letter the van: one line if it fits, two if the name is long, always inside the side panel.
+    var letter = function (s) {
+      var w = s.split(" "), lines = [s];
+      if (s.length > 13 && w.length > 1) {
+        var best = 1, gap = 1e9;
+        for (var i = 1; i < w.length; i++) { var g = Math.abs(w.slice(0, i).join(" ").length - w.slice(i).join(" ").length); if (g < gap) { gap = g; best = i; } }
+        lines = [w.slice(0, best).join(" "), w.slice(best).join(" ")];
+      }
+      var size = lines.length > 1 ? 74 : 92;
+      vanName.textContent = "";
+      lines.forEach(function (l, i) {
+        var ts = d.createElementNS(NS, "tspan"); ts.setAttribute("x", 606); ts.setAttribute("y", lines.length > 1 ? 124 + i * 66 : 168); ts.textContent = l; vanName.appendChild(ts);
+      });
+      vanName.style.fontSize = size + "px";
+      var wide = Math.max.apply(null, [].map.call(vanName.children, function (ts) { return ts.getComputedTextLength(); }));
+      if (wide > 480) vanName.style.fontSize = size * 480 / wide + "px";
+    };
+    var setBiz = function (raw) {
+      var s = raw.replace(/[<>\u0000-\u001f]/g, "").replace(/\s+/g, " ").trim().slice(0, 40);
+      letter(s || you);
+      d.querySelectorAll("[data-biz]").forEach(function (el) { el.textContent = s || you; });
+      go2.hidden = !s;
+      var text = s ? helloWas.replace(esp ? "Hola Andrew, " : "Hi Andrew, ", esp ? "Hola Andrew, soy de " + s + ". " : "Hi Andrew, it’s " + s + ". ").replace(". quiero", ". Quiero") : helloWas;
+      if (hello) hello.textContent = text;
+      d.querySelectorAll('a[href^="sms:"]').forEach(function (a) { a.href = a.getAttribute("href").split("body=")[0] + "body=" + encodeURIComponent(text); });
+      memo.biz = s; try { sessionStorage.setItem("cg", JSON.stringify(memo)); } catch (e) {}
+    };
+    tryF.hidden = false;
+    if (memo.biz) { tryIn.value = memo.biz; setBiz(memo.biz); }
+    if (d.fonts) d.fonts.ready.then(function () { if (tryIn.value) setBiz(tryIn.value); });
+    var bodyEl = d.querySelector(".van-body");
+    tryIn.addEventListener("input", function () {
+      setBiz(tryIn.value);
+      // The van dips on its springs with each letter.
+      if (!reduce && bodyEl.animate) bodyEl.animate([{ transform: "none" }, { transform: "translateY(4px)" }, { transform: "none" }], { duration: 180, easing: "ease-out" });
+    });
+    tryF.addEventListener("submit", function (e) { e.preventDefault(); tryIn.blur(); });
   }
+
+  // Intro video: the button opens it in a box over the page. Phones get the vertical cut.
+  var watch = d.getElementById("watch");
+  if (watch && window.HTMLDialogElement) watch.addEventListener("click", function (e) {
+    e.preventDefault();
+    var tall = matchMedia("(max-width:759px)").matches, box = d.createElement("dialog"), v = d.createElement("video"), x = d.createElement("button");
+    box.className = "vbox" + (tall ? " tall" : ""); box.setAttribute("aria-label", "Calles Group in 41 seconds");
+    v.controls = true; v.playsInline = true; v.src = tall ? watch.dataset.tall : watch.getAttribute("href");
+    x.type = "button"; x.className = "btn btn-ghost btn-sm"; x.textContent = "Close";
+    box.appendChild(v); box.appendChild(x); d.body.appendChild(box);
+    x.addEventListener("click", function () { box.close(); });
+    box.addEventListener("click", function (ev) { if (ev.target === box) box.close(); });
+    box.addEventListener("close", function () { v.pause(); box.remove(); watch.focus(); });
+    box.showModal(); var p = v.play(); if (p) p.catch(function () {});
+  });
 
   // Google Ads conversions. Only runs when data/offers.json has a Google tag (tools/build.py then sets window.CG_ADS).
   // book: a tap on a "text Andrew" link, or the quote form sent (counted once on the thank-you page it lands on).
