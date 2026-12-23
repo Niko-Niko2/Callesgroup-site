@@ -250,15 +250,20 @@ def t_crumbs():
     return crumbs([(L["homeName"], L["home"]), (CRUMB, None)])
 
 
-def spots_text():
+def founding_ends():
+    """The founding offer's last day, in words. Says so while building once that day has passed."""
     f = D["founding"]
     y, m, d = (int(x) for x in f["ends"].split("-"))
     if datetime.date(y, m, d) < datetime.date.today():
         print("WARNING: the founding offer ended %s. Set founding.spotsLeft to 0 or change founding.ends." % f["ends"])
     months = (["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
               if LANG == "en" else ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"])
-    when = "%s %d, %d" % (months[m - 1], d, y) if LANG == "en" else "%d de %s de %d" % (d, months[m - 1], y)
-    return STR[LANG]["spots"] % (f["spotsLeft"], f["spotsTotal"], when)
+    return "%s %d, %d" % (months[m - 1], d, y) if LANG == "en" else "%d de %s de %d" % (d, months[m - 1], y)
+
+
+def spots_text():
+    f = D["founding"]
+    return STR[LANG]["spots"] % (f["spotsLeft"], f["spotsTotal"], founding_ends())
 
 
 def sentence(items):
@@ -477,13 +482,17 @@ def monthly(price):
 
 
 def t_packs():
-    """Home pages: the three website packages, then what is monthly, on one sheet."""
-    ads = min(D["adPlans"]["plans"], key=lambda x: x["monthly"])
+    """Home pages: the three website packages, then what is monthly, on one sheet. The English page opens the sheet with
+    one line about the founding offer, while there are spots left; the Spanish page has the whole coupon instead ({{offer}})."""
+    ads, f = min(D["adPlans"]["plans"], key=lambda x: x["monthly"]), D["founding"]
     T = [("Plan de mantenimiento", "Con cada sitio web", "Lo mantenemos en línea, arreglamos lo que falle y hacemos sus cambios. Cancele cuando quiera."),
          ("Anuncios", "Opcional", 'Facebook, Instagram y Google, para gente cerca de usted. <a href="#anuncios">Ver anuncios</a>')] if LANG == "es" else \
         [("Care plan", "With every website", 'We keep it online, fix anything broken and make your changes. Cancel anytime. <a href="/pricing.html#care">See care plans</a>'),
          ("Ads", "Optional", 'Facebook, Instagram and Google ads, shown to people nearby. <a href="/pricing.html#ads">See ads</a>')]
     rows = "".join(rate(n, d, monthly(pr), w) for (n, w, d), pr in zip(T, (care_low()["monthly"], ads["monthly"])))
+    if LANG == "en" and f["spotsLeft"]:
+        rows = rate(f["title"], 'Get %s for less when we can show your site as an example. Until %s. <a href="/pricing.html#founding">See the offer</a>'
+                    % (esc(find(D["packages"], "launch")["name"]), founding_ends()), money(f["price"]), "First %d clients" % f["spotsTotal"]) + rows
     return t_packcards() + '<div class="rates">%s</div>' % rows
 
 
@@ -613,7 +622,7 @@ def t_offer(button=""):
         return ""
     w = f["es"] if LANG == "es" else f
     launch = find(D["packages"], "launch")
-    return ('<div class="offer"><div class="offer-p"><p>%s</p><p class="price">%s</p><p>%s</p></div>'
+    return ('<div class="offer" id="founding"><div class="offer-p"><p>%s</p><p class="price">%s</p><p>%s</p></div>'
             '<div class="offer-t"><h3>%s</h3><p>%s</p><p class="muted">%s</p></div>%s</div>'
             % (esc(launch["name"]), money(f["price"]), esc(L["normally"] % money(launch["price"])), esc(w["title"]), esc(w["terms"]), esc(spots_text()),
                pick_btns(f["key"], "the founding client offer", "ghost") if button else ""))

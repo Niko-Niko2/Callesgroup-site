@@ -10,6 +10,8 @@
 
 ## Done
 
+- 2026-12-23, index.html: the founding client offer is back on the home page, as one line of the price sheet right under the packages, with a link to the whole offer on pricing.html. It leaves by itself once `founding.spotsLeft` is 0. Why: it came off in the 2026-12-03 clarity pass, and the first real client story is what the site is missing most.
+
 - 2026-12-23, every page, computers only: "Text Andrew" opens a box with a code to scan. The phone opens a text to Andrew with the words already typed. The box also has the number to copy, and "Open Messages" on a Mac. Why: it is the main button on the site, and on a Windows computer a text link can do nothing at all. Phones are unchanged and never load it.
 
 - 2026-12-23, sample.html and muestra.html, windows and phones under 940px: after typing a business name, the first press on something else could be lost, because the page jumped to the sample in the same moment. It now jumps only after Enter or the keyboard's Done.

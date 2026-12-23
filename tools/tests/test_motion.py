@@ -17,7 +17,7 @@ money = lambda n: "${:,}".format(n)
 PK = [("from " if p.get("priceFrom") else "") + money(p["price"]) for p in D["packages"]]
 # the home page shows the three packages, then the care plan and ads by the month
 _lo = lambda xs, k: min(x[k] for x in xs)
-HOME = PK + ["from ${:,} /mo".format(_lo(D["carePlans"], "monthly")), "from ${:,} /mo".format(_lo(D["adPlans"]["plans"], "monthly"))]
+HOME = PK + ([money(D["founding"]["price"])] if D["founding"]["spotsLeft"] else []) + ["from ${:,} /mo".format(_lo(D["carePlans"], "monthly")), "from ${:,} /mo".format(_lo(D["adPlans"]["plans"], "monthly"))]
 norm = lambda xs: [re.sub(r"\s*/mo", " /mo", x) for x in xs]
 ok = 0; bad = []
 def check(name, cond, detail=""):
@@ -49,7 +49,7 @@ def home(br, br1):
     pg, errs, cells = phone(br)
     pg.goto(B + "/index.html", wait_until="load"); pg.wait_for_timeout(500)
     before_t, before_w = pg.evaluate(TXT, "#price .price"), pg.evaluate(WID, "#price .price")
-    check("home shows the packages, the care plan and ads", norm(before_t) == HOME, str(before_t))
+    check("home shows the packages, the founding offer, the care plan and ads", norm(before_t) == HOME, str(before_t))
     check("nothing rolls before the prices are on screen", cells() == 0)
     check("three package cards", pg.locator("#price .pkgs .card").count() == 3)
     check("one little page per page you can have", pg.evaluate("[...document.querySelectorAll('#price .sheets')].map(s=>s.children.length)") == [int(re.search(r"\d+", x["pages"]).group()) for x in D["packages"]])
