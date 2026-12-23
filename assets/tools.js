@@ -143,8 +143,11 @@
     d.querySelector(".swatches").addEventListener("click", function (e) {
       var b = e.target.closest(".sw"); if (!b) return; S.pal = +b.dataset.pal; paint(false); save();
     });
-    // On a phone the sample sits below the form: bring it into view once they finish typing their name.
-    var show = function () { if (S.biz && innerWidth < 940) $("demo").scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" }); };
+    // On a phone the sample sits below the form: bring it into view once they finish typing their name. Not when they left the field by
+    // pressing something else (the town, a trade, the text button): the page would slide away under the finger and the press would miss.
+    var busy = 0;
+    d.addEventListener("pointerdown", function (e) { if (e.target.closest && e.target.closest("a,button,input,label,summary")) busy = Date.now(); }, true);
+    var show = function () { if (S.biz && innerWidth < 940 && Date.now() - busy > 600) $("demo").scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" }); };
     bizIn.addEventListener("change", show);
     $("demoForm").addEventListener("submit", function (e) { e.preventDefault(); bizIn.blur(); townIn.blur(); });
     paint(false);

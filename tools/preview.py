@@ -58,7 +58,7 @@ def main():
         n += 1
     css = open(os.path.join(ROOT, "assets", "styles.css"), encoding="utf-8").read().replace("url(/assets/fonts/", "url(fonts/")
     open(os.path.join(OUT, "assets", "styles.css"), "w", encoding="utf-8").write(css)
-    for f in ("site.js", "tools.js"):
+    for f in ("site.js", "tools.js", "text.js"):
         shutil.copy(os.path.join(ROOT, "assets", f), os.path.join(OUT, "assets", f))
     for f in os.listdir(os.path.join(ROOT, "assets", "fonts")):
         shutil.copy(os.path.join(ROOT, "assets", "fonts", f), os.path.join(OUT, "assets", "fonts", f))

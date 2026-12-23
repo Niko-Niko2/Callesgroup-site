@@ -554,7 +554,20 @@ summary::after{content:"";flex:none;width:9px;height:9px;margin-right:5px;border
 .vbox::backdrop{background:rgba(8,8,8,.88)}
 .vbox video{display:block;width:min(92vw,1100px,calc(82vh*16/9));aspect-ratio:16/9;border-radius:var(--r);background:#151515}
 .vbox.tall video{width:min(92vw,calc(80svh*9/16));aspect-ratio:9/16}
-.vbox .btn{display:flex;margin:12px 0 0 auto;color:#EDEAE6;border-color:#A8A49E;background:#151515}
+.vbox>.btn{display:flex;margin:12px 0 0 auto;color:#EDEAE6;border-color:#A8A49E;background:#151515}
+/* What "Text Andrew" opens on a computer: the same kind of box, holding a code for the phone's camera (assets/text.js) */
+.tbox{display:grid;gap:28px;width:min(92vw,700px);max-height:calc(100vh - 96px);overflow:auto;padding:30px;border-radius:var(--r)}
+.tbox-code,.tbox-code div{display:grid;place-items:center;place-self:center}
+.tbox-code{forced-color-adjust:none}
+.tbox-code div,.tbox-code div>*{grid-area:1/1}
+.tbox-code svg:first-child{width:auto;height:auto;max-height:calc(100vh - 160px)}  /* smaller only in a very short window */
+.tbox-code .brand-m{width:46px;height:46px}
+.tbox-side{display:grid;gap:16px;align-content:center;justify-items:start}
+.tbox h2{font-size:2.6rem}
+.tbox .draft{justify-self:start;justify-items:start;max-width:none}
+.tbox .draft p{text-wrap:pretty}
+.tbox .draft p span{font:inherit;color:inherit}
+@media (min-width:700px){.tbox{grid-template-columns:auto minmax(0,1fr);gap:34px}}
 
 /* What I do on Google: two checklists side by side */
 .does{display:grid;gap:48px}
@@ -890,6 +903,11 @@ html:has(.est-bar:not([hidden])){scroll-padding-bottom:84px}  /* tabbing never l
   .js .thread.rv.in li{animation:bubble .36s var(--ease) calc(var(--i)*.55s) backwards}
   .js .msgs p:not(.msgs-top){animation:bubble .34s var(--ease) calc(.5s + var(--i)*.6s) backwards}
 
+  /* the box "Text Andrew" opens: a yellow bar runs down once and leaves the code behind it */
+  @keyframes print{from{clip-path:inset(0 0 100%)}to{clip-path:inset(0)}}
+  @keyframes bar{from{opacity:1;transform:translateY(-100%)}92%{opacity:1}to{opacity:0;transform:none}}
+  .tbox-code div{animation:print .6s cubic-bezier(.45,.1,.4,1) .12s backwards}
+  .tbox-code::after{content:"";grid-area:1/1;place-self:stretch;margin-inline:-10px;border-bottom:7px solid var(--hi);opacity:0;animation:bar .6s cubic-bezier(.45,.1,.4,1) .12s}
   @keyframes wave{0%{transform:none}30%{transform:skewY(-7deg)}65%{transform:skewY(4deg)}100%{transform:none}}
   .paid .flag-c,.paid .flag text{transform-origin:842px 54px;animation:wave .6s var(--ease)}
 

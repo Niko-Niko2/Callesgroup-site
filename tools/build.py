@@ -39,6 +39,7 @@ STR = {
     "en": {"skip": "Skip to content", "ogalt": "Make your website pull its weight. The Calles Group logo hauls in the last word on a rope.", "navLabel": "Main", "close": "Close", "menu": "Menu", "home": "/", "homeName": "Home",
            "book": "Text Andrew", "bookShort": "Text Andrew", "typed": "Your text, already typed",
            "formBtn": "Contact form", "formHref": "/contact.html#form", "reply": "Or text %s. We reply in under an hour, 7 AM to 9 PM.",
+           "scan": "Scan to text Andrew.", "scanAlt": "A code to scan with your phone's camera", "orText": "Or text", "copy": "Copy number", "copied": "Copied", "openMsg": "Open Messages",
            "smsBody": "Hi Andrew, I want a website for my %sbusiness.", "pickBody": "Hi Andrew, I want a website for my business. I'm interested in %s.",
            "adsBody": "Hi Andrew, I want ads for my business. I'm interested in %s.",
            "langHref": "/es.html", "langOther": "es", "langName": "Español", "callText": "Call or text",
@@ -62,6 +63,7 @@ STR = {
     "es": {"skip": "Ir al contenido", "ogalt": "Haga que su sitio web jale parejo. El logotipo de Calles Group jala la última palabra con una cuerda.", "navLabel": "Principal", "close": "Cerrar", "menu": "Menú", "home": "/es.html", "homeName": "Inicio",
            "book": "Mándele un texto a Andrew", "bookShort": "Mensaje", "typed": "Su mensaje, ya escrito",
            "formBtn": "Formulario (en inglés)", "formHref": "/contact.html#form", "reply": "O escriba al %s. Le respondemos en menos de una hora, de 7 AM a 9 PM, en español.",
+           "scan": "Escanee para escribirle a Andrew.", "scanAlt": "Un código para escanear con la cámara de su teléfono", "orText": "O escriba al", "copy": "Copiar número", "copied": "Copiado", "openMsg": "Abrir Mensajes",
            "smsBody": "Hola Andrew, quiero una página web para mi negocio%s.", "pickBody": "Hola Andrew, quiero una página web para mi negocio. Me interesa %s.",
            "adsBody": "Hola Andrew, quiero anuncios para mi negocio. Me interesa %s.",
            "langHref": "/", "langOther": "en", "langName": "English", "callText": "Llame o escriba al",
@@ -168,7 +170,7 @@ def draft():
 
 def pick_btns(key, name, cls="primary", body="pickBody"):
     """Package, care plan and ads buttons. Phones: text Andrew with the pick already typed.
-    Computers: "Contact form", with the pick ticked in the form (a text link does nothing on most computers)."""
+    Computers: "Contact form", with the pick ticked in the form, because there they have a keyboard."""
     L = STR[LANG]
     h = esc(sms_href(L[body] % name))
     if LANG == "es":
@@ -907,6 +909,7 @@ def render(slug, meta, body, schemas=()):
     # Ad landing pages ("bare": true) get a header and footer with no menu, so every click stays on the page.
     bare = "-bare" if meta.get("bare") else ""
     shared = {**COMMON, **L, "mark": part("mark").strip(), "textHref": sms}
+    shared["textbox"] = fill(part("textbox"), shared).strip()  # what "Text Andrew" opens on a computer (assets/text.js)
     out = head + typo(fill(part("header" + bare), {**shared, "navlinks": navlinks}) + body.strip() + "\n" +
         fill(part("footer" + bare), {**shared, "footlinks": foot, "footcontact": footc, "townlinks": towns, "year": datetime.date.today().year, "scripts": meta.get("scripts", "")}))
     open(os.path.join(ROOT, slug + ".html"), "w", encoding="utf-8").write(bust(out))
@@ -933,7 +936,7 @@ def typo(page):
 def bust(page):
     """Add a short fingerprint to the stylesheet and script links (/assets/styles.css?v=1a2b3c4d), so a visitor's browser
     never mixes a new page with an old cached stylesheet. It changes only when the file does."""
-    for f in ("styles.css", "site.js", "tools.js"):
+    for f in ("styles.css", "site.js", "tools.js", "text.js"):
         h = hashlib.md5(open(os.path.join(ROOT, "assets", f), "rb").read()).hexdigest()[:8]
         page = page.replace('"/assets/%s"' % f, '"/assets/%s?v=%s"' % (f, h))
     return page

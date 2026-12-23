@@ -412,6 +412,27 @@
     box.showModal(); var p = v.play(); if (p) p.catch(function () {});
   });
 
+  // "Text Andrew" with a mouse. A text link opens Messages on a Mac and does nothing on most other computers, so there it opens a box with a
+  // code for the phone's camera and the same words already typed. The box is in assets/text.js, fetched the first time someone points at a
+  // text link. Fingers never get it, and if it can't load the link does what it always did.
+  var tpl = d.getElementById("textbox"), mouse = matchMedia("(hover:hover) and (pointer:fine)"), clicked = null;
+  if (tpl && window.HTMLDialogElement) {
+    var textLink = function (e) { return mouse.matches && e.target.closest ? e.target.closest('a[href^="sms:"]') : null; };
+    var getBox = function (e) {
+      if (!tpl || !textLink(e)) return;
+      var s = d.createElement("script"); s.src = tpl.dataset.src; tpl = null;
+      s.onload = function () { if (clicked) window.cgText(clicked); clicked = null; };
+      s.onerror = function () { mouse = {}; if (clicked) location.href = clicked.href; };
+      d.head.appendChild(s);
+    };
+    d.addEventListener("pointerover", getBox); d.addEventListener("focusin", getBox);
+    d.addEventListener("click", function (e) {
+      var a = textLink(e); if (!a) return;
+      e.preventDefault(); getBox(e);
+      if (window.cgText) window.cgText(a); else clicked = a;
+    });
+  }
+
   // Google Ads conversions. Only runs when data/offers.json has a Google tag (tools/build.py then sets window.CG_ADS).
   // book: a tap on a "text Andrew" link, or the quote form sent (counted once on the thank-you page it lands on).
   // call: a tap on the phone number. Without its own label it counts as a booked call.

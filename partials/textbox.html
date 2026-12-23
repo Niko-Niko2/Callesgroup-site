@@ -1,0 +1,9 @@
+<template id="textbox" data-src="/assets/text.js"><dialog class="vbox" aria-labelledby="tboxT"><div class="tbox paper">
+  <div class="tbox-code" role="img" aria-label="{{scanAlt}}"><div></div></div>
+  <div class="tbox-side">
+    <h2 id="tboxT">{{scan}}</h2>
+    <div class="draft"><span>{{typed}}</span><p></p></div>
+    <p class="tbox-or">{{orText}} <b>{{phone}}</b></p>
+    <div class="btns"><button class="btn btn-ghost btn-sm" type="button" data-mac hidden>{{openMsg}}</button><button class="btn btn-ghost btn-sm" type="button" aria-live="polite" data-copy="{{copied}}">{{copy}}</button></div>
+  </div>
+</div><button class="btn btn-ghost btn-sm" type="button">{{close}}</button></dialog></template>
