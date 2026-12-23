@@ -359,11 +359,9 @@ def name_form(cta="page"):
 def van_hero(h1, text, place="Elgin, IL", crumb="", cta="page", cls=""):
     """The opening of the town and contractor pages: a yellow lot, a road, and the visitor's van driving in with their business name on it.
     A phone beside it wears the name too. The field on the road letters both."""
-    T = {"head": "Trabajo de calidad, bien hecho.", "photo": "Sus fotos van aquí", "call": "Llamar", "rev": "Sus reseñas de Google van aquí"} if LANG == "es" else \
-        {"head": "Quality work, done right.", "photo": "Your job photos go here", "call": "Call now", "rev": "Your Google reviews go here"}
     you = story_words()["you"]
-    phone = ('<div class="hp" aria-hidden="true"><div class="hp-in"><p class="hp-bar"><b data-biz>%s</b><i></i></p><p class="hp-h">%s</p><p class="hp-call">%s</p><p class="hp-photo">%s</p><p class="hp-li"></p><p class="hp-li s"></p><p class="hp-rev">%s</p></div></div>'
-             % (you, T["head"], T["call"], T["photo"], T["rev"]))
+    phone = ('<div class="hp" aria-hidden="true"><div class="hp-in"><p class="hp-bar"><b data-biz>%s</b><i></i></p><p class="hp-h">Quality work, done right.</p><p class="hp-call">Call now</p><p class="hp-photo">Your job photos go here</p>'
+             '<p class="hp-li"></p><p class="hp-li s"></p><p class="hp-rev">Your Google reviews go here</p></div></div>' % you)
     return ('<section class="hero lot" id="top"><div class="wrap lot-top">%s<h1%s>%s</h1><div class="hero-copy"><p class="lede">%s</p>%s</div>'
             '<div class="lot-van">%s</div></div><div class="road"><div class="wrap">%s%s</div></div></section>'
             % (crumb, cls and ' class="%s"' % cls, h1, text, t_textcta(cta), van(you, place), name_form(cta), phone))

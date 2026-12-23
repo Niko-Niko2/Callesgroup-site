@@ -8,7 +8,7 @@
    Boxes are drawn like the van: one solid ink outline. Colors live only in the tokens below.
 
    1 Tokens and type    5 Openings             9 The close and FAQ
-   2 Base               6 The van opening     10 Sample site and estimate
+   2 Base               6 The van and the tow 10 Sample site and estimate
    3 Buttons            7 Price sheet         11 Contact form
    4 Header             8 Story               12 Footer, 13 Motion
 
@@ -165,7 +165,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 /* ---------- 5. Openings ---------- */
 /* Every page opens on yellow. .open is words only: the promise on the left, what to do about it on the right.
    .stage puts the page's one object (a phone, the form) half on the yellow and half on the road.
-   The van opening (home, towns, contractors) is the next part. */
+   The van (towns, contractors) and the tow (home, thank you) are the next part. */
 .hero{overflow:hidden;overflow:clip visible}  /* the first one is for browsers that don't know clip */
 .hero-copy{display:grid;gap:18px;align-content:start;min-width:0}
 .lede{font-size:1.08rem;line-height:1.55;color:var(--muted);max-width:46ch}
@@ -180,11 +180,11 @@ ul,ol{margin:0;padding:0;list-style:none}
 .stage-obj{position:relative;z-index:1;margin-top:-52px;min-width:0}
 .stage-road{padding-block:26px 44px}
 .say{font-size:1.15rem;font-weight:600;line-height:1.45;max-width:36ch;text-wrap:balance}
-/* The strip of road with links to the parts of a long page */
 /* When the next section is graphite too, the road simply runs on */
 .stage+.sec:not(.paper,.band),.tow+.sec{padding-top:clamp(20px,3vw,36px)}
 /* The same yellow block further down a page (contractors) needs its own headroom */
 .sec+.stage .stage-copy{padding-top:46px}
+/* The strip of road with links to the parts of a long page */
 .jump{background:#151515}
 .jump .wrap{display:flex;flex-wrap:wrap;gap:0 22px;padding-block:4px}
 .jump a{display:flex;align-items:center;min-height:46px;font-weight:600;font-size:.95rem;text-decoration:none}
@@ -204,13 +204,12 @@ ul,ol{margin:0;padding:0;list-style:none}
   .say{font-size:1.3rem}
 }
 
-/* ---------- 6. The van opening ---------- */
-/* A yellow lot, a road, and the visitor's business name on the van and on the phone. The van drives in once per visit. */
+/* ---------- 6. The van and the tow ---------- */
+/* The van: a yellow lot, a road, and the visitor's business name on the van and on the phone. The van drives in once per visit. */
 .lot-top{display:grid;padding-top:20px}
 .lot-top .crumbs{margin-bottom:16px}
 .lot h1{line-height:.9}
 .lot-top h1{font-size:clamp(3.1rem,14.6vw,5.6rem);margin-bottom:20px}
-html[lang=es] .lot-top h1{font-size:clamp(2.6rem,12.9vw,5.2rem)}
 .lot-top h1.open-lines{line-height:1}
 .lot-van{position:relative;z-index:1;margin:26px -6px 0}
 .van{width:100%;height:auto;overflow:visible}
@@ -254,7 +253,6 @@ html[lang=es] .lot-top h1{font-size:clamp(2.6rem,12.9vw,5.2rem)}
   .lot-top .crumbs,.lot-top h1{grid-column:1/-1}
   .lot-top h1{font-size:min(9.5vw,7.7rem);margin-bottom:34px;letter-spacing:-.015em;white-space:nowrap}
   .lot-top h1 span{display:block}
-  html[lang=es] .lot-top h1{font-size:min(6.7vw,5.35rem)}
   .lot .lot-top .hero-copy{padding-bottom:54px}
   /* The phone stands in front of the van's back corner: right of the back wheel (which ends 82% of the way along) and below the lettering,
      so the name on the side is never covered. Its lower end hangs over the road into the next section's space. */
@@ -828,8 +826,8 @@ html:has(.est-bar:not([hidden])){scroll-padding-bottom:84px}  /* tabbing never l
 @media (min-width:940px){.ftr-grid{grid-template-columns:minmax(0,1fr) repeat(3,auto);column-gap:clamp(32px,6vw,84px)}.ftr-main{grid-column:auto}}
 
 /* ---------- 13. Motion ---------- */
-/* Everything plays once and never loops: the van and its phone arrive, the story plays, the pages are dealt out, prices roll,
-   the pay line draws, the text thread comes in. site.js adds .in when something is on screen. Visitors who ask for less motion get none of it. */
+/* Everything plays once and never loops: the word is towed in, the van and its phone arrive, the story plays, the pages are dealt out,
+   prices roll, the pay line draws, the text thread comes in. site.js adds .in when something is on screen. Visitors who ask for less motion get none of it. */
 .reel-c{display:inline-block;position:relative;clip-path:inset(0 -.25em)}
 .reel-g{visibility:hidden}
 .reel-s{position:absolute;left:0;top:0;will-change:transform}
