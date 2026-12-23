@@ -220,7 +220,7 @@
         if (!act || act.left) return;
         var s = stand(m.x + fs * .02 + p, m.y, w, h, tilt);
         act.end = [m.x + x[0] + fs * .1 + Math.tan(lean[0] * Math.PI / 180) * fs * .36, m.y - fs * .36]; act.tie = s.rope;
-        act.pose(s.x, s.y, s.a, 1, 1); act.rope(ropeLine(s.rope, act.end, fs * .37 + w * .03), fs * .042);
+        act.pose(s.x, s.y, s.a, 1, 1); act.rope(ropeLine(s.rope, act.end, fs * .37 + w * .03), fs * .042, fs * .045);
       });
     };
     // Two copies of the logo, one over the yellow and one over the header, each cut off where its background ends: it turns
@@ -233,12 +233,12 @@
       });
       stage[0].insertAdjacentHTML("beforebegin", '<svg class="fly-r"><path class="rope o"/><path class="rope"/></svg>');
       var ropes = [].slice.call(stage[0].previousSibling.children);
-      act = { rope: function (path, thick, cap) {
-        ropes.forEach(function (r, i) { r.setAttribute("d", path); r.style.strokeWidth = thick + (i ? 0 : m.fs * .045); r.style.strokeLinecap = cap || "round"; });
+      act = { rope: function (path, thick, edge, cap) {
+        ropes.forEach(function (r, i) { r.setAttribute("d", path); r.style.strokeWidth = thick + (i ? 0 : edge); r.style.strokeLinecap = cap || "round"; });
       }, pose: function (x, y, a, sx, sy) {
         var o = tow.getBoundingClientRect(), q = hdr.getBoundingClientRect(), t = "rotate(" + a + "deg) scale(" + sx + "," + sy + ") translate(-50%,-50%)";
         stage[0].style.transform = "translate(" + x + "px," + y + "px) " + t; stage[1].style.transform = "translate(" + (x + o.left - q.left) + "px," + (y + o.top - q.top) + "px) " + t;
-      }, off: function () { stage.forEach(function (l) { l.parentNode.remove(); }); act = null; de.classList.remove("towing", "tied"); } };
+      }, off: function () { stage.forEach(function (l) { l.parentNode.remove(); }); act = null; de.classList.remove("towing", "hop", "tied"); } };
       de.classList.add("towing");
     };
     var leap = function (tilt) {  // it crouches, flips up into the header and lands in its place, while the rope flies up to the headline
@@ -248,16 +248,17 @@
         var s = Math.max(0, now - t0) / 1000, o = tow.getBoundingClientRect(), e, g, k, b, q;
         if (s < .085) { e = Math.sin(s / .085 * Math.PI / 2); g = 1 - .2 * e; me.pose(x0, m.y - m.h / 2 * g, -tilt * (1 - e), 1 + .1 * e, g); }
         else if (s < .545) {
-          e = (s - .085) / .46; g = 1 - (1 - e) * (1 - e); b = mark.getBoundingClientRect(); k = 1 + (b.width * .875 / m.w - 1) * Math.pow(e, .8);
+          de.classList.add("hop"); e = (s - .085) / .46; g = 1 - (1 - e) * (1 - e); b = mark.getBoundingClientRect(); k = 1 + (b.width * .875 / m.w - 1) * Math.pow(e, .8);
           me.pose(x0 + (b.left + b.width / 2 - o.left - x0) * g, y0 + (b.top + b.height / 2 - o.top - y0) * g, -360 * easeInOut(e), k, k * (1.12 - .12 * e));
         }
         else { me.off(); if (mark.animate) mark.animate([{ transform: "scale(1.22,.82)" }, { transform: "scale(.94,1.08)" }, { transform: "none" }], { duration: 260, easing: "ease-out" }); return; }
         q = Math.min(1, s / (under ? .44 : .16)); e = 1 - Math.pow(1 - q, 3);
-        if (q === 1) { de.classList.add("tied"); me.rope("", 0); }
+        if (q === 1) { de.classList.add("tied"); me.rope("", 0, 0); }
         else {
           b = under ? under.getBoundingClientRect() : 0; g = b ? [b.left - o.left, b.top + b.height / 2 - o.top, b.right - o.left] : [me.tie[0], me.tie[1], me.tie[0]];
           k = [me.tie[0] + (g[0] - me.tie[0]) * e, me.tie[1] + (g[1] - me.tie[1]) * e]; b = [me.end[0] + (g[2] - me.end[0]) * e, me.end[1] + (g[1] - me.end[1]) * e];
-          me.rope(ropeLine(k, b, 0, Math.sin(q * Math.PI * 2.5) * (1 - q) * m.fs * .44), m.fs * .042 + ((under ? under.offsetHeight : 0) - m.fs * .042) * e, under && q > .8 && "butt");
+          g = Math.sin(q * Math.PI * 2.5) * (1 - q) * m.fs * .44; if (g < 0) g *= .2;  // it swings down freely, but hardly up, where the word is
+          me.rope(ropeLine(k, b, 0, g), m.fs * .042 + ((under ? under.offsetHeight : 0) - m.fs * .042) * e, m.fs * .045 * (1 - e), under && q > .8 && "butt");
         }
         requestAnimationFrame(f);
       });

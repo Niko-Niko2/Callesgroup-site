@@ -281,7 +281,8 @@ ul,ol{margin:0;padding:0;list-style:none}
 .fly{position:absolute;inset:0;z-index:3;overflow:hidden;overflow:clip;pointer-events:none}
 .tow .fly{--bg:var(--hi)}
 .fly svg{position:absolute;left:0;top:0}
-.fly-m{transform-origin:0 0;will-change:transform}
+.fly-m{transform-origin:0 0;overflow:visible;will-change:transform}
+.hop .tow .fly-m rect:first-child{stroke:var(--bg);stroke-width:4.4;paint-order:stroke}  /* in the air it gets the rope's edge, so it shows on top of the letters */
 .fly-r{width:100%;height:100%}
 .rope{fill:none;stroke:var(--ink);stroke-width:8;stroke-linecap:round}.rope.o{stroke:var(--bg);stroke-width:18}  /* its edge, in the color of the ground, so it shows on top of black things */
 .moving .tow-w i{will-change:transform}
