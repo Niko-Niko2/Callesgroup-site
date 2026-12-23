@@ -7,6 +7,7 @@ Output: _preview/ (not committed, not published). Differences from the real site
   - every /root link becomes a relative link, so the copy works without a web server at the domain root
   - every page is marked noindex and carries a "Preview. Not live." bar, with the Google tag taken out
   - the Wix quote form is replaced by a note, because it only loads on the real domain
+  - an opening plays every time its page opens, not once a visit, so it can be watched again
 """
 import os
 import re
@@ -48,6 +49,7 @@ def main():
         t = t.replace('location.assign("/thank-you.html")', 'location.assign("thank-you.html")')
         t = t.replace('location.replace("/sample.html"', 'location.replace("sample.html"').replace('location.replace("/muestra.html"', 'location.replace("muestra.html"')
         t = re.sub(r'<script type="module">[\s\S]*?</script>', NOTE, t)
+        t = re.sub(r'if\(sessionStorage\.\w+&&[^;]*?c\.add\("parked"\)', "", t)
         t = re.sub(r"(<body>\n)", r"\1" + BAR.replace("\\", "\\\\") + "\n", t, count=1)
         t = re.sub(r"(assets/[\w.-]+)\?v=\w+", r"\1", t)
         if f == "index.html":  # the preview gets its own name so it is easy to tell from the real site
