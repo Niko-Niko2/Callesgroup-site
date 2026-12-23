@@ -15,6 +15,10 @@ import shutil
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "_preview")
 BAR = '<div style="background:#EDEAE6;color:#151515;padding:7px 16px;font:600 13px/1.4 Montserrat,Arial,sans-serif">Preview. Not live.</div>'
+# what the preview says about itself when Andrew searches his artifacts
+ABOUT = ('<meta name="claude:search" content="Private preview of the Calles Group website before a change goes live: home, pricing, care plans, FAQ, get found, '
+         'the sample site, town pages and the Spanish pages. Every page carries a Preview. Not live. bar. Graphite, bone and work-zone yellow with big condensed '
+         'headings. On the home page the logo tows in the word WEIGHT on a rope.">')
 NOTE = ('<script>window.cgFormDown=function(){};document.getElementById("quote").innerHTML=\'<p style="padding:8px 0 24px"><b>The quote form loads here on the real site.</b> '
         'It is the same Wix form that is live today, so leads keep landing in Wix.</p>\';</script>')
 
@@ -47,7 +51,7 @@ def main():
         t = re.sub(r"(<body>\n)", r"\1" + BAR.replace("\\", "\\\\") + "\n", t, count=1)
         t = re.sub(r"(assets/[\w.-]+)\?v=\w+", r"\1", t)
         if f == "index.html":  # the preview gets its own name so it is easy to tell from the real site
-            t = re.sub(r"<title>.*?</title>", "<title>Calles Group Site Preview</title>", t, count=1)
+            t = re.sub(r"<title>.*?</title>", "<title>Calles Group Site Preview</title>\n" + ABOUT, t, count=1)
         open(os.path.join(OUT, f), "w", encoding="utf-8").write(t)
         n += 1
     css = open(os.path.join(ROOT, "assets", "styles.css"), encoding="utf-8").read().replace("url(/assets/fonts/", "url(fonts/")
