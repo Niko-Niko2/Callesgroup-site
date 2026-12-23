@@ -1,22 +1,27 @@
 <!doctype html><html><head><meta charset="utf-8">
-<!-- Source for /og-image.png (1200x630), the picture shown when a link is shared: the top of the home page, small.
-     The headline, the line under it, the drawing and the logo are read from the built home page, so build first, serve the repo
-     (python3 -m http.server 8765), open /tools/og-image.html in a headless browser at 1200x630 and save a screenshot. -->
+<!-- Source for /og-image.png (1200x630), the picture shown when a link is shared: the home page's tow, caught halfway.
+     The headline and the logo are read from the built home page, so build first, serve the repo (python3 -m http.server 8765),
+     open /tools/og-image.html in a headless browser at 1200x630 and save a screenshot. -->
 <link rel="stylesheet" href="/assets/styles.css">
 <style>
-body{position:relative;width:1200px;height:630px;overflow:hidden;background:var(--hi)}
-h1.og{position:absolute;left:54px;top:32px;font-size:144px;line-height:.97;white-space:nowrap}
-.og .m{display:none}.lot h1.og .d{display:inline}
-.sub{position:absolute;left:58px;top:392px;font-weight:600;font-size:30px;line-height:1.4;color:var(--ink)}
-#rig{position:absolute;z-index:1;left:548px;bottom:104px;width:600px}
-.bar{position:absolute;inset:auto 0 0;height:104px;background:#151515;color:#EDEAE6;display:flex;align-items:center;justify-content:space-between;padding:0 56px;--bg:#151515}
-.bar .brand{font-size:30px}.bar b.tel{font-size:28px;color:var(--hi)}
-</style></head><body class="lot">
-<h1 class="og"></h1><p class="sub"></p><div id="rig"></div><div class="bar"><span class="brand"></span><b class="tel">Text 312-600-0590</b></div>
+body{width:1200px;height:630px;overflow:hidden;background:var(--hi)}
+.tow{height:492px}
+.tow h1{position:absolute;inset:0 56px;width:auto;padding-top:42px}
+.tow-w{position:absolute;right:-12px;bottom:6px;font-size:304px;margin:0}
+#logo{position:absolute;left:64px;bottom:7px;width:176px;height:151px;transform:rotate(-15deg);transform-origin:0 100%;color:var(--ink);--bg:var(--hi)}
+#rope{position:absolute;inset:0;width:100%;height:100%}
+#rope path{stroke-width:13}#rope .o{stroke-width:26;--bg:var(--hi)}
+.bar{height:138px;display:flex;align-items:center;justify-content:space-between;padding:0 56px;background:#151515;color:#EDEAE6;--bg:#151515}
+.bar .brand{font-size:33px}.bar .tel{font-weight:700;font-size:31px;color:var(--hi)}
+</style></head><body>
+<div class="lot tow"><h1></h1><svg id="rope"><path class="rope o" d="M213 382L314 374"/><path class="rope" d="M213 382L314 374"/></svg><svg id="logo" viewBox="4 8 56 48"></svg></div>
+<div class="bar"><span class="brand"></span><span class="tel">Text 312-600-0590</span></div>
 <script>
 fetch("/index.html").then(function (r) { return r.text(); }).then(function (t) {
-  var home = new DOMParser().parseFromString(t, "text/html"), put = function (to, from) { document.querySelector(to).innerHTML = home.querySelector(from).innerHTML; };
-  put("h1.og", ".hero h1"); put(".sub", ".hero .lede"); put("#rig", ".lot-van"); put(".bar .brand", ".hdr .brand");
+  var home = new DOMParser().parseFromString(t, "text/html"), h1 = home.querySelector(".tow h1");
+  h1.style.setProperty("--tow", "none"); document.querySelector("h1").replaceWith(h1);
+  document.querySelector(".bar .brand").innerHTML = home.querySelector(".hdr .brand").innerHTML;
+  document.getElementById("logo").innerHTML = home.querySelector(".hdr .brand-m").innerHTML;
   document.fonts.ready.then(function () { document.title = "ready"; });
 });
 </script>

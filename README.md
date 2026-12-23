@@ -10,26 +10,27 @@ The redesign was built on the `v2-estimate` branch and went live on 2026-11-13. 
 
 Same four parts, same order, so a visitor learns the site once:
 
-1. **A yellow opening**, on every page. Three kinds:
-   - the van (`van_hero()` in `tools/build.py`): home, town pages, contractors. On the home pages and the thank-you page the website pulls it. The page-not-found page shows the van alone.
+1. **A yellow opening**, on every page. Four kinds:
+   - the tow (`tow_hero()` in `tools/build.py`): the home pages and the thank-you page. One short line over one giant word that the logo hauls in.
+   - the van (`van_hero()`): town pages and contractors. The page-not-found page shows the van alone.
    - one object, half on the yellow and half on the road (`.stage`): the search phone on Get found, the text thread on Care plans, the sample phone, the form on Contact.
    - words only (`.open`): Pricing, FAQ, Pay deposit, Privacy.
-2. **The road**, the graphite strip right under it. It holds the one thing to do or know on that page: the name box, the jump links, one plain line.
+2. **The road**, the graphite strip right under it. It holds the one thing to do or know on that page: the two contact buttons, the name box, the jump links, one plain line.
 3. **What the page is about.** Every price sits on a bone sheet (`class="paper"`, `paper alt` for a second one). Everything else sits on graphite.
 4. **One closing section** (`{{cta title | text}}`, `partials/cta.html`): a question, the visitor's own text already typed, the two buttons. The home pages end with the text thread instead.
 
 ### The home page is four sections
 
-1. **The pull** (`{{hero}}`): "Make your website pull its weight." The logo, as a little website in work boots, pulls the visitor's own van down the road with their money on the roof. Beside it are one short line and the two contact buttons. "What's your business called?" puts the visitor's own name on the van, on the phones (everything marked `data-biz`), in the typed text of every Text Andrew button (`data-hello` shows it), and on the sample page. It stays in their browser (`sessionStorage`, `cg`) and follows them to every page. Nothing is sent. A name stays on one line while its letters are big; a longer one goes on two and breaks at a natural place ("Garcia & Sons / Heating and Cooling"). How it is drawn and moves: "The website that pulls", below.
-2. **The story** (`{{story}}`): found, trusted, called, plus the intro video button.
+1. **The tow** (`{{hero}}`): "Make your website pull its WEIGHT." The logo hauls the last word in, then hops back to its place in the header. On the road under it: one short line and the two contact buttons. Nothing else.
+2. **The story** (`{{story}}`): found, trusted, called, on a small phone, plus the intro video button. "What's your business called?" sits under the phone. It puts the visitor's own name on the phones (everything marked `data-biz`), on the vans, in the typed text of every Text Andrew button (`data-hello` shows it), and on the sample page. It stays in their browser (`sessionStorage`, `cg`) and follows them to every page. Nothing is sent. On a van a name stays on one line while its letters are big; a longer one goes on two and breaks at a natural place ("Garcia & Sons / Heating and Cooling").
 3. **Prices** (`{{packs}}` on a bone sheet): the three packages, each a link to its card on `pricing.html`, then the care plan and ads as two monthly rows, then "What's one job worth to you?".
 4. **Text us** (`{{thread}}`): who we are and how it goes, told as text bubbles, ending with the visitor's text already typed and the two contact buttons.
 
 `es.html` is the same page in Spanish, plus the founding offer, ads and FAQs, since there is no Spanish pricing page. Before adding a section to the home page, take one away.
 
-- **The story** (words in `story_words()`): a small phone plays three scenes once when it comes into view: a search with "Your business" in the results, the website opening, and the call. `assets/site.js` sets `data-step` (0 waiting, then 1, 2, 3, three seconds each) and the stylesheet does the rest. Tapping a step shows its scene again. It never loops. With less motion asked for it stands still on the first scene; with scripts off the phone shows the website scene and the three steps read as plain text. The scenes are shapes only: no reviews, ratings or numbers.
-- **The website that pulls** (`rig()` and `van_rig()` in `tools/build.py`, `puller()` and `walk()` in `assets/site.js`). The builder writes the standing pose into the page, so with no script, or with less motion asked for, the drawing is simply there. `puller()` draws any moment of the walk from one number, how far it has gone: the boot on the ground never slides, the knees, rope, wheels and load follow. `walk()` plays it: lean in, rope tight, one heave after another, stop. It starts just off the screen (`--strides` in the stylesheet, more on wide screens) and is over in under five seconds. If you change the drawing's numbers, `test_motion.py` checks that the walk still ends in the pose the page is written with.
-- **What's one job worth** (`{{payback}}`, words in `t_payback()`): six amounts to tap. It answers with how many jobs pay for the lowest-priced website, and the little website pulls that price as an iron weight to the "Paid for" flag, one pull per job. Nothing is picked to start with, so the number is always the visitor's own. It keeps its "Just the math, not a promise" line. The bigger tools (sample site, estimate) live on `sample.html` and `muestra.html`.
+- **The story** (words in `story_words()`): a small phone plays three scenes once when it comes into view: a search with "Your business" in the results, the website opening, and the call. `assets/site.js` sets `data-step` (0 waiting, then 1, 2, 3, three seconds each) and the stylesheet does the rest. Tapping a step shows its scene again, and typing a business name plays the story once more with that name in it. It never loops. With less motion asked for it stands still on the first scene; with scripts off the phone shows the website scene and the three steps read as plain text. The scenes are shapes only: no reviews, ratings or numbers.
+- **The tow** (`TOW` and `tow_hero()` in `tools/build.py`, `hauler()` and the block under it in `assets/site.js`). The page holds only the finished headline, so with no script, or with less motion asked for, it simply stands there. Both lines are exactly as wide as the column: `TOW` says how wide each one is in the typeface, so new words need new numbers, and `test_motion.py` fails when a line stops short or runs over. The letters are linked like train cars. The rope pulls the first one, each pulls the next, and the ground holds them back. It is over in under four seconds and plays once a visit. If the story's phone is on the first screen too, it waits until the tow is done (`afterTow()`). The logo turns from graphite to bone right on the edge of the header, the rope becomes the line under "pull", and a tapped letter bumps the others.
+- **What's one job worth** (`{{payback}}`, words and drawing in `t_payback()`): six amounts to tap. It answers with how many jobs pay for the lowest-priced website, and the same logo hauls that price as a tag to the "Paid for" flag, one heave per job (`hauler()` again). Nothing is picked to start with, so the number is always the visitor's own. It keeps its "Just the math, not a promise" line. The bigger tools (sample site, estimate) live on `sample.html` and `muestra.html`.
 
 ## The one rule: prices live in one file
 
@@ -94,7 +95,6 @@ The sample phone has six color sets (Daylight, Ember, Evergreen, Barn red, Harbo
 2. If the number is also written out in sentences, search for it and update it too. These are the only places it appears in plain text:
    - `faqs`, `policies`, `founding`, `brandingNote` and `photosNote` in `offers.json`, and their Spanish twins (`es` inside packages, FAQs and `founding`, plus `brandingNote_es`). The "What do I pay each month?" answer has the lowest care plan price written out, in both languages
    - page titles and descriptions at the top of each `src/*.html` file, and the town copy in `tools/towns.py`
-   - the link preview image: it shows the lowest price, so draw `og-image.png` again (see The look)
    - the founding rate is also the number `founding.price` (it feeds the deposit table), so change both it and the sentence
    Quick check: `grep -rn '\$2,500' src partials tools data`
 3. Run `python3 tools/build.py`, look at the page, then commit and publish.
@@ -177,9 +177,9 @@ All colors are the tokens at the top of `assets/styles.css`. `--cta` is the main
 
 Two typefaces, both hosted here (SIL Open Font License): **Big Shoulders** (drawn for Chicago; one weight, 9 KB, Latin with Spanish accents) for headings, prices and the lettering on the van, and **Montserrat** for everything else.
 
-The sample site inside the phone, and the van and phone on the home page, have their own colors on purpose, because they stand for the visitor's business.
+The sample site inside the phone, and the van and its phone on the town pages, have their own colors on purpose, because they stand for the visitor's business.
 
-To redraw the link preview image, build, serve the site on port 8765, open http://localhost:8765/tools/og-image.html at 1200 by 630 in a headless browser and save a screenshot as `og-image.png`. It reads the headline, the line under it and the drawing from the home page, so it always matches.
+To redraw the link preview image, build, serve the site on port 8765, open http://localhost:8765/tools/og-image.html at 1200 by 630 in a headless browser and save a screenshot as `og-image.png`. It reads the headline and the logo from the home page, so it always matches. It shows no price.
 
 ### Boxes
 
@@ -208,7 +208,7 @@ Wix still runs the quote form and invoices. `js/wix/` holds Wix's form scripts, 
 
 ## Animation rules
 
-These things move on their own, once each and never in a loop: the website pulls the van in on the home page while the line under "pull" snaps tight (once a visit), the van drives in and its phone follows on the town and contractor pages (once a visit), the story plays, the little pages are dealt onto each package card while its price rolls, the payment line draws, text bubbles arrive, and the sample site builds itself in its phone. Everything else moves only in answer to the visitor: a question opening, a button press, the van dipping as a name is typed, the website heaving when it is tapped, the weight pulled to the flag, the pages and the logo leaning under the pointer.
+These things move on their own, once each and never in a loop: the logo tows the word in on the home page and hops back into the header (once a visit; also on the thank-you page), the van drives in and its phone follows on the town and contractor pages (once a visit), the story plays, the little pages are dealt onto each package card while its price rolls, the payment line draws, text bubbles arrive, and the sample site builds itself in its phone. Everything else moves only in answer to the visitor: a question opening, a button press, the van dipping as a name is typed, the story playing again with that name, a letter bumping its neighbors when it is tapped, the price tag hauled to the flag, the pages and the logo leaning under the pointer.
 
 1. **Things wait until they are on screen.** `site.js` adds `.in` to anything with the class `rv`; part 13 of the stylesheet decides what that looks like. Boxes and blocks of text do not fade or slide in. If the browser never reports what is on screen, everything is shown after 1.5 seconds, so nothing can stay hidden.
 2. **Prices roll like a slot machine.** The first time a price (`.price`, `.item-p`, `.est-n`) is on screen, each digit spins two full turns and lands back on itself, left to right. The real price never leaves the page: the digits only show other numbers while they are visibly spinning, screen readers are given the real price for that second and a half, and the plain text is put back exactly as it was. When it lands, the box around it gets `.lit` for 0.9 seconds.
@@ -224,7 +224,7 @@ Serve the site on port 8765 (`python3 -m http.server 8765` in this folder), then
     python3 tools/tests/test_motion.py   # price sheets, the price roll, everything that moves, scripts off, less motion,
                                          # and sideways scroll at twelve widths, 280 to 1920px
 
-`test_motion.py` runs its parts side by side (about a minute). Name one to run only that: `python3 tools/tests/test_motion.py widths`. The parts are home, pages_a, pages_b, rest and widths.
+`test_motion.py` runs its parts side by side (about a minute). Name one to run only that: `python3 tools/tests/test_motion.py widths`. The parts are tow, home, pages_a, pages_b, rest and widths.
 
 The browser tests need Playwright for Python and Chrome at `/usr/bin/google-chrome`. `util.py` gives them a stand-in for the Wix form, so the real form is never loaded and nothing can be sent.
 

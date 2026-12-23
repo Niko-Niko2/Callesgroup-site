@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Browser tests for the price sheet and the motion (the website that pulls the van, the price roll, the dealt pages, the story, the sample).
+"""Browser tests for the price sheet and the motion (the logo that hauls in the headline, the price roll, the dealt pages, the story, the sample).
 Run with the site served on :8765 (python3 -m http.server 8765 in the repo). The parts at the bottom run side by side, about a minute in all;
 name one or more to run only those: python3 test_motion.py home widths"""
 import json
@@ -55,14 +55,6 @@ def home(br, br1):
     check("one little page per page you can have", pg.evaluate("[...document.querySelectorAll('#price .sheets')].map(s=>s.children.length)") == [int(re.search(r"\d+", x["pages"]).group()) for x in D["packages"]])
     check("home keeps it simple: no estimate, calculator or sample phone", pg.locator("#est,#calc,#ps,#price input").count() == 0)
     check("each card opens its place on the pricing page", pg.evaluate("[...document.querySelectorAll('#price .pkgs .card')].map(a=>a.getAttribute('href'))") == ["/pricing.html#p-" + x["key"] for x in D["packages"]])
-    # the website pulls the van in from off the screen: first the website alone, then the whole load, then everything stands still
-    edge = lambda sel, side: pg.evaluate("([s,k])=>document.querySelector(s).getBoundingClientRect()[k]", [sel, side])
-    check("the pull starts with the website on the screen and the van still off it", edge(".rig .win", "right") <= 392 and edge(".rig .van-body", "left") > 330, str((edge(".rig .win", "right"), edge(".rig .van-body", "left"))))
-    pg.wait_for_timeout(3900); still = pg.evaluate("document.querySelector('.lot-van .rig').innerHTML")
-    check("then the van and its money are all the way in", edge(".rig .win", "left") >= 0 and edge(".rig .van-body", "right") <= 390, str((edge(".rig .win", "left"), edge(".rig .van-body", "right"))))
-    pg.wait_for_timeout(300); check("and it stops: nothing in it moves again", pg.evaluate("document.querySelector('.lot-van .rig').innerHTML") == still)
-    pg.click(".lot-van"); pg.wait_for_timeout(250); check("a tap makes it heave", pg.evaluate("document.querySelector('.lot-van .rig').innerHTML") != still)
-    pg.wait_for_timeout(1300); check("and it stands again as it was", pg.evaluate("document.querySelector('.lot-van .rig').innerHTML") == still)
     pg.evaluate("document.querySelector('#price .pkgs').scrollIntoView()"); pg.wait_for_timeout(560)
     check("the little pages are dealt out", pg.evaluate("[...document.querySelectorAll('#price .sheets i')].some(e=>e.getAnimations().length)"))
     check("prices roll once on screen", cells() >= 4, str(cells()))
@@ -147,13 +139,70 @@ def pages_a(br, br1): every_page(br, PAGES[0::2])
 def pages_b(br, br1): every_page(br, PAGES[1::2])
 
 
+def tow(br, br1):
+    """The opening of the home pages and the thank-you page, on a clock that only moves when told to."""
+    def opening(page, w=390, h=844, **kw):
+        c = br1.new_context(viewport={"width": w, "height": h}, **kw); pg = fresh(c); pg.errs = []
+        pg.on("pageerror", lambda e: pg.errs.append(str(e))); pg.clock.install(time=0)
+        pg.goto(B + "/" + page, wait_until="load"); pg.evaluate("document.fonts.ready.then(()=>1)"); pg.clock.pause_at(pg.evaluate("Date.now()") / 1000 + .02)
+        return pg
+    lefts = lambda pg: pg.evaluate("[...document.querySelectorAll('.tow-w i')].map(i=>i.getBoundingClientRect().left)")
+    seen = lambda pg, sel: pg.evaluate("s=>getComputedStyle(document.querySelector(s)).visibility==='visible'", sel)
+    over = lambda pg: pg.locator(".fly").count() == 0 and seen(pg, ".brand-m") and pg.evaluate("[...document.querySelectorAll('.tow-w i')].every(i=>!i.style.transform)")
+    for page, w, h in (("index.html", 390, 844), ("index.html", 1280, 800), ("es.html", 390, 844), ("thank-you.html", 390, 844)):
+        name = "%s at %dpx" % (page, w); pg = opening(page, w, h); logo = lambda: pg.evaluate("document.querySelector('.tow .fly-m').getBoundingClientRect().toJSON()")
+        pg.clock.run_for(200); box = logo()
+        check("the tow starts with the logo out of the header, on the yellow, and the word still off the screen: " + name, min(lefts(pg)) >= w - 1 and 0 < box["left"] and box["right"] <= w + 6 and not seen(pg, ".brand-m"), str((min(lefts(pg)), box)))
+        pg.clock.run_for(1100); mid = lefts(pg)
+        check("then the word is on its way behind it: " + name, logo()["left"] < box["left"] - 60 and mid[0] < w and all(a < b for a, b in zip(mid, mid[1:])), str(mid))
+        check("nothing pokes out sideways: " + name, pg.evaluate("document.documentElement.scrollWidth-document.documentElement.clientWidth") == 0)
+        pg.clock.run_for(4200); there = lefts(pg)
+        check("it ends as the page is written: the word in place, the logo back in the header, nothing left over: " + name, over(pg), pg.evaluate("document.documentElement.className"))
+        check("the line under the pulling word shows: " + name, page == "thank-you.html" or seen(pg, ".tow em i"))
+        calm = opening(page, w, h, reduced_motion="reduce"); want = lefts(calm)
+        check("less motion: there from the start, in the same place: " + name, over(calm) and all(abs(a - b) < .1 for a, b in zip(there, want)), str((there, want)))
+        # Both lines fill the column. The numbers behind that (TOW in tools/build.py) come from the typeface, so they are measured against it here.
+        off = calm.evaluate("""() => { const c = document.createElement('canvas'), x = c.getContext('2d', {willReadFrequently: true}), h = document.querySelector('.tow h1'), n = v => +h.style.getPropertyValue(v), out = [], F = 250;
+            for (const [sel, ink, space, kern] of [['.tow-a', '--a', '--ax', 'normal'], ['.tow-w', '--w', '--wx', 'none']]) {
+                const t = document.querySelector(sel).textContent.replace(/\u00a0/g, ' '); c.width = F * 11; c.height = F * 1.4;
+                x.font = '800 ' + F + 'px "Big Shoulders"'; x.fontKerning = kern; x.fillText(sel === '.tow-w' ? t.toUpperCase() : t, F, F);
+                const d = x.getImageData(0, 0, c.width, c.height).data; let l = 1e9, r = 0;
+                for (let i = 3; i < d.length; i += 4) if (d[i] > 127) { const px = (i >> 2) % c.width; if (px < l) l = px; if (px > r) r = px; }
+                out.push(Math.abs((r + 1 - l) / F - n(ink)), Math.abs(l / F - 1 - n(space))); }
+            return out.map(v => +v.toFixed(3)); }""")
+        check("the two lines are as wide as tools/build.py says: " + name, max(off) <= .01, str(off))
+        if w > 1000: check("desktop: the buttons are on the first screen", calm.evaluate("document.querySelector('.hero .tf').getBoundingClientRect().bottom") <= h)
+        # a tapped letter bumps the others, and they settle where they were
+        i = pg.locator(".tow-w i").nth(2).bounding_box(); pg.mouse.click(i["x"] + 4, i["y"] + i["height"] / 2); pg.clock.run_for(100)
+        check("a tapped letter moves: " + name, max(abs(a - b) for a, b in zip(lefts(pg), there)) > 2)
+        pg.clock.run_for(2500); check("and settles where it was: " + name, over(pg) and lefts(pg) == there, str((lefts(pg), there)))
+        check("no page errors in the tow: " + name, not pg.errs, str(pg.errs)); pg.context.close(); calm.context.close()
+    for w, h in ((390, 844), (1920, 1080)):  # both show the story's phone on the first screen
+        pg = opening("index.html", w, h); step = lambda: pg.locator("#story").get_attribute("data-step")
+        pg.wait_for_timeout(300); pg.clock.run_for(1800); pg.wait_for_timeout(300); early = step(), pg.locator(".fly").count()
+        pg.clock.run_for(3000); check("one thing at a time: the phone below waits until the tow is over, at %dpx" % w, early == ("0", 2) and step() == "1", str((early, step())))
+    pg = opening("index.html"); pg.clock.run_for(1200); pg.set_viewport_size({"width": 844, "height": 390}); pg.clock.run_for(60)
+    check("turning the phone halfway through ends it at once", over(pg) and seen(pg, ".tow em i"))
+    pg = opening("index.html"); pg.clock.run_for(1200); pg.set_viewport_size({"width": 390, "height": 760}); pg.clock.run_for(60)
+    check("a phone's address bar coming or going does not", pg.locator(".fly").count() == 2)
+    pg = opening("index.html"); pg.clock.run_for(1500); pg.evaluate("scrollTo(0,120)"); pg.clock.run_for(3500)
+    check("scrolling halfway through leaves nothing behind", over(pg) and not pg.errs, str(pg.errs))
+    # site.js never arrives: the word comes in by itself and the logo is back
+    c = br1.new_context(viewport={"width": 390, "height": 844}); pg = c.new_page(); pg.route("**/*", lambda q: q.abort() if "site.js" in q.request.url or not q.request.url.startswith(B) else q.continue_())
+    pg.goto(B + "/index.html", wait_until="load"); at = lambda: pg.evaluate("document.querySelector('.tow-w').getBoundingClientRect().left")
+    was, pg_mark = at(), seen(pg, ".brand-m")
+    check("the white website scene doesn't flash by while the page loads", pg.evaluate("['.sc-1','.sc-2'].map(s=>getComputedStyle(document.querySelector(s)).opacity).join()") == "1,0")
+    pg.wait_for_timeout(5200)
+    check("without its script the word slides in by itself", was > 380 and at() < 24 and not pg_mark and seen(pg, ".brand-m"), str((was, at())))
+
+
 def rest(br, br1):
     """Desktop, the second page of a visit, less motion, scripts off, and a browser that never reports what is on screen."""
     pg, errs, cells = phone(br)
     pg.goto(B + "/es.html", wait_until="load"); pg.wait_for_timeout(300)
     check("Spanish prices intact", pg.evaluate(TXT, "#price .price")[:2] == PK[:2] and "$79" in pg.inner_text("#price .rates"))
     parked = lambda: pg.evaluate("document.documentElement.classList.contains('parked')")
-    check("the pull plays on the first home page of a visit, in either language, not on the second", not parked() and pg.goto(B + "/index.html") and parked())
+    check("the tow plays on the first home page of a visit, in either language, not on the second", not parked() and pg.goto(B + "/index.html") and parked())
     pg.goto(B + "/muestra.html", wait_until="load"); pg.wait_for_timeout(300)
     check("Spanish sample: care price intact", "desde $79/mes" in " ".join(pg.evaluate(TXT, "#price .item-p")))
     # on the town pages the van drives in by itself, once per visit: on the next one it is already parked, and a reload plays it again
@@ -168,19 +217,12 @@ def rest(br, br1):
     check("sample phone is marked in", pg.evaluate("document.querySelector('.phone').classList.contains('in')"))
     check("sample content fully visible after build-in", pg.evaluate("[...document.querySelectorAll('.ps>*')].every(e=>getComputedStyle(e).opacity==='1')"))
     pg.goto(B + "/index.html", wait_until="load"); pg.wait_for_timeout(1300)
-    hero = pg.evaluate("[document.querySelector('.hero .tf').getBoundingClientRect(), document.querySelector('.lot-van').getBoundingClientRect()].map(r=>[Math.round(r.left),Math.round(r.right),Math.round(r.bottom)])")
-    check("desktop: buttons on the left, van on the right", hero[0][1] <= hero[1][0] + 1, str(hero))
-    check("desktop: buttons are on the first screen", hero[0][2] <= 800, str(hero))
-    # an even number of strides ends on the same foot it started on, so the pose at the end is the pose written in the page
-    pg.wait_for_timeout(3700)
-    POSE = "r=>[...r.querySelectorAll('.win,.boot,.leg,.rope,.haul')].map(e=>(e.getAttribute('d')||'')+(e.getAttribute('transform')||'')).join('|').replace('translate(0 0)','')"
-    ends, page_says = pg.evaluate("(" + POSE + ")(document.querySelector('.lot-van .rig'))"), pg.evaluate("fetch(location.href).then(r=>r.text()).then(t=>(" + POSE + ")(new DOMParser().parseFromString(t,'text/html').querySelector('.lot-van .rig')))")
-    check("the pull ends exactly in the pose the page is written with", ends == page_says, ends[:200] + " / " + page_says[:200])
-    # "What's one job worth to you?": one pull per job, up to the flag, and a second tap takes over from the first
+    pg.wait_for_timeout(3200)
+    # "What's one job worth to you?": one heave per job, up to the flag, and a second tap takes over from the first
     pg.evaluate("document.querySelector('#payback').scrollIntoView({block:'center',behavior:'instant'})"); lit = lambda: pg.locator("#payback .marks .on").count()
     pg.click("#pbJobs button:nth-child(2)"); pg.wait_for_timeout(700)
-    check("payback: the weight is on its way, the flag not yet yellow", pg.locator("#payback .marks g").count() == 3 and lit() < 3 and pg.locator("#payback .paid").count() == 0)
-    pg.wait_for_timeout(2700); check("payback: three pulls for three jobs, then the flag", lit() == 3 and pg.locator("#payback .paid").count() == 1, str(lit()))
+    check("payback: the price tag is on its way, the flag not yet yellow", pg.locator("#payback .marks g").count() == 3 and lit() < 3 and pg.locator("#payback .paid").count() == 0)
+    pg.wait_for_timeout(2700); check("payback: three heaves for three jobs, then the flag", lit() == 3 and pg.locator("#payback .paid").count() == 1, str(lit()))
     pg.click("#pbJobs button:nth-child(1)"); pg.wait_for_timeout(600); pg.click("#pbJobs button:nth-child(4)"); pg.wait_for_timeout(3600)
     check("payback: a new tap starts over", lit() == 1 and pg.locator("#payback .marks g").count() == 1 and pg.locator("#payback .paid").count() == 1, str(lit()))
     check("story waits until it is on screen", pg.get_attribute("#story", "data-step") == "0")
@@ -190,6 +232,9 @@ def rest(br, br1):
     check("story plays through once and rests on the call", pg.get_attribute("#story", "data-step") == "3")
     pg.wait_for_timeout(3600)
     check("story does not loop", pg.get_attribute("#story", "data-step") == "3")
+    pg.fill("#tryBiz", "Garcia Roofing"); check("typing a name leaves the scene alone", pg.get_attribute("#story", "data-step") == "3")
+    pg.keyboard.press("Enter"); pg.wait_for_timeout(200)
+    check("Enter plays the story again with the name in it", pg.get_attribute("#story", "data-step") == "1" and pg.locator(".story.play").count() == 1 and pg.inner_text(".sc-row.you b") == "Garcia Roofing")
     pg.evaluate("scrollTo(0,0)"); pg.wait_for_timeout(300)
     tops = pg.evaluate("[...document.querySelectorAll('#price .pkgs .price')].map(e=>Math.round(e.getBoundingClientRect().top))")
     check("desktop: three prices on one line", len(set(tops)) == 1, str(tops))
@@ -200,7 +245,7 @@ def rest(br, br1):
     # ---------- reduced motion: nothing moves, everything is there ----------
     c = br.new_context(viewport={"width": 390, "height": 844}, reduced_motion="reduce")
     pg = fresh(c); pg.goto(B + "/index.html", wait_until="load"); pg.wait_for_timeout(300)
-    check("reduced motion: cards, van and thread visible at once", pg.evaluate("[...document.querySelectorAll('.card.rv,.rig,.thread li,.sheets i')].every(b=>getComputedStyle(b).opacity==='1')"))
+    check("reduced motion: cards, headline and thread visible at once", pg.evaluate("[...document.querySelectorAll('.card.rv,.tow-w,.thread li,.sheets i')].every(b=>getComputedStyle(b).opacity==='1')"))
     pg.evaluate("document.querySelector('#price').scrollIntoView()"); pg.wait_for_timeout(450)
     check("reduced motion: prices do not roll", pg.evaluate("document.querySelectorAll('.reel-c').length") == 0)
     check("reduced motion: prices shown", norm(pg.evaluate(TXT, "#price .price")) == HOME)
@@ -212,7 +257,7 @@ def rest(br, br1):
     c = br.new_context(viewport={"width": 390, "height": 844}, java_script_enabled=False)
     pg = fresh(c); pg.goto(B + "/index.html", wait_until="load")
     check("scripts off: cards and prices visible", pg.is_visible("#price .card") and pg.inner_text("#price .card >> nth=0 >> .price") == HOME[0])
-    check("scripts off: the text button, the drawing and the video link show, the name field does not", pg.is_visible(".hero .btn-primary") and pg.is_visible(".rig") and pg.is_visible("#watch") and not pg.is_visible("#tryForm"))
+    check("scripts off: the text button, the whole headline and the video link show, the name field does not", pg.is_visible(".hero .btn-primary") and 0 <= pg.locator(".tow-w").bounding_box()["x"] < 24 and pg.is_visible("#watch") and not pg.is_visible("#tryForm"))
     pg.goto(B + "/sample.html", wait_until="load")
     check("scripts off: sample visible", pg.is_visible("#psName"))
     pg.goto(B + "/pricing.html", wait_until="load")
@@ -244,7 +289,7 @@ def widths(br, br1):
         if margins[w]: check("header buttons keep a margin at %dpx" % w, min(margins[w])[0] >= 13.5, str(min(margins[w])))
 
 
-PARTS = {"home": home, "pages_a": pages_a, "pages_b": pages_b, "rest": rest, "widths": widths}
+PARTS = {"tow": tow, "home": home, "pages_a": pages_a, "pages_b": pages_b, "rest": rest, "widths": widths}
 
 
 def run(name):

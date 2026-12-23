@@ -8,7 +8,7 @@
    Boxes are drawn like the van: one solid ink outline. Colors live only in the tokens below.
 
    1 Tokens and type    5 Openings             9 The close and FAQ
-   2 Base               6 The van opening     10 Sample site and estimate
+   2 Base               6 The van and the tow 10 Sample site and estimate
    3 Buttons            7 Price sheet         11 Contact form
    4 Header             8 Story               12 Footer, 13 Motion
 
@@ -165,7 +165,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 /* ---------- 5. Openings ---------- */
 /* Every page opens on yellow. .open is words only: the promise on the left, what to do about it on the right.
    .stage puts the page's one object (a phone, the form) half on the yellow and half on the road.
-   The van opening (home, towns, contractors) is the next part. */
+   The van (towns, contractors) and the tow (home, thank you) are the next part. */
 .hero{overflow:hidden;overflow:clip visible}  /* the first one is for browsers that don't know clip */
 .hero-copy{display:grid;gap:18px;align-content:start;min-width:0}
 .lede{font-size:1.08rem;line-height:1.55;color:var(--muted);max-width:46ch}
@@ -180,11 +180,11 @@ ul,ol{margin:0;padding:0;list-style:none}
 .stage-obj{position:relative;z-index:1;margin-top:-52px;min-width:0}
 .stage-road{padding-block:26px 44px}
 .say{font-size:1.15rem;font-weight:600;line-height:1.45;max-width:36ch;text-wrap:balance}
-/* The strip of road with links to the parts of a long page */
 /* When the next section is graphite too, the road simply runs on */
-.stage+.sec:not(.paper,.band){padding-top:clamp(20px,3vw,36px)}
+.stage+.sec:not(.paper,.band),.tow+.sec{padding-top:clamp(20px,3vw,36px)}
 /* The same yellow block further down a page (contractors) needs its own headroom */
 .sec+.stage .stage-copy{padding-top:46px}
+/* The strip of road with links to the parts of a long page */
 .jump{background:#151515}
 .jump .wrap{display:flex;flex-wrap:wrap;gap:0 22px;padding-block:4px}
 .jump a{display:flex;align-items:center;min-height:46px;font-weight:600;font-size:.95rem;text-decoration:none}
@@ -204,13 +204,12 @@ ul,ol{margin:0;padding:0;list-style:none}
   .say{font-size:1.3rem}
 }
 
-/* ---------- 6. The van opening ---------- */
-/* A yellow lot, a road, and the visitor's business name on the van and on the phone. The van drives in once per visit. */
+/* ---------- 6. The van and the tow ---------- */
+/* The van: a yellow lot, a road, and the visitor's business name on the van and on the phone. The van drives in once per visit. */
 .lot-top{display:grid;padding-top:20px}
 .lot-top .crumbs{margin-bottom:16px}
 .lot h1{line-height:.9}
 .lot-top h1{font-size:clamp(3.1rem,14.6vw,5.6rem);margin-bottom:20px}
-html[lang=es] .lot-top h1{font-size:clamp(2.6rem,12.9vw,5.2rem)}
 .lot-top h1.open-lines{line-height:1}
 .lot-van{position:relative;z-index:1;margin:26px -6px 0}
 .van{width:100%;height:auto;overflow:visible}
@@ -220,7 +219,7 @@ html[lang=es] .lot-top h1{font-size:clamp(2.6rem,12.9vw,5.2rem)}
 .van-lamp{fill:#FFF3C9;stroke:#151515;stroke-width:3}.van-tail{fill:#D8341E}
 .tire{fill:#151515}.rim{fill:#D9D5CE}.spokes{stroke:#151515;stroke-width:4;fill:none}
 .van-name{font:800 92px var(--display);fill:#151515}.van-sub{font:700 24px var(--font);fill:#55514B}
-.road{--ink:#EDEAE6;--muted:#A8A49E;--line-2:#6A655D;--accent:#EDEAE6;background:#151515;color:var(--ink)}
+.road{--ink:#EDEAE6;--muted:#A8A49E;--line-2:#6A655D;--accent:#EDEAE6;--cta:var(--hi);--cta-hover:#FFD766;--on-cta:#151515;background:#151515;box-shadow:0 1px #151515;color:var(--ink)}  /* the shadow covers the sliver of yellow a fraction of a pixel can leave under it */
 .road .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:start;padding-block:30px 10px}
 /* A field on the road: the name plate */
 .plate{display:grid;gap:10px;align-content:start;min-width:0}
@@ -254,7 +253,6 @@ html[lang=es] .lot-top h1{font-size:clamp(2.6rem,12.9vw,5.2rem)}
   .lot-top .crumbs,.lot-top h1{grid-column:1/-1}
   .lot-top h1{font-size:min(9.5vw,7.7rem);margin-bottom:34px;letter-spacing:-.015em;white-space:nowrap}
   .lot-top h1 span{display:block}
-  html[lang=es] .lot-top h1{font-size:min(6.7vw,5.35rem)}
   .lot .lot-top .hero-copy{padding-bottom:54px}
   /* The phone stands in front of the van's back corner: right of the back wheel (which ends 82% of the way along) and below the lettering,
      so the name on the side is never covered. Its lower end hangs over the road into the next section's space. */
@@ -263,40 +261,41 @@ html[lang=es] .lot-top h1{font-size:clamp(2.6rem,12.9vw,5.2rem)}
   .plate{padding-bottom:22px}
   .hp{margin:calc(-44px - clamp(70px,7.6vw,86px)) 0 -76px}
 }
-/* The home page: the website pulls the van in, so the phone steps aside and the road holds just the name field.
-   The line under "pull" is tied to the leg of the p. It hangs loose like the rope and snaps tight with it. */
-.lot h1 .d{display:none}
-.lot-pull{--strides:5}
-.lot-top h1.say{font-size:min(17.6vw,7rem);line-height:1}
-html[lang=es] .lot-top h1.say{font-size:min(15vw,6rem)}
-.must{position:relative;font-style:normal;white-space:nowrap}
-.must svg{position:absolute;left:0;top:.99em;width:100%;height:.3em;overflow:visible}
-.must path{fill:none;stroke:currentColor;stroke-width:.075em;stroke-linecap:round;vector-effect:non-scaling-stroke;transform:scaleY(.12);transform-origin:0 5px}
-.lot-pull .lot-van{margin:34px -6px 0;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.lot-pull .road .wrap{grid-template-columns:minmax(0,1fr)}
-.rig{width:100%;height:auto;overflow:visible}
-.rig .van-body{transform-origin:435px 324px}.load{transform-origin:584px 34px}
-.cash{fill:#36955B;stroke:#151515;stroke-width:6}.cash-w{fill:#FBFAF8;stroke:#151515;stroke-width:5}.cash-s{font:800 46px var(--display);fill:#151515}
-.win-b{fill:#FBFAF8;stroke:#151515;stroke-width:7}.win-l{stroke:#151515;stroke-width:10}.win-f{fill:#151515}.belt{fill:#1E4FD8;stroke:#151515;stroke-width:6}
-.leg,.rope{fill:none;stroke:#151515;stroke-width:18;stroke-linecap:round;stroke-linejoin:round}
-.rope{stroke-width:14}.rope-i{stroke:#EDEAE6;stroke-width:5.5;stroke-dasharray:10 5}
-.boot-l{fill:#B8743C;stroke:#151515;stroke-width:6;stroke-linejoin:round}.boot-s{stroke:#151515;stroke-width:8;stroke-linecap:round}
-.sweat{fill:#fff;stroke:#151515;stroke-width:4;opacity:0}
-@media (min-width:600px){
-  .lot h1 .m{display:none}.lot h1 .d{display:inline}
-  .lot-top h1.say{font-size:min(11vw,8.4rem)}
-  html[lang=es] .lot-top h1.say{font-size:min(9.6vw,7.3rem)}
+/* The tow (home pages, thank-you page): one short line over one giant word, each exactly as wide as the column, standing on the road.
+   tools/build.py says how wide the words are at 1em (--a, --w) and how much space comes before their first letter (--ax, --wx).
+   On a wide, short screen the column gets narrower, so the buttons stay in sight. */
+.tow{position:relative}
+.tow .crumbs{padding-top:20px}
+.tow h1{--fit:calc(100vw - 2*var(--gut));width:min(100%,var(--tow,100%));padding-top:26px;container-type:inline-size;line-height:1;letter-spacing:0;white-space:nowrap}
+.tow .crumbs+h1{padding-top:16px}
+@supports (width:1cqi){.tow h1>*{--fit:100cqi}}
+.tow-a{display:block;font-size:calc(var(--fit)/var(--a));margin-left:calc(var(--ax)*-1em)}
+.tow-w{display:flex;font-size:calc(var(--fit)/var(--w));line-height:.8;margin:.085em 0 .02em calc(var(--wx)*-1em);text-transform:uppercase;font-kerning:none}
+/* The line under "pull" starts past the leg of the p, so nothing crosses. "jale" has the same leg on its j. */
+.tow em{position:relative;display:inline-block;font-style:normal}
+.tow em i{position:absolute;left:.222em;right:.035em;top:.987em;height:.072em;background:currentColor}
+.tow-w i{font-style:normal;transform-origin:50% 98%;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.tow .road .wrap{grid-template-columns:minmax(0,1fr);gap:14px;padding-block:24px 34px}
+.tow .lede{color:var(--ink);font-weight:600;max-width:none}
+/* The logo on its way: one copy over the yellow, one over the header (assets/site.js) */
+.fly{position:absolute;inset:0;z-index:3;overflow:hidden;overflow:clip;pointer-events:none}
+.tow .fly{--bg:var(--hi)}
+.fly svg{position:absolute;left:0;top:0}
+.fly-m{transform-origin:0 0;overflow:visible;will-change:transform}
+.hop .tow .fly-m rect:first-child{stroke:var(--bg);stroke-width:4.4;paint-order:stroke}  /* in the air it gets the rope's edge, so it shows on top of the letters */
+.fly-r{width:100%;height:100%}
+.rope{fill:none;stroke:var(--ink);stroke-width:8;stroke-linecap:round}.rope.o{stroke:var(--bg);stroke-width:18}  /* its edge, in the color of the ground, so it shows on top of black things */
+.moving .tow-w i{will-change:transform}
+.towing .brand-m,.towing:not(.tied) .tow em i{visibility:hidden}
+@media (min-width:760px){
+  .tow h1{--tow:max(480px,calc((100svh - var(--over,204px))/(1/var(--a) + .905/var(--w))));padding-top:36px}  /* what is left under the header, above the buttons */
+  .tow .crumbs+h1{--over:226px}
+  .tow .road .wrap{grid-template-columns:minmax(0,1fr) auto;gap:8px 30px;align-items:center;padding-block:34px 40px}
+  .tow .lede{font-size:1.25rem}
+  .tow .tf{grid-area:1/2/3/3}
+  .tow .tf-reply{grid-area:2/1}
 }
-@media (min-width:940px){
-  .lot-pull{--strides:6}
-  .lot-pull .lot-top{grid-template-columns:max(34%,322px) minmax(0,1fr)}
-  .lot-pull .lot-van{margin:0;width:100%}
-  .lot-pull .road .wrap{padding-block:34px 26px}
-  .lot-pull .plate{grid-template-columns:auto minmax(0,26rem) 1fr;gap:20px;align-items:center;padding:0}
-  .lot-pull .plate-n{min-height:0;gap:2px}
-}
-@media (min-width:1300px){.lot-pull{--strides:7}}
-@media (min-width:1500px){.lot-pull{--strides:8}}
+@media (min-width:1000px){.tow .lede br{display:none}}
 /* The page-not-found page: the same lot, an empty road */
 .lost .road{height:72px}
 @media (min-width:940px){.lost .lot-van{width:100%}}
@@ -399,20 +398,20 @@ a.pkg:hover .pkg-more{text-decoration-thickness:3px}
 @media (max-width:759px){.offer-p{grid-template-columns:minmax(0,1fr) auto;align-items:end;padding-bottom:14px;border-bottom:1.5px dashed var(--line-2)}.offer-p .price{grid-area:1/2/3/3}.offer-p p:first-child{font-size:1.55rem;font-weight:700;line-height:1.2}}
 @media (min-width:760px){.offer{grid-template-columns:auto minmax(0,1fr) auto;align-items:center;padding:22px 26px}.offer-p{padding-right:26px;border-right:1.5px dashed var(--line-2)}.offer-p p:first-child{font-weight:700}}
 
-/* What one job is worth: one tap, the visitor's own number, and the little website pulls its price to the flag, one pull per job */
+/* What one job is worth: one tap, the visitor's own number, and the logo hauls the price tag to the flag, one heave per job */
 .payback{display:grid;gap:16px;margin-top:52px}
 .payback-q{font-family:var(--display);font-weight:800;font-size:2.1rem;line-height:1;text-wrap:balance}
 .payback-a{font-weight:600;font-size:1.12rem;line-height:1.45;text-wrap:balance}
 @media (max-width:559px){.payback-a{min-height:2.9em}}  /* two lines on a phone, so the answer never moves the page */
 .payback-a b{font-weight:800}
 .track{overflow:hidden;overflow:clip visible}
-.rig-r .win-f{transform:scaleX(-1)}
-.iron{fill:#151515}.iron-r{fill:none;stroke:#151515;stroke-width:17}.iron-t{font:800 60px var(--display);fill:var(--hi)}
-.ground{stroke:var(--ink);stroke-width:8;stroke-linecap:round}
-.marks path{stroke:var(--line-2);stroke-width:6;stroke-linecap:round}.marks text{font:800 48px var(--display);fill:var(--line-2)}
+.haul{width:100%;height:auto;overflow:visible}
+.ptag path{fill:var(--ink)}.ptag circle{fill:var(--bg)}.ptag text{font:800 98px var(--display);fill:var(--hi)}
+.ground{stroke:var(--ink);stroke-width:6;stroke-linecap:round}
+.marks path{stroke:var(--line-2);stroke-width:6;stroke-linecap:round}.marks text{font:800 42px var(--display);fill:var(--line-2)}
 .marks .on path{stroke:var(--ink)}.marks .on text{fill:var(--ink)}
-.flag-p{stroke:var(--ink);stroke-width:9;stroke-linecap:round}.flag-c{fill:var(--bg);stroke:var(--ink);stroke-width:7;stroke-linejoin:round;transition:fill .2s var(--ease)}
-.flag text{font:800 54px var(--display);fill:var(--ink)}
+.flag-p{stroke:var(--ink);stroke-width:8;stroke-linecap:round}.flag-c{fill:var(--bg);stroke:var(--ink);stroke-width:6;stroke-linejoin:round;transition:fill .2s var(--ease)}
+.flag text{font:800 52px var(--display);fill:var(--ink)}
 .paid .flag-c{fill:var(--hi)}
 .chips-row{display:flex;flex-wrap:wrap;gap:8px}
 .pick{flex:none;min-height:44px;padding:0 15px;border:1.5px solid var(--line-2);border-radius:999px;background:transparent;color:var(--ink);font:600 .95rem var(--font);cursor:pointer;white-space:nowrap;transition:border-color .15s var(--ease),background-color .15s var(--ease),color .15s var(--ease)}
@@ -477,11 +476,14 @@ summary::after{content:"";flex:none;width:9px;height:9px;margin-right:5px;border
 /* A small phone plays search, site, call once when it comes into view (site.js sets data-step). Tapping a step shows its scene again.
    Nothing loops. With scripts off the phone shows the website scene and all three steps read as text. */
 .story{display:grid;gap:28px;justify-items:center}
-.story>h2,.story-side{width:100%;max-width:560px}
-.story-side{display:grid;gap:26px}
+.story>h2,.story-side,.story-me{width:100%;max-width:560px}
+.story-me{display:grid;gap:24px;justify-items:center}  /* the phone, and on the home pages the visitor's business name to put on it */
+.story-me .plate{width:100%}
+.story-side{display:grid;gap:26px;align-content:start}
 .story-phone{position:relative;width:min(236px,66vw);min-height:301px;aspect-ratio:9/11.5}
 .sc{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:9px;padding:18px 14px;border-radius:26px;background:var(--field);opacity:0;transform:translateY(10px);transition:opacity .4s var(--ease),transform .4s var(--ease)}
-.story[data-step="0"] .sc-1,.story[data-step="1"] .sc-1,.story[data-step="2"] .sc-2,.story[data-step="3"] .sc-3{opacity:1;transform:none}
+.story[data-step="0"] .sc-1,.story[data-step="1"] .sc-1,.story[data-step="2"] .sc-2,.story[data-step="3"] .sc-3,.js:not(.ready) .sc-1{opacity:1;transform:none}
+.js:not(.ready) .sc-2{opacity:0!important}  /* the page is written with the website scene showing; this keeps it from flashing by before site.js starts */
 .sc-search{display:flex;align-items:center;gap:8px;height:38px;margin-bottom:4px;padding:0 13px;border:1.5px solid var(--line-2);border-radius:999px;font-weight:600;font-size:.84rem}
 .sc-search svg{flex:none;width:15px;height:15px;fill:none;stroke:var(--muted);stroke-width:2.2;stroke-linecap:round}
 .sc-type{display:inline-block;overflow:hidden;white-space:nowrap;max-width:0}
@@ -524,13 +526,14 @@ summary::after{content:"";flex:none;width:9px;height:9px;margin-right:5px;border
 @media (min-width:760px){
   .story{grid-template:auto 1fr/auto minmax(0,1fr);gap:26px clamp(40px,8vw,100px);justify-items:start}
   .story>h2,.story-side{grid-column:2}
-  .story-phone{grid-area:1/1/3/2;align-self:center;width:290px}
+  .story-me{grid-area:1/1/3/2;align-self:center;width:290px}
+  .story-phone{width:290px}
 }
 @media (min-width:760px){.sc-tiles i{aspect-ratio:3/4}.solo .story-phone{aspect-ratio:9/10.9}}
 @media (max-width:759px){.sc-row:last-child{display:none}}  /* the small phone has room for four results */
 @media (min-width:940px){
   .story:not(.solo){grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:88px}
-  .story:not(.solo) .story-phone{justify-self:center}
+  .story:not(.solo) .story-me{justify-self:center}
 }
 /* On its own in an opening (get found) */
 .story.solo{display:block}
@@ -825,8 +828,8 @@ html:has(.est-bar:not([hidden])){scroll-padding-bottom:84px}  /* tabbing never l
 @media (min-width:940px){.ftr-grid{grid-template-columns:minmax(0,1fr) repeat(3,auto);column-gap:clamp(32px,6vw,84px)}.ftr-main{grid-column:auto}}
 
 /* ---------- 13. Motion ---------- */
-/* Everything plays once and never loops: the van and its phone arrive, the story plays, the pages are dealt out, prices roll,
-   the pay line draws, the text thread comes in. site.js adds .in when something is on screen. Visitors who ask for less motion get none of it. */
+/* Everything plays once and never loops: the word is towed in, the van and its phone arrive, the story plays, the pages are dealt out,
+   prices roll, the pay line draws, the text thread comes in. site.js adds .in when something is on screen. Visitors who ask for less motion get none of it. */
 .reel-c{display:inline-block;position:relative;clip-path:inset(0 -.25em)}
 .reel-g{visibility:hidden}
 .reel-s{position:absolute;left:0;top:0;will-change:transform}
@@ -848,12 +851,12 @@ html:has(.est-bar:not([hidden])){scroll-padding-bottom:84px}  /* tabbing never l
   .js:not(.parked) .van-body{transform-box:fill-box;transform-origin:18% 100%;animation:brake 1.7s ease-in-out .1s backwards}
   .js:not(.parked) .hp{animation:phonein .6s var(--ease) 1.15s backwards}
 
-  /* The home page: held off the screen until site.js starts the walk. If the script never comes, it slides in by itself. */
-  @keyframes tow{from{transform:translateX(calc(var(--strides)*115px))}to{transform:none}}
-  .js:not(.parked):not(.ready) .lot-pull .rig-g{animation:tow 1.2s var(--ease) 3.5s backwards}
-  @keyframes taut{0%{transform:scaleY(.9)}38%{transform:scaleY(-.3)}62%{transform:scaleY(.42)}82%{transform:scaleY(.02)}100%{transform:scaleY(.12)}}
-  .js:not(.parked):not(.ready) .must path{transform:scaleY(.9)}
-  .js.ready:not(.parked) .must path{animation:taut .55s ease-out .5s backwards}
+  /* The tow: the word waits off the screen, and the logo is out of the header, until site.js starts. If the script never comes, the word
+     slides in by itself and the logo is back. */
+  @keyframes tow{from{transform:translateX(110vw)}to{transform:none}}
+  @keyframes away{from,to{visibility:hidden}}
+  .js.has-tow:not(.parked):not(.ready) .tow-w{animation:tow 1.2s var(--ease) 3.5s backwards}
+  .js.has-tow:not(.parked):not(.ready) :is(.hdr .brand-m,.tow em i){animation:away 4.2s}
 
   @keyframes deal{from{opacity:0;transform:translate(-26px,8px) rotate(-14deg)}to{opacity:1;transform:none}}
   .js .rv:not(.in) .sheets i{opacity:0}
@@ -888,7 +891,7 @@ html:has(.est-bar:not([hidden])){scroll-padding-bottom:84px}  /* tabbing never l
   .js .msgs p:not(.msgs-top){animation:bubble .34s var(--ease) calc(.5s + var(--i)*.6s) backwards}
 
   @keyframes wave{0%{transform:none}30%{transform:skewY(-7deg)}65%{transform:skewY(4deg)}100%{transform:none}}
-  .paid .flag-c,.paid .flag text{transform-origin:568px 93px;animation:wave .6s var(--ease)}
+  .paid .flag-c,.paid .flag text{transform-origin:842px 54px;animation:wave .6s var(--ease)}
 
   .js .phone.rv:not(.in) .ps>*{opacity:0}
   .js .phone.rv.in .ps>*{animation:rise .5s var(--ease) backwards}
