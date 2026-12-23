@@ -101,6 +101,10 @@
     prices.forEach(function (el) { pio.observe(el); });
   }
 
+  // One thing moves at a time: what is given to afterTow() waits until the headline's tow (below) is over and calls rest().
+  var waiting = [], afterTow = function (f) { if (de.classList.contains("towing")) waiting.push(f); else f(); };
+  var rest = function () { waiting.splice(0).forEach(function (f) { f(); }); };
+
   // The story: a small phone plays search, site, call once when it comes into view. Tapping a step shows its scene again.
   // On the get found page the phone stands alone and plays the search.
   // Visitors who ask for less motion get the first scene, standing still, and can still tap through.
@@ -122,7 +126,7 @@
     });
     if (!reduce && "IntersectionObserver" in window) {
       go(0);
-      var sio = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { sio.disconnect(); go(1, true); } }, { threshold: 0.6 });
+      var sio = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { sio.disconnect(); afterTow(function () { go(1, true); }); } }, { threshold: 0.6 });
       sio.observe(story.querySelector(".story-phone"));
       replay = function () { go(1, true); };
     } else go(1);
@@ -251,7 +255,7 @@
           de.classList.add("hop"); e = (s - .085) / .46; g = 1 - (1 - e) * (1 - e); b = mark.getBoundingClientRect(); k = 1 + (b.width * .875 / m.w - 1) * Math.pow(e, .8);
           me.pose(x0 + (b.left + b.width / 2 - o.left - x0) * g, y0 + (b.top + b.height / 2 - o.top - y0) * g, -360 * easeInOut(e), k, k * (1.12 - .12 * e));
         }
-        else { me.off(); if (mark.animate) mark.animate([{ transform: "scale(1.22,.82)" }, { transform: "scale(.94,1.08)" }, { transform: "none" }], { duration: 260, easing: "ease-out" }); return; }
+        else { me.off(); rest(); if (mark.animate) mark.animate([{ transform: "scale(1.22,.82)" }, { transform: "scale(.94,1.08)" }, { transform: "none" }], { duration: 260, easing: "ease-out" }); return; }
         q = Math.min(1, s / (under ? .44 : .16)); e = 1 - Math.pow(1 - q, 3);
         if (q === 1) { de.classList.add("tied"); me.rope("", 0, 0); }
         else {
@@ -274,7 +278,7 @@
       };
       addEventListener("resize", function () {  // a phone's address bar comes and goes: that one changes nothing here
         if (innerWidth === big && big < 760) return;
-        big = innerWidth; if (team.busy() || act) finish();
+        big = innerWidth; if (team.busy() || act) finish(); rest();
       });
       // The letters are measured in their own typeface. It is preloaded, so this is right away.
       if (d.fonts && d.fonts.load) d.fonts.load('800 40px "Big Shoulders"').then(function () { setTimeout(function () { if (pull) pull(); }, 120); }, function () {});

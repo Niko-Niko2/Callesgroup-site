@@ -177,6 +177,10 @@ def tow(br, br1):
         check("a tapped letter moves: " + name, max(abs(a - b) for a, b in zip(lefts(pg), there)) > 2)
         pg.clock.run_for(2500); check("and settles where it was: " + name, over(pg) and lefts(pg) == there, str((lefts(pg), there)))
         check("no page errors in the tow: " + name, not pg.errs, str(pg.errs)); pg.context.close(); calm.context.close()
+    for w, h in ((390, 844), (1920, 1080)):  # both show the story's phone on the first screen
+        pg = opening("index.html", w, h); step = lambda: pg.locator("#story").get_attribute("data-step")
+        pg.wait_for_timeout(300); pg.clock.run_for(1800); pg.wait_for_timeout(300); early = step(), pg.locator(".fly").count()
+        pg.clock.run_for(3000); check("one thing at a time: the phone below waits until the tow is over, at %dpx" % w, early == ("0", 2) and step() == "1", str((early, step())))
     pg = opening("index.html"); pg.clock.run_for(1200); pg.set_viewport_size({"width": 844, "height": 390}); pg.clock.run_for(60)
     check("turning the phone halfway through ends it at once", over(pg) and seen(pg, ".tow em i"))
     pg = opening("index.html"); pg.clock.run_for(1200); pg.set_viewport_size({"width": 390, "height": 760}); pg.clock.run_for(60)
