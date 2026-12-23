@@ -482,7 +482,8 @@ summary::after{content:"";flex:none;width:9px;height:9px;margin-right:5px;border
 .story-side{display:grid;gap:26px;align-content:start}
 .story-phone{position:relative;width:min(236px,66vw);min-height:301px;aspect-ratio:9/11.5}
 .sc{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:9px;padding:18px 14px;border-radius:26px;background:var(--field);opacity:0;transform:translateY(10px);transition:opacity .4s var(--ease),transform .4s var(--ease)}
-.story[data-step="0"] .sc-1,.story[data-step="1"] .sc-1,.story[data-step="2"] .sc-2,.story[data-step="3"] .sc-3{opacity:1;transform:none}
+.story[data-step="0"] .sc-1,.story[data-step="1"] .sc-1,.story[data-step="2"] .sc-2,.story[data-step="3"] .sc-3,.js:not(.ready) .sc-1{opacity:1;transform:none}
+.js:not(.ready) .sc-2{opacity:0!important}  /* the page is written with the website scene showing; this keeps it from flashing by before site.js starts */
 .sc-search{display:flex;align-items:center;gap:8px;height:38px;margin-bottom:4px;padding:0 13px;border:1.5px solid var(--line-2);border-radius:999px;font-weight:600;font-size:.84rem}
 .sc-search svg{flex:none;width:15px;height:15px;fill:none;stroke:var(--muted);stroke-width:2.2;stroke-linecap:round}
 .sc-type{display:inline-block;overflow:hidden;white-space:nowrap;max-width:0}

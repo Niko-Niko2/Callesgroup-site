@@ -190,7 +190,9 @@ def tow(br, br1):
     # site.js never arrives: the word comes in by itself and the logo is back
     c = br1.new_context(viewport={"width": 390, "height": 844}); pg = c.new_page(); pg.route("**/*", lambda q: q.abort() if "site.js" in q.request.url or not q.request.url.startswith(B) else q.continue_())
     pg.goto(B + "/index.html", wait_until="load"); at = lambda: pg.evaluate("document.querySelector('.tow-w').getBoundingClientRect().left")
-    was, pg_mark = at(), seen(pg, ".brand-m"); pg.wait_for_timeout(5200)
+    was, pg_mark = at(), seen(pg, ".brand-m")
+    check("the white website scene doesn't flash by while the page loads", pg.evaluate("['.sc-1','.sc-2'].map(s=>getComputedStyle(document.querySelector(s)).opacity).join()") == "1,0")
+    pg.wait_for_timeout(5200)
     check("without its script the word slides in by itself", was > 380 and at() < 24 and not pg_mark and seen(pg, ".brand-m"), str((was, at())))
 
 
