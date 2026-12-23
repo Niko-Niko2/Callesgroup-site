@@ -36,7 +36,7 @@ LANG = "en"  # the language of the page being built; build_src sets it from the 
 
 # Every interface word that changes with the language. Page copy lives in src/*.html.
 STR = {
-    "en": {"skip": "Skip to content", "ogalt": "A little website in work boots pulls a van loaded with cash. Make your website pull its weight.", "navLabel": "Main", "close": "Close", "menu": "Menu", "home": "/", "homeName": "Home",
+    "en": {"skip": "Skip to content", "ogalt": "Make your website pull its weight. The Calles Group logo hauls in the last word on a rope.", "navLabel": "Main", "close": "Close", "menu": "Menu", "home": "/", "homeName": "Home",
            "book": "Text Andrew", "bookShort": "Text Andrew", "typed": "Your text, already typed",
            "formBtn": "Contact form", "formHref": "/contact.html#form", "reply": "Or text %s. We reply in under an hour, 7 AM to 9 PM.",
            "smsBody": "Hi Andrew, I want a website for my %sbusiness.", "pickBody": "Hi Andrew, I want a website for my business. I'm interested in %s.",
@@ -59,7 +59,7 @@ STR = {
                    "site": "%s website", "inKit": "In the Brand Kit", "inPremium": "In Premium", "founding": "Founding client rate: %s for %s.",
                    "sms": "Hi Andrew%s. My estimate from your site: %s. One-time total %s%s. I want a website for my business.",
                    "smsMe": ", it's %s", "smsCare": ", plus the monthly care plan"}},
-    "es": {"skip": "Ir al contenido", "ogalt": "Un sitio web con botas de trabajo jala una camioneta cargada de dinero.", "navLabel": "Principal", "close": "Cerrar", "menu": "Menú", "home": "/es.html", "homeName": "Inicio",
+    "es": {"skip": "Ir al contenido", "ogalt": "Haga que su sitio web jale parejo. El logotipo de Calles Group jala la última palabra con una cuerda.", "navLabel": "Principal", "close": "Cerrar", "menu": "Menú", "home": "/es.html", "homeName": "Inicio",
            "book": "Mándele un texto a Andrew", "bookShort": "Mensaje", "typed": "Su mensaje, ya escrito",
            "formBtn": "Formulario (en inglés)", "formHref": "/contact.html#form", "reply": "O escriba al %s. Le respondemos en menos de una hora, de 7 AM a 9 PM, en español.",
            "smsBody": "Hola Andrew, quiero una página web para mi negocio%s.", "pickBody": "Hola Andrew, quiero una página web para mi negocio. Me interesa %s.",
@@ -329,7 +329,7 @@ def t_lineitems():
 
 # The visitor's van, with their name and their town on the side. The wheels hang below the drawing's box so they stand on the road under it.
 VAN_ART = (
-    '<g class="van-body"><g class="van-rack"><path d="M330 56V34M560 56V34M790 56V34"/><path d="M300 34H850M300 20H850M340 20v14M390 20v14M440 20v14M490 20v14M540 20v14M590 20v14M640 20v14M690 20v14M740 20v14M790 20v14"/></g>%s'
+    '<g class="van-body"><g class="van-rack"><path d="M330 56V34M560 56V34M790 56V34"/><path d="M300 34H850M300 20H850M340 20v14M390 20v14M440 20v14M490 20v14M540 20v14M590 20v14M640 20v14M690 20v14M740 20v14M790 20v14"/></g>'
     '<path class="van-side" d="M40 318 34 262Q34 234 62 224L150 192 236 74Q250 54 280 54H848Q872 54 872 78V316Q872 326 862 326H52Q42 326 40 318Z"/>'
     '<path class="van-stripe" d="M35 270 34 262Q34 250 40 242L872 242V272H35Z"/>'
     '<path class="van-dark" d="M32 296H872V316Q872 330 860 330H50Q34 330 33 314Z"/>'
@@ -341,65 +341,55 @@ VAN_ART = (
 
 
 def van(you, place):
-    return '<svg class="van" viewBox="0 0 900 352" aria-hidden="true">%s</svg>' % (VAN_ART % ("", you, esc(place)))
+    return '<svg class="van" viewBox="0 0 900 352" aria-hidden="true">%s</svg>' % (VAN_ART % (you, esc(place)))
 
 
-# ---------- the website that pulls its weight ----------
-# The Calles Group logo as a little website in work boots, roped to a load. assets/site.js (puller) walks it; the numbers below are
-# the standing pose it ends in, so with no script, or with motion turned off, the drawing is simply already there.
-# Everything is drawn walking to the left on a road at y = 318.
-BOOT = '<path class="boot-l" d="M-14-20H17V8Q17 14 10 14H-36Q-43 14-43 7Q-43-3-32-5L-14-10Z"/><path class="boot-s" d="M-43 14H17"/>'
-MARK_CG = re.search(r'<path transform="translate\(17\.44 46\.74\)" d="([^"]+)"', open(os.path.join(ROOT, "partials", "mark.html"), encoding="utf-8").read()).group(1)
-SITE = ('<rect class="win-b" x="-107.5" y="-184.3" width="215" height="184.3" rx="34"/><path class="win-l" d="M-104-133H104"/>'
-        '<g class="win-f"><circle cx="-70.6" cy="-158.6" r="8.8"/><circle cx="-43.8" cy="-158.6" r="8.8"/><circle cx="-16.9" cy="-158.6" r="8.8"/>'
-        '<path transform="translate(-55.9 -43.9) scale(3.839)" d="%s"/></g><rect class="belt" x="-113.5" y="-30.4" width="227" height="18.4" rx="6"/>' % MARK_CG)
-# Bundles of cash, four then three then two, on the van's roof rack: x, y and a slight tilt.
-CASH = [(328, -20, 0), (457, -20, 0), (586, -20, 0), (715, -20, 0), (392, -73, -1.5), (521, -73, 1), (650, -73, -1), (456, -126, -3), (586, -126, 2)]
-
-
-def rig(haul, hook, box, cls=""):
-    """The website and whatever it is roped to. hook is where the rope is tied to the load."""
-    rope = "M261.4 188.6Q%g %g %d %d" % (round((261.4 + hook[0]) / 2, 1), round((188.6 + hook[1]) / 2 + 20, 1), hook[0], hook[1])
-    return ('<svg class="rig%s" viewBox="%s" data-hook="%s %s" aria-hidden="true"><g class="rig-g"><g class="haul">%s</g><path class="rope" d="%s"/><path class="rope rope-i" d="%s"/>'
-            '<path class="leg" d="M148.9 230L96.4 259L120 312"/><g class="boot" transform="translate(120 315)">%s</g>'
-            '<path class="leg" d="M164.4 226.4L184.9 282.8L235 312"/><g class="boot" transform="translate(235 315)">%s</g>'
-            '<g class="win" transform="translate(158 234) rotate(-13)">%s</g>'
-            '<path class="sweat" d="M0-9Q7 0 7 5A7 7 0 0 1-7 5Q-7 0 0-9Z"/><path class="sweat" d="M0-9Q7 0 7 5A7 7 0 0 1-7 5Q-7 0 0-9Z"/></g></svg>'
-            % (cls, box, hook[0], hook[1], haul, rope, rope, BOOT, BOOT, SITE))
-
-
-def van_rig(you, place):
-    """The home page: the website pulling the visitor's own van, with the money on the roof."""
-    cash = ('<g class="load"><defs><g id="cash"><rect class="cash" width="124" height="54" rx="6"/><path class="cash-w" d="M42 0H82V54H42Z"/><text class="cash-s" x="62" y="43.5" text-anchor="middle">$</text></g></defs>%s</g>'
-            % "".join('<use href="#cash" transform="translate(%d %d)%s"/>' % (x, y, " rotate(%s 62 27)" % r if r else "") for x, y, r in CASH))
-    return rig('<g transform="translate(306 78) scale(.68)">%s</g>' % (VAN_ART % (cash, you, esc(place))), (329, 282), "0 0 900 318")
-
-
-# The line under "pull" ("jale"). It is tied to the leg of the p (the j), hangs loose like the rope, then snaps tight with it.
-TAUT = '<em class="must">%s<svg viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><path d="M8 5Q53 25 98 5"/></svg></em>'
-
-
-def van_hero(h1, text, place="Elgin, IL", crumb="", cta="page", cls="", pull=False):
-    """The opening with the visitor's van: a yellow lot, a road, and their business name on the van. The field on the road letters the van and
-    carries the name through the rest of the site (assets/site.js, [data-biz] and #tryBiz). On the home pages (pull=True) the website pulls
-    the van in, with the money on its roof. On the town and contractor pages the van drives in and a phone beside it wears the name too."""
-    T = {"l": "¿Cómo se llama su negocio?", "ph": "Escriba el nombre", "n": "Es solo una muestra. No se envía nada.", "go": "Ver la muestra completa", "href": "/muestra.html",
-         "head": "Trabajo de calidad, bien hecho.", "photo": "Sus fotos van aquí", "call": "Llamar", "rev": "Sus reseñas de Google van aquí"} if LANG == "es" else \
-        {"l": "What's your business called?", "ph": "Type it and watch", "n": "Just a preview. Nothing is sent.", "go": "See the full sample site", "href": "/sample.html",
-         "head": "Quality work, done right.", "photo": "Your job photos go here", "call": "Call now", "rev": "Your Google reviews go here"}
-    you = story_words()["you"]
+def name_form(cta="page"):
+    """"What's your business called?": the name goes on every phone (and van) on the page and follows the visitor through the site
+    (assets/site.js, [data-biz] and #tryBiz). It sits under the van on the town and contractor pages, under the phone in the home pages' story."""
+    T = {"l": "¿Cómo se llama su negocio?", "ph": "Escriba el nombre", "n": "Es solo una muestra. No se envía nada.", "go": "Ver la muestra completa", "href": "/muestra.html"} if LANG == "es" else \
+        {"l": "What's your business called?", "ph": "Type it and watch", "n": "Just a preview. Nothing is sent.", "go": "See the full sample site", "href": "/sample.html"}
     # The ad landing page keeps every click on the page, so it leaves out the link to the sample site.
     go = "" if cta == "lp" else '<a href="%s" id="tryGo" hidden>%s</a>' % (T["href"], T["go"])
-    phone = "" if pull else (
-        '<div class="hp" aria-hidden="true"><div class="hp-in"><p class="hp-bar"><b data-biz>%s</b><i></i></p><p class="hp-h">%s</p><p class="hp-call">%s</p><p class="hp-photo">%s</p><p class="hp-li"></p><p class="hp-li s"></p><p class="hp-rev">%s</p></div></div>'
-        % (you, T["head"], T["call"], T["photo"], T["rev"]))
-    return ('<section class="hero lot%s" id="top"><div class="wrap lot-top">%s<h1%s>%s</h1><div class="hero-copy"><p class="lede">%s</p>%s</div>'
-            '<div class="lot-van">%s</div></div>'
-            '<div class="road"><div class="wrap"><form class="plate" id="tryForm" action="%s" hidden><label for="tryBiz">%s</label>'
+    return ('<form class="plate" id="tryForm" action="%s" hidden><label for="tryBiz">%s</label>'
             '<input id="tryBiz" type="text" maxlength="40" autocomplete="organization" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="%s">'
-            '<p class="plate-n"><span>%s</span>%s</p></form>%s</div></div></section>'
-            % (" lot-pull" if pull else "", crumb, cls and ' class="%s"' % cls, h1, text, t_textcta(cta), van_rig(you, place) if pull else van(you, place),
-               T["href"], T["l"], T["ph"], T["n"], go, phone))
+            '<p class="plate-n"><span>%s</span>%s</p></form>' % (T["href"], T["l"], T["ph"], T["n"], go))
+
+
+def van_hero(h1, text, place="Elgin, IL", crumb="", cta="page", cls=""):
+    """The opening of the town and contractor pages: a yellow lot, a road, and the visitor's van driving in with their business name on it.
+    A phone beside it wears the name too. The field on the road letters both."""
+    T = {"head": "Trabajo de calidad, bien hecho.", "photo": "Sus fotos van aquí", "call": "Llamar", "rev": "Sus reseñas de Google van aquí"} if LANG == "es" else \
+        {"head": "Quality work, done right.", "photo": "Your job photos go here", "call": "Call now", "rev": "Your Google reviews go here"}
+    you = story_words()["you"]
+    phone = ('<div class="hp" aria-hidden="true"><div class="hp-in"><p class="hp-bar"><b data-biz>%s</b><i></i></p><p class="hp-h">%s</p><p class="hp-call">%s</p><p class="hp-photo">%s</p><p class="hp-li"></p><p class="hp-li s"></p><p class="hp-rev">%s</p></div></div>'
+             % (you, T["head"], T["call"], T["photo"], T["rev"]))
+    return ('<section class="hero lot" id="top"><div class="wrap lot-top">%s<h1%s>%s</h1><div class="hero-copy"><p class="lede">%s</p>%s</div>'
+            '<div class="lot-van">%s</div></div><div class="road"><div class="wrap">%s%s</div></div></section>'
+            % (crumb, cls and ' class="%s"' % cls, h1, text, t_textcta(cta), van(you, place), name_form(cta), phone))
+
+
+# ---------- the tow ----------
+# The opening of the home pages and the thank-you page: one short line over one giant word, both exactly as wide as the column.
+# Once a visit the logo leaves its place in the header, hauls the word in on a rope and hops back, and the rope becomes the line under
+# "pull" (assets/site.js). The page itself holds only the finished headline, so it reads the same with no script.
+# The numbers come from the typeface: how wide each line is, in em, from the edge of its first letter to the edge of its last, and the
+# space in front of the first letter. New words need new numbers: test_motion.py fails when a line stops short of the column or runs over it.
+TOW = {
+    "en": ("Make your website <em>pull</em> its", 9.598, .043, "weight.", 2.802, .021),
+    "es": ("Haga que su sitio web <em>jale</em>", 9.526, .043, "parejo.", 2.743, .043),
+    "thanks": ("We got your request.", 7.55, .021, "Thanks.", 2.881, .006),
+}
+
+
+def tow_hero(key, strip, crumb=""):
+    """strip is what stands on the road under it: one line, the buttons, the small print."""
+    line, a, ax, word, w, wx = TOW[key]
+    # On the home pages it plays once a visit. The thank-you page is opened once anyway.
+    once = "" if key == "thanks" else ' data-once="cgPull"'
+    return ('<section class="hero lot tow" id="top"%s><div class="wrap">%s<h1 style="--a:%s;--ax:%s;--w:%s;--wx:%s"><span class="tow-a">%s</span> <span class="tow-w">%s</span></h1></div>'
+            '<div class="road"><div class="wrap">%s</div></div></section>'
+            % (once, crumb, a, ax, w, wx, line.replace("</em>", "<i></i></em>"), word, strip))
 
 
 def lines(a, b):
@@ -408,26 +398,27 @@ def lines(a, b):
 
 
 def t_hero(kind="home"):
-    """{{hero}} is the opening of the home pages, {{hero lp}} the one on the ad landing page for contractors. Town pages build theirs in build_towns()."""
+    """{{hero}} is the opening of the home pages, {{hero thanks}} the one on the thank-you page, {{hero lp}} the one on the ad landing page
+    for contractors. Town pages build theirs in build_towns()."""
+    if kind == "thanks":
+        return tow_hero("thanks", '<p class="lede">You\'ll hear from us in under an hour, <br>7 AM to 9 PM. Check your spam too.</p>'
+                        '<div class="tf"><a class="btn btn-primary" href="%s">%s</a></div><p class="small muted tf-reply">Want to talk sooner? Text or call %s.</p>'
+                        % (esc(page_sms()), esc(STR[LANG]["book"]), TOKENS["phone"]()), t_crumbs())
     if kind == "lp":
         return van_hero(lines("Get a website that", "makes your phone ring."),
                         "People search for a contractor near them. If they can't find you, they call someone else. Fix that fast.",
                         crumb='<p class="crumbs">Websites for contractors</p>', cta="lp")
-    # Three lines on a phone, two on a computer: .m breaks only on phones, .d only from there up.
-    if LANG == "es":
-        return van_hero('Haga que su <br class="m">sitio web <br class="d">%s <br class="m">parejo.' % TAUT % "jale",
-                        "Hacemos sitios que sí jalan.<br>Precios fijos desde %s." % t_from("websites"), cls="say", pull=True)
-    return van_hero('Make your <br class="m">website <br class="d">%s <br class="m">its weight.' % TAUT % "pull",
-                    "We build websites that do.<br>Flat prices from %s." % t_from("websites"), cls="say", pull=True)
+    line = "Hacemos sitios que sí jalan. <br>Precios fijos desde %s." if LANG == "es" else "We build websites that do. <br>Flat prices from %s."
+    return tow_hero(LANG, '<p class="lede">%s</p>%s' % (line % t_from("websites"), t_textcta()))
 
 
 def el(tag, cls, inner, attrs=""):
     return '<%s class="%s"%s>%s</%s>' % (tag, cls, attrs, inner, tag)
 
 
-def t_van(how=""):
-    """The van on its own (the page-not-found page), or {{van pull}}, with the website pulling it (the thank-you page)."""
-    return (van_rig if how == "pull" else van)(story_words()["you"], "Elgin, IL")
+def t_van():
+    """The van on its own (the page-not-found page)."""
+    return van(story_words()["you"], "Elgin, IL")
 
 
 FROM = '<small class="from">%s</small> '  # the small word in front of a price that starts somewhere
@@ -551,13 +542,14 @@ def story_steps(T):
 
 
 def t_story(kind="home"):
-    """The three-step story. A small phone plays search, site, call once (assets/site.js); the three lines beside it say the same in words."""
+    """The three-step story. A small phone plays search, site, call once (assets/site.js); the three lines beside it say the same in words.
+    On the home pages the visitor's own business name goes on the phone, typed right under it."""
     T = story_words()
     if kind == "lp":
         T.update(h="A good website does three things.", q="roofer near me")
-    return ('<section class="sec" id="why" aria-labelledby="why-h"><div class="wrap story" id="story" data-step="2"><h2 id="why-h">%s</h2>%s'
+    return ('<section class="sec" id="why" aria-labelledby="why-h"><div class="wrap story" id="story" data-step="2"><h2 id="why-h">%s</h2><div class="story-me">%s%s</div>'
             '<div class="story-side">%s%s</div></div></section>'
-            % (esc(T["h"]), story_phone(T), story_steps(T), t_watch() if kind == "home" and LANG == "en" else ""))
+            % (esc(T["h"]), story_phone(T), name_form() if kind == "home" else "", story_steps(T), t_watch() if kind == "home" and LANG == "en" else ""))
 
 
 def t_searchphone():
@@ -571,18 +563,18 @@ def t_quoteform():
 
 
 def t_payback():
-    """Home pages: "What's one job worth to you?" One tap answers with how many jobs pay for the lowest-priced website, and the little
-    website pulls that price down the road as a weight: one pull per job. assets/site.js adds the amounts, does the dividing and walks it;
-    the price and every word arrive here, from offers.json. The scene is the home page's rig turned around, so it walks the way you read."""
+    """Home pages: "What's one job worth to you?" One tap answers with how many jobs pay for the lowest-priced website, and the logo hauls
+    that price tag down the road to the flag, one heave per job. assets/site.js adds the amounts, does the dividing and moves it all;
+    the price and every word arrive here, from offers.json."""
     T = {"q": "¿Cuánto le deja un trabajo?", "wait": "Toque uno y vea cuántos trabajos hacen falta para pagarlo.", "tpl": "Un sitio de %p se paga solo con %n.",
          "one": "trabajo", "many": "trabajos", "paid": "Pagado", "fine": "Son solo cuentas, no una promesa."} if LANG == "es" else \
         {"q": "What’s one job worth to you?", "wait": "Tap one and watch how many jobs it takes.", "tpl": "A %p website pulls its weight in %n.",
          "one": "job", "many": "jobs", "paid": "Paid for", "fine": "Just the math, not a promise."}
-    iron = ('<g transform="translate(305 0)"><path class="iron-r" d="M64 190V174Q64 146 94 146T124 174V190"/><path class="iron" d="M34 184H154Q168 184 170 197L187 317Q189 332 174 332H14Q-1 332 1 317L18 197Q20 184 34 184Z"/>'
-            '<text class="iron-t" transform="translate(94 280) scale(-1 1)" text-anchor="middle">%s</text></g>' % t_from("websites"))
-    scene = rig(iron, (314, 292), "0 18 1106 382", " rig-r")
-    scene = scene.replace('<g class="rig-g">', '<path class="ground" d="M4 332H1102"/><g class="marks"></g><g class="flag"><path class="flag-p" d="M568 332V54"/><path class="flag-c" d="M568 56H788L766 93 788 130H568Z"/>'
-                          '<text x="668" y="112" text-anchor="middle">%s</text></g><g class="rig-g" transform="translate(1086 0) scale(-1 1)">' % T["paid"])
+    scene = ('<svg class="haul" viewBox="0 0 880 307" aria-hidden="true"><path class="ground" d="M3 250H877"/><g class="marks"></g>'
+             '<g class="flag"><path class="flag-p" d="M842 250V16"/><path class="flag-c" d="M842 18H636L658 54 636 90H842Z"/><text x="750" y="73" text-anchor="middle">%s</text></g>'
+             '<g class="ptag"><path d="M14 0H306L350 40V78L306 118H14Q0 118 0 104V14Q0 0 14 0Z"/><circle cx="318" cy="59" r="12"/><text x="152" y="98" text-anchor="middle">%s</text></g>'
+             '<path class="rope o"/><path class="rope"/><g class="mover"><g transform="scale(2) translate(-32 -32)">%s</g></g></svg>'
+             % (T["paid"], t_from("websites"), re.sub(r"</?svg[^>]*>", "", part("mark")).strip()))
     return ('<div class="payback" id="payback" data-price="%s" data-tpl="%s" data-one="%s" data-many="%s" hidden><p class="payback-q" id="pbQ">%s</p>'
             '<div class="chips-row" id="pbJobs" role="group" aria-labelledby="pbQ"></div><div class="track">%s</div><p class="payback-a" id="pbA" aria-live="polite">%s</p><p class="fine">%s</p></div>'
             % (t_from("websites"), esc(T["tpl"], quote=True), T["one"], T["many"], T["q"], scene, T["wait"], T["fine"]))
@@ -812,7 +804,7 @@ TOKENS = {
     "email": lambda: '<a href="mailto:%s">%s</a>' % (B["email"], B["email"]),
     "sms": lambda kind="": esc(page_sms(kind == "website")),  # sms: link with this page's typed hello; {{sms website}} is always the usual one
     # openings, story and close
-    "hero": t_hero,          # {{hero}}, {{hero lp}}: the van, the field and the phone
+    "hero": t_hero,          # {{hero}}, {{hero thanks}}: the tow. {{hero lp}}: the van, the field and the phone
     "van": t_van,            # the van on its own
     "story": t_story,        # {{story}}, {{story lp}}: search, site, call, in a small phone
     "searchphone": t_searchphone,  # get found: the same phone on its search scene
@@ -912,7 +904,8 @@ def render(slug, meta, body, schemas=()):
         title=esc(meta["title"]), description=esc(meta["description"]), url=url,
         robots="index, follow" if meta.get("index", True) else "noindex, follow",
         verify='<meta name="google-site-verification" content="ADdwPb9axnmWCbzpY3gyaaUnq09scu5mJBVPGQg933g">\n' if slug == "index" else "",
-        adstag=ads_tag(), jsonld=jsonld(schemas), seen="cgPull" if slug in ("index", "es") else "cgSent" if slug == "thank-you" else "cgVan"))
+        adstag=ads_tag(), jsonld=jsonld(schemas), root=' class="has-tow"' if 'class="tow-w"' in body else "",
+        seen="cgPull" if slug in ("index", "es") else "cgSent" if slug == "thank-you" else "cgVan"))
     # Ad landing pages ("bare": true) get a header and footer with no menu, so every click stays on the page.
     bare = "-bare" if meta.get("bare") else ""
     shared = {**COMMON, **L, "mark": part("mark").strip(), "textHref": sms}
