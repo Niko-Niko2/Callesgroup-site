@@ -2,7 +2,7 @@
 
 The live site is https://www.callesgroup.com, hosted on GitHub Pages from `main`. Wix (site ID 95f7b2da-02f4-4d86-b63c-1c979194352b) still runs the quote form, invoices and DNS. This repo holds every file, and `main` should always match what is live.
 
-The pages are plain HTML, one stylesheet (`assets/styles.css`) and two small scripts (`assets/site.js` for menus and switches, `assets/tools.js` for the selling tools). There's no framework and nothing builds at runtime. Every page reads fine with JavaScript off.
+The pages are plain HTML, one stylesheet (`assets/styles.css`) and three small scripts (`assets/site.js` for menus and switches, `assets/tools.js` for the selling tools, `assets/text.js` for the box "Text Andrew" opens on a computer). There's no framework and nothing builds at runtime. Every page reads fine with JavaScript off.
 
 The redesign was built on the `v2-estimate` branch and went live on 2026-11-13. The yellow openings, the van and the bone price sheets came with the `home-redesign` branch in December 2026. Work on a branch, preview, then merge into `main`.
 
@@ -39,13 +39,14 @@ Every price, package, feature, care plan, extra, policy and FAQ answer lives in 
 ```
 data/offers.json     prices, packages, care plans, extras, policies, FAQs, service area, on/off flags
 src/*.html           the words on each page, with {{tokens}} that pull from offers.json (src/es.html and src/muestra.html are the Spanish pages)
-partials/*.html      page head, header, footer (plus a no-menu pair for the ad landing page), closing section, the form card, the logo mark
+partials/*.html      page head, header, footer (plus a no-menu pair for the ad landing page), closing section, the form card, the text box for computers, the logo mark
 tools/build.py       builds all pages + sitemap.xml + site-pages.xml
 tools/towns.py       the local copy for each town page
 tools/og-image.html  source for og-image.png (the link preview image)
 assets/styles.css    all styles; colors are tokens at the top of the file
 assets/site.js       menu, accordions, motion, the visitor's business name, the video box, Google Ads conversions
 assets/tools.js      the sample site in the phone, the estimate and pitch links
+assets/text.js       "Text Andrew" on a computer: the box and the code in it (loaded only when a mouse points at a text link)
 assets/fonts/        the typefaces (Big Shoulders and Montserrat, SIL Open Font License), hosted here
 ```
 
@@ -70,7 +71,8 @@ One rule a visitor has to understand: **one price to build the website, one smal
 
 **Text first (since 2026-12-07).** Nothing on the site asks people to book a call. Every call to action is `{{textcta}}` (`t_textcta()` in `tools/build.py`):
 - **Two choices, every page and every width:** "Text Andrew" (an `sms:` link with a hello already typed: "Hi Andrew, I want a website for my business."; town pages say "my Elgin business", a page can name its trade with `"smsFor"` in its meta, e.g. contractors.html "contracting"; the sample pages type the trade and town picked; a page about something else sets its own words with `"hello"`: the FAQ says "I have a question.", the deposit and thank-you pages have theirs; Spanish: "Hola Andrew, quiero una página web para mi negocio.") and "Contact form" (`/contact.html#form`). The header button is "Text Andrew" too, one label.
-- Under them: "Or text 312-600-0590. We reply in under an hour, 7 AM to 9 PM." (the number is there for computers with no texting app).
+- Under them: "Or text 312-600-0590. We reply in under an hour, 7 AM to 9 PM." (the number is there for anyone who would rather type it).
+- **On a computer, "Text Andrew" opens a box** with a code to scan, because a text link does nothing on most computers that aren't a Mac. The phone's camera reads the code and opens a text to Andrew with the same words already typed, business name and all. The box also shows those words, the number with a "Copy number" button, and on a Mac "Open Messages". `assets/site.js` catches the click only for a mouse or trackpad (`hover:hover` and `pointer:fine`), so phones and tablets still go straight to their texting app. The words are in `partials/textbox.html` and `STR`. The code is drawn in the browser by `assets/text.js`; no outside service sees anything. Keep its corners square and its light background: code readers need both.
 - Under the closing question the same words show as a yellow text bubble ("Your text, already typed", `draft()`), so people see what they would send.
 - Package, care plan, founding and ads buttons (`pick_btns()`): on a phone (`.tf-m`), "Text Andrew" with the pick typed in ("I'm interested in Growth."); on a computer (`.tf-d`, 760px and up), "Contact form" to `/contact.html?need=growth#form`, which ticks it in the form.
 - There is no sticky bottom bar on any page. The words live in `STR` (`book`, `formBtn`, `reply`, `smsBody`, `pickBody`, `adsBody`).
@@ -223,6 +225,8 @@ Serve the site on port 8765 (`python3 -m http.server 8765` in this folder), then
     python3 tools/tests/test_tools.py    # home, sample and Spanish pages, menu, typed names, text-first contact, Google Ads conversions
     python3 tools/tests/test_motion.py   # price sheets, the price roll, everything that moves, scripts off, less motion,
                                          # and sideways scroll at twelve widths, 280 to 1920px
+
+`test_tools.py` also reads the code in the "Text Andrew" box on every page, the way a phone would. That needs `pip install zxing-cpp pillow`; without it the test says so and skips only the reading.
 
 `test_motion.py` runs its parts side by side (about a minute). Name one to run only that: `python3 tools/tests/test_motion.py widths`. The parts are tow, home, pages_a, pages_b, rest and widths.
 

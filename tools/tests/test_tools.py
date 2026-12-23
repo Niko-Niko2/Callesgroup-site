@@ -1,8 +1,15 @@
 #!/usr/bin/env python3
 """Browser tests for the selling tools. Run against a local server on :8765."""
+import io, os
 from urllib.parse import unquote
 from playwright.sync_api import sync_playwright
 from util import wix_form
+try:
+    import zxingcpp  # reads the codes the way a phone would (pip install zxing-cpp pillow)
+    from PIL import Image
+except ImportError:
+    zxingcpp = None
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 B = "http://localhost:8765"; fails = []
 def ok(name, cond, got=""):
     print(("PASS " if cond else "FAIL ") + name + ("" if cond else "  -> " + str(got)[:200]))
@@ -92,7 +99,7 @@ with sync_playwright() as p:
     ok("someone with no price yet still asks for a website", body(pg.get_attribute(".hero-copy a[href^='sms:']", "href")) == "Hi Andrew, I want a website for my business.")
     ok("no sticky bar on contractors", pg.goto(B + "/contractors.html") and pg.locator("[data-stick],.lp-stick").count() == 0)
     # Google Ads conversions: a text tap, a call tap, and the thank-you page after the form (never on a direct visit)
-    tr = page(); tr.route("**/googletagmanager.com/**", lambda r: r.abort())
+    tr = page(touch=True); tr.route("**/googletagmanager.com/**", lambda r: r.abort())
     tr.add_init_script("addEventListener('click', e => { if (e.target.closest && e.target.closest('a[href^=sms],a[href^=tel]')) e.preventDefault(); }, true)")
     convs = lambda: tr.evaluate("dataLayer.filter(a => a[0] === 'event' && a[1] === 'conversion').length")
     tr.goto(B + "/index.html"); tr.wait_for_timeout(300)
@@ -173,7 +180,46 @@ with sync_playwright() as p:
     pg = page(); pg.goto(B + "/sample.html?b=%3Cimg+src%3Dx+onerror%3Dwindow.__x%3D1%3E&t=nope&c=%3Cb%3E&p=9"); pg.wait_for_timeout(400)
     ok("hostile link is inert", pg.evaluate("window.__x") is None and pg.locator("#psName img").count() == 0 and pg.locator("#hello img").count() == 0 and "<" not in pg.input_value("#dBiz"), pg.input_value("#dBiz"))
     ok("bad trade and color fall back", pg.get_attribute("#ps", "data-pal") == "0" and pg.inner_text("#psKick").startswith("Roofing in"), pg.inner_text("#psKick"))
-    # 5. keyboard and no-script
+    # 5. "Text Andrew" with a mouse: a box with a code that types the same text on their phone (assets/text.js)
+    link = "a[href^='sms:'] >> visible=true >> nth=0"
+    def box(pg, sel=link):
+        """Clicks a text link and returns what the link would have typed and what the code in the box says."""
+        want = body(pg.get_attribute(sel, "href")); pg.click(sel); pg.wait_for_selector("dialog[open]", timeout=4000)
+        return want, scan(pg.locator(".tbox").screenshot())
+    def scan(png):
+        if not zxingcpp: return None
+        return [c.text for c in zxingcpp.read_barcodes(Image.open(io.BytesIO(png)))]
+    def same(name, want, got):  # a colon inside the message is a comma in the code
+        ok(name, got is None or got == ["SMSTO:+13126000590:" + want.replace(":", ",")], got)
+    if not zxingcpp: print("NOTE the codes themselves were not read: pip install zxing-cpp pillow")
+    for f in sorted(x for x in os.listdir(ROOT) if x.endswith(".html") and not x.endswith("-bundle.html")):
+        pg = page(1280, 900); pg.goto(B + "/" + f); want, got = box(pg)
+        same("a computer gets the code on " + f, want, got)
+        ok("the box shows the same words on " + f, pg.inner_text(".tbox .draft p") == want and pg.inner_text(".tbox-or b") == "312-600-0590" and not pg.errs, pg.inner_text(".tbox"))
+    pg = page(1280, 900); pg.goto(B + "/index.html"); pg.fill("#tryBiz", "Rivera & Sons Roofing"); want, got = box(pg)
+    same("the business name is in the code", want, got); ok("and in the words", "it's Rivera & Sons Roofing" in want, want)
+    ok("no Messages button off a Mac", not pg.is_visible("[data-mac]"))
+    pg.keyboard.press("Escape"); pg.wait_for_timeout(100)
+    ok("Escape closes it and goes back to the button", pg.locator("dialog").count() == 0 and pg.evaluate("document.activeElement.getAttribute('href').indexOf('sms:')") == 0)
+    pg.keyboard.press("Enter"); pg.wait_for_selector("dialog[open]"); pg.mouse.click(20, 400); pg.wait_for_timeout(100)
+    ok("Enter opens it too, a click beside it closes it", pg.locator("dialog").count() == 0)
+    pg.context.grant_permissions(["clipboard-read", "clipboard-write"]); pg.click(link); pg.click("[data-copy]"); pg.wait_for_timeout(100)
+    ok("Copy number copies the number", pg.inner_text("[data-copy]") == "Copied" and pg.evaluate("navigator.clipboard.readText()") == "312-600-0590", pg.inner_text("[data-copy]"))
+    counted = lambda: pg.evaluate("dataLayer.filter(a => a[0] === 'event' && a[1] === 'conversion').length")
+    ok("opened three times, counted three times for Google Ads", counted() == 3, counted())
+    pg = page(1280, 900); pg.add_init_script("Object.defineProperty(navigator, 'platform', {get: () => 'MacIntel'})"); pg.goto(B + "/es.html"); want, got = box(pg)
+    same("Spanish, accents and all", want, got)
+    ok("the Spanish box is in Spanish, a Mac can open Messages", "Escanee para escribirle a Andrew." in pg.inner_text(".tbox") and pg.inner_text("[data-mac]") == "Abrir Mensajes" and pg.is_visible("[data-mac]"), pg.inner_text(".tbox"))
+    pg.click("[data-mac]"); ok("opening Messages from the box is not counted again", counted() == 1, counted())
+    pg = page(820, 800); pg.goto(B + "/sample.html"); pg.fill("#dBiz", "Garcia Roofing"); pg.locator("#estText").scroll_into_view_if_needed(); want, got = box(pg, "#estText")
+    same("the estimate, clicked right after typing a name in a small window", want, got)
+    pg = page(1280, 900); pg.route("**/text.js*", lambda r: r.abort()); pg.goto(B + "/index.html"); pg.evaluate("addEventListener('click', e => { window.__stopped = e.defaultPrevented; e.preventDefault(); })")
+    pg.hover(link); pg.wait_for_timeout(200); pg.click(link)
+    ok("if the box can't load, the link is a plain text link", pg.evaluate("window.__stopped") is False and pg.locator("dialog").count() == 0 and not pg.errs, pg.errs)
+    pg = page(touch=True); asked = []; pg.on("request", lambda r: asked.append(r.url)); pg.goto(B + "/index.html"); pg.evaluate("addEventListener('click', e => { window.__stopped = e.defaultPrevented; e.preventDefault(); })")
+    pg.tap(link); pg.wait_for_timeout(200)
+    ok("phones never load it: the link just opens a text", pg.evaluate("window.__stopped") is False and not any("text.js" in u for u in asked) and pg.locator("dialog").count() == 0)
+    # 6. keyboard and no-script
     pg = page(1280, 900); pg.goto(B + "/index.html"); pg.keyboard.press("Tab")
     ok("skip link is first", pg.evaluate("document.activeElement.className") == "skip")
     c = br.new_context(java_script_enabled=False, viewport={"width": 390, "height": 844}); pg = c.new_page(); pg.goto(B + "/index.html")
