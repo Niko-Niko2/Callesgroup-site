@@ -89,7 +89,7 @@ TOWNS = [{'slug': 'elgin',
           ['Can you redesign my existing website?',
            'Yes. Text us about your current site and we\'ll give you a clear, flat price.'],
           ['How long does a website take?',
-           '5 days for a Starter site, 2 weeks for Local and 3 weeks for Premium. Timelines '
+           '5 days for a Starter site, 1 week for Local and 2 weeks for Premium. Timelines '
            'start once we have your text, photos and logo.']]},
  {'slug': 'schaumburg',
   'name': 'Schaumburg',

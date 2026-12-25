@@ -64,7 +64,7 @@
       "popular": true,
       "pitch": "Your website plus your Google listing, so people find you and call.",
       "pages": "Up to 6",
-      "timeline": "2 weeks",
+      "timeline": "1 week",
       "rounds": 2,
       "buildsOn": "Starter",
       "includes": [
@@ -77,7 +77,7 @@
       "es": {
         "pitch": "Su sitio web más su ficha de Google, para que lo encuentren y le llamen.",
         "pages": "Hasta 6",
-        "timeline": "2 semanas",
+        "timeline": "1 semana",
         "includes": [
           "Un diseño hecho solo para su negocio",
           "Escribimos todos los textos por usted",
@@ -93,7 +93,7 @@
       "price": 3000,
       "pitch": "The full package, with real photos of your business.",
       "pages": "Up to 10 (bigger sites quoted for you)",
-      "timeline": "3 weeks",
+      "timeline": "2 weeks",
       "rounds": 3,
       "buildsOn": "Local",
       "includes": [
@@ -106,7 +106,7 @@
       "es": {
         "pitch": "El paquete completo, con fotos reales de su negocio.",
         "pages": "Hasta 10 (sitios más grandes se cotizan aparte)",
-        "timeline": "3 semanas",
+        "timeline": "2 semanas",
         "includes": [
           "Vamos a su negocio a tomar fotos (25 fotos editadas)",
           "Una galería de proyectos o un blog",
@@ -459,7 +459,7 @@
     "rounds": "A round of changes is one list of all your feedback, sent within 5 business days. Extra rounds are $100 per hour.",
     "pause": "If a project goes quiet for 30 days, it pauses and the next payment comes due. Restarting costs $150.",
     "portfolio": "We may show your finished site as an example of our work, unless you ask us not to.",
-    "timeline": "5 days to 3 weeks depending on the package. The clock starts once we have your text, photos and logo."
+    "timeline": "5 days to 2 weeks depending on the package. The clock starts once we have your text, photos and logo."
   },
   "serviceArea": {
     "note": "In person or over video.",
@@ -603,10 +603,10 @@
       "id": "time-how",
       "group": "Timeline",
       "q": "How long does a website take?",
-      "a": "5 days for Starter, 2 weeks for Local and 3 weeks for Premium. Need it sooner? Live in 48 hours is $200 more. The clock starts once we have your text, photos and logo.",
+      "a": "5 days for Starter, 1 week for Local and 2 weeks for Premium. Need it sooner? Live in 48 hours is $200 more. The clock starts once we have your text, photos and logo.",
       "es": {
         "q": "¿Cuánto tarda un sitio web?",
-        "a": "5 días para Starter, 2 semanas para Local y 3 semanas para Premium. ¿Lo necesita antes? Publicado en 48 horas cuesta $200 más. El tiempo empieza a contar cuando tenemos sus textos, fotos y logo."
+        "a": "5 días para Starter, 1 semana para Local y 2 semanas para Premium. ¿Lo necesita antes? Publicado en 48 horas cuesta $200 más. El tiempo empieza a contar cuando tenemos sus textos, fotos y logo."
       }
     },
     {
