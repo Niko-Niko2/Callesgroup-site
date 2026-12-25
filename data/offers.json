@@ -30,54 +30,59 @@
   "packages": [
     {
       "key": "launch",
-      "name": "Launch",
-      "price": 1500,
-      "pitch": "Get online with a clean, professional site.",
+      "name": "Starter",
+      "price": 500,
+      "pitch": "A clean site to get you online fast.",
       "pages": "Up to 3",
-      "timeline": "1 to 2 weeks",
-      "rounds": 2,
+      "timeline": "5 days",
+      "rounds": 1,
       "includes": [
-        "A ready-made design that looks great on phones",
-        "A contact form so customers can reach you",
-        "The basics so Google can find you"
+        "A design built for phones first",
+        "A contact form and a tap-to-call button",
+        "Hooked up to your web address",
+        "You send the words, logo and photos",
+        "Comes with a care plan, 6 months minimum"
       ],
       "es": {
-        "pitch": "Entre a internet con un sitio limpio y profesional.",
+        "pitch": "Un sitio limpio para tenerlo en internet rápido.",
         "pages": "Hasta 3",
-        "timeline": "De 1 a 2 semanas",
+        "timeline": "5 días",
         "includes": [
-          "Un diseño ya hecho que se ve muy bien en el celular",
-          "Un formulario para que sus clientes le escriban",
-          "Lo básico para que Google lo encuentre"
+          "Un diseño hecho primero para el celular",
+          "Un formulario de contacto y un botón para llamar",
+          "Conectado a su dirección web",
+          "Usted manda los textos, el logo y las fotos",
+          "Incluye un plan de mantenimiento, mínimo 6 meses"
         ]
-      }
+      },
+      "upfront": true
     },
     {
       "key": "growth",
-      "name": "Growth",
-      "price": 2000,
+      "name": "Local",
+      "price": 1500,
       "popular": true,
-      "pitch": "A custom site built to bring in calls.",
-      "pages": "Up to 5",
-      "timeline": "2 to 3 weeks",
-      "rounds": 3,
-      "buildsOn": "Launch",
+      "pitch": "Your website plus your Google listing, so people find you and call.",
+      "pages": "Up to 6",
+      "timeline": "2 weeks",
+      "rounds": 2,
+      "buildsOn": "Starter",
       "includes": [
         "A design made just for your business",
-        "Your Google Maps listing, set up right",
+        "We write all the words for you",
         "A form customers use to ask for a quote",
-        "We clean up your wording",
+        "Your full Google listing setup ($600 value)",
         "Extra setup to show up in nearby searches"
       ],
       "es": {
-        "pitch": "Un sitio a la medida, hecho para traer clientes.",
-        "pages": "Hasta 5",
-        "timeline": "De 2 a 3 semanas",
+        "pitch": "Su sitio web más su ficha de Google, para que lo encuentren y le llamen.",
+        "pages": "Hasta 6",
+        "timeline": "2 semanas",
         "includes": [
           "Un diseño hecho solo para su negocio",
-          "Su ficha de Google Maps, bien configurada",
+          "Escribimos todos los textos por usted",
           "Un formulario para que le pidan presupuesto",
-          "Le mejoro la redacción de sus textos",
+          "Su ficha de Google completa, configurada (valor de $600)",
           "Configuración extra para salir en búsquedas cercanas"
         ]
       }
@@ -85,27 +90,27 @@
     {
       "key": "premium",
       "name": "Premium",
-      "price": 3500,
-      "pitch": "We write the words, take the photos and build it all.",
-      "pages": "Up to 8 (bigger sites quoted for you)",
-      "timeline": "3 to 4 weeks",
+      "price": 3000,
+      "pitch": "The full package, with real photos of your business.",
+      "pages": "Up to 10 (bigger sites quoted for you)",
+      "timeline": "3 weeks",
       "rounds": 3,
-      "buildsOn": "Growth",
+      "buildsOn": "Local",
       "includes": [
-        "We write all the words for you",
-        "We come take photos of your work (25 edited photos)",
+        "We come take photos of your business (25 edited photos)",
         "A project gallery or a blog",
+        "3 months of Google listing management",
         "30 days of free changes after launch",
         "A 1-hour call to show you how it all works"
       ],
       "es": {
-        "pitch": "Escribimos los textos, tomamos las fotos y hacemos todo el sitio.",
-        "pages": "Hasta 8 (sitios más grandes se cotizan aparte)",
-        "timeline": "De 3 a 4 semanas",
+        "pitch": "El paquete completo, con fotos reales de su negocio.",
+        "pages": "Hasta 10 (sitios más grandes se cotizan aparte)",
+        "timeline": "3 semanas",
         "includes": [
-          "Escribimos todos los textos por usted",
-          "Vamos a su negocio a tomar fotos de su trabajo (25 fotos editadas)",
+          "Vamos a su negocio a tomar fotos (25 fotos editadas)",
           "Una galería de proyectos o un blog",
+          "3 meses de manejo de su ficha de Google",
           "30 días de cambios gratis después del lanzamiento",
           "Una llamada de 1 hora para enseñarle cómo funciona todo"
         ]
@@ -113,28 +118,61 @@
       "priceFrom": true
     }
   ],
-  "founding": {
-    "key": "founding",
-    "title": "Founding client offer",
-    "text": "Launch for $1,200 (normally $1,500). First 3 clients only, in return for a case study (showing the site as an example).",
-    "terms": "For our first 3 clients, in return for a case study (showing the site as an example).",
-    "spotsLeft": 3,
-    "spotsTotal": 3,
-    "ends": "2027-01-31",
+  "gbp": {
+    "title": "Your Google listing.",
+    "sub": "Most people look you up on Google before they ever see your website. We set up your listing and keep it active so you show up and they call.",
+    "items": [
+      {
+        "key": "gbp-setup",
+        "name": "Listing setup",
+        "price": 600,
+        "when": "One time",
+        "text": "We create or claim your listing and handle verification until it's done. Categories, services, hours, service area, 15+ photos, a description, your first 4 posts, and a review link with a QR code."
+      },
+      {
+        "key": "gbp-manage",
+        "name": "Listing management",
+        "monthly": 249,
+        "when": "Recommended",
+        "text": "4 posts a month, a reply to every review within 48 hours, new photos every month, a watch for bad edits, and a monthly report: calls, directions and views. Cancel anytime."
+      },
+      {
+        "key": "gbp-rescue",
+        "name": "Listing rescue",
+        "price": 400,
+        "when": "One time",
+        "text": "For a suspended or duplicate listing: we appeal to Google, gather the proof and handle re-verification. Google makes the final call, so we can't promise it comes back. We promise the work."
+      }
+    ],
     "es": {
-      "title": "Oferta para clientes fundadores",
-      "text": "Launch por $1,200 (normalmente $1,500). Solo los primeros 3 clientes, a cambio de un caso de estudio (mostrar el sitio como ejemplo).",
-      "terms": "Para nuestros primeros 3 clientes, a cambio de un caso de estudio (mostrar el sitio como ejemplo)."
-    },
-    "price": 1200
+      "title": "Su ficha de Google.",
+      "sub": "La mayoría de la gente lo busca en Google antes de ver su sitio web. Configuramos su ficha y la mantenemos activa para que aparezca y le llamen.",
+      "items": [
+        {
+          "name": "Configurar su ficha",
+          "when": "Una sola vez",
+          "text": "Creamos o reclamamos su ficha y nos encargamos de la verificación hasta terminar. Categorías, servicios, horario, zona de servicio, más de 15 fotos, descripción, sus primeras 4 publicaciones y un enlace para reseñas con código QR."
+        },
+        {
+          "name": "Manejo de su ficha",
+          "when": "Recomendado",
+          "text": "4 publicaciones al mes, respuesta a cada reseña en menos de 48 horas, fotos nuevas cada mes, vigilancia contra cambios indebidos y un reporte mensual: llamadas, direcciones y vistas. Cancele cuando quiera."
+        },
+        {
+          "name": "Rescate de su ficha",
+          "when": "Una sola vez",
+          "text": "Para una ficha suspendida o duplicada: apelamos a Google, juntamos las pruebas y hacemos la nueva verificación. Google tiene la última palabra, así que no podemos prometer que regrese. Prometemos el trabajo."
+        }
+      ]
+    }
   },
   "branding": [
     {
       "key": "logo",
       "name": "Logo",
-      "price": 500,
+      "price": 350,
       "features": [
-        "3 designs to choose from",
+        "3 designs to choose from, made from scratch",
         "2 rounds of changes",
         "All the logo files, ready to use anywhere"
       ]
@@ -142,7 +180,7 @@
     {
       "key": "brand-kit",
       "name": "Brand Kit",
-      "price": 1100,
+      "price": 800,
       "features": [
         "Logo",
         "Business card design",
@@ -152,7 +190,7 @@
         "Profile and cover images for social media",
         "Email signature"
       ],
-      "withWebsite": 900,
+      "withWebsite": 650,
       "includesKeys": [
         "logo"
       ],
@@ -169,7 +207,7 @@
       }
     }
   ],
-  "brandingNote": "Getting a website too? Add the Brand Kit for $900 instead of $1,100.",
+  "brandingNote": "Getting a website too? Add the Brand Kit for $650 instead of $800.",
   "photos": {
     "key": "photo-shoot",
     "name": "On-site photo shoot",
@@ -185,7 +223,90 @@
     ]
   },
   "photosNote": "Outside 25 miles, including Chicago, there's a $75 travel fee.",
-  "customBand": "Need something that's not on the menu? Off-menu work is $100 an hour.",
+  "addons": [
+    {
+      "key": "spanish",
+      "name": "Spanish version of your site",
+      "price": 300,
+      "text": "A full second language, every page.",
+      "es": {
+        "name": "Versión en español de su sitio",
+        "text": "Un segundo idioma completo, en todas las páginas."
+      }
+    },
+    {
+      "key": "rush",
+      "name": "Live in 48 hours",
+      "price": 200,
+      "plus": true,
+      "text": "Rush: your site goes live in 48 hours.",
+      "es": {
+        "name": "Publicado en 48 horas",
+        "text": "Urgente: su sitio se publica en 48 horas."
+      }
+    },
+    {
+      "key": "words",
+      "name": "We write the words",
+      "price": 150,
+      "text": "For Starter. Already in Local and Premium.",
+      "es": {
+        "name": "Escribimos los textos",
+        "text": "Para Starter. Ya viene en Local y Premium."
+      }
+    },
+    {
+      "key": "extra-page",
+      "name": "Extra page",
+      "price": 75,
+      "text": "One more page on any site.",
+      "es": {
+        "name": "Página extra",
+        "text": "Una página más en cualquier sitio."
+      }
+    },
+    {
+      "key": "listings",
+      "name": "Listed everywhere",
+      "price": 300,
+      "text": "Apple Maps, Bing, Yelp, Facebook and Nextdoor.",
+      "es": {
+        "name": "En todas partes",
+        "text": "Apple Maps, Bing, Yelp, Facebook y Nextdoor."
+      }
+    },
+    {
+      "key": "review-kit",
+      "name": "Review kit",
+      "price": 150,
+      "text": "A QR card, a counter sign design, your review link and a text to send customers.",
+      "es": {
+        "name": "Kit de reseñas",
+        "text": "Una tarjeta con QR, el diseño de un letrero para el mostrador, su enlace de reseñas y un texto para mandar a sus clientes."
+      }
+    },
+    {
+      "key": "email",
+      "name": "Web address and business email",
+      "price": 100,
+      "text": "Your web address and an email at it, set up.",
+      "es": {
+        "name": "Dirección web y correo de negocio",
+        "text": "Su dirección web y un correo con ella, configurados."
+      }
+    },
+    {
+      "key": "social",
+      "name": "Facebook and Instagram setup",
+      "price": 200,
+      "text": "Both profiles set up, with cover graphics.",
+      "es": {
+        "name": "Facebook e Instagram",
+        "text": "Los dos perfiles configurados, con imágenes de portada."
+      }
+    }
+  ],
+  "customBand": "Need something that's not on the menu? It's $100 an hour, quoted in writing first.",
   "carePlans": [
     {
       "key": "care-essentials",
@@ -197,6 +318,9 @@
           "bold": true
         },
         {
+          "t": "Security and backups"
+        },
+        {
           "t": "1 hour of changes a month"
         },
         {
@@ -206,21 +330,22 @@
     },
     {
       "key": "care-plus",
-      "name": "Plus",
-      "monthly": 159,
+      "name": "Local",
+      "monthly": 199,
       "popular": true,
       "features": [
         {
-          "t": "Your site stays online (hosting included)"
+          "t": "Everything in Essentials"
         },
         {
-          "t": "2.5 hours of changes a month"
+          "t": "2 hours of changes a month"
         },
         {
-          "t": "2 posts a month on your Google listing"
+          "t": "Your Google listing managed ($249 on its own)",
+          "bold": true
         },
         {
-          "t": "A monthly report: visits, calls and quote requests"
+          "t": "A monthly report"
         }
       ]
     },
@@ -230,18 +355,18 @@
       "monthly": 479,
       "features": [
         {
-          "t": "New photos of your business every 3 months",
+          "t": "A new photo shoot every 3 months",
           "bold": true,
           "spotlight": true
         },
         {
-          "t": "Your site stays online (hosting included)"
+          "t": "Everything in Local"
         },
         {
           "t": "4 hours of changes a month"
         },
         {
-          "t": "4 Google posts and 4 social media graphics a month"
+          "t": "4 social media graphics a month"
         },
         {
           "t": "A 20-minute call with Andrew every month"
@@ -313,7 +438,7 @@
   },
   "policies": {
     "payment": {
-      "deposit": "50% deposit to start, the rest before launch.",
+      "deposit": "Starter is paid upfront. Other projects are 50% to start and the rest before launch.",
       "over2500": "Over $2,500: 50% to start, 25% when you approve the design, 25% before launch.",
       "methods": [
         "Zelle",
@@ -323,7 +448,7 @@
       "refund": "The deposit is non-refundable once work starts (our first planning call or the first design, whichever comes first).",
       "soon": "Card payments are coming soon.",
       "es": {
-        "deposit": "50% de depósito para empezar, el resto antes del lanzamiento.",
+        "deposit": "Starter se paga por adelantado. Los demás proyectos: 50% para empezar y el resto antes del lanzamiento.",
         "over2500": "Más de $2,500: 50% para empezar, 25% al aprobar el diseño y 25% antes del lanzamiento."
       }
     },
@@ -334,7 +459,7 @@
     "rounds": "A round of changes is one list of all your feedback, sent within 5 business days. Extra rounds are $100 per hour.",
     "pause": "If a project goes quiet for 30 days, it pauses and the next payment comes due. Restarting costs $150.",
     "portfolio": "We may show your finished site as an example of our work, unless you ask us not to.",
-    "timeline": "1 to 4 weeks depending on the package. The clock starts once we have your text, photos and logo."
+    "timeline": "5 days to 3 weeks depending on the package. The clock starts once we have your text, photos and logo."
   },
   "serviceArea": {
     "note": "In person or over video.",
@@ -394,10 +519,10 @@
       "id": "pay-how",
       "group": "Payment",
       "q": "How does payment work?",
-      "a": "A 50% deposit starts the project and the rest is due before launch. Projects over $2,500 split into 50% to start, 25% when you approve the design and 25% before launch. The deposit is never waived. Pay by Zelle or cash. Card payments are coming soon. Invoices are due in 7 days.",
+      "a": "Pay by Zelle or cash. Starter is paid upfront. Other projects are 50% to start and the rest before launch. Projects over $2,500 split into 50% to start, 25% when you approve the design and 25% before launch. The deposit is never waived. Card payments are coming soon. Invoices are due in 7 days.",
       "es": {
         "q": "¿Cómo se paga?",
-        "a": "Un depósito del 50% inicia el proyecto y el resto se paga antes del lanzamiento. Los proyectos de más de $2,500 se dividen en 50% al inicio, 25% al aprobar el diseño y 25% antes del lanzamiento. El depósito nunca se omite. Puede pagar por Zelle o en efectivo. Pronto aceptaremos tarjeta. Las facturas vencen en 7 días."
+        "a": "Puede pagar por Zelle o en efectivo. Starter se paga por adelantado. Los demás proyectos: 50% para empezar y el resto antes del lanzamiento. Los proyectos de más de $2,500 se dividen en 50% al inicio, 25% al aprobar el diseño y 25% antes del lanzamiento. El depósito nunca se omite. Pronto aceptaremos tarjeta. Las facturas vencen en 7 días."
       }
     },
     {
@@ -408,6 +533,26 @@
       "es": {
         "q": "¿Cuánto pago cada mes?",
         "a": "Todo sitio incluye un plan de mantenimiento. Empieza en $79 al mes: mantiene su sitio en línea, cubre cambios pequeños e incluye una revisión mensual. Para un sitio web, esa es su única mensualidad. Su dominio está a su nombre. Nosotros alojamos el sitio mientras tenga un plan de mantenimiento. Puede irse cuando quiera con sus archivos."
+      }
+    },
+    {
+      "id": "pay-starter",
+      "group": "Payment",
+      "q": "Why is Starter only $500?",
+      "a": "We build fast, and the care plan is how we work together long term. That's why Starter needs a care plan for the first 6 months. After that it's month to month.",
+      "es": {
+        "q": "¿Por qué Starter cuesta solo $500?",
+        "a": "Trabajamos rápido, y el plan de mantenimiento es como trabajamos juntos a largo plazo. Por eso Starter necesita un plan de mantenimiento los primeros 6 meses. Después es mes a mes."
+      }
+    },
+    {
+      "id": "pay-upgrade",
+      "group": "Payment",
+      "q": "Can I start small and upgrade?",
+      "a": "Yes. Start with Starter and add your Google listing or more pages later at the same prices.",
+      "es": {
+        "q": "¿Puedo empezar con poco y crecer después?",
+        "a": "Sí. Empiece con Starter y agregue su ficha de Google o más páginas después, a los mismos precios."
       }
     },
     {
@@ -439,6 +584,16 @@
       "a": "Most businesses don't. Your care plan keeps your site online with no extra bill. If you need online booking or a store, we build it on Wix, and Wix charges $24 to $46 a month, paid to them, on top of your plan."
     },
     {
+      "id": "own-spanish",
+      "group": "Ownership",
+      "q": "Do you build in Spanish?",
+      "a": "Yes. Add a full Spanish version for $300.",
+      "es": {
+        "q": "¿Hacen sitios en español?",
+        "a": "Sí. Agregue una versión completa en español por $300."
+      }
+    },
+    {
       "id": "own-portfolio",
       "group": "Ownership",
       "q": "Will you show my site as an example of your work?",
@@ -448,17 +603,17 @@
       "id": "time-how",
       "group": "Timeline",
       "q": "How long does a website take?",
-      "a": "1 to 4 weeks depending on the package: 1 to 2 weeks for Launch, 2 to 3 weeks for Growth and 3 to 4 weeks for Premium. The clock starts once we have your text, photos and logo.",
+      "a": "5 days for Starter, 2 weeks for Local and 3 weeks for Premium. Need it sooner? Live in 48 hours is $200 more. The clock starts once we have your text, photos and logo.",
       "es": {
         "q": "¿Cuánto tarda un sitio web?",
-        "a": "De 1 a 4 semanas según el paquete: de 1 a 2 semanas para Launch, de 2 a 3 para Growth y de 3 a 4 para Premium. El tiempo empieza a contar cuando tenemos sus textos, fotos y logo."
+        "a": "5 días para Starter, 2 semanas para Local y 3 semanas para Premium. ¿Lo necesita antes? Publicado en 48 horas cuesta $200 más. El tiempo empieza a contar cuando tenemos sus textos, fotos y logo."
       }
     },
     {
       "id": "time-rounds",
       "group": "Timeline",
       "q": "What counts as a round of changes?",
-      "a": "One list of all your feedback, sent within 5 business days. Launch includes 2 rounds, Growth and Premium include 3. Extra rounds are $100 per hour."
+      "a": "One list of all your feedback, sent within 5 business days. Starter includes 1 round, Local 2 and Premium 3. Extra rounds are $100 per hour."
     },
     {
       "id": "time-pause",
@@ -470,7 +625,7 @@
       "id": "care-cancel",
       "group": "Care plans",
       "q": "Can I cancel a care plan?",
-      "a": "Yes, anytime. Plans are billed automatically each month, and your plan runs to the end of that month. Leave anytime with your files."
+      "a": "Yes, anytime. Starter sites keep their plan for the first 6 months, then it's month to month. Plans are billed automatically each month, and your plan runs to the end of that month. Leave anytime with your files."
     },
     {
       "id": "care-hours",
@@ -539,10 +694,10 @@
       }
     }
   ],
-  "brandingNote_es": "¿También quiere sitio web? Agregue el Brand Kit por $900 en lugar de $1,100.",
+  "brandingNote_es": "¿También quiere sitio web? Agregue el Brand Kit por $650 en lugar de $800.",
   "careHead": {
     "title": "One plan keeps it running.",
-    "sub": "It comes with every website. Cancel anytime, and leave with your files."
+    "sub": "Hosting is included, so there's no extra website bill. Monthly, cancel anytime (Starter sites: 6 months first)."
   },
   "careMore": "Need more done each month?"
 }

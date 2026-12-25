@@ -186,9 +186,8 @@
       });
       var list = $("estLines"); list.textContent = "";
       items.forEach(function (it) { var li = d.createElement("li"), n = d.createElement("span"), v = d.createElement("b"); n.textContent = it[0]; v.textContent = it[1]; li.appendChild(n); li.appendChild(v); list.appendChild(li); });
-      count($("estTotal"), total); count($("estBarN"), total); $("estDep").textContent = money(Math.round(total / 2));
-      var f = E.founding, payLine = total > 2500 ? E.pay[1] : E.pay[0];
-      if (site && f && f.left > 0 && site.k === f.k) payLine += " " + put(E.t.founding, site.n, money(f.p)) + " " + E.spots + ".";
+      count($("estTotal"), total); count($("estBarN"), total); $("estDep").textContent = money(site && E.upfront && E.upfront.indexOf(site.k) >= 0 ? total : Math.round(total / 2));
+      var payLine = total > 2500 ? E.pay[1] : E.pay[0];
       $("estPay").textContent = payLine;
       $("estText").href = sms(put(E.t.sms, S.biz ? put(E.t.smsMe, S.biz) : "", items.map(function (it) { return it[0] + " " + it[1]; }).join(", "), money(total), E.t.smsCare));
     };

@@ -44,11 +44,11 @@ STR = {
            "adsBody": "Hi Andrew, I want ads for my business. I'm interested in %s.",
            "langHref": "/es.html", "langOther": "es", "langName": "Español", "callText": "Call or text",
            "pagesLabel": "Pages", "contactLabel": "Contact", "areaLabel": "Web design near you", "privacy": "Privacy policy",
-           "popular": "Recommended", "spots": "%d of %d spots left. Ends at 3 clients or %s, whichever comes first.", "due": "Due today",
-           "start": "%s to start", "startFrom": "Half to start", "normally": "normally %s", "perDay": "About %s a day", "rounds": "%d rounds of changes",
+           "popular": "Recommended", "due": "Due today",
+           "start": "%s to start", "startFrom": "Half to start", "upfront": "Paid upfront", "perDay": "About %s a day", "rounds": "%d rounds of changes", "round": "1 round of changes",
            "from": "from", "mo": "/mo",
            "care": ("Care plan", "Keeps your site online and up to date. Cancel anytime."),
-           "logo": "3 designs to choose from, 2 rounds of changes and all the files.",
+           "logo": "3 designs made from scratch, 2 rounds of changes and all the files.",
            "photos": "We come to you. Up to 1 hour and 25 edited photos.",
            "groups": ("Add-ons", "Monthly care"), "pages": "%s pages",
            "est": {"optional": "Optional", "included": "With every website",
@@ -57,7 +57,7 @@ STR = {
                    "fine": "This is an estimate, not a quote. You get your exact price in writing before any work starts.",
                    "text": "Text Andrew this estimate", "kit": "%s.", "alone": "%s on its own.", "withSite": "With a website",
                    "carePlans": "How the care plan works",
-                   "site": "%s website", "inKit": "In the Brand Kit", "inPremium": "In Premium", "founding": "Founding client rate: %s for %s.",
+                   "site": "%s website", "inKit": "In the Brand Kit", "inPremium": "In Premium",
                    "sms": "Hi Andrew%s. My estimate from your site: %s. One-time total %s%s. I want a website for my business.",
                    "smsMe": ", it's %s", "smsCare": ", plus the monthly care plan"}},
     "es": {"skip": "Ir al contenido", "ogalt": "Haga que su sitio web jale parejo. El logotipo de Calles Group jala la última palabra con una cuerda.", "navLabel": "Principal", "close": "Cerrar", "menu": "Menú", "home": "/es.html", "homeName": "Inicio",
@@ -68,11 +68,11 @@ STR = {
            "adsBody": "Hola Andrew, quiero anuncios para mi negocio. Me interesa %s.",
            "langHref": "/", "langOther": "en", "langName": "English", "callText": "Llame o escriba al",
            "pagesLabel": "Páginas", "contactLabel": "Contacto", "areaLabel": "Zonas (en inglés)", "tagline": "Con base en Elgin, IL. Servimos a todo Chicagoland.", "privacy": "Política de privacidad (en inglés)",
-           "popular": "Recomendado", "spots": "Quedan %d de %d lugares. Termina con 3 clientes o el %s, lo que pase primero.", "due": "A pagar hoy",
-           "start": "%s para empezar", "startFrom": "La mitad para empezar", "normally": "normalmente %s", "perDay": "Como %s al día", "rounds": "%d rondas de cambios",
+           "popular": "Recomendado", "due": "A pagar hoy",
+           "start": "%s para empezar", "startFrom": "La mitad para empezar", "upfront": "Se paga por adelantado", "perDay": "Como %s al día", "rounds": "%d rondas de cambios", "round": "1 ronda de cambios",
            "from": "desde", "mo": "/mes",
            "care": ("Plan de mantenimiento", "Mantiene su sitio en línea y al día. Cancele cuando quiera."),
-           "logo": "3 propuestas, 2 rondas de cambios y todos los archivos.",
+           "logo": "3 propuestas hechas desde cero, 2 rondas de cambios y todos los archivos.",
            "photos": "Vamos a su negocio. Hasta 1 hora y 25 fotos editadas.",
            "groups": ("Extras", "Mantenimiento mensual"), "pages": "%s páginas",
            "est": {"optional": "Opcional", "included": "Con cada sitio web",
@@ -81,7 +81,7 @@ STR = {
                    "fine": "Es un estimado, no una cotización. Su precio exacto se lo damos por escrito antes de empezar.",
                    "text": "Mandarle este estimado a Andrew", "kit": "%s.", "alone": "%s por separado.", "withSite": "Con un sitio web",
                    "carePlans": "Cómo funciona el plan (en inglés)",
-                   "site": "Sitio web %s", "inKit": "En el Brand Kit", "inPremium": "En Premium", "founding": "Precio de cliente fundador: %s por %s.",
+                   "site": "Sitio web %s", "inKit": "En el Brand Kit", "inPremium": "En Premium",
                    "sms": "Hola Andrew%s. Mi estimado de su sitio: %s. Total de un solo pago %s%s. Quiero una página web para mi negocio.",
                    "smsMe": ", soy de %s", "smsCare": ", más el plan de mantenimiento mensual"}},
 }
@@ -105,8 +105,11 @@ def pmoney(x):
 
 
 def start_text(p):
-    """What starts a package, as shown: "$750 to start" (half the price, from the payment policy). A package priced by quote says "Half to start"."""
+    """What starts a package, as shown: "$750 to start" (half the price, from the payment policy). A package priced by quote says "Half to start".
+    A package paid in full before work starts ("upfront", Starter) says "Paid upfront"."""
     L = STR[LANG]
+    if p.get("upfront"):
+        return L["upfront"]
     return L["startFrom"] if p.get("priceFrom") else L["start"] % money(p["price"] // 2)
 
 
@@ -250,17 +253,6 @@ def t_crumbs():
     return crumbs([(L["homeName"], L["home"]), (CRUMB, None)])
 
 
-def spots_text():
-    f = D["founding"]
-    y, m, d = (int(x) for x in f["ends"].split("-"))
-    if datetime.date(y, m, d) < datetime.date.today():
-        print("WARNING: the founding offer ended %s. Set founding.spotsLeft to 0 or change founding.ends." % f["ends"])
-    months = (["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
-              if LANG == "en" else ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"])
-    when = "%s %d, %d" % (months[m - 1], d, y) if LANG == "en" else "%d de %s de %d" % (d, months[m - 1], y)
-    return STR[LANG]["spots"] % (f["spotsLeft"], f["spotsTotal"], when)
-
-
 def sentence(items):
     """["Logo", "Color palette", "Fonts"] -> "logo, color palette and fonts" (Spanish joins with "y")."""
     low = [items[0]] + [x[0].lower() + x[1:] for x in items[1:]]
@@ -305,10 +297,9 @@ def t_lineitems():
         "adds": [{"k": "logo", "n": logo["name"], "p": logo["price"]},
                  {"k": "brand-kit", "n": kit["name"], "p": kit["withWebsite"], "covers": kit["includesKeys"]},
                  {"k": "photo-shoot", "n": "Sesión de fotos" if es else ph["name"], "p": ph["price"], "inside": ph["includedIn"]}],
-        "founding": {"k": "launch", "p": D["founding"]["price"], "left": D["founding"]["spotsLeft"]},
+        "upfront": [p["key"] for p in D["packages"] if p.get("upfront")],
         "pay": [pay["es"]["deposit"] if es else pay["deposit"], pay["es"]["over2500"] if es else pay["over2500"]],
-        "t": {k: E[k] for k in ("site", "inKit", "inPremium", "founding", "sms", "smsMe", "smsCare")},
-        "spots": spots_text(),
+        "t": {k: E[k] for k in ("site", "inKit", "inPremium", "sms", "smsMe", "smsCare")},
     }
     summary = (
         '<h3>%s</h3><ul class="sum-lines" id="estLines"><li><span>%s</span><b>%s</b></li></ul>'
@@ -439,7 +430,7 @@ def pkg_face(p, rounds=False, pick=False):
     L, es = STR[LANG], LANG == "es"
     w = p["es"] if es else p
     pages = re.sub(r"\s*\(.*?\)", "", w["pages"])  # the note about bigger sites is the line under the cards on the pricing page
-    facts = [L["pages"] % pages, w["timeline"][0].upper() + w["timeline"][1:]] + ([L["rounds"] % p["rounds"]] if rounds else [])
+    facts = [L["pages"] % pages, w["timeline"][0].upper() + w["timeline"][1:]] + ([L["round"] if p["rounds"] == 1 else L["rounds"] % p["rounds"]] if rounds else [])
     t = lambda tag: "span" if pick else tag
     return ((el("span", "tag", L["popular"]) if p.get("popular") else "") + sheets(p, t("div")) +
             el(t("h3"), "pkg-n", ('<i class="mark" aria-hidden="true"></i>' if pick else "") + esc(p["name"])) +
@@ -562,8 +553,13 @@ def t_quoteform():
     return part("quote-form").replace("{{needs}}", t_needs())
 
 
+def pop_price():
+    """The recommended website's price ("$1,500"): what the job picker on the home pages pays off."""
+    return pmoney(next(p for p in D["packages"] if p.get("popular")))
+
+
 def t_payback():
-    """Home pages: "What's one job worth to you?" One tap answers with how many jobs pay for the lowest-priced website, and the logo hauls
+    """Home pages: "What's one job worth to you?" One tap answers with how many jobs pay for the recommended website, and the logo hauls
     that price tag down the road to the flag, one heave per job. assets/site.js adds the amounts, does the dividing and moves it all;
     the price and every word arrive here, from offers.json."""
     T = {"q": "¿Cuánto le deja un trabajo?", "wait": "Toque uno y vea cuántos trabajos hacen falta para pagarlo.", "tpl": "Un sitio de %p se paga solo con %n.",
@@ -574,10 +570,10 @@ def t_payback():
              '<g class="flag"><path class="flag-p" d="M842 250V16"/><path class="flag-c" d="M842 18H636L658 54 636 90H842Z"/><text x="750" y="73" text-anchor="middle">%s</text></g>'
              '<g class="ptag"><path d="M14 0H306L350 40V78L306 118H14Q0 118 0 104V14Q0 0 14 0Z"/><circle cx="318" cy="59" r="12"/><text x="152" y="98" text-anchor="middle">%s</text></g>'
              '<path class="rope o"/><path class="rope"/><g class="mover"><g transform="scale(2) translate(-32 -32)">%s</g></g></svg>'
-             % (T["paid"], t_from("websites"), re.sub(r"</?svg[^>]*>", "", part("mark")).strip()))
+             % (T["paid"], pop_price(), re.sub(r"</?svg[^>]*>", "", part("mark")).strip()))
     return ('<div class="payback" id="payback" data-price="%s" data-tpl="%s" data-one="%s" data-many="%s" hidden><p class="payback-q" id="pbQ">%s</p>'
             '<div class="chips-row" id="pbJobs" role="group" aria-labelledby="pbQ"></div><div class="track">%s</div><p class="payback-a" id="pbA" aria-live="polite">%s</p><p class="fine">%s</p></div>'
-            % (t_from("websites"), esc(T["tpl"], quote=True), T["one"], T["many"], T["q"], scene, T["wait"], T["fine"]))
+            % (pop_price(), esc(T["tpl"], quote=True), T["one"], T["many"], T["q"], scene, T["wait"], T["fine"]))
 
 
 # The sample site's color sets. The colors themselves are in assets/styles.css (.ps and .sw share them);
@@ -605,20 +601,6 @@ def t_packages():
         % (" pop" if p.get("popular") else "", p["key"], pkg_face(p, rounds=True), pkg_list(p), pick_btns(p["key"], p["name"])) for p in D["packages"])
 
 
-def t_offer(button=""):
-    """The founding client offer, as a coupon. {{offer button}} adds the contact button (pricing page).
-    It is gone from every page once founding.spotsLeft is 0."""
-    f, L = D["founding"], STR[LANG]
-    if f["spotsLeft"] < 1:
-        return ""
-    w = f["es"] if LANG == "es" else f
-    launch = find(D["packages"], "launch")
-    return ('<div class="offer"><div class="offer-p"><p>%s</p><p class="price">%s</p><p>%s</p></div>'
-            '<div class="offer-t"><h3>%s</h3><p>%s</p><p class="muted">%s</p></div>%s</div>'
-            % (esc(launch["name"]), money(f["price"]), esc(L["normally"] % money(launch["price"])), esc(w["title"]), esc(w["terms"]), esc(spots_text()),
-               pick_btns(f["key"], "the founding client offer", "ghost") if button else ""))
-
-
 def t_extras():
     """Logo, Brand Kit and photo shoot as three lines of the price sheet. No buttons: they are added when we talk."""
     logo, kit, ph, es = est_parts()
@@ -628,6 +610,29 @@ def t_extras():
         rate(kit["name"], esc(E["kit"] % sentence(kit["features"])) + " " + esc(E["alone"] % money(kit["price"])), money(kit["withWebsite"]),
              E["withSite"], kit["key"]),
         rate(ph["name"], esc(L["photos"]) + " " + esc(D["photosNote"]), money(ph["price"]), key=ph["key"])))
+
+
+def t_gbp(what="items"):
+    """Google listing: setup, management and rescue, as lines of the price sheet. {{gbp title}} and {{gbp sub}} are the words above them."""
+    G = D["gbp"]
+    es = LANG == "es"
+    if what != "items":
+        return esc((G["es"] if es else G)[what])
+    L = STR[LANG]
+    rows = []
+    for i, g in enumerate(G["items"]):
+        w = G["es"]["items"][i] if es else g
+        price = "%s<small>%s</small>" % (money(g["monthly"]), L["mo"]) if "monthly" in g else money(g["price"])
+        rows.append(rate(w["name"], esc(w["text"]), price, w["when"], g["key"]))
+    return '<div class="rates">%s</div>' % "".join(rows)
+
+
+def t_addons():
+    """The add-ons, as lines of the price sheet under the extras. No buttons: they are added when we talk."""
+    es = LANG == "es"
+    return '<div class="rates">%s</div>' % "".join(
+        rate((a["es"] if es else a)["name"], esc((a["es"] if es else a)["text"]), ("+" if a.get("plus") else "") + money(a["price"]), key=a["key"])
+        for a in D["addons"])
 
 
 def care_card(c, main=False, button=True):
@@ -684,9 +689,7 @@ def t_needs():
     """The ?need= keys the contact page understands, built from offers.json.
     checks = which "What do you need?" boxes to tick on the quote form; note = line written into the message box."""
     n = {"unsure": {"checks": ["Not sure yet"], "label": "", "note": ""},
-         "care": {"checks": ["Care plan"], "label": "a care plan", "note": ""},
-         "founding": {"checks": ["Website"], "label": "the founding client offer (Launch for $1,200)",
-                      "note": "I'm interested in the founding client offer (Launch for $1,200)."}}
+         "care": {"checks": ["Care plan"], "label": "a care plan", "note": ""}}
     for p in D["packages"]:
         lab = "the %s website (%s)" % (p["name"], pmoney(p))
         n[p["key"]] = {"checks": ["Website"], "label": lab, "note": "I'm interested in %s." % lab}
@@ -726,10 +729,12 @@ def t_payment():
 
 def t_deposits():
     """Pay your deposit page: the 50% that starts each package, worked out from offers.json."""
-    f, L = D["founding"], STR[LANG]
-    rows = [rate(find(D["packages"], "launch")["name"], esc("Half of %s." % money(f["price"])), money(f["price"] // 2), "Founding client rate")] if f.get("spotsLeft") else []
+    L, rows = STR[LANG], []
     for p in D["packages"]:
         q = p.get("priceFrom")
+        if p.get("upfront"):
+            rows.append(rate(p["name"], esc("Paid in full to start."), money(p["price"]), L["upfront"]))
+            continue
         rows.append(rate(p["name"], "Half of your quoted price." if q else "Half of %s." % money(p["price"]),
                          (FROM % L["from"] if q else "") + money(p["price"] // 2)))
     return '<div class="rates">%s</div>' % "".join(rows)
@@ -749,7 +754,7 @@ def faq_groups():
 
 def t_jump(kind):
     """The strip of road under an opening: links to the parts of a long page. {{jump pricing}}, {{jump faq}}."""
-    links = [("packages", "Websites"), ("care", "Care plan"), ("ads", "Ads"), ("branding", "Extras")] if kind == "pricing" else faq_groups()
+    links = [("packages", "Websites"), ("care", "Care plan"), ("google", "Google listing"), ("ads", "Ads"), ("branding", "Extras")] if kind == "pricing" else faq_groups()
     return '<nav class="jump" aria-label="On this page"><div class="wrap">%s</div></nav>' % "".join('<a href="#%s">%s</a>' % (h, esc(n)) for h, n in links)
 
 
@@ -815,13 +820,14 @@ TOKENS = {
     "from": t_from,          # {{from websites}} -> $1,500
     "packs": t_packs,        # home: the three packages, then the monthly rows
     "packages": t_packages,  # pricing: the three packages in full
-    "offer": t_offer,        # {{offer}}, {{offer button}}: the founding client offer
     "payback": t_payback,    # home: how many jobs pay for a website
     "care": t_care,          # {{care}}, {{care pricing}}: one plan up front, the bigger ones behind a tap
     "carehead": lambda k: esc(D["careHead"][k]),  # {{carehead title}}
     "ads": t_ads,            # the two ads cards and how the budget works
     "adsub": lambda: esc((D["adPlans"]["es"] if LANG == "es" else D["adPlans"])["sub"]),
     "extras": t_extras,      # logo, Brand Kit and photo shoot
+    "addons": t_addons,      # Spanish version, rush, extra page and the rest
+    "gbp": t_gbp,            # {{gbp}} Google listing prices, {{gbp title}}, {{gbp sub}}
     "custom": lambda: esc(D["customBand"]),
     "lineitems": t_lineitems,  # sample pages: the estimate
     "deposits": t_deposits,  # pay your deposit: the amount per package
@@ -1053,9 +1059,10 @@ def llms_txt():
     for p in pk:
         lines.append("- %s: %s%s. %s Pages: %s. Timeline: %s." % (
             p["name"], "from " if p.get("priceFrom") else "", money(p["price"]), p["pitch"], p["pages"], p["timeline"]))
-    f = D["founding"]
-    lines += ["- %s: %s Offer ends %s or when spots run out." % (f["title"], f["text"], f["ends"]), "",
-              "## Care plans (monthly, cancel anytime, hosting included)", ""]
+    lines += ["", "## Google listing (Google Business Profile)", "", D["gbp"]["sub"], ""]
+    for g in D["gbp"]["items"]:
+        lines.append("- %s: %s. %s" % (g["name"], "%s/mo" % money(g["monthly"]) if "monthly" in g else "%s once" % money(g["price"]), g["text"]))
+    lines += ["", "## Care plans (monthly, cancel anytime, hosting included)", ""]
     for c in D["carePlans"]:
         lines.append("- %s: %s/mo. %s." % (c["name"], money(c["monthly"]), "; ".join(x["t"] for x in c["features"])))
     lines += ["", "## Ads", ""]
@@ -1066,7 +1073,9 @@ def llms_txt():
         lines.append("- %s: %s%s." % (b["name"], money(b["price"]),
                      " (%s with a website)" % money(b["withWebsite"]) if b.get("withWebsite") else ""))
     ph = D["photos"]
-    lines += ["- %s: %s. %s. %s" % (ph["name"], money(ph["price"]), "; ".join(ph["features"]), D["photosNote"]), "",
+    lines += ["- %s: %s. %s. %s" % (ph["name"], money(ph["price"]), "; ".join(ph["features"]), D["photosNote"]), "", "## Add-ons", ""]
+    lines += ["- %s: %s%s. %s" % (a["name"], "+" if a.get("plus") else "", money(a["price"]), a["text"]) for a in D["addons"]]
+    lines += ["- " + D["customBand"], "",
               "## Payment and ownership", "",
               "- " + D["policies"]["payment"]["deposit"], "- " + D["policies"]["payment"]["over2500"],
               "- Payment by %s." % " or ".join(D["policies"]["payment"]["methods"]).replace("Cash", "cash")]

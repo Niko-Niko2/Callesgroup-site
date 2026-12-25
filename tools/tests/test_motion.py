@@ -95,7 +95,7 @@ def home(br, br1):
     pg.goto(B + "/pricing.html", wait_until="load"); pg.wait_for_timeout(400)
     check("all three package cards are in one column", pg.evaluate("new Set([...document.querySelectorAll('.pkgs .pkg')].map(e=>Math.round(e.getBoundingClientRect().left))).size") == 1 and pg.locator(".row.swipe").count() == 0)
     pg.evaluate("document.querySelector('#p-launch .price').scrollIntoView({block:'center'})"); pg.wait_for_timeout(450)
-    check("first package card rolls", pg.evaluate("document.querySelectorAll('#p-launch .reel-c').length") == 4)
+    check("first package card rolls", pg.evaluate("document.querySelectorAll('#p-launch .reel-c').length") == 3)
     check("a card further down waits", pg.evaluate("document.querySelectorAll('#p-premium .reel-c').length") == 0)
     pg.wait_for_timeout(2400)
     pg.evaluate("document.querySelector('#p-premium .price').scrollIntoView({block:'center'})"); pg.wait_for_timeout(500)

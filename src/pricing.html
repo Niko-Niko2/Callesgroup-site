@@ -1,5 +1,5 @@
 <!--meta {"title": "Prices: Websites, Care Plans & Ads in Elgin | Calles Group",
- "description": "Flat-price websites from $1,500, logos from $500, care plans from $79 a month and Facebook, Instagram and Google ads from $349 a month. Text Andrew.",
+ "description": "Flat-price websites from $500, Google listing setup, logos from $350, care plans from $79 a month and Facebook, Instagram and Google ads from $349 a month.",
  "nav": "pricing", "crumb": "Pricing"} -->
 
 <section class="hero lot open"><div class="wrap">
@@ -14,14 +14,13 @@
 
 <section class="sec paper" id="packages" aria-labelledby="pk-h"><div class="wrap">
   <span id="websites"></span>
-  <div class="sec-head"><p class="step-k">Step 1</p><h2 id="pk-h">Pick your website.</h2><p class="muted">You pay this once. Half to start, the rest before it goes live.</p></div>
+  <div class="sec-head"><p class="step-k">Step 1</p><h2 id="pk-h">Pick your website.</h2><p class="muted">You pay this once. Starter is paid upfront. The others are half to start, the rest before it goes live.</p></div>
   {{packages}}
   <p class="note-line">Timelines start once we have your text, photos and logo. Need a bigger site? We'll price it for you.</p>
-  {{offer button}}
 </div></section>
 
 <section class="sec paper alt" id="care" aria-labelledby="care-h"><div class="wrap">
-  <div class="sec-head"><p class="step-k">Step 2</p><h2 id="care-h">We keep it running.</h2><p class="muted">Every website comes with a care plan. You pay this monthly, and you can cancel anytime.</p></div>
+  <div class="sec-head"><p class="step-k">Step 2</p><h2 id="care-h">We keep it running.</h2><p class="muted">{{carehead sub}}</p></div>
   {{care pricing}}
   <p class="sec-end"><a href="/care-plans.html">How the care plan works</a></p>
 </div></section>
@@ -30,21 +29,28 @@
   <div class="sec-head"><h2 id="pay-h">When you pay for your website.</h2><p class="muted">{{policy payment over2500}}</p></div>
   <ol class="payline rv">
     <li><b class="price">$0</b><h3>We talk</h3><p class="muted">Text us or send the form. You get a plan and a flat price in writing.</p></li>
-    <li><b class="price">Half</b><h3>We start</h3><p class="muted">You pay half. We design and build your site.</p></li>
+    <li><b class="price">Half</b><h3>We start</h3><p class="muted">You pay half (Starter: all of it). We design and build your site.</p></li>
     <li><b class="price">The rest</b><h3>You approve it</h3><p class="muted">You see it first. You pay the rest, and it goes live.</p></li>
     <li><b class="price">{{from care}}<small>/mo</small></b><h3>Every month after</h3><p class="muted">Your care plan keeps it online and up to date.</p></li>
   </ol>
 </div></section>
 
-<section class="sec paper" id="ads" aria-labelledby="ads-h"><div class="wrap">
+<section class="sec paper" id="google" aria-labelledby="gbp-h"><div class="wrap">
+  <div class="sec-head"><p class="step-k">Optional</p><h2 id="gbp-h">{{gbp title}}</h2><p class="muted">{{gbp sub}}</p></div>
+  {{gbp}}
+</div></section>
+
+<section class="sec paper alt" id="ads" aria-labelledby="ads-h"><div class="wrap">
   <div class="sec-head"><p class="step-k">Optional</p><h2 id="ads-h">Ads.</h2><p class="muted">{{adsub}}</p></div>
   {{ads}}
   <p class="sec-end"><a href="/faq.html#ads">Questions about ads</a></p>
 </div></section>
 
-<section class="sec paper alt" id="branding" aria-labelledby="br-h"><div class="wrap">
+<section class="sec paper" id="branding" aria-labelledby="br-h"><div class="wrap">
   <div class="sec-head"><p class="step-k">Optional</p><h2 id="br-h">Extras, if you want them.</h2><p class="muted">Just ask for any of these.</p></div>
   {{extras}}
+  <div class="sec-head sub-head"><h2 class="h3">Add-ons.</h2><p class="muted">Add any of these to your website.</p></div>
+  {{addons}}
   <p class="note-line">{{custom}}</p>
 </div></section>
 

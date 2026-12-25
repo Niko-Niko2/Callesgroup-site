@@ -10,7 +10,7 @@ TOWNS = [{'slug': 'elgin',
   'name': 'Elgin',
   'title': 'Web Design in Elgin, IL | Website Developer | Calles Group',
   'desc': 'Elgin-based web design for local businesses. Mobile-friendly websites from '
-          '$1,500, logos and your Google Maps listing set up right. Replies in under an hour.',
+          '$500, logos and your Google Maps listing set up right. Replies in under an hour.',
   'h1': 'Web design in Elgin, IL',
   'lead': 'We build websites, logos and branding for the businesses that keep this city running, '
           'at flat prices you see before we start.',
@@ -30,17 +30,17 @@ TOWNS = [{'slug': 'elgin',
            "Elgin is where we're based, and we work with businesses across the Fox Valley, the northwest "
            'suburbs and Chicago. Elgin businesses get the same flat prices as everyone else.'],
           ['How much does a website cost in Elgin?',
-           'Our websites start at $1,500 for a Launch site of up to 3 pages. A Growth site is $2,000 and a '
-           'Premium site, where we write all the words for you, starts at $3,500. You get a flat price in writing, '
+           'Our websites start at $500 for a Starter site of up to 3 pages. A Local site, with your Google listing set up, is $1,500 and a '
+           'Premium site, with a photo shoot at your business, starts at $3,000. You get a flat price in writing, '
            'before any work starts.'],
           ['Can you help my Elgin business show up on Google Maps?',
-           'Yes. Growth and Premium include your Google Maps listing, set up right: what you do, the area you cover, your hours and photos, so you can show up when '
+           'Yes. Local and Premium include your Google Maps listing, set up right: what you do, the area you cover, your hours and photos, so you can show up when '
            'people nearby search for what you do.']]},
  {'slug': 'south-elgin',
   'name': 'South Elgin',
   'title': 'Web Design in South Elgin, IL | Calles Group',
   'desc': 'Websites, logos and branding for South Elgin businesses from a designer just up the Fox River in '
-          'Elgin. Flat prices from $1,500 and replies in under an hour.',
+          'Elgin. Flat prices from $500 and replies in under an hour.',
   'h1': 'Web design in South Elgin, IL',
   'lead': "We're right next door in Elgin. We build clean, phone-ready websites and logos for South Elgin "
           'businesses, at flat prices you see before we start.',
@@ -59,15 +59,15 @@ TOWNS = [{'slug': 'elgin',
   'faq': [['Are you close to South Elgin?',
            'Yes. Calles Group is based in Elgin, right next to South Elgin along the Fox River.'],
           ['What does a basic website cost?',
-           'A Launch site with up to 3 pages, a contact form and the basics so Google can find you is $1,500 and takes 1 to 2 weeks '
-           'once we have your text, photos and logo.'],
+           'A Starter site with up to 3 pages, a contact form and a tap-to-call button is $500 and goes live in 5 days '
+           'once we have your text, photos and logo. It comes with a care plan, from $79 a month.'],
           ['Do I own my website?',
            "Your domain is in your name. We host the site while you're on a care plan. Leave anytime with your files."]]},
  {'slug': 'bartlett',
   'name': 'Bartlett',
   'title': 'Web Design in Bartlett, IL | Calles Group',
   'desc': 'Phone-ready websites, logos and Google Maps listing setup for Bartlett, IL businesses. '
-          'Flat prices from $1,500. Elgin-based, replies in under an hour.',
+          'Flat prices from $500. Elgin-based, replies in under an hour.',
   'h1': 'Web design in Bartlett, IL',
   'lead': "Your website should look as professional as the work you do. We're a short drive west in Elgin, "
           'and we design and build it at a flat price.',
@@ -89,12 +89,12 @@ TOWNS = [{'slug': 'elgin',
           ['Can you redesign my existing website?',
            'Yes. Text us about your current site and we\'ll give you a clear, flat price.'],
           ['How long does a website take?',
-           '1 to 2 weeks for a Launch site, 2 to 3 weeks for Growth and 3 to 4 weeks for Premium. Timelines '
+           '5 days for a Starter site, 2 weeks for Local and 3 weeks for Premium. Timelines '
            'start once we have your text, photos and logo.']]},
  {'slug': 'schaumburg',
   'name': 'Schaumburg',
   'title': 'Web Design in Schaumburg, IL | Calles Group',
-  'desc': 'Web design and branding for Schaumburg small businesses: phone-ready websites from $1,500, logos '
+  'desc': 'Web design and branding for Schaumburg small businesses: phone-ready websites from $500, logos '
           'and local SEO setup. Replies in under an hour.',
   'h1': 'Web design in Schaumburg, IL',
   'lead': "Schaumburg is one of the busiest business areas in the suburbs. We help small businesses "
@@ -115,13 +115,13 @@ TOWNS = [{'slug': 'elgin',
            'You work directly with the person building your site, at flat package prices. Your domain is in your name. '
            "We host the site while you're on a care plan. Leave anytime with your files."],
           ['Do you offer branding too?',
-           'Yes. A logo is $500, with 3 designs to choose from, 2 rounds of changes and all the files. '
-           'Getting a website too? Add the Brand Kit for $900 instead of $1,100.']]},
+           'Yes. A logo is $350, with 3 designs made from scratch, 2 rounds of changes and all the files. '
+           'Getting a website too? Add the Brand Kit for $650 instead of $800.']]},
  {'slug': 'st-charles',
   'name': 'St. Charles',
   'title': 'Web Design in St. Charles, IL | Calles Group',
   'desc': 'Websites, logos and branding for St. Charles, IL businesses, from a Fox Valley studio in Elgin. '
-          'Flat prices from $1,500 and replies in under an hour.',
+          'Flat prices from $500 and replies in under an hour.',
   'h1': 'Web design in St. Charles, IL',
   'lead': "We build websites and logos for St. Charles businesses that want to look as polished online as "
           'they do in person.',
@@ -142,15 +142,15 @@ TOWNS = [{'slug': 'elgin',
            "Yes. We're based in Elgin and work with businesses in St. Charles, Geneva, Batavia and the rest "
            'of the Fox Valley.'],
           ['Can customers request a quote on my site?',
-           'Yes. A quote request form is included in the Growth and Premium packages.'],
+           'Yes. A quote request form is included in the Local and Premium packages.'],
           ['Can you keep my site updated after launch?',
            'Yes. Monthly care plans start at $79 and include hosting, an hour of changes and a monthly site '
-           'check. You can cancel anytime.']]},
+           'check. Cancel anytime (Starter sites: 6 months first).']]},
  {'slug': 'crystal-lake',
   'name': 'Crystal Lake',
   'title': 'Web Design in Crystal Lake, IL | Calles Group',
   'desc': 'Phone-ready websites, logos and Google Maps listing setup for Crystal Lake and McHenry County '
-          'businesses. Flat prices from $1,500. Replies in under an hour.',
+          'businesses. Flat prices from $500. Replies in under an hour.',
   'h1': 'Web design in Crystal Lake, IL',
   'lead': "From Elgin, we build websites for Crystal Lake businesses that want more calls from local "
           'searches. Flat prices, no long contracts.',
@@ -170,7 +170,7 @@ TOWNS = [{'slug': 'elgin',
            "Yes. We're based in Elgin and serve Crystal Lake, Algonquin and the surrounding McHenry and Kane "
            'County towns.'],
           ['Will my site help me show up in local searches?',
-           'Yes. Every site gets the basics so Google can find you. Growth adds your Google Maps listing, set up '
+           'Yes. Every site gets the basics so Google can find you. Local adds your Google Maps listing, set up '
            'right, plus extra setup to show up in searches across McHenry County.'],
           ['Do I have to sign a long contract?',
-           'No. Websites are a flat, one-time price, and monthly care plans can be canceled anytime.']]}]
+           'No. Websites are a flat, one-time price, and monthly care plans can be canceled anytime (Starter sites keep theirs for the first 6 months).']]}]

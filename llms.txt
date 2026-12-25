@@ -14,16 +14,23 @@ Flat prices, shown before any work starts. Every website comes with a monthly ca
 
 ## Websites
 
-- Launch: $1,500. Get online with a clean, professional site. Pages: Up to 3. Timeline: 1 to 2 weeks.
-- Growth: $2,000. A custom site built to bring in calls. Pages: Up to 5. Timeline: 2 to 3 weeks.
-- Premium: from $3,500. We write the words, take the photos and build it all. Pages: Up to 8 (bigger sites quoted for you). Timeline: 3 to 4 weeks.
-- Founding client offer: Launch for $1,200 (normally $1,500). First 3 clients only, in return for a case study (showing the site as an example). Offer ends 2027-01-31 or when spots run out.
+- Starter: $500. A clean site to get you online fast. Pages: Up to 3. Timeline: 5 days.
+- Local: $1,500. Your website plus your Google listing, so people find you and call. Pages: Up to 6. Timeline: 2 weeks.
+- Premium: from $3,000. The full package, with real photos of your business. Pages: Up to 10 (bigger sites quoted for you). Timeline: 3 weeks.
+
+## Google listing (Google Business Profile)
+
+Most people look you up on Google before they ever see your website. We set up your listing and keep it active so you show up and they call.
+
+- Listing setup: $600 once. We create or claim your listing and handle verification until it's done. Categories, services, hours, service area, 15+ photos, a description, your first 4 posts, and a review link with a QR code.
+- Listing management: $249/mo. 4 posts a month, a reply to every review within 48 hours, new photos every month, a watch for bad edits, and a monthly report: calls, directions and views. Cancel anytime.
+- Listing rescue: $400 once. For a suspended or duplicate listing: we appeal to Google, gather the proof and handle re-verification. Google makes the final call, so we can't promise it comes back. We promise the work.
 
 ## Care plans (monthly, cancel anytime, hosting included)
 
-- Essentials: $79/mo. Your site stays online (hosting included); 1 hour of changes a month; We check your site every month and fix anything broken.
-- Plus: $159/mo. Your site stays online (hosting included); 2.5 hours of changes a month; 2 posts a month on your Google listing; A monthly report: visits, calls and quote requests.
-- Pro: $479/mo. New photos of your business every 3 months; Your site stays online (hosting included); 4 hours of changes a month; 4 Google posts and 4 social media graphics a month; A 20-minute call with Andrew every month.
+- Essentials: $79/mo. Your site stays online (hosting included); Security and backups; 1 hour of changes a month; We check your site every month and fix anything broken.
+- Local: $199/mo. Everything in Essentials; 2 hours of changes a month; Your Google listing managed ($249 on its own); A monthly report.
+- Pro: $479/mo. A new photo shoot every 3 months; Everything in Local; 4 hours of changes a month; 4 social media graphics a month; A 20-minute call with Andrew every month.
 
 ## Ads
 
@@ -34,13 +41,25 @@ Flat prices, shown before any work starts. Every website comes with a monthly ca
 
 ## Branding and photos
 
-- Logo: $500.
-- Brand Kit: $1,100 ($900 with a website).
+- Logo: $350.
+- Brand Kit: $800 ($650 with a website).
 - On-site photo shoot: $400. Up to 1 hour on-site; 25 edited photos; Added to your website and your Google Maps listing; Within 25 miles of Elgin. Outside 25 miles, including Chicago, there's a $75 travel fee.
+
+## Add-ons
+
+- Spanish version of your site: $300. A full second language, every page.
+- Live in 48 hours: +$200. Rush: your site goes live in 48 hours.
+- We write the words: $150. For Starter. Already in Local and Premium.
+- Extra page: $75. One more page on any site.
+- Listed everywhere: $300. Apple Maps, Bing, Yelp, Facebook and Nextdoor.
+- Review kit: $150. A QR card, a counter sign design, your review link and a text to send customers.
+- Web address and business email: $100. Your web address and an email at it, set up.
+- Facebook and Instagram setup: $200. Both profiles set up, with cover graphics.
+- Need something that's not on the menu? It's $100 an hour, quoted in writing first.
 
 ## Payment and ownership
 
-- 50% deposit to start, the rest before launch.
+- Starter is paid upfront. Other projects are 50% to start and the rest before launch.
 - Over $2,500: 50% to start, 25% when you approve the design, 25% before launch.
 - Payment by Zelle or cash.
 - Your domain is in your name. We host the site while you're on a care plan. Leave anytime with your files.

@@ -81,6 +81,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .sec{padding-block:clamp(56px,8vw,96px)}
 .band{background:var(--band);border-top:1px solid var(--line)}
 .sec-head{display:grid;gap:12px;margin-bottom:32px}
+.sub-head{margin-top:56px}
 .sec-head>p{max-width:56ch}
 .step-k{font-weight:700}
 .sec:not(.paper,.band,[hidden])+.sec:not(.paper,.band){padding-top:0}

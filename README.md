@@ -26,11 +26,11 @@ Same four parts, same order, so a visitor learns the site once:
 3. **Prices** (`{{packs}}` on a bone sheet): the three packages, each a link to its card on `pricing.html`, then the care plan and ads as two monthly rows, then "What's one job worth to you?".
 4. **Text us** (`{{thread}}`): who we are and how it goes, told as text bubbles, ending with the visitor's text already typed and the two contact buttons.
 
-`es.html` is the same page in Spanish, plus the founding offer, ads and FAQs, since there is no Spanish pricing page. Before adding a section to the home page, take one away.
+`es.html` is the same page in Spanish, plus the Google listing, add-ons, ads and FAQs, since there is no Spanish pricing page. Before adding a section to the home page, take one away.
 
 - **The story** (words in `story_words()`): a small phone plays three scenes once when it comes into view: a search with "Your business" in the results, the website opening, and the call. `assets/site.js` sets `data-step` (0 waiting, then 1, 2, 3, three seconds each) and the stylesheet does the rest. Tapping a step shows its scene again, and typing a business name plays the story once more with that name in it. It never loops. With less motion asked for it stands still on the first scene; with scripts off the phone shows the website scene and the three steps read as plain text. The scenes are shapes only: no reviews, ratings or numbers.
 - **The tow** (`TOW` and `tow_hero()` in `tools/build.py`, `hauler()` and the block under it in `assets/site.js`). The page holds only the finished headline, so with no script, or with less motion asked for, it simply stands there. Both lines are exactly as wide as the column: `TOW` says how wide each one is in the typeface, so new words need new numbers, and `test_motion.py` fails when a line stops short or runs over. The letters are linked like train cars. The rope pulls the first one, each pulls the next, and the ground holds them back. It is over in under four seconds and plays once a visit. If the story's phone is on the first screen too, it waits until the tow is done (`afterTow()`). The logo turns from graphite to bone right on the edge of the header, the rope becomes the line under "pull", and a tapped letter bumps the others.
-- **What's one job worth** (`{{payback}}`, words and drawing in `t_payback()`): six amounts to tap. It answers with how many jobs pay for the lowest-priced website, and the same logo hauls that price as a tag to the "Paid for" flag, one heave per job (`hauler()` again). Nothing is picked to start with, so the number is always the visitor's own. It keeps its "Just the math, not a promise" line. The bigger tools (sample site, estimate) live on `sample.html` and `muestra.html`.
+- **What's one job worth** (`{{payback}}`, words and drawing in `t_payback()`): six amounts to tap. It answers with how many jobs pay for the recommended website (Local; Starter at $500 would make every answer 1 job, and it also needs a care plan), and the same logo hauls that price as a tag to the "Paid for" flag, one heave per job (`hauler()` again). Nothing is picked to start with, so the number is always the visitor's own. It keeps its "Just the math, not a promise" line. The bigger tools (sample site, estimate) live on `sample.html` and `muestra.html`.
 
 ## The one rule: prices live in one file
 
@@ -66,6 +66,8 @@ One rule a visitor has to understand: **one price to build the website, one smal
 
 - **Websites** (`packages` in `offers.json`): every package carries the same facts in the same order: `pages`, `timeline`, `rounds` (of changes), then `includes` (what it adds, in plain words) and `buildsOn` (the package below it). The cards on `pricing.html` are stacked on a phone and three across on a desktop, with the list always open. Under each price is what starts it ("$750 to start": half the price, from the payment policy).
 - **Care plan** (`carePlans`): one plan is shown up front, the lowest-priced one. The bigger plans sit behind "Need more done each month?" (`careMore`). Each price also shows as a daily price (12 months over 365 days). The $479 plan is named Pro; its key is still `care-growth`, so old `?need=` links keep working.
+- **Google listing** (`gbp`): setup $600 once, management $249/mo, rescue $400 once, as `rate()` rows in `#google` on `pricing.html` and `es.html` (`{{gbp}}`, `{{gbp title}}`, `{{gbp sub}}`). The rescue line says Google makes the final call: keep that, never promise a listing back.
+- **Add-ons** (`addons`): Spanish version, rush, words, extra page and the rest, `rate()` rows under the extras (`{{addons}}`). `"plus": true` shows the price as "+$200".
 - **Extras** (logo, Brand Kit, photo shoot): three rows on `pricing.html` (`{{extras}}`), no cards and no buttons. They are added when we talk. Care plan, ads, extras and deposits all use the same row, `rate()`: what it is, one line about it, the price on the right.
 - **When you pay** (`#pay` on `pricing.html`): four stops on a line that draws itself once (we talk, half to start, the rest before launch, the care plan monthly).
 
@@ -74,16 +76,16 @@ One rule a visitor has to understand: **one price to build the website, one smal
 - Under them: "Or text 312-600-0590. We reply in under an hour, 7 AM to 9 PM." (the number is there for anyone who would rather type it).
 - **On a computer, "Text Andrew" opens a box** with a code to scan, because a text link does nothing on most computers that aren't a Mac. The phone's camera reads the code and opens a text to Andrew with the same words already typed, business name and all. The box also shows those words, the number with a "Copy number" button, and on a Mac "Open Messages". `assets/site.js` catches the click only for a mouse or trackpad (`hover:hover` and `pointer:fine`), so phones and tablets still go straight to their texting app. The words are in `partials/textbox.html` and `STR`. The code is drawn in the browser by `assets/text.js`; no outside service sees anything. Keep its corners square and its light background: code readers need both.
 - Under the closing question the same words show as a yellow text bubble ("Your text, already typed", `draft()`), so people see what they would send.
-- Package, care plan, founding and ads buttons (`pick_btns()`): on a phone (`.tf-m`), "Text Andrew" with the pick typed in ("I'm interested in Growth."); on a computer (`.tf-d`, 760px and up), "Contact form" to `/contact.html?need=growth#form`, which ticks it in the form.
+- Package, care plan and ads buttons (`pick_btns()`): on a phone (`.tf-m`), "Text Andrew" with the pick typed in ("I'm interested in Local."); on a computer (`.tf-d`, 760px and up), "Contact form" to `/contact.html?need=growth#form`, which ticks it in the form.
 - There is no sticky bottom bar on any page. The words live in `STR` (`book`, `formBtn`, `reply`, `smsBody`, `pickBody`, `adsBody`).
 - Stylesheet and script links carry a fingerprint (`/assets/styles.css?v=1a2b3c4d`, `bust()` in `tools/build.py`) so a browser never mixes a new page with an old cached stylesheet. On 2026-12-07 that mix showed "Text Andrew Text 312-600-0590" on one button.
 Don't bring back "Book a free call" or "Get a free quote".
 
 **Plain words.** No trade words in anything a visitor reads: say "Your Google Maps listing", not "Google Business Profile setup"; "We write the words", not "copywriting"; "your web address", not "domain" on its own. The copy says "we", not "I" (Andrew, 2026-12-22), in Spanish too. Andrew is named where it helps to know who answers: the "Text Andrew" buttons, the closing section, the town pages. The visitor's own typed text keeps its "I" ("Hi Andrew, I want..."). Never "our team": Andrew does the work. The tag on the middle package is "Recommended".
 
-**Price framing, honest only.** Three packages with the middle one recommended, what it takes to start, the monthly price as a daily one, and how many jobs pay for a site. No crossed-out prices, countdowns or made-up scarcity; the founding offer is the only discount.
+**Price framing, honest only.** Three packages with the middle one recommended, what it takes to start, the monthly price as a daily one, and how many jobs pay for a site. No crossed-out prices, countdowns or made-up scarcity; there are no discounts (the founding offer ended 2026-12-25).
 
-Every package card, on every page, says the same things in the same order (`pkg_face()`): a row of little pages, one for each page the package can have (3, 5, 8, read from `pages` in `offers.json`), the name, the price, what starts it, one line about it, then pages and weeks. The recommended card is filled yellow. The sample pages show the same cards as an estimate builder.
+Every package card, on every page, says the same things in the same order (`pkg_face()`): a row of little pages, one for each page the package can have (3, 6, 10, read from `pages` in `offers.json`), the name, the price, what starts it, one line about it, then pages and weeks. The recommended card is filled yellow. The sample pages show the same cards as an estimate builder.
 
 ## The estimate on the sample pages
 
@@ -93,11 +95,10 @@ The sample phone has six color sets (Daylight, Ember, Evergreen, Barn red, Harbo
 
 ## How to change a price
 
-1. Open `data/offers.json` and change the number. For example, Growth: find `"key": "growth"` and change `"price": 2000`. A package with `"priceFrom": true` (Premium) shows as "from $3,500" everywhere.
+1. Open `data/offers.json` and change the number. For example, Local: find `"key": "growth"` and change `"price": 1500` (the keys stayed launch, growth, premium when the names changed to Starter, Local, Premium on 2026-12-25, so old `?need=` links keep working). A package with `"priceFrom": true` (Premium) shows as "from $3,000" everywhere. One with `"upfront": true` (Starter) says "Paid upfront" instead of "$250 to start", in the deposit table and in the estimate too.
 2. If the number is also written out in sentences, search for it and update it too. These are the only places it appears in plain text:
-   - `faqs`, `policies`, `founding`, `brandingNote` and `photosNote` in `offers.json`, and their Spanish twins (`es` inside packages, FAQs and `founding`, plus `brandingNote_es`). The "What do I pay each month?" answer has the lowest care plan price written out, in both languages
+   - `faqs` (incl. "Why is Starter only $500?" and the timelines in "How long does a website take?"), `policies`, `brandingNote`, `photosNote`, `customBand`, `gbp` and `addons` in `offers.json`, and their Spanish twins (`es` inside packages, FAQs, `gbp` and `addons`, plus `brandingNote_es`). The "What do I pay each month?" answer has the lowest care plan price written out, in both languages
    - page titles and descriptions at the top of each `src/*.html` file, and the town copy in `tools/towns.py`
-   - the founding rate is also the number `founding.price` (it feeds the deposit table), so change both it and the sentence
    Quick check: `grep -rn '\$2,500' src partials tools data`
 3. Run `python3 tools/build.py`, look at the page, then commit and publish.
 
@@ -185,7 +186,7 @@ To redraw the link preview image, build, serve the site on port 8765, open http:
 
 ### Boxes
 
-Every box is drawn like the van: one solid ink outline, 1.5px, or 2px on ordinary 1x desktop screens, which would otherwise round it down to 1px (`.card,.box,.offer` in `assets/styles.css`, part 7). The founding offer is the only dashed one. The recommended package is filled yellow (`.pkg.pop`). Boxes are 14px round, buttons and fields 10px, and only tags and chips are pills.
+Every box is drawn like the van: one solid ink outline, 1.5px, or 2px on ordinary 1x desktop screens, which would otherwise round it down to 1px (`.card,.box,.offer` in `assets/styles.css`, part 7). The founding offer (ended 2026-12-25, removed from the site and offers.json) was the only dashed one; `.offer` is unused now. The recommended package is filled yellow (`.pkg.pop`). Boxes are 14px round, buttons and fields 10px, and only tags and chips are pills.
 
 ## Publishing
 

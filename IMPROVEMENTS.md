@@ -10,6 +10,8 @@
 
 ## Done
 
+- 2026-12-25: New prices (Andrew approved 12-25). Starter $500 / Local $1,500 / Premium from $3,000; care Essentials $79 / Local $199 / Pro $479; logo $350, Brand Kit $800 ($650 with a site); new Google listing section and add-ons; founding offer removed; job picker now uses Local's price.
+
 - 2026-12-23, every page, computers only: "Text Andrew" opens a box with a code to scan. The phone opens a text to Andrew with the words already typed. The box also has the number to copy, and "Open Messages" on a Mac. Why: it is the main button on the site, and on a Windows computer a text link can do nothing at all. Phones are unchanged and never load it.
 
 - 2026-12-23, sample.html and muestra.html, windows and phones under 940px: after typing a business name, the first press on something else could be lost, because the page jumped to the sample in the same moment. It now jumps only after Enter or the keyboard's Done.
